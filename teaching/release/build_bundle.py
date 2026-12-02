@@ -7,7 +7,7 @@ Reads (never changes):
   teaching/plugin    -> plugins/governed-teaching
   system-lessons     -> plugins/system-lessons
   lesson-kit         -> plugins/governed-teaching/kit   (a copy; the kit itself is read only)
-  teaching/release   -> marketplace.json, INSTALL.md, LICENSES.md, MAINTAINING.md at the bundle root
+  teaching/release   -> marketplace.json, INSTALL.md, INSTRUCTION.md, LICENSES.md, MAINTAINING.md at the bundle root
 Writes:
   <out>/governed-teaching-<version>/  and  <out>/governed-teaching-<version>.zip
   (default <out>: the dist folder next to teaching/)
@@ -128,7 +128,7 @@ def main() -> int:
     left_out += [f"lesson-kit/{p}" for p in copy_tree(KIT, plugins / "governed-teaching" / "kit")]
     (bundle / ".claude-plugin").mkdir(parents=True)
     shutil.copy2(RELEASE / "marketplace.json", bundle / ".claude-plugin" / "marketplace.json")
-    for name in ("INSTALL.md", "LICENSES.md", "MAINTAINING.md"):
+    for name in ("INSTALL.md", "INSTRUCTION.md", "LICENSES.md", "MAINTAINING.md"):
         shutil.copy2(RELEASE / name, bundle / name)
     remove_empty_dirs(bundle)
     check_versions(bundle)

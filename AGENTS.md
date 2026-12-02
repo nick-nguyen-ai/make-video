@@ -12,6 +12,7 @@ points to; do not guess what they say, open them.
 | Path | What it is |
 |---|---|
 | `dist/governed-teaching-1.0/` | The bundle to install (version 1.0.2 inside). Two plugins and the design kit. |
+| `dist/governed-teaching-1.0/INSTRUCTION.md` | **How to use the bundle, step by step. Read this next.** |
 | `dist/governed-teaching-1.0/INSTALL.md` | Requirements, install, setup check, first run, troubleshooting. |
 | `dist/governed-teaching-1.0/MAINTAINING.md` | How to debug it and how to add a feature. |
 | `teaching/plugin/` | Source of the governed-teaching plugin (skills, scripts, forms, MCP server, samples). |
