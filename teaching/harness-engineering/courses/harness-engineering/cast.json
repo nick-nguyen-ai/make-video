@@ -1,0 +1,184 @@
+{
+  "made_by": "teach.py cast --from-lessons, 2026-12-02",
+  "layout": "You, the agent harness and Claude stand in one line. Behind you is your project, behind the harness the Bash tool. The hook stands in front of Claude. The instruction file (CLAUDE.md) takes your place in a lesson that does not show you. A lesson's own parts take free places near the parts they work with.",
+  "things": {
+    "bash": {
+      "label": "Bash",
+      "component": "tool",
+      "at": [
+        7,
+        -7
+      ]
+    },
+    "claude-md": {
+      "label": "CLAUDE.md",
+      "component": "instructions",
+      "at": [
+        0,
+        0
+      ],
+      "general_label": "Instruction file"
+    },
+    "developer": {
+      "label": "You",
+      "component": "developer",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "harness": {
+      "label": "Agent harness",
+      "component": "agent",
+      "at": [
+        7,
+        0
+      ]
+    },
+    "hook": {
+      "label": "PreToolUse hook",
+      "component": "guardrail",
+      "at": [
+        14,
+        7
+      ]
+    },
+    "model": {
+      "label": "Claude",
+      "component": "language-model",
+      "at": [
+        14,
+        0
+      ]
+    },
+    "project": {
+      "label": "Your project",
+      "component": "repository",
+      "at": [
+        0,
+        -7
+      ]
+    }
+  },
+  "kept": {
+    "intro": {
+      "bash": {
+        "label": "Tools"
+      }
+    },
+    "01-what-a-harness-is": {
+      "harness": {
+        "at": [
+          6.6,
+          0
+        ]
+      },
+      "model": {
+        "at": [
+          13.2,
+          0
+        ]
+      },
+      "bash": {
+        "label": "Tools",
+        "at": [
+          6.6,
+          -6
+        ]
+      },
+      "project": {
+        "at": [
+          0,
+          -6
+        ]
+      }
+    },
+    "03-memory-and-context": {
+      "harness": {
+        "at": [
+          6,
+          0
+        ]
+      },
+      "model": {
+        "at": [
+          12,
+          0
+        ]
+      },
+      "bash": {
+        "label": "Tools",
+        "at": [
+          0,
+          -5
+        ]
+      }
+    },
+    "05-a-good-harness": {
+      "harness": {
+        "at": [
+          6.6,
+          0
+        ]
+      },
+      "model": {
+        "at": [
+          13.2,
+          0
+        ]
+      },
+      "claude-md": {
+        "label": "Instruction file"
+      },
+      "hook": {
+        "label": "Custom linters",
+        "at": [
+          0,
+          -6
+        ]
+      }
+    }
+  },
+  "lines": [
+    {
+      "from": "harness",
+      "to": "bash",
+      "style": "call-and-reply"
+    },
+    {
+      "from": "harness",
+      "to": "model",
+      "style": "external-call"
+    }
+  ],
+  "kept_lines": {
+    "intro": [
+      [
+        "bash",
+        "harness"
+      ]
+    ],
+    "03-memory-and-context": [
+      [
+        "bash",
+        "harness"
+      ],
+      [
+        "harness",
+        "model"
+      ]
+    ],
+    "04-guardrails-and-hooks": [
+      [
+        "harness",
+        "model"
+      ]
+    ],
+    "05-a-good-harness": [
+      [
+        "harness",
+        "model"
+      ]
+    ]
+  }
+}

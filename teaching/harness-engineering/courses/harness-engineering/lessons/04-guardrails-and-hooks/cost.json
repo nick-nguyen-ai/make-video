@@ -211,16 +211,49 @@
               "tokens": 79501
             }
           }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 9,
+          "sent": 8,
+          "closed": {
+            "kept": 1
+          },
+          "runs": {
+            "run-1": {
+              "units": 8,
+              "tokens": 83185
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 9,
+          "sent": 9,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 9,
+              "tokens": 81670
+            }
+          }
         }
       ],
       "totals": {
         "rounds": 2,
-        "checker_runs": 4,
-        "units_sent": 36,
-        "closed_by_script_or_kept": 0,
+        "checker_runs": 6,
+        "units_sent": 53,
+        "closed_by_script_or_kept": 1,
         "repairs": 0,
-        "tokens": 321125,
-        "tokens_known_for": "4 of 4 runs"
+        "tokens": 485980,
+        "tokens_known_for": "6 of 6 runs",
+        "dollars_low": 0.972,
+        "dollars_high": 1.7495,
+        "split_known_for": "0 of 6 turns"
       }
     },
     "visual": {
@@ -291,19 +324,47 @@
             "kept": 33
           },
           "runs": {}
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 48,
+          "sent": 48,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 48,
+              "tokens": 176684
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 48,
+          "sent": 48,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 48,
+              "tokens": 175890
+            }
+          }
         }
       ],
       "totals": {
         "rounds": 2,
-        "checker_runs": 4,
-        "units_sent": 132,
+        "checker_runs": 6,
+        "units_sent": 228,
         "closed_by_script_or_kept": 33,
         "repairs": 0,
-        "tokens": 585972,
-        "tokens_known_for": "4 of 4 runs",
-        "dollars_low": 1.1719,
-        "dollars_high": 2.1095,
-        "split_known_for": "0 of 4 turns"
+        "tokens": 938546,
+        "tokens_known_for": "6 of 6 runs",
+        "dollars_low": 1.8771,
+        "dollars_high": 3.3788,
+        "split_known_for": "0 of 6 turns"
       }
     }
   }

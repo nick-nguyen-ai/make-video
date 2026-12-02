@@ -50,6 +50,7 @@
         metrics: { start: "the simplest solution" },
         status: { "claude-md": "error", model: "dim" },
         notes: [{ node: "claude-md", text: "crowds out the task,\nthe code and the docs", tone: "bad" }],
+        beats: [{ sentence: 2, action: "reveal", node: "claude-md" }, { sentence: 3, action: "note", note: 0 }],
       },
       {
         title: "A map for the failing tests",
@@ -62,6 +63,7 @@
         metrics: { map: "a map, not a manual" },
         status: { "claude-md": "ok", model: "dim" },
         notes: [{ node: "claude-md", text: "a map, not\na manual", tone: "ok" }],
+        beats: [{ sentence: 3, action: "note", note: 0 }],
       },
       {
         title: "Promote rules into code",
@@ -75,6 +77,7 @@
         metrics: { rules: "enforced mechanically" },
         status: { hook: "active", "claude-md": "dim", model: "dim" },
         notes: [{ node: "hook", text: "the rule,\nin code", tone: "accent" }],
+        beats: [{ sentence: 1, action: "reveal", node: "hook" }, { sentence: 2, action: "focus", node: "hook" }],
       },
       {
         title: "A budget for the failing tests",
@@ -87,6 +90,7 @@
         metrics: { budget: "a good default" },
         status: { budget: "active", hook: "dim", "claude-md": "dim", model: "dim" },
         notes: [{ node: "budget", text: "max_budget_usd", tone: "accent" }],
+        beats: [{ sentence: 2, action: "reveal", node: "budget" }, { sentence: 3, action: "focus", node: "budget" }],
       },
       {
         title: "Measure it with evals",
@@ -103,6 +107,7 @@
         flows: seq(
           { from: "eval", to: "harness", kind: "event", label: "input", dur: 1200 },
         ),
+        beats: [{ sentence: 1, action: "send", flow: 0 }],
       },
       {
         title: "A good harness for failing tests",
@@ -114,6 +119,7 @@
         metrics: { start: "start simple, then measure" },
         status: { harness: "ok", eval: "active", model: "dim" },
         notes: [{ node: "harness", text: "start with\nsimple prompts", tone: "ok" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }],
       },
     ],
   };

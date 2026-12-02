@@ -1,5 +1,103 @@
 {
-  "verdicts": {},
+  "verdicts": {
+    "c3369d373eff971b11dc9c6d8c223adf9b6d42b26e808d9af610d1e0fe802e6b": {
+      "unit": "lesson",
+      "answers": {
+        "S4": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "S4": "test-suite is a set of tests that checks the work, which an eval of tasks is; prompt is the input and agent is what is graded"
+      },
+      "problems": [],
+      "by": "form v3, last result",
+      "date": "2026-12-01"
+    },
+    "d2ce49e6b22d7028e587ad6599ee76f691657c92ead070d151326d2b63d215ad": {
+      "unit": "step 1",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "502bd6aec94ee3da80375401c97f4c5c85f014709d542579657ffc315db71f05": {
+      "unit": "step 2",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "429f85be3d2eb80bbfd55eab5508c72830a45b336da186344cbaf511ca248517": {
+      "unit": "step 3",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "1d1e5b591ddb2efa5f4ba236f4de78d8ba6a49a94a6c8ab32cf69b025a467fb2": {
+      "unit": "step 4",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "198694fe5505ba5be1814dafee31e5897a8a503551b39277fbf722e9bb80af65": {
+      "unit": "step 6",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f49a0f86b20406bd30d7ed639f25661dab7c6999427ee45081d1af877df7cda7": {
+      "unit": "step 5",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    }
+  },
   "rounds": 0,
   "history": [
     {
@@ -27,7 +125,24 @@
     {
       "passed": "2026-12-01",
       "after_rounds": 2
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 7,
+      "sent": 6
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-02",
+      "units": 7,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 2
     }
   ],
-  "imported": "nothing to import"
+  "imported": "nothing to import",
+  "kept_from_last_result": "1 verdict(s) from the result of 2026-12-01"
 }

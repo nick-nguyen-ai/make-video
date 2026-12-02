@@ -710,6 +710,53 @@
     return out;
   }
 
+  /*
+   * Beats: a step's fields describe its final picture; a beat holds one thing of that picture back
+   * until the sentence it belongs to is spoken (or, with the voice off, read). See "Beats" in
+   * references/lesson-format.md. Pure, so the page, the checks and the video share it.
+   *   { sentence: 2, action: 'reveal', node: 'agent' }   a part the step adds appears
+   *   { sentence: 3, action: 'focus', node: 'model' }    the part's status (active) lights up
+   *   { sentence: 3, action: 'state', node: 'program' }  the part's status (ok, error, dim) or count changes
+   *   { sentence: 4, action: 'note', note: 0 }           the step's note number 0 appears
+   *   { sentence: 4, action: 'send', flow: 1 }           the step's packet number 1 travels, once
+   * beatHold(beats, landed): what is still held back once the first `landed` beats have landed.
+   */
+  function beatHold(beats, landed) {
+    const hold = { nodes: new Set(), status: new Set(), notes: new Set(), flows: new Set() };
+    (beats || []).forEach((b, k) => {
+      if (k < landed) return;
+      if (b.action === 'reveal') hold.nodes.add(b.node);
+      else if (b.action === 'focus' || b.action === 'state') hold.status.add(b.node);
+      else if (b.action === 'note') hold.notes.add(b.note);
+      else if (b.action === 'send') hold.flows.add(b.flow);
+    });
+    return hold;
+  }
+
+  // The sentences of a step card's body, as the voice script splits them (the same rule as
+  // facts.sentences in the teaching plugin): code is written `name`, so a full stop inside a code
+  // name never splits. Background paragraphs (<p class="background">) are not part of the card.
+  const SENTENCE = /(?<=[.!?])["')\]]?\s+(?=[A-Z`"'(])/;
+  const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ' };
+  const plain = (html) => String(html || '').replace(/<code>([\s\S]*?)<\/code>/g, '`$1`').replace(/<[^>]+>/g, ' ')
+    .replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);/g, (m, k) => ENTITY[k]).replace(/\s+/g, ' ').trim();
+  function bodySentences(body) {
+    const paras = String(body || '').replace(/<p\s+class="background"[^>]*>[\s\S]*?<\/p>/g, '').split(/<\/p>/);
+    const out = [];
+    for (const p of paras) for (const s of plain(p).split(SENTENCE)) if (s.trim()) out.push(s.trim());
+    return out;
+  }
+  // Reading pace, for beats with the voice off: a beat lands when a reader who started with the
+  // title reaches its sentence (READ_LEAD, then READ_MS a word). Milliseconds from the step's start.
+  const READ_MS = 300, READ_LEAD = 800;
+  const wordCount = (t) => String(t).split(/\s+/).filter(Boolean).length;
+  function readTimes(step) {
+    const before = [wordCount(plain(step.title))];
+    for (const s of bodySentences(step.body)) before.push(before[before.length - 1] + wordCount(s));
+    // before[n - 1] is the words read before body sentence n
+    return (step.beats || []).map((b) => READ_LEAD + READ_MS * (before[Math.min(before.length - 1, Math.max(0, b.sentence - 1))] || 0));
+  }
+
   // the projection can change (useLook), so these are read live
   for (const [k, get] of Object.entries({ U: () => U, KX: () => KX, KY: () => KY, look: () => look, KINDS: kindsNow })) Object.defineProperty(NS, k, { get, configurable: true });
   Object.assign(NS, {
@@ -720,5 +767,6 @@
     COLORS, ICONS, normalizeNode, padPoly, laneLong, laneCaption, LANE, screenQuad,
     TRAY, traySize, trayCells, trayCount, defs, paintOrder, kitCount, kitBadge,
     tag, nameTag, kitArtClass, burstRing, arrowHead, linkArrows, drawLink, linkFails, packetShape, seq, foldStates,
+    beatHold, bodySentences, readTimes, READ_MS, READ_LEAD,
   });
 })();

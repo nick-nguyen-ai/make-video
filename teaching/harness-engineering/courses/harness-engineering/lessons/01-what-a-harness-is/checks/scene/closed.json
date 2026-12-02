@@ -1,1 +1,15 @@
-{}
+{
+  "lesson": {
+    "unit": "lesson",
+    "answers": {
+      "S4": "yes"
+    },
+    "statement": "",
+    "quotes": {
+      "S4": "MCP top three: command-line, step, tool. command-line is 'a text window where a person types commands', step is one command in a pipeline job; the lesson shows functions the agent calls, which is tool."
+    },
+    "problems": [],
+    "by": "kept: form v3, last result, 2026-12-01",
+    "date": "2026-12-01"
+  }
+}

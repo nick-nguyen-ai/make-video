@@ -168,6 +168,15 @@ A **time** is one of:
 | `lead`, `tail` | seconds of picture before / after this scene's narration (give a late key line time to be read) |
 | `sfx: [{ file, at, volume }]` | extra sounds. A pop on every landing node and an error tone on a failure are automatic |
 
+**A step with beats** (lesson.js `beats`, "Beats" in `lesson-format.md`) is timed by them, as on
+the page with the voice on: a part a beat reveals lands when its sentence starts (with its links and
+notes), a held note appears then, a held status (focus, state) lands then, and a sent packet leaves
+then. The rest of the step is there when the scene starts. `schedule.js` reads what a beat holds
+with the engine's own `Lessons.beatHold`, so page and film cannot drift. Two rules, checked by
+`build.mjs`: the scene's phrases are the card's body sentences, word for word, one phrase each (body
+sentence n is cue n - 1); and the step's `beats.js` entry sets no `enter`, `status`, `statusBase`,
+`also`, `flows` or note `at` (camera fields, `tail`, `addNotes` and `sfx` are fine).
+
 Guidelines that make it read well:
 
 - **Reveal on the word.** A node lands when the voice names it; a note appears with the phrase it

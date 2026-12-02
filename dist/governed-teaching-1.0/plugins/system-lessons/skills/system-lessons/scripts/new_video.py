@@ -39,7 +39,8 @@ READ_LESSON = (
     "const fs=require('fs');const w={};"
     "for(const f of [process.argv[1]+'/engine/shapes.js',process.argv[1]+'/lesson.js'])"
     "new Function('window','document',fs.readFileSync(f,'utf8'))(w,{});"
-    "console.log(JSON.stringify({title:w.LESSON.title,theme:w.LESSON.theme||null,steps:w.LESSON.steps.map(s=>({title:s.title,add:s.add||[]}))}))"
+    "console.log(JSON.stringify({title:w.LESSON.title,theme:w.LESSON.theme||null,steps:w.LESSON.steps.map(s=>({title:s.title,add:s.add||[],"
+    "sentences:(s.beats||[]).length?w.Lessons.bodySentences(s.body).map(x=>x.replace(/`/g,'')):null}))}))"
 )
 
 BEATS_HEAD = """/*
@@ -65,7 +66,10 @@ def starter_beats(info: dict) -> str:
     rows = []
     for i, step in enumerate(info["steps"]):
         title = step["title"].replace("*/", "")
-        if i == 0:
+        if step.get("sentences"):
+            # the lesson's beats time this step from its sentences (schedule.js): no timing fields here
+            rows.append(f"    {{ }}, // {i + 1} {title} (timed by its beats)")
+        elif i == 0:
             enter = ", ".join(f"{json.dumps(n)}: 'start'" for n in step["add"])
             rows.append(f"    {{ // 1 {title}\n      enter: {{ {enter} }},   // on screen from the first frame (the thumbnail)\n      status: {{ cue: -1 }},\n    }},")
         else:
@@ -124,7 +128,8 @@ def main() -> int:
         else:
             narration.write_text(json.dumps({
                 "engine": "kokoro", "voice": "af_heart", "speed": 0.92, "gap": 0.3, "loudness": -17.5, "say": {},
-                "scenes": [[s["title"] + "."] for s in info["steps"]],
+                # a step with beats is narrated by its card's body sentences, one phrase each (its beats land on them)
+                "scenes": [s["sentences"] or [s["title"] + "."] for s in info["steps"]],
             }, indent=2) + "\n", encoding="utf-8")
     if not (args.refresh and beats.exists()):
         if args.example:

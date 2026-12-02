@@ -2,13 +2,16 @@
   "steps": 7,
   "build_check": "lesson OK: 6 nodes, 7 steps, no overlaps",
   "scene_check": "scene check passed: every number and API name on screen is supported",
-  "snapshots_reviewed": 28,
+  "snapshots_reviewed": 41,
   "visual_issues_fixed": [
-    "step 6: the auto memory note crossed its own name; moved auto memory in front of CLAUDE.md"
+    "beats: 13 beats, each landing on its sentence (look.py: worst 0.060 s)",
+    "step 6: the auto memory note crossed its own name; moved auto memory in front of CLAUDE.md",
+    "step 1: the tools-to-context link carried the wrong beat number (engine fix, decision 49)"
   ],
   "could_not_do": [
-    "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
-    "Checkers shared one browser pane; some redid V7 in their own tab",
+    "Phone width: only checked by look.py at 375 px, not on a real phone",
+    "Advisory, still open: every part reachable at 375 px: step 6 \"context\" is cut by the diagram frame (part 292-374 x 312-373, frame 17-358 x 186-537); step 6 \"model\" is cut by the diagram frame (part 309-391 x 393-463, frame 17-358 x 186-537); step 7 \"context\" is cut by the d",
+    "Beat timing measured, not heard: a person should play two lessons with Voice on",
     "Narration and video: not part of this page build (the intro video is built separately)"
   ]
 }

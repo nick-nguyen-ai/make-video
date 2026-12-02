@@ -4,10 +4,14 @@
     "scope": "step",
     "step": 1,
     "point": "The agent that fixes the failing tests could also touch what you did not want.",
+    "beats": [
+      "sentence 2: \"The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails.\" -> note harness \"the appropriate\nguardrails\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -16,10 +20,15 @@
     "scope": "step",
     "step": 2,
     "point": "Claude picks the tools; you control whether the calls may run.",
+    "beats": [
+      "sentence 1: \"Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.\" -> note developer \"you control\nthe calls\"",
+      "sentence 2: \"Claude Code uses a tiered permission system to balance power and safety.\" -> reveal permission"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -28,10 +37,15 @@
     "scope": "step",
     "step": 3,
     "point": "Reading files needs no approval; changing them does.",
+    "beats": [
+      "sentence 1: \"Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.\" -> note permission \"file reads:\nno approval\"",
+      "sentence 2: \"File modification needs approval except files such as Claude Code's own plan and auto memory files.\" -> note project \"file edits:\nneed approval\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -40,10 +54,15 @@
     "scope": "step",
     "step": 4,
     "point": "An allow rule lets the agent run npm test without asking.",
+    "beats": [
+      "sentence 1: \"You can scope individual tools with rules like \"Bash(npm *)\" to auto-approve specific commands.\" -> note permission \"\"Bash(npm *)\"\nauto-approved\"",
+      "sentence 2: \"Such a rule lets the agent run npm test for the failing tests without asking.\" -> send harness>bash \"npm test\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -52,10 +71,14 @@
     "scope": "step",
     "step": 5,
     "point": "A deny rule blocks a listed tool, whatever else is set.",
+    "beats": [
+      "sentence 1: \"disallowed_tools / disallowedTools blocks listed tools, regardless of other settings.\" -> note permission \"disallowed_tools\nblocks listed tools\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -64,10 +87,16 @@
     "scope": "step",
     "step": 6,
     "point": "A permission mode sets how Claude Code approves tool calls; plan mode explores without editing.",
+    "beats": [
+      "sentence 1: \"Claude Code supports several permission modes that control how it approves tool calls.\" -> focus permission",
+      "sentence 2: \"In the plan mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files.\" -> note permission \"plan mode\"",
+      "sentence 3: \"Picture the agent studying the failing tests in that mode.\" -> note project \"reads files,\nno edits\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -76,10 +105,15 @@
     "scope": "step",
     "step": 7,
     "point": "A PreToolUse hook runs before a tool call and can block it.",
+    "beats": [
+      "sentence 1: \"Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.\" -> reveal hook",
+      "sentence 2: \"The PreToolUse event fires before a tool call executes and can block it.\" -> note hook \"fires before a tool call,\ncan block it\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -88,10 +122,15 @@
     "scope": "step",
     "step": 8,
     "point": "A PreToolUse hook blocks regardless of what Claude decides, in every permission mode.",
+    "beats": [
+      "sentence 1: \"To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.\" -> state hook",
+      "sentence 2: \"PreToolUse hooks fire before any permission-mode check, in every permission mode.\" -> note hook \"in every\npermission mode\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },

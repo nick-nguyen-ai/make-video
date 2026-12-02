@@ -168,9 +168,31 @@ def check_plan_course(r: Report, course: Path) -> None:
         exists(r, course / name, name)
     found = rules.run("plan-course", course)
     r.add(not found, "course plan rules", problems_line(found) or "fields, sections, arc rows")
+    cast_check(r, course)
     form_check(r, "course-plan", course)
     logged = any(t.startswith("Course plan gate passed") for t, _ in changelog_titles(course))
     r.add(logged, "course changelog entry", "found" if logged else "no \"Course plan gate passed\" entry (teach.py log)")
+
+
+def cast_check(r: Report, course: Path) -> None:
+    """The course's cast.json: every recurring thing with one label, kit component and place."""
+    import rank
+    import scene_to_lesson
+    import teach
+    if not exists(r, course / "cast.json", "cast.json (the shared picture)"):
+        return
+    try:
+        kit = rank.load_kit(additions=None)
+    except rank.KitError as e:
+        r.add(False, "cast check", f"cannot load the component kit: {e}")
+        return
+    components = {e["id"] for e in kit if e.get("type") == "component" and e.get("status") != "deprecated"}
+    cast = teach.read_json(course / "cast.json")
+    styles = {e["id"] for e in kit if e.get("type") == "connection"}
+    found = teach.cast_problems(cast, components | set(scene_to_lesson.KIT_BORROWS),
+                                {name for name, _ in teach.course_plans(course)}, styles)
+    r.add(not found, "cast check", problems_line(found) or f"{len(cast.get('things') or {})} things, each with a "
+          f"label, a kit component and a place; {len(cast.get('lines') or [])} course line(s)")
 
 
 def lesson_kind(lesson: Path) -> str:
@@ -193,9 +215,10 @@ def check_gates_json(r: Report, topic: Path, lesson: Path, names: list[str]) -> 
     fresh = gates.assemble(topic, lesson, lesson_kind(lesson), reader_file(topic, script["id"]), "verify")
     for name in names:
         was, now = stored.get(name, {}).get("passed"), fresh.get(name, {}).get("passed")
-        r.add(was is True and now is True, f"gate {name}",
-              "passed, and the evidence still says so" if was and now else
-              f"gates.json says {was}, the evidence now says {now}: fix, then run gates.py")
+        hint = (f"gates.json says {was}; run gates.py {topic} {lesson} --reader-file {reader_file(topic, script['id'])} "
+                "to record it" if now else f"gates.json says {was}, the evidence now says {now}: "
+                f"{gates.why_not(name, fresh.get(name, {}))}; fix that, then run gates.py")
+        r.add(was is True and now is True, f"gate {name}", "passed, and the evidence still says so" if was and now else hint)
 
 
 def check_write_script(r: Report, lesson: Path) -> None:
@@ -259,7 +282,8 @@ def check_plan_scenes(r: Report, lesson: Path) -> None:
     except rank.KitError as e:
         r.add(False, "scene plan check (run again now)", f"cannot load the component kit: {e}")
     found = rules.run("plan-scenes", lesson)
-    r.add(not found, "scene rules", problems_line(found) or "pictured facts, shown numbers and names, labels, reasons, one component per thing")
+    r.add(not found, "scene rules", problems_line(found) or "pictured facts, shown numbers and names, labels, reasons, "
+          "one component per thing, the course cast, table and learn list, lines, parts stay, short notes")
     form_check(r, "scene", lesson)
 
 
@@ -297,7 +321,7 @@ def check_build(r: Report, lesson: Path) -> None:
         audit = rec.get("audit", {})
         r.add(audit.get("passed") is True, "engine audit", (audit.get("output") or "no output").splitlines()[-1][:160]
               if audit.get("passed") else f"{audit.get('warnings', 0)} warning(s): " + (audit.get("output") or "")[-160:])
-        want = look.expected_shots(len(script["steps"]))
+        want = look.expected_shots(len(script["steps"]), look.beat_counts(page))
         have = {s["file"]: s for s in rec.get("shots", [])}
         bad = []
         for w in want:
@@ -305,13 +329,14 @@ def check_build(r: Report, lesson: Path) -> None:
             s = have.get(w["file"])
             if s is None or not f.exists() or forms.sha256_file(f) != s["sha256"] or forms.png_size(f) != (w["width"], w["height"]):
                 bad.append(w["file"])
-        r.add(not bad, "pictures of every step, both sizes, both themes",
+        r.add(not bad, "pictures of every step, both sizes, both themes" + (", and at each beat" if any("beat" in w for w in want) else ""),
               f"{len(want)} pictures" if not bad else f"missing or changed: {problems_line(bad, 4)}")
         if "page_checks" in rec:
             failed = forms.page_check_failures(lesson)
             advisory = [c["name"] for c in rec["page_checks"] if not c.get("passed") and c["name"] in forms.ADVISORY_PAGE_CHECKS]
             r.add(not failed, "page checks in a headless browser (look.py)", problems_line(failed) or
                   "Next, Back, Replay, Play all, theme toggle, every part reachable at 1280x720"
+                  + ("; beats follow the voice" if any(c["name"] == "beats follow the voice" for c in rec["page_checks"]) else "")
                   + (f"; advisory, not passed: {', '.join(advisory)}" if advisory else "; phone width clean"))
         else:   # a page checked before look.py drove it: the visual checker answered V7 and V8 then
             answered = forms.checks_dir("visual", lesson) / "run-1" / "answer.json"

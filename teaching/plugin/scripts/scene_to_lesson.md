@@ -40,9 +40,90 @@ python "${CLAUDE_PLUGIN_ROOT}/scripts/scene_to_lesson.py" <lesson-dir> -o <out/l
 | Eyebrow, code panel title and keywords | none | `page.eyebrow`, `page.code_title`, `page.code_keywords` |
 | "You'll learn" | none | `page.learn: [{question: n, step: s}]`: the text is the script's check question `n` word for word; the step is stated (no rule on cites gives all nine pilot steps) |
 | Look | `look: "coral"` in all three plans, while the course profile says `player` | the plan's `look` must be an engine look; `--look` overrides |
+| Why no line joins the parts | none | `unlinked` (plan or step): a reason, read by `rules.py`, never shown |
+
+Required, optional: a lesson of a course (`lessons/<slug>`) must have `page.table` and `page.learn`
+(`rules.py plan-scenes`); a note or a course intro has neither. `page.eyebrow` is the course or topic
+name. `code_panel` (with `page.code_title`) is optional: only when the cited statements show code.
+
+## The cast: the same picture in every lesson
+
+A lesson of a course draws its recurring things from the course's `cast.json` (skill `plan-course`):
+
+```json
+{"layout": "...", "things": {"harness": {"label": "Agent harness", "component": "agent", "at": [7, 0]},
+                             "claude-md": {"label": "CLAUDE.md", "general_label": "Instruction file",
+                                           "component": "instructions", "at": [0, 0]}},
+ "lines": [{"from": "harness", "to": "model", "style": "external-call"}],
+ "kept": {"05-a-good-harness": {"harness": {"at": [6.6, 0]}}},
+ "kept_lines": {"05-a-good-harness": [["harness", "model"]]}}
+```
+
+`rules.py plan-scenes` fails:
+
+- a thing with a cast id that differs from the cast in `component` or `at`, or in `label` unless it is
+  the cast's `general_label` (the same part under the wider name its sources use);
+- a thing another lesson also uses that is not in the cast;
+- a copy of a cast part: a lesson-only thing with the component of a cast thing the lesson leaves out (a
+  second "Agent" beside the cast's "Agent harness", a new "Instructions" beside the cast's CLAUDE.md),
+  whatever its label. Use the cast's part, under its `general_label` when the sources speak of the kind;
+- a course line (`lines`) whose two ends the lesson shows and does not draw, or draws in another style.
+  `unlinked` does not excuse it.
+
+`kept` and `kept_lines` entries are written only by `teach.py cast --from-lessons` and
+`--lines-from-lessons`, for a lesson whose scene form passed before the cast (or its lines) existed; they
+hold for that lesson only. `teach.py cast <course>` checks the file, lists how every lesson matches it,
+and says when the cast's spread leaves a lesson no room for its own parts.
+
+## The picture rules (`rules.py plan-scenes`)
+
+| Rule | Why |
+|---|---|
+| A part stays on screen from the step it arrives in to the last (dim it when unused) | the picture never jumps |
+| The lesson draws at least one line, or the plan says why not in `unlinked`; a plan-level `unlinked` never stands beside a line | parts do not float unconnected |
+| A step with two or more lit parts (`active`, `ok`, `error`) has a line among its parts, or says why not in its `unlinked` | what works together is shown joined |
+| At most 2 notes a step, each at most 2 lines and 10 words | a note points; the card and the voice say the sentence |
+| Advisory: a lesson with lines and no packet | where a cited sentence says something travels, send it |
+| Advisory: a lesson-only part with no line to any part | a part the lesson adds usually works with one already there |
+| Advisory: a course lesson with no beats | its page is voiced; beats make the picture follow the voice |
+| Advisory: a step whose parts spread more than about 18 grid units left to right (x - y) or 30 top to bottom (x + y) | the build's 9 px label check will likely fail |
+
+A line is lesson-wide in the engine: it shows in every step where both its ends are on screen, also
+before the step whose `connections` lists it.
 
 Everything the pilot builder chose (packet label "player's message", table values such as
 "a container", rail labels, tags) now lives in the scene plan, where the scene gate sees it.
+
+## Beats: the picture follows the voice
+
+A step may carry `beats`: each holds back one thing the step already shows until the sentence that
+says it begins (the engine's "Beats" in `references/lesson-format.md`). Without beats a step shows
+everything when it starts, as before.
+
+```json
+"beats": [{"sentence": 1, "action": "send", "target": "program>agent", "label": "run_sync()"},
+          {"sentence": 2, "action": "send", "target": "agent>model", "label": "prompts + user message"},
+          {"sentence": 3, "action": "reveal", "target": "messages", "label": "Messages"}],
+"still": false
+```
+
+| Field | Meaning |
+|---|---|
+| `sentence` | the body sentence of the step card it lands on, counted from 1; the title and the background line are not counted (`page_voice.body_sentences`) |
+| `action` | `focus` (a part the step lights: status `active`, or its `focus`), `reveal` (a part the step adds: on screen in this step and not in the step before), `send` (one of the step's packets travels, once), `note` (one of the step's notes appears), `state` (a part's status ok, error or dim, or its count, changes) |
+| `target` | a thing id; for `send`, `from>to` |
+| `label` | optional; to say which note or packet the beat means when there are several: the note's whole `text` or the packet's `label`, the same words (a two-line note's label is both lines; the line break may stay or be a space). For `state`, the new status (`ok`, `error`, `dim`). Never new words |
+| `still` (step) | `true` marks the lesson's one deliberately still step (a recap); it has no beats |
+
+`scene_to_lesson.py` writes them as the engine's beats (`{sentence, action, node | note | flow}`) and
+refuses a beat that names a sentence the card does not have, a thing that is not in the plan or not on
+screen in the step, something the step does not show (a reveal of a part already there, a focus on a
+part the step does not light, a note or packet the step does not have), the same thing twice, beats out
+of sentence order, or a label whose words are not in the script or the scene plan (the beat's own label
+does not count as a source). The calm rules (one beat a sentence, at most 4 a step, 2.5 s apart, a
+change after every step's first second, one still step at most) are in `rules.py plan-scenes`. A
+packet a beat sends is backed by its sentence's step citations, as every packet is (form `scene`, S3
+and S5).
 
 ## The kit look
 

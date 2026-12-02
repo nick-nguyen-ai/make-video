@@ -1,41 +1,818 @@
 {
   "form": "visual",
-  "version": 2,
+  "version": 3,
   "target": "01-running-an-agent",
   "run": 1,
   "units": [
-    {"id": "pictures/1440x900-light/step-01.png", "scope": "picture", "step": 1, "size": "1440x900", "theme": "light", "seen": "Dice game laptop tagged \"has a question\" on the left and Model (LLM) yellow cube on the right with no link; card \"A question for a model\" with Problem tag.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-02.png", "scope": "picture", "step": 2, "size": "1440x900", "theme": "light", "seen": "Dice game laptop, Agent block with \"a container for components\" note, and Model (LLM) cube joined by two arrows; card \"Meet the agent\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-03.png", "scope": "picture", "step": 3, "size": "1440x900", "theme": "light", "seen": "Instructions stack with \"written by the developer\" note beside the Agent block, Dice game and Model (LLM) dimmed; card \"Instructions set the rules\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-04.png", "scope": "picture", "step": 4, "size": "1440x900", "theme": "light", "seen": "Model (LLM) cube highlighted with \"swappable with a string\" note under it, Agent and Instructions in place, Dice game dimmed; card \"Choose a model\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-05.png", "scope": "picture", "step": 5, "size": "1440x900", "theme": "light", "seen": "Dice game, Agent, Instructions, Model (LLM) and Messages with \"run_sync()\" and \"prompts + user message\" packets and \"a run is a conversation\" note; card \"Run the agent\" with Key idea.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-06.png", "scope": "picture", "step": 6, "size": "1440x900", "theme": "light", "seen": "Agent with green \"run ends\" note, \"plain text\" packet from Model (LLM), Instructions and Messages shown, Dice game dimmed; card \"The run ends\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-07.png", "scope": "picture", "step": 7, "size": "1440x900", "theme": "light", "seen": "Dice game with green check and \"reads result.output\" note, \"result\" packet toward Agent, Instructions and Messages shown, Model (LLM) dimmed; card \"Read the answer\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-light/step-08.png", "scope": "picture", "step": 8, "size": "1440x900", "theme": "light", "seen": "Agent, Instructions, Model (LLM) with \"request\" and \"response\" packets, Messages lit with red \"no limit on messages in a run\" note; card \"How long can a run be?\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-01-dark.png", "scope": "picture", "step": 1, "size": "1440x900", "theme": "dark", "seen": "Dice game laptop tagged \"has a question\" on the left and Model (LLM) yellow cube on the right with no link; card \"A question for a model\" with Problem tag, dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-02-dark.png", "scope": "picture", "step": 2, "size": "1440x900", "theme": "dark", "seen": "Dice game laptop, Agent block with \"a container for components\" note, and Model (LLM) cube joined by two arrows; card \"Meet the agent\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-03-dark.png", "scope": "picture", "step": 3, "size": "1440x900", "theme": "dark", "seen": "Instructions stack with \"written by the developer\" note beside the Agent block, Dice game and Model (LLM) dimmed; card \"Instructions set the rules\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-04-dark.png", "scope": "picture", "step": 4, "size": "1440x900", "theme": "dark", "seen": "Model (LLM) cube highlighted with \"swappable with a string\" note under it, Agent and Instructions in place, Dice game dimmed; card \"Choose a model\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-05-dark.png", "scope": "picture", "step": 5, "size": "1440x900", "theme": "dark", "seen": "Dice game, Agent, Instructions, Model (LLM) and Messages with \"run_sync()\" and \"prompts + user message\" packets and \"a run is a conversation\" note; card \"Run the agent\" with Key idea, dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-06-dark.png", "scope": "picture", "step": 6, "size": "1440x900", "theme": "dark", "seen": "Agent with green \"run ends\" note, \"plain text\" packet from Model (LLM), Instructions and Messages shown, Dice game dimmed; card \"The run ends\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-07-dark.png", "scope": "picture", "step": 7, "size": "1440x900", "theme": "dark", "seen": "Dice game with green check and \"reads result.output\" note, \"result\" packet toward Agent, Instructions and Messages shown, Model (LLM) dimmed; card \"Read the answer\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1440x900-dark/step-08-dark.png", "scope": "picture", "step": 8, "size": "1440x900", "theme": "dark", "seen": "Agent, Instructions, Model (LLM) with \"request\" and \"response\" packets, Messages lit with red \"no limit on messages in a run\" note; card \"How long can a run be?\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-01.png", "scope": "picture", "step": 1, "size": "1280x720", "theme": "light", "seen": "Dice game laptop tagged \"has a question\" on the left and Model (LLM) yellow cube on the right with no link; card \"A question for a model\" with Problem tag.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-02.png", "scope": "picture", "step": 2, "size": "1280x720", "theme": "light", "seen": "Dice game laptop, Agent block with \"a container for components\" note, and Model (LLM) cube joined by two arrows; card \"Meet the agent\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-03.png", "scope": "picture", "step": 3, "size": "1280x720", "theme": "light", "seen": "Instructions stack with \"written by the developer\" note beside the Agent block, Dice game and Model (LLM) dimmed; card \"Instructions set the rules\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-04.png", "scope": "picture", "step": 4, "size": "1280x720", "theme": "light", "seen": "Model (LLM) cube highlighted with \"swappable with a string\" note under it, Agent and Instructions in place, Dice game dimmed; card \"Choose a model\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-05.png", "scope": "picture", "step": 5, "size": "1280x720", "theme": "light", "seen": "Dice game, Agent, Instructions, Model (LLM) and Messages with \"run_sync()\" and \"prompts + user message\" packets and \"a run is a conversation\" note; card \"Run the agent\" with Key idea.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-06.png", "scope": "picture", "step": 6, "size": "1280x720", "theme": "light", "seen": "Agent with green \"run ends\" note, \"plain text\" packet from Model (LLM), Instructions and Messages shown, Dice game dimmed; card \"The run ends\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-07.png", "scope": "picture", "step": 7, "size": "1280x720", "theme": "light", "seen": "Dice game with green check and \"reads result.output\" note, \"result\" packet toward Agent, Instructions and Messages shown, Model (LLM) dimmed; card \"Read the answer\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-light/step-08.png", "scope": "picture", "step": 8, "size": "1280x720", "theme": "light", "seen": "Agent, Instructions, Model (LLM) with \"request\" and \"response\" packets, Messages lit with red \"no limit on messages in a run\" note; card \"How long can a run be?\".", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-01-dark.png", "scope": "picture", "step": 1, "size": "1280x720", "theme": "dark", "seen": "Dice game laptop tagged \"has a question\" on the left and Model (LLM) yellow cube on the right with no link; card \"A question for a model\" with Problem tag, dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-02-dark.png", "scope": "picture", "step": 2, "size": "1280x720", "theme": "dark", "seen": "Dice game laptop, Agent block with \"a container for components\" note, and Model (LLM) cube joined by two arrows; card \"Meet the agent\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-03-dark.png", "scope": "picture", "step": 3, "size": "1280x720", "theme": "dark", "seen": "Instructions stack with \"written by the developer\" note beside the Agent block, Dice game and Model (LLM) dimmed; card \"Instructions set the rules\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-04-dark.png", "scope": "picture", "step": 4, "size": "1280x720", "theme": "dark", "seen": "Model (LLM) cube highlighted with \"swappable with a string\" note under it, Agent and Instructions in place, Dice game dimmed; card \"Choose a model\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-05-dark.png", "scope": "picture", "step": 5, "size": "1280x720", "theme": "dark", "seen": "Dice game, Agent, Instructions, Model (LLM) and Messages with \"run_sync()\" and \"prompts + user message\" packets and \"a run is a conversation\" note; card \"Run the agent\" with Key idea, dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-06-dark.png", "scope": "picture", "step": 6, "size": "1280x720", "theme": "dark", "seen": "Agent with green \"run ends\" note, \"plain text\" packet from Model (LLM), Instructions and Messages shown, Dice game dimmed; card \"The run ends\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-07-dark.png", "scope": "picture", "step": 7, "size": "1280x720", "theme": "dark", "seen": "Dice game with green check and \"reads result.output\" note, \"result\" packet toward Agent, Instructions and Messages shown, Model (LLM) dimmed; card \"Read the answer\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "pictures/1280x720-dark/step-08-dark.png", "scope": "picture", "step": 8, "size": "1280x720", "theme": "dark", "seen": "Agent, Instructions, Model (LLM) with \"request\" and \"response\" packets, Messages lit with red \"no limit on messages in a run\" note; card \"How long can a run be?\", dark theme.", "answers": {"V1": "yes", "V2": "yes", "V3": "yes", "V4": "yes", "V5": "yes", "V6": "yes"}, "problems": []},
-    {"id": "lesson", "scope": "once", "answers": {"V7": "yes", "V8": "yes", "V9": "yes"}, "quotes": {"V7": "Controls: Replay", "V8": "Phone width: 375 px, in a real mobile viewport", "V9": "samples/1440x900-light/step-05.png"}, "problems": []}
+    {
+      "id": "pictures/1440x900-light/step-01.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 1: the \"Dice game\" laptop with its \"has a question\" note and the \"Model (LLM)\" cube far apart with no link. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-02.png",
+      "scope": "picture",
+      "step": 2,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 2: \"Dice game\", \"Agent\" with its \"a container for components\" note, and \"Model (LLM)\", joined by two arrows. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-03.png",
+      "scope": "picture",
+      "step": 3,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 3: the \"Instructions\" stack with its \"written by the developer\" note beside the \"Agent\" cube; \"Dice game\" and \"Model (LLM)\" are dimmed. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-04.png",
+      "scope": "picture",
+      "step": 4,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 4: \"Model (LLM)\" is highlighted with its \"swappable with a string\" note, beside \"Agent\" and \"Instructions\"; \"Dice game\" is dimmed. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-05.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 5: \"run_sync()\" and \"prompts + user message\" packets between \"Dice game\", \"Agent\" and \"Model (LLM)\", with \"Instructions\" and \"Messages\" and the \"a run is a conversation\" note. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-06.png",
+      "scope": "picture",
+      "step": 6,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 6: \"run ends\" note on the \"Agent\" cube, a \"plain text\" packet from \"Model (LLM)\" to \"Agent\", with \"Instructions\" and \"Messages\"; \"Dice game\" is dimmed. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-07.png",
+      "scope": "picture",
+      "step": 7,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 7: \"Dice game\" shows an ok check and the \"reads result.output\" note, with a \"result\" packet from \"Agent\"; \"Model (LLM)\" is dimmed. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-light/step-08.png",
+      "scope": "picture",
+      "step": 8,
+      "size": "1440x900",
+      "theme": "light",
+      "seen": "Step 8: \"request\" and \"response\" packets between \"Agent\" and \"Model (LLM)\", \"Messages\" lit with the \"no limit on messages in a run\" note; \"Dice game\" is dimmed. (1440x900 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-01-dark.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 1: the \"Dice game\" laptop with its \"has a question\" note and the \"Model (LLM)\" cube far apart with no link. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-02-dark.png",
+      "scope": "picture",
+      "step": 2,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 2: \"Dice game\", \"Agent\" with its \"a container for components\" note, and \"Model (LLM)\", joined by two arrows. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-03-dark.png",
+      "scope": "picture",
+      "step": 3,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 3: the \"Instructions\" stack with its \"written by the developer\" note beside the \"Agent\" cube; \"Dice game\" and \"Model (LLM)\" are dimmed. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-04-dark.png",
+      "scope": "picture",
+      "step": 4,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 4: \"Model (LLM)\" is highlighted with its \"swappable with a string\" note, beside \"Agent\" and \"Instructions\"; \"Dice game\" is dimmed. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-05-dark.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 5: \"run_sync()\" and \"prompts + user message\" packets between \"Dice game\", \"Agent\" and \"Model (LLM)\", with \"Instructions\" and \"Messages\" and the \"a run is a conversation\" note. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-06-dark.png",
+      "scope": "picture",
+      "step": 6,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 6: \"run ends\" note on the \"Agent\" cube, a \"plain text\" packet from \"Model (LLM)\" to \"Agent\", with \"Instructions\" and \"Messages\"; \"Dice game\" is dimmed. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-07-dark.png",
+      "scope": "picture",
+      "step": 7,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 7: \"Dice game\" shows an ok check and the \"reads result.output\" note, with a \"result\" packet from \"Agent\"; \"Model (LLM)\" is dimmed. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1440x900-dark/step-08-dark.png",
+      "scope": "picture",
+      "step": 8,
+      "size": "1440x900",
+      "theme": "dark",
+      "seen": "Step 8: \"request\" and \"response\" packets between \"Agent\" and \"Model (LLM)\", \"Messages\" lit with the \"no limit on messages in a run\" note; \"Dice game\" is dimmed. (1440x900 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-01.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 1: the \"Dice game\" laptop with its \"has a question\" note and the \"Model (LLM)\" cube far apart with no link. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-02.png",
+      "scope": "picture",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 2: \"Dice game\", \"Agent\" with its \"a container for components\" note, and \"Model (LLM)\", joined by two arrows. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-03.png",
+      "scope": "picture",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 3: the \"Instructions\" stack with its \"written by the developer\" note beside the \"Agent\" cube; \"Dice game\" and \"Model (LLM)\" are dimmed. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-04.png",
+      "scope": "picture",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 4: \"Model (LLM)\" is highlighted with its \"swappable with a string\" note, beside \"Agent\" and \"Instructions\"; \"Dice game\" is dimmed. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-05.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 5: \"run_sync()\" and \"prompts + user message\" packets between \"Dice game\", \"Agent\" and \"Model (LLM)\", with \"Instructions\" and \"Messages\" and the \"a run is a conversation\" note. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-06.png",
+      "scope": "picture",
+      "step": 6,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 6: \"run ends\" note on the \"Agent\" cube, a \"plain text\" packet from \"Model (LLM)\" to \"Agent\", with \"Instructions\" and \"Messages\"; \"Dice game\" is dimmed. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-07.png",
+      "scope": "picture",
+      "step": 7,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 7: \"Dice game\" shows an ok check and the \"reads result.output\" note, with a \"result\" packet from \"Agent\"; \"Model (LLM)\" is dimmed. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-light/step-08.png",
+      "scope": "picture",
+      "step": 8,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 8: \"request\" and \"response\" packets between \"Agent\" and \"Model (LLM)\", \"Messages\" lit with the \"no limit on messages in a run\" note; \"Dice game\" is dimmed. (1280x720 light)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-01-dark.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 1: the \"Dice game\" laptop with its \"has a question\" note and the \"Model (LLM)\" cube far apart with no link. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-02-dark.png",
+      "scope": "picture",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 2: \"Dice game\", \"Agent\" with its \"a container for components\" note, and \"Model (LLM)\", joined by two arrows. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-03-dark.png",
+      "scope": "picture",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 3: the \"Instructions\" stack with its \"written by the developer\" note beside the \"Agent\" cube; \"Dice game\" and \"Model (LLM)\" are dimmed. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-04-dark.png",
+      "scope": "picture",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 4: \"Model (LLM)\" is highlighted with its \"swappable with a string\" note, beside \"Agent\" and \"Instructions\"; \"Dice game\" is dimmed. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-05-dark.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 5: \"run_sync()\" and \"prompts + user message\" packets between \"Dice game\", \"Agent\" and \"Model (LLM)\", with \"Instructions\" and \"Messages\" and the \"a run is a conversation\" note. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-06-dark.png",
+      "scope": "picture",
+      "step": 6,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 6: \"run ends\" note on the \"Agent\" cube, a \"plain text\" packet from \"Model (LLM)\" to \"Agent\", with \"Instructions\" and \"Messages\"; \"Dice game\" is dimmed. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-07-dark.png",
+      "scope": "picture",
+      "step": 7,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 7: \"Dice game\" shows an ok check and the \"reads result.output\" note, with a \"result\" packet from \"Agent\"; \"Model (LLM)\" is dimmed. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/1280x720-dark/step-08-dark.png",
+      "scope": "picture",
+      "step": 8,
+      "size": "1280x720",
+      "theme": "dark",
+      "seen": "Step 8: \"request\" and \"response\" packets between \"Agent\" and \"Model (LLM)\", \"Messages\" lit with the \"no limit on messages in a run\" note; \"Dice game\" is dimmed. (1280x720 dark)",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-01-beat-0.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 1 beat 0: only the \"Dice game\" laptop is on screen, no note and no model yet.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-01-beat-1.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 1 beat 1: \"Dice game\" laptop is lit on its platform, with no \"Model (LLM)\" yet.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-01-beat-2.png",
+      "scope": "picture",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 1 beat 2: \"Dice game\" and \"Model (LLM)\" both shown, before the \"has a question\" note appears.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-02-beat-0.png",
+      "scope": "picture",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 2 beat 0: \"Dice game\" and \"Model (LLM)\" shown with no \"Agent\" yet and no links.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-02-beat-1.png",
+      "scope": "picture",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 2 beat 1: \"Agent\" has appeared between \"Dice game\" and \"Model (LLM)\" with two arrows, before its note.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-03-beat-0.png",
+      "scope": "picture",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 3 beat 0: \"Dice game\", \"Agent\" and \"Model (LLM)\" with \"Instructions\" not yet shown.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-04-beat-0.png",
+      "scope": "picture",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 4 beat 0: \"Instructions\" shown beside \"Agent\", \"Model (LLM)\" lit but without its note yet.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-04-beat-1.png",
+      "scope": "picture",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 4 beat 1: \"Model (LLM)\" highlighted on its platform, before the \"swappable with a string\" note.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-05-beat-0.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 5 beat 0: \"Dice game\", \"Agent\", \"Instructions\" and \"Model (LLM)\" with the \"Key idea\" card, before any packet.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-05-beat-1.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 5 beat 1: the \"run_sync()\" packet between \"Dice game\" and \"Agent\", with the \"Key idea\" card.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-05-beat-2.png",
+      "scope": "picture",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 5 beat 2: \"run_sync()\" and \"prompts + user message\" packets shown, \"Messages\" not yet revealed.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-06-beat-0.png",
+      "scope": "picture",
+      "step": 6,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 6 beat 0: \"run ends\" note on \"Agent\", \"Messages\" shown, before the \"plain text\" packet.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-07-beat-0.png",
+      "scope": "picture",
+      "step": 7,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 7 beat 0: \"Dice game\" with its ok check and \"reads result.output\" note, before the \"result\" packet.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-08-beat-0.png",
+      "scope": "picture",
+      "step": 8,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 8 beat 0: \"request\" and \"response\" packets between \"Agent\" and \"Model (LLM)\", \"Messages\" not yet lit.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "pictures/beats-1280x720-light/step-08-beat-1.png",
+      "scope": "picture",
+      "step": 8,
+      "size": "1280x720",
+      "theme": "light",
+      "seen": "Step 8 beat 1: \"Messages\" lit on its platform with \"request\" and \"response\" packets, before the red note.",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "V9": "yes"
+      },
+      "quotes": {
+        "V9": "samples/1280x720-light/step-05.png"
+      },
+      "problems": []
+    }
   ]
 }

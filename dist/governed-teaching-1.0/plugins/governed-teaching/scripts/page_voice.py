@@ -7,15 +7,27 @@ Usage (from the workspace folder):
 make   For every step of <lesson>/script.json it speaks the step title, then the body paragraphs: the
        words of the step card (not the background line, not the key idea). Each part is spoken by
        Kokoro through the video template's offline runner (scripts/hf.mjs: the installed CLI, every
-       web request refused and logged), joined with a short pause, levelled, and encoded as compact
-       mono MP3. Writes <lesson>/page/voice/step-NN.mp3, voice.json (the manifest: step, text spoken,
-       file, duration, text hash) and voice.js (the same, for the page opened from disk). The engine's
+       web request refused and logged), sentence by sentence with the same voice and speed, joined with
+       a short pause (SENTENCE_GAP inside a paragraph, GAP between the title, paragraphs and bridges),
+       levelled, and encoded as compact mono MP3. Writes <lesson>/page/voice/step-NN.mp3, voice.json
+       (the manifest: step, text spoken, file, duration, text hash, and `sentences`: when each sentence
+       starts and ends in the step's sound) and voice.js (the same, for the page opened from disk). The
+       engine plays a step's beats at the start of their sentences. The engine's
        build.py inlines them as data: URIs, and the page gets its Voice button. A step whose text,
        voice, speed and bitrate are unchanged keeps its file, so a second run changes nothing.
        Anything that tries to reach the network stops the run.
 check  The spoken text of every step equals the words of the page's step card (title and body
        paragraphs in page/lesson.js), word for word; the text hashes, the files and voice.js agree
-       with the manifest. verify_stage build runs it on every lesson that has a voice.
+       with the manifest; the sentence times, where the manifest has them, say the same words in order,
+       never go back and end within the sound. verify_stage build runs it on every lesson that has a voice.
+
+Sentences in voice.json, per step, in the order spoken:
+    {"part": "before", "bridge": true, "text": ..., "start": 0.0, "end": 2.31}
+    {"part": "title", "text": ..., "start": 2.66, "end": 3.9}
+    {"part": "body", "n": 1, "text": ..., "start": 4.25, "end": 9.8}      n: the card's body sentence, from 1
+    {"part": "after", "bridge": true, ...}
+Body sentences are split as facts.sentences splits them, paragraph by paragraph; a beat in the scene
+plan names one by its n. Bridges never carry beats.
 
 Bridges (optional, spoken only): <lesson>/page/voice/bridges.json gives a step a "before" line that
 recalls the previous step and an "after" line that says what the next step covers (the last step's
@@ -44,7 +56,9 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
 VOICE, SPEED, BITRATE = "am_puck", 0.92, "48k"   # the course intro's narration voice
-GAP = 0.35                                        # seconds between the title and each paragraph
+GAP = 0.35                                        # seconds between the title, each paragraph and a bridge
+SENTENCE_GAP = 0.2                                # seconds between two sentences of one paragraph
+TIMING = "sentences-1"                            # how the sound is cut; part of each step's key
 LOUDNESS = -17.5
 WORDS_PER_SECOND = (1.2, 4.5)                     # outside this the synthesis likely cut or stalled
 
@@ -55,6 +69,30 @@ def spoken_parts(step: dict) -> list[str]:
     """What is read for one script step: the title, then each body paragraph, as the card shows them
     (backticks are code marks on the page, not words)."""
     return [step["title"].replace("`", "")] + [p.replace("`", "") for p in step["body"]]
+
+
+def body_sentences(step: dict) -> list[str]:
+    """The card's body sentences, in order, as the voice speaks them and as beats number them (from 1)."""
+    from facts import sentences
+    return [x.replace("`", "") for p in step["body"] for x in sentences(p)]
+
+
+def spoken_pieces(step: dict, bridge: dict) -> list[dict]:
+    """Every piece the voice says for one step, in order: {part, text, n?, bridge?, gap} where gap is
+    the pause before it. Each piece is spoken on its own."""
+    from facts import sentences
+    out = []
+    if bridge.get("before"):
+        out.append({"part": "before", "bridge": True, "text": bridge["before"], "gap": 0.0})
+    out.append({"part": "title", "text": step["title"].replace("`", ""), "gap": GAP if out else 0.0})
+    n = 0
+    for p in step["body"]:
+        for k, x in enumerate(sentences(p)):   # split with the code marks, as the engine does
+            n += 1
+            out.append({"part": "body", "n": n, "text": x.replace("`", ""), "gap": GAP if k == 0 else SENTENCE_GAP})
+    if bridge.get("after"):
+        out.append({"part": "after", "bridge": True, "text": bridge["after"], "gap": GAP})
+    return out
 
 
 def spoken_text(parts: list[str]) -> str:
@@ -235,9 +273,35 @@ def mismatches(lesson: Path) -> list[str]:
         f = page / e.get("file", "")
         if not e.get("file") or not f.is_file():
             found.append(f"step {i}: sound file {e.get('file')} is missing")
+        found += [f"step {i}: {p}" for p in sentence_problems(e)]
     js = page / "voice" / "voice.js"
     if not js.exists() or js.read_text(encoding="utf-8") != voice_js(data):
         found.append("voice/voice.js does not match voice.json: run page_voice.py make again")
+    return found
+
+
+def sentence_problems(entry: dict) -> list[str]:
+    """What is wrong with one step's sentence times ([] when it has none: a voice made before them)."""
+    said = entry.get("sentences")
+    if said is None:
+        return []
+    found = []
+    if [w for x in said for w in words(x.get("text", ""))] != words(entry.get("text", "")):
+        found.append("the sentences in voice.json do not say the step's text: run page_voice.py make again")
+    last = 0.0
+    for x in said:
+        start, end = x.get("start"), x.get("end")
+        if not (isinstance(start, (int, float)) and isinstance(end, (int, float)) and last - 0.001 <= start <= end):
+            found.append(f"the sentence \"{x.get('text', '')[:40]}\" has times {start} to {end} after {last}")
+            break
+        last = end
+    if said and last > float(entry.get("duration") or 0) + 0.15:
+        found.append(f"the sentences end at {last} s, after the sound ({entry.get('duration')} s)")
+    body = [x.get("n") for x in said if x.get("part") == "body"]
+    if body != list(range(1, len(body) + 1)):
+        found.append("the body sentences are not numbered 1, 2, 3 ... in order")
+    if any(x.get("part") in ("before", "after") and not x.get("bridge") for x in said):
+        found.append("a bridge sentence is not marked as a bridge")
     return found
 
 
@@ -301,16 +365,29 @@ def duration(path: Path) -> float:
     return float(r.stdout.strip())
 
 
-def encode(parts: list[Path], target: Path, work: Path, bitrate: str) -> None:
-    """The parts joined with a pause, levelled, as mono MP3 with no tags (the same input gives the same bytes)."""
-    gap = work / "gap.wav"
+def wav_seconds(path: Path) -> float:
+    """The exact length of a WAV file the voice wrote."""
+    import wave
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+def silence(work: Path, seconds: float) -> Path:
+    gap = work / f"gap-{int(round(seconds * 1000))}.wav"
     if not gap.exists():
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(GAP),
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(seconds),
                         "-c:a", "pcm_s16le", str(gap)], check=True)
+    return gap
+
+
+def encode(parts: list[Path], target: Path, work: Path, bitrate: str, gaps: list[float] | None = None) -> None:
+    """The parts joined with a pause before each (gaps[k] before parts[k]; GAP between parts when not
+    given), levelled, as mono MP3 with no tags (the same input gives the same bytes)."""
+    gaps = gaps if gaps is not None else [0.0] + [GAP] * (len(parts) - 1)
     seq = []
-    for p in parts:
-        if seq:
-            seq.append(gap)
+    for p, g in zip(parts, gaps):
+        if g > 0:
+            seq.append(silence(work, g))
         seq.append(p)
     listing = work / "list.txt"
     listing.write_text("".join(f"file '{q.as_posix()}'\n" for q in seq), encoding="utf-8")
@@ -343,24 +420,40 @@ def make(lesson: Path, voice: str, speed: float, bitrate: str) -> int:
             card_parts = spoken_parts(step)
             card = spoken_text(card_parts)
             b = bridges.get(i, {})
-            parts = ([b["before"]] if b.get("before") else []) + card_parts + ([b["after"]] if b.get("after") else [])
             text = " ".join(([b["before"]] if b.get("before") else []) + [card] + ([b["after"]] if b.get("after") else []))
-            key = text_hash(json.dumps([text, voice, speed, bitrate]))
+            key = text_hash(json.dumps([text, voice, speed, bitrate, TIMING]))
             name = f"step-{i:02d}.mp3"
             prev = kept.get(i)
             if prev and prev.get("key") == key and (out_dir / name).is_file():
                 steps.append(prev)
                 continue
             synth = synth or Synth(engine_skill(), voice, speed)
-            wavs = [synth.part(p, len(steps) * 100 + k) for k, p in enumerate(parts)]
-            encode(wavs, out_dir / name, synth.dir, bitrate)
+            pieces = spoken_pieces(step, b)
+            wavs = [synth.part(x["text"], len(steps) * 100 + k) for k, x in enumerate(pieces)]
+            encode(wavs, out_dir / name, synth.dir, bitrate, [x["gap"] for x in pieces])
             made += 1
+            # each sentence's place in the joined sound: the pauses and the sentences before it
+            said, at = [], 0.0
+            for x, w in zip(pieces, wavs):
+                at += x["gap"]
+                length = wav_seconds(w)
+                row = {"part": x["part"]}
+                if "n" in x:
+                    row["n"] = x["n"]
+                if x.get("bridge"):
+                    row["bridge"] = True
+                row.update({"text": x["text"], "start": round(at, 3), "end": round(at + length, 3)})
+                said.append(row)
+                at += length
             entry = {"step": i, "title": step["title"], "text": text, "file": f"voice/{name}",
                      "duration": round(duration(out_dir / name), 2), "sha256": text_hash(text), "key": key}
             if b:   # the bridges, kept apart from the card's own words
                 entry.update({k: b[k] for k in ("before",) if b.get(k)})
                 entry["card"] = card
                 entry.update({k: b[k] for k in ("after",) if b.get(k)})
+            entry["sentences"] = said
+            if abs(at - entry["duration"]) > 0.25:
+                raise SystemExit(f"step {i}: the sentences add up to {at:.2f} s, the sound is {entry['duration']} s")
             steps.append(entry)
         net = synth.network_requests() if synth else 0
         if net:

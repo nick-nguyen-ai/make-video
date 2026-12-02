@@ -1,6 +1,0 @@
-Built page: D:\Project\make-video\teaching\pydantic-ai\courses\how-agents-work\lessons\01-running-an-agent\page\dist\page.html
-Controls: Next
-Controls: Back
-Controls: Replay
-Controls: Play all
-Phone width: 375 px, in a real mobile viewport

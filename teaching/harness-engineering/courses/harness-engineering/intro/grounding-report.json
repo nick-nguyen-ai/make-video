@@ -37,15 +37,15 @@
   "scene_plan_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "kit_entries": 170
   },
   "scene_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "inputs": {
-      "lesson.js": "c32f5d377d54fba34b52c590b0c514808d5f9230d490b8ee85a6e9e67a77c9c6",
+      "lesson.js": "a2d3d856147f2495bff5a39e6f11e420ec91035d7ed4c596c9ef0f0599e0d4eb",
       "support": "f6b21c368a36c905589f468c0bdc0c7370427be04630558629af553d629730e4",
       "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
     }

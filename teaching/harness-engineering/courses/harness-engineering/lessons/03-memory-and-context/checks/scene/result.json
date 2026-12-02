@@ -1,8 +1,8 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "03-memory-and-context",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "passed": true,
   "runs": 1,
   "agree": 1,
@@ -11,14 +11,14 @@
   "inputs": {
     "script.json": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
     "cited statements": "7f1134d54e5004ec0a51444008328b8bd772479b99d872a6647386db23d70673",
-    "scene-plan.json": "602756da0fcbeaba554048d3b907824c63c2e31bde11d429bb6c07fcead7bf7d"
+    "scene-plan.json": "cf75eac203cea5c3a7e066a6d7250802fe223f88c717d453bd9566dc231f5e3d"
   },
   "round": 1,
   "units": 8,
-  "closed": 0,
-  "sent": 8,
+  "closed": 1,
+  "sent": 7,
   "answers_sha256": {
-    "run-1": "ce2c377202524b03a9a8f7457f79a4423a686b373f8390015fb16c0069cbbdfd"
+    "run-1": "da660933ab7708d664b7659848544fa2c7dfffd19f05cf5477d119cd71171465"
   },
   "wrote": {}
 }

@@ -2,11 +2,14 @@
 """Screenshot every step of a lesson with headless Chrome or Edge, for review.
 
     python snapshot.py <lesson-dir> [--steps 1,4,7] [--width 1440 --height 900] [--dark] [--out DIR]
+    python snapshot.py <lesson-dir> --beats 5-0,5-1 [...]    a step after K of its beats: step-05-beat-1.png
 
 Writes <lesson-dir>/snapshots/step-01.png ... (or --out). Pages render in reduced-motion mode,
 so every packet of a step is drawn at once, spread along its path, with its label: one still
 frame that shows everything the step can put on screen. Overlaps you see there are real.
 No server needed: the lesson is opened from disk.
+--beats takes pictures of steps with beats part-way: N-K opens #step-N-beat-K, the step's picture once
+its first K beats have landed (K = 0 is its opening picture), held there.
 """
 import argparse
 import os
@@ -63,6 +66,7 @@ def main() -> int:
     ap.add_argument("--height", type=int, default=900)
     ap.add_argument("--dark", action="store_true", help="dark theme")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--beats", help="comma-separated N-K: step N after K of its beats (instead of --steps)")
     args = ap.parse_args()
 
     d = args.lesson_dir.resolve()
@@ -74,13 +78,17 @@ def main() -> int:
     if not browser:
         print("No Chrome or Edge found. Set LESSON_CHROME to the browser's executable.", file=sys.stderr)
         return 1
-    steps = [int(s) for s in args.steps.split(",")] if args.steps else list(range(1, count_steps(d) + 1))
+    if args.beats:
+        frames = [(int(n), int(k)) for n, k in (x.split("-") for x in args.beats.split(","))]
+    else:
+        frames = [(int(s), None) for s in args.steps.split(",")] if args.steps else [(n, None) for n in range(1, count_steps(d) + 1)]
     out = (args.out or d / "snapshots").resolve()
     out.mkdir(parents=True, exist_ok=True)
     url_base = (d / "index.html").as_uri()
 
-    for n in steps:
-        target = out / f"step-{n:02d}{'-dark' if args.dark else ''}.png"
+    for n, k in frames:
+        beat = "" if k is None else f"-beat-{k}"
+        target = out / f"step-{n:02d}{beat}{'-dark' if args.dark else ''}.png"
         cmd = [
             browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
             "--force-prefers-reduced-motion", f"--window-size={args.width},{args.height}",
@@ -88,7 +96,7 @@ def main() -> int:
         ]
         if args.dark:
             cmd.append("--force-dark-mode")
-        cmd.append(f"{url_base}#step-{n}")
+        cmd.append(f"{url_base}#step-{n}{beat}")
         subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         print(target if target.exists() else f"step {n}: screenshot failed")
     return 0

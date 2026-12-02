@@ -171,6 +171,10 @@ h1 { margin: 0; font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); line-heig
 .tool-auto.on .i-stop { display: block; }
 .tool-auto::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--auto-p, 0) * 100%); background: currentColor; opacity: 0.5; transition: width 100ms linear; }
 .tool[hidden] { display: none; }
+/* voice (only on a lesson with voice): a speaker, struck through while off; pressed while on */
+.tool-voice .i-voice-on, .tool-voice.on .i-voice-off { display: none; }
+.tool-voice.on .i-voice-on { display: block; }
+.tool.tool-voice.on, .tool.tool-voice.on:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--card); }
 #pause .i-play { display: none; }
 #pause.paused .i-play { display: block; }
 #pause.paused .i-pause { display: none; }
@@ -283,6 +287,11 @@ h1 { margin: 0; font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); line-heig
 .notes { animation: notes-in 500ms 150ms ease-out both; }
 @keyframes notes-in { from { opacity: 0; } }
 .static .enter, .static .notes, .static .pills { animation: none; }
+/* beats: a part a beat held back appears in place when its sentence begins (scene.js applyHold);
+   the step may have been drawn at once (.static), so these are not switched off there */
+.node.beat-in { animation: node-in 560ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.link.beat-in, .note.beat-in, .pill.beat-in, .pad.beat-in { animation: notes-in 500ms ease-out both; }
+.reduced .beat-in { animation: none; }
 
 /* ---------- step timeline ---------- */
 .timeline { display: grid; gap: 8px; padding: 10px 14px 12px; }
@@ -669,6 +678,8 @@ html[data-skin="player"] .tools { background: var(--code-bg); padding: 7px; bord
 html[data-skin="player"] .tool { height: 38px; padding: 0 14px; border: 0; background: transparent; color: var(--code-ink); font-size: 13.5px; font-weight: 600; border-radius: 7px; }
 html[data-skin="player"] .tool:hover:not(:disabled) { background: color-mix(in srgb, var(--code-ink) 12%, var(--code-bg)); }
 html[data-skin="player"] .tool-auto, html[data-skin="player"] .tool-auto:hover:not(:disabled) { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
+/* voice on: a yellow ring and a yellow speaker on the dark dock (Play all is the filled one) */
+html[data-skin="player"] .tool-voice.on, html[data-skin="player"] .tool-voice.on:hover:not(:disabled) { background: color-mix(in srgb, var(--yellow) 14%, var(--code-bg)); color: var(--yellow); box-shadow: inset 0 0 0 1.5px var(--yellow); }
 
 /* stacked (phones, narrow windows): the diagram, then the legend, then the dock, so the dock and its
    shadow never sit on the diagram */
@@ -677,6 +688,11 @@ html[data-skin="player"] .tool-auto, html[data-skin="player"] .tool-auto:hover:n
   html[data-skin="player"] .scene-scroll { order: 1; }
   html[data-skin="player"] .legend { order: 2; }
   html[data-skin="player"] .hud { order: 3; flex-direction: column; align-items: center; padding: 2px 10px 14px; }
+}
+/* phones: with the Voice button the dock holds four buttons; a little less room around each keeps them on one row */
+@media (max-width: 430px) {
+  html[data-skin="player"] .tools.with-voice { gap: 2px; padding: 6px; }
+  html[data-skin="player"] .tools.with-voice .tool { padding: 0 8px; gap: 5px; font-size: 13px; }
 }
 
 /* ---------- the player layout: course steps left, diagram centre, explanation right ---------- */

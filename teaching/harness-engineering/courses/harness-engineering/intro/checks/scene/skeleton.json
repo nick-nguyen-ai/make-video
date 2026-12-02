@@ -4,10 +4,15 @@
     "scope": "step",
     "step": 1,
     "point": "You ask an agent to fix the failing tests, and without tools Claude can only respond with text.",
+    "beats": [
+      "sentence 1: \"You ask an agent to fix the failing tests in your project.\" -> reveal developer \"You\"",
+      "sentence 2: \"Tools give your agent the ability to take action, and without tools Claude can only respond with text.\" -> reveal model \"Claude\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -16,10 +21,15 @@
     "scope": "step",
     "step": 2,
     "point": "The agent harness is the system that enables a model to act as an agent.",
+    "beats": [
+      "sentence 1: \"An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.\" -> reveal harness \"Agent harness\"",
+      "sentence 2: \"The first lesson follows the failing tests through that harness and its loop.\" -> focus harness \"Agent harness\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -28,10 +38,15 @@
     "scope": "step",
     "step": 3,
     "point": "With tools, Claude can read files and run commands; the lessons cover tools, memory and guardrails.",
+    "beats": [
+      "sentence 1: \"With tools, Claude can read files, run commands, search code, and interact with external services.\" -> reveal bash",
+      "sentence 2: \"The second lesson shows tools and tool calls.\" -> focus bash"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -40,10 +55,15 @@
     "scope": "step",
     "step": 4,
     "point": "The source recommends the simplest solution possible.",
+    "beats": [
+      "sentence 1: \"For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.\" -> note harness \"the simplest\nsolution possible\"",
+      "sentence 2: \"The last lesson shows what makes a good harness.\" -> focus harness"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -52,10 +72,14 @@
     "scope": "step",
     "step": 5,
     "point": "Every fact in the course is tied to a source passage.",
+    "beats": [
+      "sentence 1: \"Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI.\" -> note harness \"every fact\nhas a source\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },

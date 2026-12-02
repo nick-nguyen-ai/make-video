@@ -172,3 +172,21 @@ def test_page_text_must_match_script_word_for_word():
     page = "for (i = 0; i < n; i++) {} title: 'Run it', body: '<p>Call <code>agent.run_sync()</code> now.</p>', key: 'It\\'s a conversation.'"
     assert gates.page_text_mismatches(script, page) == []
     assert len(gates.page_text_mismatches(script, page.replace("now.", "later."))) == 1
+
+
+def test_a_level_never_silently_hides_what_a_hit_points_to():
+    """Sonnet ranked "eval" for a beginner lesson: test-suite came first and its not_for line said
+    "(use evaluator)", but the level filter hid evaluator. The command line and the server now list it after
+    the hits, saying why; the ranking itself (the retrieval test's contract) is unchanged."""
+    kit = fresh() + [entry("test-suite", represents=["test"], summary="Tests code.",
+                           not_for=["scoring model output (use evaluator)"]),
+                     entry("evaluator", represents=["eval", "test", "score"], summary="Scores model output.",
+                           level=["intermediate", "advanced"])]
+    r = rank.Ranker(kit)
+    assert [h["id"] for h in r.rank("a test", level="beginner")] == ["test-suite"]
+    hits = r.rank("a test", level="beginner", outside=True)
+    assert [h["id"] for h in hits] == ["test-suite", "evaluator"]
+    assert "not_for line of test-suite points to it" in hits[1]["outside_level"]
+    assert "outside the level" in rank.brief(hits)
+    better = r.rank("eval score test", level="beginner", outside=True)
+    assert better[-1]["id"] == "evaluator" and "outside_level" in better[-1]

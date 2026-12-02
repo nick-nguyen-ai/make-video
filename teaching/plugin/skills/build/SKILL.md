@@ -6,8 +6,14 @@ description: Produce the animated page for a governed teaching lesson whose scri
 # Build: page, narration and video
 
 Read `../../RULES.md` and `../../FIELD-NOTES.md` (notes 21 to 26, 30 to 35) first. Run every command
-from the workspace folder. `L` is the lesson folder. `<engine>` is the `skills/system-lessons` folder
-of the system-lessons plugin; read its `references/lesson-format.md` and `references/verification.md`.
+from the workspace folder. `L` is the lesson folder, `T` its topic folder. `<engine>` is the
+`skills/system-lessons` folder of the system-lessons plugin: `python "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py"`
+prints it as its second line, `  <engine> = <folder>`, and again under `page engine`. Use that folder
+as it is (it ends in `skills\system-lessons`); `<engine>/template/engine` is the page engine itself.
+Read its `references/lesson-format.md` and `references/verification.md`.
+
+Order: steps 1 to 3, then the page voice (required when the scene plan has beats, optional otherwise),
+then the beats check, then steps 4 to 8. Both are below the steps.
 
 - Inputs: `verify_stage.py plan-scenes L` prints PASS; the sample pictures in `../../samples/<style>/look/`.
 - Outputs: `L/page/lesson.js`, `L/page/dist/<name>.html` (engine), `L/look.json` and `L/look/`
@@ -34,23 +40,46 @@ that cannot be shown well goes back to skill `write-script`.
 4. **Look.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/look.py" L`. It runs the engine audit, builds the
    page, takes a picture of every step at 1440x900 and 1280x720, light and dark, into `L/look/`, and
    drives the built page in a headless browser (`page_checks.mjs`, a temporary profile, no server,
-   always stopped). Expect `look L: PASS (audit passed, 0 warning(s), N of N pictures ..., 8 of 8 page
-   checks passed)`.
+   always stopped). Expect `look L: PASS (audit passed, 0 warning(s), N of N pictures ..., 9 of 9 page
+   checks passed)` (10 with beats). It records the audit in `L/look.json`; the build gate reads it there.
    1. On an audit error or warning, fix it in the scene plan (move parts apart, shorten a label) and go
-      back to step 3.
+      back to step 3. While you try fixes, run only the audit: step 3's `scene_to_lesson.py` command,
+      then `python "${CLAUDE_PLUGIN_ROOT}/scripts/look.py" L --audit-only` (under a second: no pictures,
+      no page checks, no voice; it writes no `look.json`). For a note the audit could put on no side
+      ("no side is free"), it prints a `hint:` line: the parts next to that note's part on screen and
+      the sides with nothing next to it. Try naming a clear side in the note's `"side"` first, then a
+      full grid step (6 to 7) more room, or a place on the edge of the picture. Shortening helps only
+      when a shorter note fits the gap. Run the full `look.py L` once the audit passes.
    2. On a failed page check (Next, Back, Replay, Play all, theme toggle, every part reachable at
-      1280x720), fix the scene plan or report the engine fault, and go back to step 3. No checker
-      answers these.
+      1280x720, labels readable at 1280x720), fix the scene plan or report the engine fault, and go back
+      to step 3. No checker answers these. `labels readable` fails when a step's smallest text is under
+      9 px. The canvas fits the box round the step's parts, names and notes, so the text shrinks as that
+      box grows; the message says on which screen axis the box is too big (left to right is x - y on the
+      plan, top to bottom is x + y), how far the parts spread on it, and the spread that fits. Bring it in
+      by moving a lesson-only part to a free place inside the spread the cast parts already use, by
+      shortening the notes on the outermost parts, or by leaving out a cast part the lesson's story does
+      not use. The cast's places stay; if the cast alone fills the room (`teach.py cast C` says so), stop
+      and report: the cast needs a closer grid (skill `plan-course`, "The cast").
+      Settle the layout here before the scene form is staged again: a move changes no scene verdict
+      (places are the visual form's to judge), but a word changed in the plan, such as a `change` or
+      the `layout` sentence's step text, sends that step to a checker again.
    3. A phone-width line marked `ADVISORY` does not block. Fix it when you can; otherwise list it in
       `could_not_do`.
+   4. A lesson with beats also gets a picture at each beat (`L/look/beats-1280x720-light/step-NN-beat-K.png`:
+      the step after K of its beats; K = 0 is its opening picture) and the page check `beats follow the
+      voice` (see "Beats" below).
 5. **Visual check.** Follow RULES.md "Starting a checker" with form `visual`, target L and
    `prompts/check-visual.md`.
-   1. Run `forms.py stage visual L`. It refuses while a page check fails. It sends only the pictures
+   1. Run `forms.py stage visual L`. It refuses while a page check fails. Its first line counts the units:
+      the step pictures (steps times 2 sizes times 2 themes), the beat pictures and the lesson question
+      V9. `snapshots_reviewed` in the build report is the pictures without V9. It sends only the pictures
       whose inputs changed (the step's page data, the engine, size and theme), and the lesson question
       V9 only when the lesson-wide data or the sample changed. A new capture of the same page sends
       nothing.
    2. Run `forms.py ready visual L` right before you start the checker. On `NOT READY`, stage again.
-   3. Start one NEW checker that can open images, on the printed folder. It needs no browser.
+   3. Start one NEW checker that can open images and send it exactly the text of the message file that
+      `stage` and `ready` print (`checks/visual/prompt-run-1.md`: `prompts/check-visual.md` with the run
+      folder's absolute path filled in). It needs no browser.
    4. Record its tokens (`forms.py tokens`, with the split when you have it), then run `forms.py check
       visual L`.
    5. On `DISPUTE`, run `forms.py stage visual L --dispute`, start one NEW checker per printed folder
@@ -59,8 +88,10 @@ that cannot be shown well goes back to skill `write-script`.
       3. The next round sends only the pictures that changed.
 6. **Build report.** Write `L/build-report.json` (fields below). List in `could_not_do` everything not
    checked, and every advisory phone-width line that is still open.
-7. **Evidence.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/gates.py" T L --reader-file <n>-<id>.txt`.
-   Expect `script: passed`, `scene: passed`, `build: passed`.
+7. **Evidence.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/gates.py" T L`. It finds the lesson's reader
+   file in `T/evaluation/reader/` (the one named `<n>-<lesson id>.txt`; give `--reader-file <n>-<id>.txt`,
+   the name only, when there are several). Expect `script: passed`, `scene: passed`, `build: passed`; a
+   `NOT passed` line says which part of the evidence failed.
 8. **Done gate.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/verify_stage.py" build L`.
    Expect `verify_stage build L: PASS`. You are not done until it prints PASS.
 
@@ -69,17 +100,20 @@ After any engine change, run steps 4 to 8 for every existing lesson, not only th
 ### `build-report.json`
 
 ```json
-{ "steps": 8, "build_check": "<the audit line from look.py>", "scene_check": "<the check-scene line>",
+{ "steps": 8, "scene_check": "<the check-scene line>",
   "snapshots_reviewed": 32, "visual_issues_fixed": ["step 3: the Instructions tag touched the agent block; moved it up"],
   "could_not_do": ["..."] }
 ```
 
-`gates.py` reads `build_check`, `snapshots_reviewed` and `could_not_do`. Copy the lines; never claim a
-check that did not run. `verify_stage` trusts `look.json` and the visual form, not this file.
+`gates.py` reads `snapshots_reviewed` and `could_not_do` from here; the engine audit it reads from
+`look.json`, which `look.py` writes (copy no audit line by hand). Never claim a check that did not run.
+`verify_stage` trusts `look.json` and the visual form, not this file.
 
-## Page voice (optional: a Voice button that reads each step card aloud)
+## Page voice (a Voice button that reads each step card aloud)
 
-Do it after step 3 and before step 4, so the pictures show the page as it ships.
+Required when the scene plan has beats: the beats are timed to the voice's sentences, and the build
+stage checks them against it. Optional otherwise. Do it after step 3 and before step 4, so the pictures
+show the page as it ships.
 
 1. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/page_voice.py" make L`. It speaks each step's title and
    body paragraphs from `script.json` (not the background line) with the local Kokoro voice
@@ -107,6 +141,25 @@ Do it after step 3 and before step 4, so the pictures show the page as it ships.
    comes out byte for byte the same, `look.py` records that the earlier `look.json` still describes
    them (`same_page_as`), and `forms.py stage visual` then keeps every visual verdict with no checker
    run; the scene check does not read the sound at all.
+
+## Beats: checking that the picture follows the voice
+
+For a scene plan with `beats` (skill `plan-scenes`). Do it after the page voice and before step 5.
+
+1. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/rules.py" plan-scenes L` once the voice is made. The
+   spacing rule now uses the voice's real sentence times. On `apart`, drop or move one of the two
+   beats in the scene plan, run step 3 again (no new voice is needed: the words did not change).
+2. In step 4, `look.py` runs `beat_sync.mjs`: headless Chrome plays the built page with the Voice on
+   (a real click), arrives at every step with beats, and reads `audio.currentTime` in the first frame
+   each beat's change is on screen. Expect `page check beats follow the voice: PASS (N beats, each
+   within 0.3 s of its sentence (worst ...))`. It takes about as long as the steps' sound up to their
+   last beat. A beat that never lands or lands late is an engine or voice fault: report it; do not
+   loosen the check.
+3. Open the beat pictures with the step pictures: the opening picture must already make sense, each
+   beat adds one thing in place, and nothing a beat adds covers a label. The visual checker sees them
+   as ordinary pictures.
+4. Play two steps yourself with the Voice on (or ask the person in review mode): each change should
+   land as its sentence begins, never crowded. No script replaces this.
 
 ## Narration and video (only when the form includes video)
 

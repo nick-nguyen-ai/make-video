@@ -1,22 +1,40 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "04-guardrails-and-hooks",
-  "runs": 1,
-  "agree": 1,
-  "staged": "2026-12-01",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-02",
   "inputs": {
     "script.json": "681b4af59e6d64ac45048fa2cd887e2f16df890d8e75a1d8785b06a5ba339508",
     "cited statements": "8d7f3822efd18eaadb56fb0a17def8137e140efe926920bf4d1a3d07b3da326f",
-    "scene-plan.json": "93253248f78beaaeaa3ae2039f45ab575bf96db23bfd0ffa3053049fd1bfbb05"
+    "scene-plan.json": "421e9a81a381b0258e58e05f38a0ff9e17dc3efb1a533dadbae94c8b1d7341bd"
   },
   "units": 9,
   "extra": {},
-  "skeleton_sha256": "e5e504dafed3bb1246a71a284959aa7b58b6aab1315939d575c5ad7a55ba55a3",
+  "skeleton_sha256": "013b404bff5b403e849c4b9f8d41c1aacafafa29535b0c0dd7a60b988cf5f3e8",
   "round": 1,
   "staged_runs": [
     1
   ],
   "dispute": null,
-  "unit_prints": {}
+  "unit_prints": {
+    "step 1": "c0903beefb3a4716e71a7b8ba7375ac88cfaa96b43e8cfe56c38c808274758b0",
+    "step 2": "044f54ab578d2041074ac192b80ef2d469ad25aa80eb9ad2da92f06483c135dd",
+    "step 3": "c03fc81dffed798e79fcc48b6517ce224148a7db01090380417abe18406f0a95",
+    "step 4": "28e64e7ba5572929cd7eb88b885e79ad0722f77077f45416e940ce3b0c0be259",
+    "step 5": "1bd5cef847bd6c10c2df15e2879f4cf6a7b45d48953de38158bb0ce9aa4da280",
+    "step 6": "d21d999b18f0c18f41e781975f2db144891af97d840c6e281cad609ed3be7448",
+    "step 7": "45dbeca87ec9d262b78f8d26ac4baf4cd4d7e5d28dedb712e59d4612ec5d504e",
+    "step 8": "afde72f1f940ffb83ec7780a8a5f90f5373b4ca930cec3498d01f37098b76cc8",
+    "lesson": "aac181244b1a350e7f6db2ead168540adf3737e09a70e2d8c1bcec4872701e74"
+  },
+  "run_files": {
+    "run-1": {
+      "form.md": "6f3466926e0fb34028a1056866b9e64c87ae67bb8a9a391d03a814819980bed3",
+      "scene-plan.json": "421e9a81a381b0258e58e05f38a0ff9e17dc3efb1a533dadbae94c8b1d7341bd",
+      "script.json": "4f3e7deb7d48b8bba764c98726cb0c561ac31fd50c63d50dbd2d5d2a1247af9b",
+      "statements.json": "bd6b20127065a5784975376841b0aa0586d6972f5ced0ee7c363e1757f25a37c"
+    }
+  }
 }

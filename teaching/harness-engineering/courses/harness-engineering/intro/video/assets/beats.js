@@ -3,37 +3,19 @@
  * One entry per lesson step (assets/lesson/lesson.js), in order. Every field is described in the
  * skill's references/video.md. One framing for the whole film, as in the approved pilot intro:
  * nothing moves between steps.
+ *
+ * Every step of this lesson has beats (lesson.js `beats`, from the scene plan): they time what
+ * appears, lights up or turns green, as on the page with the voice on, so no entry here sets
+ * `enter`, `status` or a note's `at`. The film's narration is the step cards' body sentences,
+ * one phrase each, word for word.
  */
 (function () {
   const all = ['developer', 'project', 'model', 'harness', 'bash'];
   window.BEATS = [
-    { // 1 Fix the failing tests: the task, then the model's limit
-      enter: { developer: 'start', project: 'start', model: 'start' },   // on screen from the first frame (the thumbnail)
-      status: { cue: -1 },
-      notes: [{ at: { cue: 0, d: 1.2 } }, { at: { cue: 1, edge: 'frac', f: 0.55 } }],
-      focus: all,
-    },
-    { // 2 The harness around the model: it lands when the voice names it
-      enter: { harness: { cue: 0, d: 0.2 } },
-      status: { cue: 0, d: 0.2 },
-      notes: [{ at: { cue: 0, edge: 'frac', f: 0.6 } }],
-      focus: all,
-    },
-    { // 3 Tools: they land on "With tools"
-      enter: { bash: { cue: 0, d: 0.2 } },
-      status: { cue: 0, d: 0.2 },
-      notes: [{ at: { cue: 0, edge: 'frac', f: 0.5 } }],
-      focus: all,
-    },
-    { // 4 The simplest solution possible
-      status: { cue: 0, d: 0.3 },
-      notes: [{ at: { cue: 0, edge: 'frac', f: 0.55 } }],
-      focus: all,
-    },
-    { // 5 Built from the sources
-      notes: [{ at: { cue: 0, d: 0.5 } }],
-      focus: all,
-      tail: 1.2,
-    },
+    { focus: all },   // 1 Fix the failing tests: you on sentence 1, Claude and its note on sentence 2
+    { focus: all },   // 2 The harness around the model: it lands on sentence 1, lights up on sentence 2
+    { focus: all },   // 3 Tools: they land on "With tools", light up on the lesson on tools
+    { focus: all },   // 4 The simplest solution possible: the note, then the harness turns green
+    { focus: all, tail: 1.2 },   // 5 Built from the sources: the note on sentence 1
   ];
 })();

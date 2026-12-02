@@ -280,6 +280,7 @@ like `body`, so `<code>` works.
   queues: { bus: 1 },                        // messages drawn on a queue/dlq node; cumulative
   notes: [{ node: 'browser', text: 'line one\nline two', tone: 'ok' }],  // this step only
   flows: seq( ... ),                         // packets for this step; loop until the next step
+  beats: [{ sentence: 2, action: 'reveal', node: 'bus' }],  // optional: changes timed to the card's sentences
 }
 ```
 
@@ -306,6 +307,51 @@ short list).
 
 Tag colors come from the tag text when `tone` is not set: problem / failure → red, fix / technique /
 how → blue, key / idea / concept → amber, recap / summary → green.
+
+## Beats (optional): the picture follows the voice
+
+Without `beats` a step shows everything it adds when it starts, as before. With them, the step's
+fields still describe its **final picture**, and each beat holds back one thing of that picture until
+the sentence it belongs to begins. One clear change per idea, when the voice says it.
+
+```js
+beats: [
+  { sentence: 1, action: 'focus', node: 'program' },   // the part's status (active) lights up
+  { sentence: 2, action: 'reveal', node: 'model' },    // a part the step adds appears (with its links and notes)
+  { sentence: 3, action: 'note', note: 0 },            // the step's note number 0 appears
+  { sentence: 3, action: 'send', flow: 1 },            // the step's packet number 1 travels, once, and rests
+  { sentence: 4, action: 'state', node: 'tests' },     // the part's status (ok, error, dim) or count changes
+]
+```
+
+- `sentence` counts the body sentences of the card from 1 (not the title, not a background
+  paragraph), split after `.`, `!` or `?` followed by a space and a capital, a quote or a code mark,
+  so `result.output` never splits (`Lessons.bodySentences`). Beats go in sentence order.
+- A beat only holds back what the step already shows: `reveal` a node in `add`, `focus` a node whose
+  `status` is `active`, `state` a node with a `status`, `counts` or `of`, `note` and `send` by index
+  into `notes` and `flows`. A packet a beat sends travels once when its beat lands; the step's
+  other packets loop as before. The build check refuses a beat that holds back nothing, names a
+  sentence the card does not have, or holds the same thing twice.
+- **Timing.** With the voice on, a beat lands when the step's sound reaches the start of its
+  sentence (`audio.currentTime` against `sentences` in `voice/voice.json`), checked every frame, so
+  Pause holds beats and voice together. With the voice off (or a browser that refuses to play it),
+  beats land at reading pace: 0.8 s, then 0.3 s per word of the title and the sentences before
+  (`Lessons.readTimes`). Play all stays on a step until its voice ends, and at least until its last
+  beat has had 3 s on screen.
+- **Opening and final picture.** Arriving at a step (Next, Back, the rail, a link, Play all) starts it
+  from its **opening picture**: the final picture without what its beats hold back. Its **final
+  picture** is what the step's fields say; it is what the next step builds on, so leaving a step early
+  loses nothing. To see a step's final picture at once: click the step on the rail again, or press
+  End. Replay starts the step again from its opening picture, with its voice from the first word.
+  Reduced motion and `snapshot.py` show the final picture. A page whose frames do not run (a hidden
+  tab) holds its current picture; its beats land, in order, as soon as it is shown again.
+- Layout and camera come from the final picture, so a beat never moves anything else: what it held
+  appears in place. The overlap audit checks the final picture; every opening and in-between picture
+  shows a part of it.
+- `#step-3-beat-2` opens step 3 with its first 2 beats landed and holds it there (pictures:
+  `snapshot.py --beats 3-2`). On the page, a part a beat holds carries `data-beat="k"` (a status:
+  `data-beat-status="k"`, and `data-landed` once drawn in its new state), which the teaching
+  plugin's sync check reads.
 
 ## Packets: `seq()`
 
@@ -388,7 +434,10 @@ voice/bridges.json {"steps": [{"step": 1, "after": "..."}, {"step": 2, "before":
 voice/voice.json   {"steps": [{"step": 2, "before": "...", "card": "...", "after": "...", "text": "<before card after>", ...}]}
 ```
 
-The engine plays one file per step and needs nothing new. In the governed teaching plugin,
+The engine plays one file per step. `page_voice.py` speaks each sentence on its own and records, per
+step, `sentences`: `{part: before | title | body | after, n (body sentences, from 1), bridge (true on
+before and after), text, start, end}` in seconds on the step's sound; `build.py` inlines them with the
+sound, and beats follow them. Bridges never carry beats. In the governed teaching plugin,
 `page_voice.py` checks every bridge line before it speaks: one sentence of at most 25 words, no
 digits or number words (not even "one" or "first"), nothing code-shaped, no em dash, and every
 capitalised or technical word found in the title or card of the step the line refers to (a closing

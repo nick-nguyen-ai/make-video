@@ -7,7 +7,8 @@ Evidence read:
   <lesson>/grounding-report.json                 exact script checks, scene plan check, scene check (teach.py)
   <topic>/evaluation/grounding-judgement.json    the checker's judgement, per lesson id
   <topic>/evaluation/reader/reader-report.json   the first-time reader, per reader file
-  <lesson>/build-report.json                     the builder's build check and pictures reviewed
+  <lesson>/look.json                             the engine audit, recorded by look.py (the build gate)
+  <lesson>/build-report.json                     pictures reviewed and what could not be done
 A gate is passed only if its evidence exists and says so. Missing evidence means not passed:
 the first-time reader is part of the script gate, so without --reader-file the gate is not passed.
 The checker's problems are blocking or advisory; only blocking problems fail the gate, and advisory
@@ -133,6 +134,35 @@ def reader_verdict(reader_all: dict, reader_file: str | None, script: dict, less
                       + (f" (and {len(waived)} declared as assumed)" if waived else "")}
 
 
+def build_audit(lesson: Path, reported: str) -> tuple[bool, str]:
+    """The engine audit, as look.py recorded it in look.json (passed: "lesson OK ... no overlaps" and no
+    warning). A lesson looked at before look.py existed falls back to the line its build report copied."""
+    look = load(lesson / "look.json")
+    audit = look.get("audit")
+    if isinstance(audit, dict):
+        line = (str(audit.get("output") or "").strip().splitlines() or ["no audit output"])[-1]
+        if audit.get("passed") is True:
+            return True, line
+        return False, f"the engine audit in look.json did not pass ({audit.get('warnings', 0)} warning(s): {line}); fix it and run look.py"
+    if "lesson OK" in reported and "no overlaps" in reported:
+        return True, reported
+    return False, "no look.json: run look.py" if not reported else f"build_check \"{reported}\" lacks \"lesson OK\" and \"no overlaps\""
+
+
+def why_not(name: str, gate: dict) -> str:
+    """The parts of a gate that did not pass, in one line (verify_stage prints it)."""
+    if name == "script":
+        parts = [f"exact checks {gate.get('exact_checks')}", f"grounding judgement: {gate.get('grounding_judgement')}",
+                 f"first-time reader: {gate.get('first_time_reader')}"]
+    elif name == "scene":
+        parts = [f"scene plan check: {gate.get('scene_plan')}", f"scene check on the page: {gate.get('result')}"]
+    else:
+        parts = [f"engine audit: {gate.get('result')}"] + (
+            [f"page text differs from the script: {'; '.join(gate.get('text_mismatches', [])[:2])}"]
+            if gate.get("text_mismatches") else [])
+    return "; ".join(parts)
+
+
 def assemble(topic: Path, lesson: Path, kind: str, reader_file: str | None, checker: str,
              *, reader_required: bool = True) -> dict:
     """reader_required=False leaves the reader out of the verdict. Only calibration uses it, to score
@@ -167,7 +197,8 @@ def assemble(topic: Path, lesson: Path, kind: str, reader_file: str | None, chec
                           "date": scene.get("checked", "")}
         js = lesson / "page" / "lesson.js"
         mismatches = page_text_mismatches(script, js.read_text(encoding="utf-8")) if js.exists() else ["no page"]
-        gates["build"] = {"passed": "lesson OK" in build_line and "no overlaps" in build_line and not mismatches,
+        audit_ok, build_line = build_audit(lesson, build_line)
+        gates["build"] = {"passed": audit_ok and not mismatches,
                           "result": build_line or "missing",
                           "page_text_matches_script": not mismatches, "text_mismatches": mismatches,
                           "pictures_reviewed": build.get("snapshots_reviewed"),
@@ -180,15 +211,24 @@ if __name__ == "__main__":
     p.add_argument("topic", type=Path)
     p.add_argument("lesson", type=Path)
     p.add_argument("--kind", default="lesson")
-    p.add_argument("--reader-file", help="the reader file of this lesson, for example 2-02-using-tools.txt (required to pass)")
+    p.add_argument("--reader-file", help="the lesson's reader file: its name in <topic>/evaluation/reader/, for example "
+                                         "2-02-using-tools.txt (default: the one file there ending in -<lesson id>.txt)")
     p.add_argument("--checker", default="checker (fresh subagent)")
     p.add_argument("--workspace", type=Path, help="folder holding the topic folders (default: the current folder)")
     a = p.parse_args()
     if a.workspace:
         os.chdir(a.workspace)
+    reader_dir = a.topic / "evaluation" / "reader"
+    if not a.reader_file:
+        sid = teach.read_json(a.lesson / "script.json").get("id", a.lesson.name)
+        found = sorted(reader_dir.glob(f"*-{sid}.txt"))
+        a.reader_file = found[0].name if len(found) == 1 else None
+    elif not (reader_dir / a.reader_file).exists():
+        print(f"no reader file {a.reader_file} in {reader_dir}: give the file name only, as packs.py wrote it there")
     gates = assemble(a.topic, a.lesson, a.kind, a.reader_file, a.checker)
     teach.write_json(a.lesson / "gates.json", gates)
     for name, g in gates.items():
-        print(f"{name}: {'passed' if g['passed'] else 'NOT passed'}")
+        print(f"{name}: {'passed' if g['passed'] else 'NOT passed: ' + why_not(name, g)}")
     if not a.reader_file:
-        print("script gate needs the first-time reader: pass --reader-file <n>-<id>.txt")
+        print(f"script gate needs the first-time reader: no single *-<lesson id>.txt in {reader_dir} "
+              "(pass --reader-file <n>-<id>.txt)")

@@ -85,15 +85,15 @@
   "scene_plan_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "kit_entries": 170
   },
   "scene_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "inputs": {
-      "lesson.js": "dd01f77ffaeac1559fa12fa19ebccc71156c4d2213c867a8a2535566d4e0ccae",
+      "lesson.js": "5b0b967bb2bc2aacd50dab23b6073c35a2216dcf538fdbb7cdb6a67db6172b62",
       "support": "7cb246a967e93a7c50c8993fecc547c808daf7135ba421ccc1fdf77baabaa686",
       "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
     }

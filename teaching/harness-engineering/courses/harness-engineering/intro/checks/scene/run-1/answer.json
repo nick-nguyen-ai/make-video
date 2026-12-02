@@ -1,83 +1,23 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "intro",
   "run": 1,
   "units": [
-    {
-      "id": "step 1",
-      "scope": "step",
-      "step": 1,
-      "point": "You ask an agent to fix the failing tests, and without tools Claude can only respond with text.",
-      "answers": {
-        "S1": "yes",
-        "S2": "yes",
-        "S3": "yes"
-      },
-      "problems": []
-    },
-    {
-      "id": "step 2",
-      "scope": "step",
-      "step": 2,
-      "point": "The agent harness is the system that enables a model to act as an agent.",
-      "answers": {
-        "S1": "yes",
-        "S2": "yes",
-        "S3": "yes"
-      },
-      "problems": []
-    },
     {
       "id": "step 3",
       "scope": "step",
       "step": 3,
       "point": "With tools, Claude can read files and run commands; the lessons cover tools, memory and guardrails.",
+      "beats": [
+        "sentence 1: \"With tools, Claude can read files, run commands, search code, and interact with external services.\" -> reveal bash",
+        "sentence 2: \"The second lesson shows tools and tool calls.\" -> focus bash"
+      ],
       "answers": {
         "S1": "yes",
         "S2": "yes",
-        "S3": "yes"
-      },
-      "problems": []
-    },
-    {
-      "id": "step 4",
-      "scope": "step",
-      "step": 4,
-      "point": "The source recommends the simplest solution possible.",
-      "answers": {
-        "S1": "yes",
-        "S2": "yes",
-        "S3": "yes"
-      },
-      "problems": []
-    },
-    {
-      "id": "step 5",
-      "scope": "step",
-      "step": 5,
-      "point": "Every fact in the course is tied to a source passage.",
-      "answers": {
-        "S1": "yes",
-        "S2": "no",
-        "S3": "yes"
-      },
-      "problems": [
-        {
-          "q": "S2",
-          "quote": "Nothing moves; a note on the harness says every fact has a source.",
-          "fix": "Make the point visible: for example light up a source badge on each earlier note or step, so the recap shows facts tied to sources instead of one static note."
-        }
-      ]
-    },
-    {
-      "id": "lesson",
-      "scope": "once",
-      "answers": {
-        "S4": "yes"
-      },
-      "quotes": {
-        "S4": "MCP top three: tool, agent, language-model. agent is 'a program that uses a language model to decide its next action', the system around the model; tool is what it runs and language-model is Claude."
+        "S3": "yes",
+        "S5": "yes"
       },
       "problems": []
     }

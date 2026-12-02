@@ -4,10 +4,15 @@
     "scope": "step",
     "step": 1,
     "point": "Fixing the failing tests needs action, and without tools Claude can only respond with text.",
+    "beats": [
+      "sentence 1: \"The agent from the first lesson has to fix the failing tests.\" -> note project \"failing tests\"",
+      "sentence 3: \"Tools give your agent the ability to take action, and without tools Claude can only respond with text.\" -> note model \"only text\nwithout tools\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -16,10 +21,16 @@
     "scope": "step",
     "step": 2,
     "point": "The built-in tools: Bash runs shell commands; Read, Edit and Write work on files.",
+    "beats": [
+      "sentence 2: \"The file operation tools Read, Edit, and Write read, modify, and create files.\" -> reveal files",
+      "sentence 3: \"The execution tool Bash runs shell commands, scripts, and git operations.\" -> reveal bash",
+      "sentence 4: \"In the example, in turn 1 Claude calls Bash to run npm test.\" -> send harness>bash \"npm test\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -28,10 +39,16 @@
     "scope": "step",
     "step": 3,
     "point": "Claude requests tool calls; the SDK runs them and the results feed back to Claude.",
+    "beats": [
+      "sentence 1: \"Claude evaluates the current state and may respond with text, request one or more tool calls, or both.\" -> send model>harness \"tool call\"",
+      "sentence 2: \"The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.\" -> send harness>bash \"requested tool\"",
+      "sentence 3: \"Each run of the failing tests comes back to Claude this way.\" -> send harness>model \"tool results\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -40,10 +57,14 @@
     "scope": "step",
     "step": 4,
     "point": "Tool descriptions are loaded into the agent's context and steer the tool calls.",
+    "beats": [
+      "sentence 1: \"Tool descriptions and specs are loaded into the agent's context, so they can collectively steer agents toward effective tool-calling behaviors.\" -> note model \"tool descriptions\nsteer the calls\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -52,10 +73,15 @@
     "scope": "step",
     "step": 5,
     "point": "Each tool should have a clear, distinct purpose; more tools are not always better.",
+    "beats": [
+      "sentence 2: \"Each tool you build should have a clear, distinct purpose.\" -> note bash \"a clear,\ndistinct purpose\"",
+      "sentence 4: \"The failing tests need a way to run the tests and a way to change the code.\" -> focus files"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -64,10 +90,14 @@
     "scope": "step",
     "step": 6,
     "point": "A tool should return only high signal information.",
+    "beats": [
+      "sentence 1: \"Tool implementations should return only high signal information back to agents and prioritize contextual relevance over flexibility.\" -> send bash>harness \"high signal\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -76,10 +106,14 @@
     "scope": "step",
     "step": 7,
     "point": "Claude chooses the tools; you control whether the calls may run.",
+    "beats": [
+      "sentence 2: \"Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.\" -> reveal developer"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },

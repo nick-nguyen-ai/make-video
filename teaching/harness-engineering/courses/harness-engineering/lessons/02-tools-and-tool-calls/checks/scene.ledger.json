@@ -1,5 +1,117 @@
 {
-  "verdicts": {},
+  "verdicts": {
+    "789a8534d38bbc0718a96cacb6ad4c524164fa66b4c54c83cee4903aa5386057": {
+      "unit": "lesson",
+      "answers": {
+        "S4": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "S4": "MCP top three: tool, test-suite, repository. The project holds the code and the failing tests the tools act on, so repository; tool is Bash and the file tools, and test-suite is kept for evals."
+      },
+      "problems": [],
+      "by": "form v3, last result",
+      "date": "2026-12-01"
+    },
+    "de987f8ed25e48c04a1ec6771409332fa5df7aac96f0bfe6b9ed2088722c2d36": {
+      "unit": "step 1",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "0a19955422ec9a680f98f4b07194824b2be05bb01b3f34858cc3a84d5972068e": {
+      "unit": "step 2",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "a71b2ab60b1f146cc326166f67dd0cac106ce0b68b64df07479755fe6b52ebc6": {
+      "unit": "step 3",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "3d290e9c23bf07e9736f88c0f4a46af82241e2df249a968a5eff5ffb2f6970bc": {
+      "unit": "step 4",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "36dba90e29111ed78ca132e5096af8541288d6fbdc708f2ab69ae7d96befce35": {
+      "unit": "step 5",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "535f4a91e67079e50e43ed4b6cf26d799d4182151bb59983e5e3184118df73b2": {
+      "unit": "step 6",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "5d4e9a864ddd2447507acdf9803681a1aaa0cef18aeb4188da2d5ceb2b52b160": {
+      "unit": "step 7",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    }
+  },
   "rounds": 0,
   "history": [
     {
@@ -33,6 +145,22 @@
     {
       "passed": "2026-12-01",
       "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 8,
+      "sent": 7
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-02",
+      "units": 8,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 2
     }
   ],
   "imported": "nothing to import",
@@ -42,5 +170,6 @@
       "date": "2026-12-01",
       "after": 2
     }
-  ]
+  ],
+  "kept_from_last_result": "1 verdict(s) from the result of 2026-12-01"
 }

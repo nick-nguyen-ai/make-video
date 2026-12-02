@@ -183,14 +183,26 @@
       if (t >= 1) this.camFrom = null;
     }
 
-    show(state, prev) {
+    /*
+     * Draw one step. `prev` is what was on screen before (null: draw at once, no entrance).
+     * opts.beats (the step's beats) and opts.landed (how many have landed; all by default): the step
+     * is laid out and framed once, from its final picture, and what the beats still hold back is
+     * drawn but hidden, so a beat that lands later appears in place and nothing else moves (land).
+     * opts.before: the picture of the step before, for a count a `state` beat holds back.
+     */
+    show(state, prev, opts = {}) {
       this.state = state;
+      this.beats = opts.beats || [];
+      this.before = opts.before || null;
+      this.landed = opts.landed == null ? this.beats.length : Math.max(0, Math.min(this.beats.length, opts.landed));
+      this.hold = NS.beatHold(this.beats, this.landed);
       const visible = state.visible;
       const placed = this.layout.step(state);
       const M = this.layout.M;
       this.svg.classList.toggle('static', !prev);
       this.svg.classList.toggle('reduced', !!this.reduced);
       this.placed = placed;
+      this.prevState = prev;
       if (visible.size) this.moveCamera(this.fitCamera(state, placed), !prev);
       const was = prev ? prev.visible : new Set();
       const hotLinks = new Set();
@@ -199,6 +211,7 @@
       // links: along the grid, with an arrow head where the traffic goes; a dependency turns red
       // with a cross when the part it needs fails
       this.gLinks.innerHTML = '';
+      this.linkEls = [];
       for (const l of this.links) {
         if (!visible.has(l.from) || !visible.has(l.to)) continue;
         const path = this.layout.hop(l.from, l.to);
@@ -206,38 +219,24 @@
         const fail = NS.linkFails(l, state.status);
         const g = el('g', { class: `link link-${l.style}${hotLinks.has(l.from + '>' + l.to) ? ' hot' : ''}${fail ? ' fail' : ''}${fresh ? ' enter' : ''}` }, this.gLinks);
         NS.drawLink(g, path, l, { fail });
+        this.linkEls.push({ g, from: l.from, to: l.to });
       }
 
       // nodes, back to front; the name sits on the node, or in a tag where the layout put it
       this.gFloor.innerHTML = '';
       this.gNodes.innerHTML = '';
+      this.nodeEls = new Map();
+      this.padEls = new Map();
+      const view = this.view();
       const order = NS.paintOrder([...visible].map((id) => this.nodes[id]).filter(Boolean));
-      for (const n of order) {
-        const status = (state.status && state.status[n.id]) || '';
-        if (status === 'active' && NS.KINDS[n.kind].pad !== 0) el('path', { class: 'pad', d: NS.roundPath(n.pad, 12) }, this.gFloor);
-        const g = el('g', { class: `node k-${n.kind} c-${n.color}${status ? ' is-' + status : ''}${was.has(n.id) ? '' : ' enter'}`, 'data-id': n.id }, this.gNodes);
-        n.draw(el('g', { class: 'shape' }, g), n, state);
-        if (prev && was.has(n.id)) this.countFrom(g, n, prev, state);
-        if (n.name.mode === 'face') {
-          const name = el('g', { class: 'name', style: `font-size:${r1(n.name.font)}px`, transform: n.name.matrix ? `matrix(${n.name.matrix.join(' ')})` : null }, g);
-          for (const row of n.name.lines) el('text', { x: r1(row.x), y: r1(row.y), 'text-anchor': 'middle' }, name).textContent = row.text;
-        } else if (n.name.mode === 'chip') {
-          // the name in a tag; a count above the slots a part can show adds a black chip with the number
-          NS.nameTag(g, n, this.layout.nameTag(n, state), M);
-        }
-        // an error on a block shows as a cross in place of its icon; other nodes get a badge
-        if (!NS.KINDS[n.kind].ownBadge && (status === 'ok' || (status === 'error' && n.name.mode !== 'face'))) {
-          const [bx, by] = n.badge;
-          const badge = el('g', { class: 'badge badge-' + status }, g);
-          el('circle', { cx: r1(bx), cy: r1(by), r: 7.5 }, badge);
-          el('path', { d: status === 'ok' ? `M${r1(bx - 3.2)} ${r1(by + 0.2)} l2.3 2.5 l4.2 -4.9` : `M${r1(bx - 2.7)} ${r1(by - 2.7)} l5.4 5.4 M${r1(bx + 2.7)} ${r1(by - 2.7)} l-5.4 5.4` }, badge);
-        }
-      }
+      for (const n of order) this.nodeEls.set(n.id, this.drawNode(n, view, was.has(n.id) ? '' : ' enter', null));
 
       // notes
       this.gNotes.innerHTML = '';
+      this.noteEls = [];
       for (const b of placed.notes) {
         const g = el('g', { class: 'note tone-' + (b.note.tone || 'plain') }, this.gNotes);
+        this.noteEls.push({ g, index: state.notes.indexOf(b.note), node: b.note.node });
         el('line', { class: 'leader', x1: r1(b.ax), y1: r1(b.ay), x2: r1(b.ex), y2: r1(b.ey) }, g);
         el('circle', { class: 'leader-dot', cx: r1(b.ax), cy: r1(b.ay), r: 2.6 }, g);
         const box = NS.tag(g, b, 'note-box', b.lines.length > 1 ? 9 : null);
@@ -250,6 +249,7 @@
       this.gPills.innerHTML = '';
       const pillOf = {};
       const drawn = new Map();
+      this.pillEls = [];
       for (const p of placed.pills) {
         const key = p.x + ',' + p.y + p.label;
         if (!drawn.has(key)) {
@@ -259,20 +259,138 @@
           at(NS.packetShape(el('g', null, box), p.kind, 0.7).parentNode, [p.x + M.chipPad + 3, p.y + p.h / 2]);
           const room = p.w - 2 * M.chipPad - M.pillDot;
           el('text', { x: r1(p.x + M.chipPad + M.pillDot + room / 2), y: r1(p.y + p.h / 2 + 3.8), 'text-anchor': 'middle' }, box).textContent = p.label;
-          drawn.set(key, g);
+          drawn.set(key, { g, flows: [] });
+          this.pillEls.push(drawn.get(key));
         }
-        pillOf[p.index] = drawn.get(key);
+        drawn.get(key).flows.push(p.index);
+        pillOf[p.index] = drawn.get(key).g;
       }
 
-      // packets
+      // packets; one a `send` beat holds back travels once, when its beat lands, and does not loop
       this.gPackets.innerHTML = '';
-      this.flows = state.flows.map((f, i) => this.makeFlow(f, pillOf[i])).filter(Boolean);
+      const sent = new Set(this.beats.filter((b) => b.action === 'send').map((b) => b.flow));
+      this.flows = state.flows.map((f, i) => this.makeFlow(f, pillOf[i], i, sent.has(i))).filter(Boolean);
       const byEdge = {};
       for (const f of this.flows) if (!f.burst) (byEdge[[f.from, f.to].sort().join('|')] = byEdge[[f.from, f.to].sort().join('|')] || []).push(f);
       for (const list of Object.values(byEdge)) list.forEach((f, k) => { f.restAt = (k + 1) / (list.length + 1); });
-      this.period = Math.max(1, ...this.flows.map((f) => f.at + f.dur + (f.burstMs || 0))) + LOOP_PAUSE;
+      const looping = this.flows.filter((f) => !f.once);
+      this.period = Math.max(1, ...looping.map((f) => f.at + f.dur + (f.burstMs || 0))) + LOOP_PAUSE;
       this.elapsed = 0;
+      this.clock = 0;
+      this.applyHold(false);
+      this.svg.setAttribute('data-beats-landed', this.landed);
       this.render(this.reduced ? null : 0);
+    }
+
+    // The picture the nodes show now: the step's state, less the status and counts a beat still holds.
+    view() {
+      const state = this.state, hold = this.hold;
+      if (!hold || !hold.status.size) return state;
+      const status = Object.assign({}, state.status), counts = Object.assign({}, state.counts), of = Object.assign({}, state.of);
+      const before = this.before || { counts: {}, of: {} };
+      const own = (map, id) => !!map && Object.prototype.hasOwnProperty.call(map, id);
+      for (const id of hold.status) {
+        delete status[id];
+        if (own(before.counts, id)) counts[id] = before.counts[id]; else delete counts[id];
+        if (own(before.of, id)) of[id] = before.of[id]; else delete of[id];
+      }
+      return Object.assign({}, state, { status, counts, of });
+    }
+
+    // One node, with its pad, badge and name, as the view `state` has it; `old` is replaced in place.
+    drawNode(n, state, cls, old) {
+      const M = this.layout.M;
+      const prev = this.prevState;
+      const status = (state.status && state.status[n.id]) || '';
+      const oldPad = this.padEls.get(n.id);
+      if (oldPad) { oldPad.remove(); this.padEls.delete(n.id); }
+      if (status === 'active' && NS.KINDS[n.kind].pad !== 0) {
+        this.padEls.set(n.id, el('path', { class: 'pad' + (old ? ' beat-in' : ''), d: NS.roundPath(n.pad, 12), 'data-id': n.id }, this.gFloor));
+      }
+      const g = el('g', { class: `node k-${n.kind} c-${n.color}${status ? ' is-' + status : ''}${cls}`, 'data-id': n.id }, this.gNodes);
+      if (old) { this.gNodes.insertBefore(g, old); old.remove(); }
+      n.draw(el('g', { class: 'shape' }, g), n, state);
+      if (old) this.countFrom(g, n, old.__state || state, state);
+      else if (prev && prev.visible.has(n.id)) this.countFrom(g, n, prev, state);
+      g.__state = state;
+      if (n.name.mode === 'face') {
+        const name = el('g', { class: 'name', style: `font-size:${r1(n.name.font)}px`, transform: n.name.matrix ? `matrix(${n.name.matrix.join(' ')})` : null }, g);
+        for (const row of n.name.lines) el('text', { x: r1(row.x), y: r1(row.y), 'text-anchor': 'middle' }, name).textContent = row.text;
+      } else if (n.name.mode === 'chip') {
+        // the name in a tag; a count above the slots a part can show adds a black chip with the number
+        NS.nameTag(g, n, this.layout.nameTag(n, state), M);
+      }
+      // an error on a block shows as a cross in place of its icon; other nodes get a badge
+      if (!NS.KINDS[n.kind].ownBadge && (status === 'ok' || (status === 'error' && n.name.mode !== 'face'))) {
+        const [bx, by] = n.badge;
+        const badge = el('g', { class: 'badge badge-' + status }, g);
+        el('circle', { cx: r1(bx), cy: r1(by), r: 7.5 }, badge);
+        el('path', { d: status === 'ok' ? `M${r1(bx - 3.2)} ${r1(by + 0.2)} l2.3 2.5 l4.2 -4.9` : `M${r1(bx - 2.7)} ${r1(by - 2.7)} l5.4 5.4 M${r1(bx + 2.7)} ${r1(by - 2.7)} l-5.4 5.4` }, badge);
+      }
+      return g;
+    }
+
+    /*
+     * Show or hide each part as the beats that have landed allow. A part a beat holds back carries
+     * data-beat="k" (k counts from 1) and is hidden; when its beat lands it appears in place, with
+     * an entrance (class beat-in) when `animate`. The sync check reads data-beat.
+     */
+    applyHold(animate) {
+      const hold = this.hold, beatOf = {};
+      this.beats.forEach((b, k) => {
+        const key = b.action === 'note' ? 'note:' + b.note : b.action === 'send' ? 'flow:' + b.flow : (b.action === 'reveal' ? 'node:' : 'status:') + b.node;
+        if (!(key in beatOf)) beatOf[key] = k + 1;
+      });
+      const set = (g, hidden, beat) => {
+        if (!g) return;
+        if (beat) g.setAttribute('data-beat', beat);
+        const was = g.style.display === 'none';
+        g.style.display = hidden ? 'none' : '';
+        if (was && !hidden && animate && !this.reduced) { g.classList.remove('beat-in'); void g.getBoundingClientRect(); g.classList.add('beat-in'); }
+      };
+      const gone = (id) => hold.nodes.has(id);
+      for (const [id, g] of this.nodeEls) set(g, gone(id), beatOf['node:' + id]);
+      for (const l of this.linkEls) set(l.g, gone(l.from) || gone(l.to), beatOf['node:' + l.from] || beatOf['node:' + l.to]);
+      for (const nt of this.noteEls) set(nt.g, hold.notes.has(nt.index) || gone(nt.node), beatOf['note:' + nt.index] || beatOf['node:' + nt.node]);
+      const flowHidden = (i) => {
+        const f = this.state.flows[i];
+        return !f || hold.flows.has(i) || [f.from, f.to, f.burst].some((id) => id && gone(id));
+      };
+      for (const p of this.pillEls) set(p.g, p.flows.every(flowHidden), p.flows.map((i) => beatOf['flow:' + i]).find(Boolean));
+      for (const f of this.flows) {
+        f.hidden = flowHidden(f.index);
+        if (beatOf['flow:' + f.index]) f.g.setAttribute('data-beat', beatOf['flow:' + f.index]);
+        if (f.once && !f.hidden && f.landedAt == null) f.landedAt = animate ? this.clock : -Infinity;
+      }
+      // a status (or count) a beat holds: the node is drawn as it was, then again when the beat lands
+      const view = this.view();
+      for (const [id, g] of this.nodeEls) {
+        const key = (view.status[id] || '') + '|' + JSON.stringify([(view.counts || {})[id], (view.of || {})[id]]);
+        if (beatOf['status:' + id]) g.setAttribute('data-beat-status', beatOf['status:' + id]);
+        if (g.__key == null) { g.__key = key; continue; }
+        if (g.__key === key) continue;
+        const n = this.nodes[id];
+        // the part stays where it is and changes look at once (no entrance: it was already there);
+        // a highlight under it fades in (drawNode)
+        const fresh = this.drawNode(n, view, '', g);
+        fresh.style.display = g.style.display;
+        if (g.getAttribute('data-beat')) fresh.setAttribute('data-beat', g.getAttribute('data-beat'));
+        if (beatOf['status:' + id]) fresh.setAttribute('data-beat-status', beatOf['status:' + id]);
+        fresh.setAttribute('data-landed', '1');
+        fresh.__key = key;
+        this.nodeEls.set(id, fresh);
+      }
+    }
+
+    // Land the beats up to `k` (in order); what they held appears in place, nothing else moves.
+    land(k) {
+      k = Math.max(this.landed, Math.min(this.beats.length, k));
+      if (k === this.landed) return;
+      this.landed = k;
+      this.hold = NS.beatHold(this.beats, k);
+      this.applyHold(true);
+      if (this.reduced) this.render(null);
+      this.svg.setAttribute('data-beats-landed', k);
     }
 
     // A count that changes between two steps shown as slots: start the slots at the old numbers,
@@ -290,10 +408,10 @@
       set(now);
     }
 
-    makeFlow(f, pill) {
+    makeFlow(f, pill, index, once) {
       const kind = f.kind || 'req';
       const g = el('g', { class: 'packet kind-' + kind }, this.gPackets);
-      const flow = Object.assign({ kind, g, pill }, f);
+      const flow = Object.assign({ kind, g, pill, index, once: !!once, landedAt: null, hidden: false }, f);
       // a burst is a ring on the floor round the part (shapes.js burstRing), under every part
       const ring = () => el('ellipse', { class: 'burst kind-' + kind, opacity: 0 }, this.gFloor);
       if (f.burst) {
@@ -321,8 +439,10 @@
     render(t) {
       const lit = new Set();
       for (const f of this.flows) {
+        if (f.hidden) { this.renderHidden(f); continue; }
         if (t == null) { this.renderStatic(f); continue; }
-        const local = (t - f.at) / f.dur;
+        // a packet a beat sent: once, from the moment its beat landed
+        const local = f.once ? (this.clock - f.landedAt) / f.dur : (t - f.at) / f.dur;
         if (f.burst) { this.renderBurst(f, f.target, local); continue; }
         const visible = local >= 0 && local <= 1;
         if (visible) {
@@ -332,9 +452,14 @@
         } else {
           f.dot.style.opacity = 0;
         }
-        if (f.ring) this.renderBurst(f, f.hit, (t - f.at - f.dur) / f.burstMs);
+        if (f.ring) this.renderBurst(f, f.hit, f.once ? (this.clock - f.landedAt - f.dur) / f.burstMs : (t - f.at - f.dur) / f.burstMs);
       }
       if (t != null) for (const f of this.flows) if (f.pill) f.pill.classList.toggle('on', lit.has(f.pill));
+    }
+
+    renderHidden(f) {
+      if (f.dot) f.dot.style.opacity = 0;
+      if (f.ring) f.ring.style.opacity = 0;
     }
 
     renderBurst(f, n, local) {
@@ -360,12 +485,13 @@
       this.stepCamera(now);
       if (this.playing && !this.reduced && this.flows.length) {
         this.elapsed = (this.elapsed + dt) % this.period;
+        this.clock += dt;
         this.render(this.elapsed);
       }
       requestAnimationFrame(this.loop);
     }
 
-    replay() { this.elapsed = 0; this.playing = true; if (!this.reduced) this.render(0); }
+    replay() { this.elapsed = 0; this.clock = 0; this.playing = true; if (!this.reduced) this.render(0); }
     setPlaying(on) { this.playing = on; }
   }
 

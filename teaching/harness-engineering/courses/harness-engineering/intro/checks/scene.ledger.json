@@ -1,5 +1,89 @@
 {
-  "verdicts": {},
+  "verdicts": {
+    "b544090f63d57b817e9fe441b24c5228d0c765fdb938859465252b56aaec0a0b": {
+      "unit": "lesson",
+      "answers": {
+        "S4": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "S4": "MCP top three: tool, agent, language-model. agent is 'a program that uses a language model to decide its next action', the system around the model; tool is what it runs and language-model is Claude."
+      },
+      "problems": [],
+      "by": "form v3, last result",
+      "date": "2026-12-01"
+    },
+    "e6dc23042a1edf549deb06914da1230e0ddcd7cdc1f1bb2cd490878929d3543d": {
+      "unit": "step 1",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "c5b69ca43f20a546677a878abe1c53d691974e77e04ef2bd8d33c40fdd3575a1": {
+      "unit": "step 2",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f81a08db66e8744f33c1076e63a70d73a2a0ded2a92196087c45c0b31db5b771": {
+      "unit": "step 4",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e3125bd1c982ed509d840228995434c16ddd453182b1bb2b8bb2571427426c31": {
+      "unit": "step 5",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e9e8b339bf948476c7011d0bc544dbad0758987ed17c2e7a47c46a3cb82b2df5": {
+      "unit": "step 3",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    }
+  },
   "rounds": 0,
   "history": [
     {
@@ -11,7 +95,37 @@
     {
       "passed": "2026-12-01",
       "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 6,
+      "sent": 5
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-02",
+      "units": 6,
+      "sent": 5
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 6,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 1
     }
   ],
-  "imported": "nothing to import"
+  "imported": "nothing to import",
+  "kept_from_last_result": "1 verdict(s) from the result of 2026-12-01",
+  "resets": [
+    {
+      "by": "builder under owner delegation",
+      "date": "2026-12-02",
+      "after": 2
+    }
+  ]
 }

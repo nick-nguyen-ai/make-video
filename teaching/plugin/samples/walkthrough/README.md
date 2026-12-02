@@ -12,7 +12,8 @@ is that same source, its facts are not in your bundle and must not appear in you
 | `script.json` | `write-script` (form `grounding`, G11) | the approved words: 8 steps, question, answer, cites |
 | `scene-plan.json` | `plan-scenes` | the parts, links, packets and counts of each step |
 | `look/<size>-<theme>/step-NN[-dark].png` | `build` (form `visual`, V9) | `look.py` pictures: 8 steps, 1440x900 and 1280x720, light and dark |
-| `page/page.html` | `build`, when you want to click through | the built page, one file, opens offline |
+| `look/beats-1280x720-light/step-NN-beat-K.png` | `build` | each step after K of its beats (K = 0: its opening picture) |
+| `page/page.html` | `build`, when you want to click through | the built page, one file, opens offline, with its voice (turn on Voice) |
 
 ## The script (`script.json`)
 
@@ -51,7 +52,42 @@ Check your script against each point. Each point names the place in the sample t
 4. **No count without a cite.** No cited statement gives a number of messages, so the message history
    is drawn with no count. A count you draw must be a number a cited statement states, with a
    `pictured_facts` entry that cites it.
-5. **Notes that point.** Each step has a single short note, on the part it is about.
+5. **Notes that point.** Each step has a single short note, on the part it is about: a label of at
+   most 2 lines and 10 words, not a sentence of the voice.
+6. **Parts stay.** A part that arrives stays on screen to the end; a part no longer in play is dimmed,
+   never removed.
+7. **A summary table and a learn list.** `page.table` and `page.learn` are filled; a course lesson
+   must have both.
+8. **One cast.** In a course, every part that more than one lesson shows (here the program, agent,
+   model and messages) comes from the course's `cast.json` with the same id, label, component and
+   place in every lesson (`teach.py cast`); only a part used by this lesson alone (here the
+   instructions) is the lesson's own. Its two lines (program to agent, agent to model) are the kind a
+   course keeps as `lines` in the cast: every lesson that shows both ends draws them.
+9. **Checked by script.** `rules.py plan-scenes` passes the picture rules on this plan (table and learn
+   list, lines between lit parts, parts that stay, short notes) with no advisory.
+10. **No still step.** Every step has a beat after its first second; none is marked `still`.
+
+## The beats (`beats` in `scene-plan.json`)
+
+The picture changes when the voice says the thing, and only then. Turn on Voice in `page/page.html`
+and play steps 1, 5 and 7 to see it.
+
+1. **One change per idea, tied to its sentence.** Step 5: sentence 1 ("calls `agent.run_sync()` ...
+   and passes the player's message") sends the `run_sync()` packet; sentence 2 ("The agent sends the
+   prompts to the LLM") sends "prompts + user message"; sentence 3 ("conducting a conversation")
+   brings in the message history with its note. Each beat shows its own sentence's words, nothing more.
+2. **Few, calm beats.** 15 beats over 8 steps: one to three a step, never two on one sentence, at
+   least 2.5 s apart on the real voice. Step 7's first two sentences start 1.8 s apart, so it keeps
+   one beat (the result travels back on "The run hands back a result.").
+3. **Sentences with nothing to show get no beat.** Step 2's "Pydantic AI is the Python AI SDK this
+   course is about." changes nothing; the agent arrives on sentence 2, where it is named as the
+   interface.
+4. **The opening picture already makes sense.** What the title says stays in it (step 6, "The run
+   ends", opens with the "run ends" note; the "plain text" response travels on sentence 4).
+5. **Sent packets travel once.** A packet a beat sends crosses once and rests with its label; only
+   step 8's round trips, which have no beat, loop.
+6. **Checked by script.** `rules.py plan-scenes` passes the calm rules on the voice's sentence times;
+   `look.py` measured every beat within 0.04 s of its sentence's start ("beats follow the voice").
 
 ## The look (`look/`)
 
@@ -75,5 +111,9 @@ The sample passes the script checks and rules of every gate, and the engine audi
 The flaws below are advisory items of the visual form. Do better here.
 
 - Step 7: the green ok badge floats above the laptop screen, a little away from its part.
+- Steps 6 and 7 show their outcome before the voice says it: the "run ends" note (step 6) and the ok
+  badge with "reads result.output" (step 7) are in the opening picture, seconds before their
+  sentences. Step 7's sentences start too close for a second beat (1.8 s), and step 6 keeps its beat
+  for the response. In your lesson, hold back the outcome to its own sentence where the spacing allows.
 - Below the step card, the side column (code panel, parts table, You'll learn) does not fit the
   first screen; at 1440x900 a strip of the code panel shows under the buttons on step 6.

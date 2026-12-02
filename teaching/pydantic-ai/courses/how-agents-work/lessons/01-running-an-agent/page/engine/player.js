@@ -1,6 +1,6 @@
 /*
  * Lesson player: step card, step rail, metrics (a strip above the diagram, or a table beside
- * it), the code panel, keyboard and #step-N links.
+ * it), the code panel, keyboard and #step-N links, and the optional voice (window.LESSON_VOICE).
  * Reads window.LESSON (see lesson.js) and drives Lessons.Scene.
  * How steps accumulate is in shapes.js (foldStates).
  */
@@ -87,7 +87,9 @@
 
   // packets: with none in the whole lesson, replay, pause and the legend have nothing to do.
   // "Play all" stays: it walks the steps, with or without packets.
-  const moving = lesson.steps.some((s) => (s.flows || []).length);
+  // Beats (a step's changes timed to its sentences) count as motion too: Pause holds them and
+  // Replay plays them again.
+  const moving = lesson.steps.some((s) => (s.flows || []).length || (s.beats || []).length);
   $('#replay').hidden = !moving;
   $('#pause').hidden = !moving;
   document.querySelector('.keys-motion').hidden = !moving;
@@ -99,7 +101,9 @@
   $('#rail-inner').style.setProperty('--n', total);
   rail.addEventListener('click', (e) => {
     const b = e.target.closest('[data-step]');
-    if (b) go(+b.dataset.step);
+    // the step already on screen: show its whole picture at once (every beat lands)
+    if (b && +b.dataset.step === current) landAll();
+    else if (b) go(+b.dataset.step);
   });
 
   const learn = lesson.learn || [];
@@ -156,14 +160,8 @@
       const lit = new Set(s.code || []);
       const pre = $('#code-lines');
       pre.classList.toggle('lit', lit.size > 0);
-      let firstOn = null;
-      pre.querySelectorAll('.code-line').forEach((row) => {
-        const on = lit.has(+row.dataset.line);
-        row.classList.toggle('on', on);
-        if (on && !firstOn) firstOn = row;
-      });
-      // keep the lit lines in view inside the panel (never scrolls the page)
-      pre.scrollTop = firstOn ? Math.max(0, firstOn.getBoundingClientRect().top - pre.getBoundingClientRect().top + pre.scrollTop - 8) : 0;
+      pre.querySelectorAll('.code-line').forEach((row) => row.classList.toggle('on', lit.has(+row.dataset.line)));
+      scrollCode();
     }
     if (table) {
       const rows = [].concat(s.row || []);
@@ -191,9 +189,15 @@
       }
     }
 
-    scene.show(st, first ? null : from);
+    // A step with beats starts from its opening picture (none landed); opts.beat (a #step-N-beat-K
+    // link) shows it after K beats and holds it there. Reduced motion shows the whole step at once.
+    const beats = s.beats || [];
+    const landed = opts.beat != null ? opts.beat : reduced() ? beats.length : 0;
+    scene.show(st, first ? null : from, { beats, landed, before: i > 0 ? states[i - 1] : null });
+    startBeats(i, landed, opts.beat != null);
+    speak(i);
     setPlaying(true);
-    try { history.replaceState(null, '', '#step-' + (i + 1)); } catch (e) { /* sandboxed frames may refuse */ }
+    try { history.replaceState(null, '', '#step-' + (i + 1) + (opts.beat != null && beats.length ? '-beat-' + landed : '')); } catch (e) { /* sandboxed frames may refuse */ }
   }
 
   // In the player layout the panels under the step card scroll in a box of their own (.side-more).
@@ -216,6 +220,15 @@
     if (Math.abs(to - box.scrollTop) > 0.5) box.scrollTo({ top: to, behavior: instant || reduced() ? 'auto' : 'smooth' });
   }
   const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Keep the lit code lines in view inside the code panel (never scrolls the page). Run again once
+  // the fonts are in (fitCard): the lines' heights change then, and the panel would sit off by a line.
+  function scrollCode() {
+    const pre = code && $('#code-lines');
+    if (!pre) return;
+    const firstOn = pre.querySelector('.code-line.on');
+    pre.scrollTop = firstOn ? Math.max(0, firstOn.getBoundingClientRect().top - pre.getBoundingClientRect().top + pre.scrollTop - 8) : 0;
+  }
 
   // The words of one step in the step card.
   function fillCard(i) {
@@ -246,6 +259,7 @@
     for (let i = 0; i < total; i++) { fillCard(i); tallest = Math.max(tallest, card.offsetHeight); }
     if (current >= 0) fillCard(current);
     if (tallest) card.style.minHeight = tallest + 'px';
+    scrollCode();
     keepLitInView(true);   // the card's height sets the room the panels under it have
   }
   let fitTimer = 0, fitWidth = window.innerWidth;
@@ -289,18 +303,79 @@
   function setPlaying(on) {
     playing = on;
     scene.setPlaying(on);
+    holdVoice(!on);
     const b = $('#pause');
     b.setAttribute('aria-label', on ? 'Pause animation' : 'Resume animation');
     b.classList.toggle('paused', !on);
     $('#pause-label').textContent = on ? 'Pause' : 'Resume';
   }
 
-  // Replay brings the step in again: what it added re-enters and its packets start over.
+  // Replay brings the step in again: what it added re-enters and its packets start over. A step with
+  // beats starts again from its opening picture, and its voice from its first word.
   function replay() {
-    scene.show(states[current], current > 0 ? states[current - 1] : { visible: new Set() });
+    const beats = lesson.steps[current].beats || [];
+    const landed = reduced() ? beats.length : 0;
+    scene.show(states[current], current > 0 ? states[current - 1] : { visible: new Set() },
+      { beats, landed, before: current > 0 ? states[current - 1] : null });
+    startBeats(current, landed, false);
     setPlaying(true);
+    if (beats.length && voiceOn) speak(current);
     if (auto) armAuto();
   }
+
+  /* ---------- beats: the step's changes, each when its sentence begins ---------- */
+
+  // A step's timeline. The clock is the voice's own (audio.currentTime) while the voice plays the
+  // step; otherwise a reading clock that runs while the lesson plays (Pause holds it). Each frame
+  // lands every beat whose time has come, in order; a beat never lands twice and never goes back.
+  // Times: with the voice, the start of the beat's sentence in the step's sound (voice.json
+  // `sentences`); without it, reading pace (Lessons.readTimes).
+  let tl = null;
+  function startBeats(i, landed, frozen) {
+    const beats = lesson.steps[i].beats || [];
+    tl = beats.length ? { step: i, beats, landed, frozen, clock: 0, read: NS.readTimes(lesson.steps[i]), voice: voiceTimes(i) } : null;
+  }
+  function voiceTimes(i) {
+    const v = voiceData.find((x) => x && x.step === i + 1);
+    const said = (v && Array.isArray(v.sentences)) ? v.sentences : null;
+    if (!said) return null;
+    const times = (lesson.steps[i].beats || []).map((b) => {
+      const s = said.find((x) => x.part === 'body' && x.n === b.sentence);
+      return s ? s.start * 1000 : null;
+    });
+    return times.every((t) => t != null) ? times : null;
+  }
+  // True while the step's sound sets the beats' clock.
+  function voiceDrives() {
+    return !!(tl && tl.voice && voiceOn && voiceAudio && voiceAudio.getAttribute('src') && !voiceBlocked);
+  }
+  function landTo(k) {
+    if (!tl || k <= tl.landed) return;
+    tl.landed = Math.min(k, tl.beats.length);
+    scene.land(tl.landed);
+  }
+  // Show the step's whole picture now (the step already on screen clicked again on the rail, or End).
+  function landAll() {
+    if (!tl) return;
+    tl.frozen = false;
+    landTo(tl.beats.length);
+  }
+  let beatLast = null;
+  function beatFrame(now) {
+    const dt = beatLast == null ? 0 : Math.min(100, now - beatLast);
+    beatLast = now;
+    if (tl && !tl.frozen && tl.landed < tl.beats.length) {
+      if (playing) tl.clock += dt;
+      const byVoice = voiceDrives();
+      const t = byVoice ? (voiceAudio.ended ? Infinity : voiceAudio.currentTime * 1000) : tl.clock;
+      const times = byVoice ? tl.voice : tl.read;
+      let k = tl.landed;
+      while (k < tl.beats.length && t >= times[k]) k++;
+      landTo(k);
+    }
+    requestAnimationFrame(beatFrame);
+  }
+  requestAnimationFrame(beatFrame);
 
   /* ---------- play all: walks the steps without a click ---------- */
 
@@ -312,7 +387,9 @@
     const text = [s.title, s.body, s.key && s.key.text].filter(Boolean).join(' ').replace(/<[^>]+>/g, ' ');
     const words = text.split(/\s+/).filter(Boolean).length;
     const read = Math.max(6000, Math.min(25000, 2000 + words * 240));
-    return Math.max(read, scene.flows.length ? scene.period : 0);
+    // with beats, at least until the last one has landed and been seen (reading pace)
+    const lastBeat = (s.beats || []).length ? Math.max(...NS.readTimes(s)) + 3000 : 0;
+    return Math.max(read, lastBeat, scene.flows.length ? scene.period : 0);
   }
   function paintAuto() {
     const b = $('#auto');
@@ -342,6 +419,7 @@
     if (!playing || document.hidden) return;
     autoLeft -= AUTO_TICK;
     if (autoLeft > 0) { paintAuto(); return; }
+    if (voiceSpeaking()) return;   // with the voice on, a step stays until its sound has finished
     if (current === total - 1) { stopAuto(); return; }
     go(current + 1, { auto: true });
     armAuto();
@@ -353,6 +431,88 @@
   $('#replay').addEventListener('click', replay);
   $('#pause').addEventListener('click', () => setPlaying(!playing));
 
+  /* ---------- voice: reads each step's card aloud, only when the lesson has voice ---------- */
+
+  // window.LESSON_VOICE comes from voice/voice.js (the folder opened from disk) or is inlined by
+  // build.py with the sound as data: URIs. A lesson without it gets no button and no audio element.
+  // Off until the reader turns it on; the choice is remembered. Arriving at a step plays its sound,
+  // leaving the step stops it, Pause holds it. Play all waits for it. A step's beats follow its
+  // clock (see beats above); packets that loop keep their own timing.
+  const voiceData = window.LESSON_VOICE && Array.isArray(window.LESSON_VOICE.steps) ? window.LESSON_VOICE.steps : [];
+  const voiceSrc = lesson.steps.map((s, i) => {
+    const v = voiceData.find((x) => x && x.step === i + 1);
+    return (v && (v.src || v.file)) || null;
+  });
+  const voiceBtn = voiceSrc.some(Boolean) ? document.createElement('button') : null;
+  let voiceOn = false, voiceHeld = false, voiceAudio = null, voiceBlocked = false, voiceTry = 0;
+  if (voiceBtn) {
+    voiceBtn.id = 'voice';
+    voiceBtn.type = 'button';
+    voiceBtn.className = 'pop tool tool-voice';
+    voiceBtn.setAttribute('aria-label', 'Read each step aloud');
+    voiceBtn.innerHTML = '<svg class="i-voice-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      + '<svg class="i-voice-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+      + '<span id="voice-label">Voice</span>';
+    $('.tools').appendChild(voiceBtn);
+    $('.tools').classList.add('with-voice');   // four buttons: phones set them a little closer
+    voiceAudio = document.createElement('audio');
+    voiceAudio.id = 'voice-audio';
+    voiceAudio.preload = 'none';
+    document.body.appendChild(voiceAudio);
+    try { voiceOn = localStorage.getItem('lesson-voice') === 'on'; } catch (e) { /* storage blocked */ }
+    voiceBtn.addEventListener('click', () => setVoice(!voiceOn));
+    paintVoice();
+  }
+  function paintVoice() {
+    voiceBtn.classList.toggle('on', voiceOn);
+    voiceBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+  }
+  function setVoice(on) {
+    voiceOn = on;
+    try { localStorage.setItem('lesson-voice', on ? 'on' : 'off'); } catch (e) { /* storage blocked */ }
+    paintVoice();
+    if (on) speak(current); else silence();
+  }
+  function silence() {
+    voiceHeld = false;
+    if (!voiceAudio) return;
+    voiceAudio.pause();
+    voiceAudio.removeAttribute('src');
+    voiceAudio.load();
+  }
+  // The step's sound from its start, or silence when the voice is off or the step has none.
+  function speak(i) {
+    silence();
+    voiceBlocked = false;
+    if (!voiceOn || !voiceSrc[i]) return;
+    voiceAudio.src = voiceSrc[i];
+    if (!playing) { voiceHeld = true; return; }   // paused: Resume starts it
+    // a remembered "on" at page load has no click behind it, and the browser may refuse to play;
+    // then the step's beats keep reading pace
+    playVoice();
+  }
+  // Play the step's sound. Only the browser refusing to play it (no click behind it yet) hands the
+  // beats to reading pace; a play cut short because the learner moved on is not a refusal, and an
+  // answer to an earlier request never touches the step now on screen.
+  function playVoice() {
+    const mine = ++voiceTry;
+    const p = voiceAudio.play();
+    if (p && p.catch) p.catch((e) => { if (mine === voiceTry && e && e.name === 'NotAllowedError') voiceBlocked = true; });
+  }
+  // True while the step's sound is still playing (a play the browser blocked counts as finished).
+  function voiceSpeaking() {
+    return !!(voiceOn && voiceAudio && voiceAudio.getAttribute('src') && !voiceAudio.paused && !voiceAudio.ended);
+  }
+  // Pause holds the voice where it is; Resume goes on from there.
+  function holdVoice(hold) {
+    if (!voiceAudio || !voiceOn || !voiceAudio.getAttribute('src')) return;
+    if (hold && !voiceAudio.paused && !voiceAudio.ended) { voiceAudio.pause(); voiceHeld = true; }
+    else if (!hold && voiceHeld) {
+      voiceHeld = false;
+      playVoice();
+    }
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (e.target.tagName || '').toLowerCase();
@@ -362,13 +522,20 @@
     else if (e.key === 'r' || e.key === 'R') replay();
     else if (e.key === 'p' || e.key === 'P') { if (auto) stopAuto(); else startAuto(); }
     else if (e.key === ' ' && tag !== 'button') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === 'End') { e.preventDefault(); landAll(); }
   });
 
+  // #step-3 opens step 3; #step-3-beat-2 opens it after its first two beats and holds it there
+  // (the pictures look.py takes at each beat use it).
   function fromHash() {
-    const m = /^#step-(\d+)$/.exec(location.hash || '');
-    return m ? +m[1] - 1 : 0;
+    const m = /^#step-(\d+)(?:-beat-(\d+))?$/.exec(location.hash || '');
+    return m ? { i: +m[1] - 1, beat: m[2] != null ? +m[2] : null } : { i: 0, beat: null };
   }
-  window.addEventListener('hashchange', () => go(fromHash()));
+  function goHash(force) {
+    const h = fromHash();
+    go(h.i, h.beat != null ? { force: true, beat: h.beat } : { force });
+  }
+  window.addEventListener('hashchange', () => goHash(false));
 
   /* ---------- theme ---------- */
 
@@ -396,6 +563,6 @@
     try { localStorage.setItem('lesson-theme', saved); } catch (e) { /* storage blocked */ }
   });
 
-  go(fromHash(), { force: true });
+  goHash(true);
   fitCard();
 })();

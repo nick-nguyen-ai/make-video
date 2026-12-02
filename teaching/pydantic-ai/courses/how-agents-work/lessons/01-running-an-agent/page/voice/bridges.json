@@ -1,0 +1,13 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {"step": 1, "after": "Next, we meet the agent that sits between your program and the model."},
+  {"step": 2, "before": "We just saw a question with nothing yet to carry it.", "after": "Now let's see how instructions set the rules for the dice game."},
+  {"step": 3, "before": "So far, the agent sits between your program and the model.", "after": "Next, the agent gets a model it can swap with a string."},
+  {"step": 4, "before": "We just saw the developer write instructions for the agent.", "after": "Now let's run the agent and watch the prompts travel."},
+  {"step": 5, "before": "So far, the agent has instructions and a model.", "after": "Next, we see how a plain text response ends the run."},
+  {"step": 6, "before": "We just saw the agent send the prompts to the model.", "after": "Now let's see where your program reads the answer."},
+  {"step": 7, "before": "So far, a plain text response from the model ended the run.", "after": "Finally, let's ask how long a run can be."},
+  {"step": 8, "before": "We just saw the dice game read the answer from the result.", "after": "That's the end of this lesson."}
+ ]
+}

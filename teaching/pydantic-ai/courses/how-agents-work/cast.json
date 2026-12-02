@@ -1,0 +1,81 @@
+{
+  "made_by": "teach.py cast --from-lessons, 2026-12-02",
+  "things": {
+    "agent": {
+      "label": "Agent",
+      "component": "agent",
+      "at": [
+        7.6,
+        0
+      ]
+    },
+    "messages": {
+      "label": "Messages",
+      "component": "message-history",
+      "at": [
+        9.9,
+        6.0
+      ]
+    },
+    "model": {
+      "label": "Model (LLM)",
+      "component": "language-model",
+      "at": [
+        15.2,
+        0
+      ]
+    },
+    "program": {
+      "label": "Dice game",
+      "component": "your-program",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "retries": {
+      "label": "Retries",
+      "component": "retry-budget",
+      "at": [
+        4.4,
+        5
+      ]
+    },
+    "shape": {
+      "label": "Output type",
+      "component": "schema",
+      "at": [
+        5.0,
+        -4.6
+      ]
+    }
+  },
+  "kept": {
+    "01-running-an-agent": {
+      "agent": {
+        "at": [
+          6.6,
+          0
+        ]
+      },
+      "model": {
+        "at": [
+          13.2,
+          0
+        ]
+      }
+    }
+  },
+  "lines": [
+    {
+      "from": "agent",
+      "to": "model",
+      "style": "external-call"
+    },
+    {
+      "from": "program",
+      "to": "agent",
+      "style": "call-and-reply"
+    }
+  ]
+}

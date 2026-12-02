@@ -1,11 +1,12 @@
-## Form `visual`, version 2, 1 run, 1 to fail
+## Form `visual`, version 3, 3 runs, 2 to fail
 
 You are a CHECKER. You did not build this page. Look at every picture; do not judge from the plan.
+A script has already clicked every control and tried the page at phone width; you only look at pictures.
 
 How to answer:
 
 1. Open every image in `pictures/` (one folder per size and theme). Read `scene-plan.json`,
-   `script.json`, `controls.txt` and, when present, `samples/`. Read nothing else.
+   `script.json` and, when present, `samples/`. Read nothing else. Open no browser.
 2. Open `answer.json`. There is one unit per picture and one for the lesson. For each picture, write
    in `seen` one line (at least six words) of what the picture shows, naming its parts by their
    labels. Then set every answer to `yes` or `no`.
@@ -49,18 +50,6 @@ How to answer:
 - Quote: on no, the step title.
 - Pass: the card's title, both paragraphs and the key idea are on screen.
 - Fail: code panel, facts table and "You'll learn" list push the card's end below the first screen (field note 25).
-
-### V7 Controls work [blocking, once]
-- Question: Opening the built page named in `controls.txt` in a browser, does each control (Next, Back, Replay, Play all) give a visible result?
-- Quote: the control you tried last (on no: the control that did nothing), as written in `controls.txt`.
-- Pass: "Play all" walks the steps by itself and stops at the last one.
-- Fail: "Replay" restarts only packets that were already looping, so nothing visible happens (field note 33).
-
-### V8 Phone width [advisory, once]
-- Question: In a real 375 px wide mobile viewport, does the page avoid sideways scrolling, with the diagram scrolling inside its frame?
-- Quote: the line of `controls.txt` about phone width.
-- Pass: at 375 px the page has no sideways scroll and every part can be reached in the frame.
-- Fail: the diagram is drawn 520 px wide in a 321 px box and the play bar covers its top.
 
 ### V9 As good as the sample [blocking, once]
 - Question: Put each picture beside the sample's picture of the same kind of step. On V1 to V6, is this lesson at least as good as the sample?

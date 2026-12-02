@@ -1,8 +1,8 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "04-guardrails-and-hooks",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "passed": true,
   "runs": 1,
   "agree": 1,
@@ -11,14 +11,14 @@
   "inputs": {
     "script.json": "681b4af59e6d64ac45048fa2cd887e2f16df890d8e75a1d8785b06a5ba339508",
     "cited statements": "8d7f3822efd18eaadb56fb0a17def8137e140efe926920bf4d1a3d07b3da326f",
-    "scene-plan.json": "93253248f78beaaeaa3ae2039f45ab575bf96db23bfd0ffa3053049fd1bfbb05"
+    "scene-plan.json": "421e9a81a381b0258e58e05f38a0ff9e17dc3efb1a533dadbae94c8b1d7341bd"
   },
   "round": 1,
   "units": 9,
   "closed": 0,
   "sent": 9,
   "answers_sha256": {
-    "run-1": "526e57da1a91ac5de37d0a2e7e16931a7f9c6d77058960782c439089eba8bb0b"
+    "run-1": "2dbd0962521eb3b4ece854e0e0efa705aa8448c3bf144d5c3d03751c8afdad43"
   },
   "wrote": {}
 }

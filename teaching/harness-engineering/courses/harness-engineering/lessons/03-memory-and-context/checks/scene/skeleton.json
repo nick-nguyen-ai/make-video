@@ -4,10 +4,15 @@
     "scope": "step",
     "step": 1,
     "point": "The context window holds all information available to Claude during a session.",
+    "beats": [
+      "sentence 2: \"It runs tests, reads files and writes replies.\" -> reveal bash",
+      "sentence 4: \"The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session.\" -> reveal context"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -16,10 +21,16 @@
     "scope": "step",
     "step": 2,
     "point": "Everything accumulates in the context window, and large tool outputs consume a lot of it.",
+    "beats": [
+      "sentence 1: \"Everything accumulates in the context window: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.\" -> send bash>context \"tool output\"",
+      "sentence 2: \"Large tool outputs consume significant context, and reading a big file or running a command with verbose output can use thousands of tokens in a single turn.\" -> note bash \"large outputs\nconsume context\"",
+      "sentence 3: \"A long report from the failing tests can be such an output.\" -> send bash>context \"tool output\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -28,10 +39,15 @@
     "scope": "step",
     "step": 3,
     "point": "Context engineering curates what goes into the limited window.",
+    "beats": [
+      "sentence 1: \"Context engineering is the art and science of curating what will go into the limited context window from a constantly evolving universe of possible information.\" -> focus context",
+      "sentence 2: \"Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome.\" -> note context \"smallest set of\nhigh-signal tokens\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -40,10 +56,14 @@
     "scope": "step",
     "step": 4,
     "point": "Compaction summarizes a conversation nearing the limit into a new context window.",
+    "beats": [
+      "sentence 1: \"Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.\" -> note context \"summary in a\nnew context window\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -52,10 +72,15 @@
     "scope": "step",
     "step": 5,
     "point": "A new session starts with a fresh window; CLAUDE.md files carry knowledge across sessions.",
+    "beats": [
+      "sentence 2: \"Each Claude Code session begins with a fresh context window, and CLAUDE.md files and auto memory carry knowledge across sessions.\" -> note context \"fresh\ncontext window\"",
+      "sentence 3: \"CLAUDE.md files are instructions you write to give Claude persistent context.\" -> reveal claude-md"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -64,10 +89,15 @@
     "scope": "step",
     "step": 6,
     "point": "Auto memory is notes Claude writes itself.",
+    "beats": [
+      "sentence 1: \"Auto memory is notes Claude writes itself based on your corrections and preferences.\" -> reveal auto-memory",
+      "sentence 3: \"Claude does not save something every session, and it decides what is worth remembering based on whether the information would be useful in a future conversation.\" -> focus auto-memory"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -76,10 +106,14 @@
     "scope": "step",
     "step": 7,
     "point": "Both are context, not enforced configuration.",
+    "beats": [
+      "sentence 2: \"Claude treats CLAUDE.md files and auto memory as context, and they are not enforced configuration.\" -> note claude-md \"context, not\nenforced configuration\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },

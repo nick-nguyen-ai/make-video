@@ -7,7 +7,9 @@
 // Checks: Next, Back, Replay and Play all each give a visible result (a real mouse click on the
 // button, which must not be covered); the theme toggle changes the page colours; at 375 px in a
 // mobile viewport the page has no sideways scroll; every part of every step can be reached (inside
-// the diagram frame, and inside its scroll area) at 1280x720 and at 375 px.
+// the diagram frame, and inside its scroll area) at 1280x720 and at 375 px; at 1280x720 every step's
+// smallest diagram text (part names, notes, packet labels) is at least MIN_LABEL_PX on screen.
+// LABEL_SIZES=1 in the environment adds each step's smallest text to the output.
 // The browser runs with a temporary profile and no server; it is always stopped, and the profile
 // removed, before this script exits.
 import { spawn } from 'node:child_process';
@@ -134,7 +136,67 @@ const REACH = `(async () => {
   return bad;
 })()`;
 
-const COLOURS = `(() => { const c = (el) => el ? getComputedStyle(el).backgroundColor + '/' + getComputedStyle(el).color : '';
+// The smallest text of each step in the diagram at its rendered size: part names, notes, packet
+// labels. A step whose parts stand far apart is zoomed out until its words are too small to read.
+const MIN_LABEL_PX = 9;
+const LABELS = `(async () => {
+  const rows = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Why a step's text is the size it is: the canvas fits the box round the step's parts, names and
+  // notes (the engine's own layout), so the text shrinks as that box grows. Screen left-right is
+  // x - y on the plan's grid, up-down is x + y. Returns the box, the most the canvas holds at
+  // ${MIN_LABEL_PX} px text, and the spread of the parts' places on each axis.
+  const NS = window.Lessons, L = window.LESSON, svg = document.querySelector('#scene');
+  const layout = NS && NS.Layout && L ? NS.Layout.create(L, NS.Layout.metrics(11, L)) : null;
+  const states = layout ? NS.foldStates(L.steps) : [];
+  const fit = (i) => {
+    const st = states[i - 1];
+    if (!st || !svg) return {};
+    const ids = [...st.visible], box = layout.bounds(ids, layout.step(st));
+    const z = ${MIN_LABEL_PX} / 11, at = ids.map((id) => (L.nodes || {})[id] || {}).filter((n) => 'x' in n);
+    const span = (f) => { const v = at.map(f); return v.length ? [Math.min(...v), Math.max(...v)] : [0, 0]; };
+    return { box: [Math.round(box.w), Math.round(box.h)], room: [Math.round(svg.clientWidth / z), Math.round(svg.clientHeight / z)],
+      across: span((n) => n.x - n.y), updown: span((n) => n.x + n.y), unit: [Math.round(NS.KX * 10) / 10, Math.round(NS.KY * 10) / 10],
+      parts: at.length };
+  };
+  const n = +((/of (\\d+)/.exec((document.querySelector('#rail-title') || {}).textContent || '') || [0, 0])[1]);
+  for (let i = 1; i <= n; i++) {
+    location.hash = '#step-' + i;
+    await wait(350);
+    let least = null;
+    for (const t of document.querySelectorAll('#scene text')) {
+      const r = t.getBoundingClientRect();
+      if (!r.width || !r.height || !(t.textContent || '').trim()) continue;
+      const m = t.getScreenCTM();
+      if (!m) continue;
+      // the height a letter gets on screen: the text's own vertical axis, also on a slanted face
+      const px = parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.c, m.d);
+      if (!least || px < least.px) least = { px, text: t.textContent.trim().slice(0, 30) };
+    }
+    if (least) rows.push(Object.assign({ step: i, px: Math.round(least.px * 10) / 10, text: least.text }, fit(i)));
+  }
+  location.hash = '#step-1';
+  await wait(200);
+  return rows;
+})()`;
+
+// Why a step's text came out small, in the plan's terms: the drawing (parts, names and notes) is
+// wider or taller than the canvas holds at MIN_LABEL_PX, and on which screen axis, with the spread of
+// the parts' places on it and how far to bring it in.
+function smallTextWhy(s) {
+  if (!s.box || !s.room) return ': stand the parts closer together or show fewer at once';
+  const wide = s.box[0] / s.room[0] >= s.box[1] / s.room[1];
+  const k = wide ? 0 : 1, [lo, hi] = wide ? s.across : s.updown;
+  const over = s.box[k] - s.room[k], cut = Math.ceil(over / s.unit[k]);
+  if (over <= 0) return `: the step's drawing fits the canvas (${s.box[0]} x ${s.box[1]} drawing units, room for ${s.room[0]} x ${s.room[1]}), so the text itself is drawn small; the page's styles or the engine set it under the kit's size`;
+  const axis = wide ? 'left to right on screen, which is x - y' : 'top to bottom on screen, which is x + y';
+  return `: the canvas fits the box round the step's parts, names and notes, and that box is ${s.box[k]} drawing units`
+    + ` ${wide ? 'wide' : 'tall'} where ${s.room[k]} keeps text at ${MIN_LABEL_PX} px. Its ${s.parts} parts spread ${hi - lo} grid units`
+    + ` ${axis} (${lo} to ${hi}), about ${s.unit[k]} drawing units each: bring that spread to ${Math.max(0, hi - lo - cut)} or less`
+    + ` (place a lesson-only part inside the spread the others already use), shorten the notes on the outermost parts, or`
+    + ` leave out a part this step's story does not use`;
+}
+
+const COLOURS =`(() => { const c = (el) => el ? getComputedStyle(el).backgroundColor + '/' + getComputedStyle(el).color : '';
   return [c(document.body), c(document.querySelector('.sheet')), c(document.querySelector('#step-card'))].join(' | '); })()`;
 
 async function main() {
@@ -172,6 +234,14 @@ async function main() {
   await open(url + '#step-1', 1280, 720, false);
   const deskBad = await js(REACH);
   add('every part reachable at 1280x720', !deskBad.length, deskBad.length ? deskBad.slice(0, 6).join('; ') : 'every part of every step is inside the diagram frame');
+  const sizes = await js(LABELS);
+  const small = sizes.filter((s) => s.px < MIN_LABEL_PX);
+  const least = sizes.reduce((a, s) => (!a || s.px < a.px ? s : a), null);
+  add('labels readable at 1280x720', sizes.length && !small.length, !sizes.length ? 'no text found in the diagram'
+    : small.length ? `text under ${MIN_LABEL_PX} px: ` + small.slice(0, 6).map((s) => `step ${s.step} "${s.text}" ${s.px} px`).join('; ')
+      + '. Why, in step ' + small.reduce((a, s) => (s.px < a.px ? s : a)).step + smallTextWhy(small.reduce((a, s) => (s.px < a.px ? s : a)))
+    : `smallest text ${least.px} px (step ${least.step}), at least ${MIN_LABEL_PX} px everywhere`);
+  if (process.env.LABEL_SIZES) out.label_sizes = sizes;
 
   await open(url + '#step-1', 375, 812, true);
   const widths = await js(`({ inner: innerWidth, doc: document.documentElement.scrollWidth, body: document.body.scrollWidth })`);

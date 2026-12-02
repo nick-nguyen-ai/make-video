@@ -1,5 +1,1579 @@
 {
-  "verdicts": {},
+  "verdicts": {
+    "45e317fd77749b5b4fa7b2056e4695fc7397474e58881a01608dc13f0df7a565": {
+      "unit": "pictures/1440x900-light/step-01.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "a3415df2ba912df57009d94e1ba16b328ae35eff53e9caf50346e214bdf0cced": {
+      "unit": "pictures/1440x900-light/step-02.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "649517fccb693117294c3994c2d107ddc69658ff25bbb0a5c51918107af67949": {
+      "unit": "pictures/1440x900-light/step-03.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "cafd8a3e9d8010f9c3f9c24a5e2cf87ef5ba4e0c703bb1e032eae354895356f3": {
+      "unit": "pictures/1440x900-light/step-04.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "141717500cf5c80e6ed9983e38eb2837a516f7ffe4bc79e2cc99de1b484c9f8e": {
+      "unit": "pictures/1440x900-light/step-05.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "df17a21afd47664b70642195d448570183386b01747c1bccb4fab3a28a5d795c": {
+      "unit": "pictures/1440x900-light/step-06.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "99f6e08d7a3e495a20665ed1c1cfadd9643c425fbd6bba543e093dc1039002ac": {
+      "unit": "pictures/1440x900-light/step-07.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "no",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "V5",
+          "quote": "reads result.output",
+          "fix": "Anchor the green ok check badge on the Dice game laptop itself (on its screen or corner), not in empty space to the right of it."
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "cb6e32ecca891708bd6762dc7f51c575b36f07b2f5fe46d08651ab038febee39": {
+      "unit": "pictures/1440x900-light/step-08.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e5a392fa5f5cc0aadbeb2bffbfd694ddcb56f92a7cdcae8758977ad57101d6b3": {
+      "unit": "pictures/1440x900-dark/step-01-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "7f9fc2b9d80d11774e8e77bd8c7949967b129f773629f449fc780194e08c2ee0": {
+      "unit": "pictures/1440x900-dark/step-02-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "ed8c65eb57d2f6b661fc85693254c6fd3393bbecd8c956dd1b9ce12ef48a7768": {
+      "unit": "pictures/1440x900-dark/step-03-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "b47c194a5742f4a61c207b5ca04b2c79d096d13be412d30cb5b61ed9be110f98": {
+      "unit": "pictures/1440x900-dark/step-04-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "2b5ba0ec88e49006d183e658ba710189385e54bf51254287c4336819b809dae1": {
+      "unit": "pictures/1440x900-dark/step-05-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "89c6a689081663cdc954eb7c8bb363f4f842381909f542e9c58e720a026470e9": {
+      "unit": "pictures/1440x900-dark/step-06-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "de24b5c0f12d2b0e099996a57ad6f12e844ee3f59e1459cc1a9878126fc0e7a1": {
+      "unit": "pictures/1440x900-dark/step-07-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "no",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "V5",
+          "quote": "reads result.output",
+          "fix": "Anchor the green ok check badge on the Dice game laptop itself (on its screen or corner), not in empty space to the right of it."
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "fcef632b3a9742741d31812a67c112c793ebbc49db68d59cfb37bb48fb6126db": {
+      "unit": "pictures/1440x900-dark/step-08-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "88b4268735e977e69ea25c2b99f756500a7090c995fcc2feb592a4f465a22a77": {
+      "unit": "pictures/1280x720-light/step-01.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "be959253a1405d0b002ce6a1cfb01119b8b2f03a08f7bf5165d7eae02173ecb3": {
+      "unit": "pictures/1280x720-light/step-02.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "abf244a7588912311e9deff5e0bb3e1e32fce0fee23fbc2fd6fe5d793cdeebf0": {
+      "unit": "pictures/1280x720-light/step-03.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "0c85d8d7e02c0a39b81b276bc98e5bd7e759573581ab999609c76b0e082ed82d": {
+      "unit": "pictures/1280x720-light/step-04.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "52a7db4dad84d1da8e611a345ec08bb0eef979caea3ff39d2ecb6ea485c0679a": {
+      "unit": "pictures/1280x720-light/step-05.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "14e4e06d8775f8d3793e2ba42f003477175f0dc5a20dadc095149e4dde21d7aa": {
+      "unit": "pictures/1280x720-light/step-06.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e0d595457caee5a04a696316fd08be3345bee233d87d17e5ded91f2948b0a29c": {
+      "unit": "pictures/1280x720-light/step-07.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "no",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "V5",
+          "quote": "reads result.output",
+          "fix": "Anchor the green ok check badge on the Dice game laptop itself (on its screen or corner), not in empty space to the right of it."
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "9a0f97daa833f1bd2f29c0bfad7c5e6e37b299fbf4fa35c75a330ec6eb0de405": {
+      "unit": "pictures/1280x720-light/step-08.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f4308c4706b4d7005e280520b0b99ea7937abf20d844f83a10557d3203ccc784": {
+      "unit": "pictures/1280x720-dark/step-01-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "c0bfd799fbfb39576e6972c191d26e9280b7d7a00c838facfac1018f0b01c604": {
+      "unit": "pictures/1280x720-dark/step-02-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "2b32d145d576ccc1f7d098984bee72a647f7188f19452cbafa58124e0ab0ab69": {
+      "unit": "pictures/1280x720-dark/step-03-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "36d68242cc167f0313e0d5328c5ae3a69a003dc2d3211cac80a50d9d5302f157": {
+      "unit": "pictures/1280x720-dark/step-04-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "9f2af1960ce87ff265201bad8fc00453453112d6e321df87be2c5b4d49eebfbb": {
+      "unit": "pictures/1280x720-dark/step-05-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "70f1ab1000e91f6e3962a3e9edf6ae100a2b522279f9182ce292209c066c4358": {
+      "unit": "pictures/1280x720-dark/step-06-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "45e08199380584dcd9b73d52942166a66203713129e9ea6c6da9a82318bb187c": {
+      "unit": "pictures/1280x720-dark/step-07-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "no",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "V5",
+          "quote": "reads result.output",
+          "fix": "Anchor the green ok check badge on the Dice game laptop itself (on its screen or corner), not in empty space to the right of it."
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "83ad58584b8bdb32f508a5f26f5d32793a71ddc47150124d100dd692b5a262d9": {
+      "unit": "pictures/1280x720-dark/step-08-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "b4455e794b69ba83e3377e1a27438035b043e290f16185aa2fb609c8935e6f72": {
+      "unit": "pictures/beats-1280x720-light/step-01-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "2fe44ed9e95acbbafc46c38b1a8b4f4d1edc4f612e592954ab7269772dfd9ea3": {
+      "unit": "pictures/beats-1280x720-light/step-01-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "9c1f851dd2e71dcc4c01b8c8caa80c5ce925fa87b4285770d6c2e3c23fe0059e": {
+      "unit": "pictures/beats-1280x720-light/step-01-beat-2.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "b60ca6874a2d514406188cb92f498f08fb5cdd9c59bf52f107b488477c56f164": {
+      "unit": "pictures/beats-1280x720-light/step-02-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e2fe921aa3bc11ec3a38c89d622f38733f3ce556c4fe42a0bb203481bda9df6d": {
+      "unit": "pictures/beats-1280x720-light/step-02-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "38cd034baf0d88d65b64fe03d39b3fa10b1e66459ba65e9fded03670673e91cc": {
+      "unit": "pictures/beats-1280x720-light/step-03-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "80e3d5d2c2f455ae5195e6ebf2caf1f3b273a47cb879215cbe3e6d3eb84716ee": {
+      "unit": "pictures/beats-1280x720-light/step-04-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "910064fb413077167f480eecfb2cfe5b7b5acba66553afb22c8cf8e0f48cf510": {
+      "unit": "pictures/beats-1280x720-light/step-04-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "73f4de150984b23faa8c8dc97fde5678f4807f5644a527baea613c321eafee62": {
+      "unit": "pictures/beats-1280x720-light/step-05-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d28b61b123479bd6a1a82bace440e84384e48127d4d274f2fc48277d9d578a36": {
+      "unit": "pictures/beats-1280x720-light/step-05-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "ee7b80ecb779e57224e4c54376f7eb3d28355cd5603d0bb497856a87cc8cc738": {
+      "unit": "pictures/beats-1280x720-light/step-05-beat-2.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "b3439fae68d3652fcea449a54d4eb65ede9c51bcd1984e5a62d3b08a9c650ace": {
+      "unit": "pictures/beats-1280x720-light/step-06-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "7c0ae16435b62dafa56eabbc4fc43c95c1bd79f8ec7e71d64311c610ac889ebe": {
+      "unit": "pictures/beats-1280x720-light/step-07-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "no",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "V5",
+          "quote": "reads result.output",
+          "fix": "Anchor the green ok check badge on the Dice game laptop itself (on its screen or corner), not in empty space to the right of it."
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "6536b9f3d8ba61f68ec963adc0a540f896eb83bc9d857510ed3a6b4fe3cb7d75": {
+      "unit": "pictures/beats-1280x720-light/step-08-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d8c6725240994b3bf28456cb8569f5a50e237b418aa79627f776d372183a0bd0": {
+      "unit": "pictures/beats-1280x720-light/step-08-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f3eb341f0089efa13b2598d5810a803a73bf2b10c823a3264b9372ff3e6e146a": {
+      "unit": "lesson",
+      "answers": {
+        "V9": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "V9": "samples/1280x720-light/step-07.png"
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "592de7aa706068a0a4307c7c4638e6e9f5d40bd368b513efab36ad291f23ba8f": {
+      "unit": "lesson",
+      "answers": {
+        "V9": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "V9": "samples/1280x720-light/step-03.png"
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d5120c3d8d75deeb6470d380cbf85b6ffc4c523c0aa66d85dc12e818032d7ae0": {
+      "unit": "pictures/1440x900-light/step-01.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f9617759d7b6d7966422d5567e0a438d67c2d80d715eb4b0fbb40a85ed833a22": {
+      "unit": "pictures/1440x900-light/step-02.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "306ed129f75388ce55d51aac59fbda3b3d6ddfcd8db83b576b9d3459a4839b7c": {
+      "unit": "pictures/1440x900-light/step-03.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "5d6d366bd9ef28b4516d0623c16421a618c11f1a2b663e4131da5b3709b77734": {
+      "unit": "pictures/1440x900-light/step-04.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "bac1a9cfa43b0cf6780947048c5a9a41b3dff35f02e7e9cce102bed3796e296b": {
+      "unit": "pictures/1440x900-light/step-05.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "0bd8ba37e97c81d211be0327e3edb7a91c217e1d13ff31fe484be8817e31b568": {
+      "unit": "pictures/1440x900-light/step-06.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "a51f7fb3b294ee21f7f55f7e69bf9952d62929194a4bfb5715202b9adc184396": {
+      "unit": "pictures/1440x900-light/step-07.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "b7399d5e3e67fe85183e21a5cae52bc295086a1605b5e20ef692b4affbda0fb0": {
+      "unit": "pictures/1440x900-light/step-08.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e0a505c66839be3a7de4f0f6d1b3c04bd322f5f08f79a27c01c5103e5630750a": {
+      "unit": "pictures/1440x900-dark/step-01-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "838a5a9597eb09bd3caa7b0e60710605c4270077a39f4ba289d9b30cb5c64a6b": {
+      "unit": "pictures/1440x900-dark/step-02-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "8515be076cf6d05c796e3aa21aa7fb53553cf9b99690ef4aa51f31351caae56f": {
+      "unit": "pictures/1440x900-dark/step-03-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d63cdd4cca9c03469dff06441f969c19942effb12de71159dacb1c96d092ab2f": {
+      "unit": "pictures/1440x900-dark/step-04-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "33420630556990f01d9dae88db16cd9639318c0088766523b8653e743d05c8bc": {
+      "unit": "pictures/1440x900-dark/step-05-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "67c57e89c3e50376fd9f94daff5dd3570ac76d0b8882f6b983f6749ecf7b5cd4": {
+      "unit": "pictures/1440x900-dark/step-06-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f1a3075ab48f6ae70253bce5175712c0fde7cbc6e9be50fd380e060481e7cc07": {
+      "unit": "pictures/1440x900-dark/step-07-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "ffeaad651ccf3a137b4a346729033f40153708ab25de9b3ca214debdf395900b": {
+      "unit": "pictures/1440x900-dark/step-08-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "3478464d24c1c1b4a6148cd8707d1c02cec28af8fe74625c69eaf583899b53cc": {
+      "unit": "pictures/1280x720-light/step-01.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "88435ae1f921586ee47d7008e5c4305bd83234a77306da71c6fb3532229f5197": {
+      "unit": "pictures/1280x720-light/step-02.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "c5541ef5764f0916c0a2ab906fff18b45d36985ad2a26aecfd4b971da6a33db1": {
+      "unit": "pictures/1280x720-light/step-03.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "49fc82717831e7d67711e46120596055ec89a4ac9394ca67aeb787f7d4a17ba9": {
+      "unit": "pictures/1280x720-light/step-04.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "e701b4dfc1b895886f8f4ab514b11bdc818510f3771e70bfbf2a29c88162ee98": {
+      "unit": "pictures/1280x720-light/step-05.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "4d8ad46197d1e8b42705ff6944ae7bec41eb8de88ccf60f9b0458f72efdf5a60": {
+      "unit": "pictures/1280x720-light/step-06.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "026cfa5ad2041a3c5fd3175795f246c5a9e453b8f1b65272a9a38985f32d6d47": {
+      "unit": "pictures/1280x720-light/step-07.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "4f18f6068be46b6b74ec663163de3211584e1d958c4013ed594cd623caf22d03": {
+      "unit": "pictures/1280x720-light/step-08.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "10241d1abe11d093fecff9f4896d11616d33eb79038c22ff5b8d5222a89c0b92": {
+      "unit": "pictures/1280x720-dark/step-01-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "7e9a1f4d14bfd2a02a2119c48c61c81c8a7c1ab131a6b82e39249ca06c30b287": {
+      "unit": "pictures/1280x720-dark/step-02-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "1fd15b1a1cb4ab0576bf78a4adaf70dc146133669e06a625d490c93c83f2bc36": {
+      "unit": "pictures/1280x720-dark/step-03-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "7ac96c4e30791d9562989fe171575edc5e81418f27cecf3f2e10b171f2b4e116": {
+      "unit": "pictures/1280x720-dark/step-04-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "79f9426b78c12b7582ceda28461506abceefffb8384e62f2e6032b9cf9150df7": {
+      "unit": "pictures/1280x720-dark/step-05-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "67e22dc9123db72a3de3f3d8de489866b5e4637750caa4394512bf9066b22f77": {
+      "unit": "pictures/1280x720-dark/step-06-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "09f8311890d9b73c8a29d6ef0a954baf15c9158c1d1a42569622abfc578e9812": {
+      "unit": "pictures/1280x720-dark/step-07-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "cd21a9a8739b942b3c07146c3c241c95ce506eefef99a51327f2c2bd0bb20864": {
+      "unit": "pictures/1280x720-dark/step-08-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "f7cfa8d7acadad23bead1243b65e3da1f7c1e857a516afba0b3df0c8e80edf9e": {
+      "unit": "pictures/beats-1280x720-light/step-01-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d168544c6f049ed5914e151c2df1a22d3eddd56a944f39d5d4d448443521654b": {
+      "unit": "pictures/beats-1280x720-light/step-01-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "04b671400936647429607ab7c0c607d33da52d2d7390768fc993574eacad7116": {
+      "unit": "pictures/beats-1280x720-light/step-01-beat-2.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "4bf14678060119478c1e63e4584845af0bd4c82e99ca8e04ac7b291d661e9ac5": {
+      "unit": "pictures/beats-1280x720-light/step-02-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "32f3b5dcbcf65dca5dca8c898d7fb2cb5bf11579c89d1288e4a722997908ecf1": {
+      "unit": "pictures/beats-1280x720-light/step-02-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "4fa637bfadd55496d896e2fb39292439eb2efd7153ea7bf0063be6cb36653a9d": {
+      "unit": "pictures/beats-1280x720-light/step-03-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "79400eca3bd6a9483e1829c7f34477b337e737c01fa3be1519c3478eef952ac3": {
+      "unit": "pictures/beats-1280x720-light/step-04-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "54c1ffa5db2abe5a81aa372366045874868b5a82dab43edc3bef8457c95960fc": {
+      "unit": "pictures/beats-1280x720-light/step-04-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "9a2f9a4fdb5b8502efe5fbf8bbfa0c5deafccc3e01f288e0ad3cf09284cff607": {
+      "unit": "pictures/beats-1280x720-light/step-05-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "294b1fa0a289bdd3bc5ded2beaa643f1a2589f33f3c6af660db124d86b925232": {
+      "unit": "pictures/beats-1280x720-light/step-05-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d17030f07918fee040e32e38c5ef98b9980ea8fcd87d4ba2e14803b608e1621c": {
+      "unit": "pictures/beats-1280x720-light/step-05-beat-2.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "a05bf4048cf6f90b02af303b687c821bf5b35c26600d6205d5a84d344dda9b97": {
+      "unit": "pictures/beats-1280x720-light/step-06-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "b0910888a06a92b4916d0beab065c8a2b79cf5b9ce2c6e600a99599da13ebf59": {
+      "unit": "pictures/beats-1280x720-light/step-07-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "ac1824aa2584c4eed7b2c6474ae664619ff5d3e0d252e3abc82b3f69711d001f": {
+      "unit": "pictures/beats-1280x720-light/step-08-beat-0.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "aba4000668a39b1eff459a196982ae2452c859404f6ade988998da47368d5e76": {
+      "unit": "pictures/beats-1280x720-light/step-08-beat-1.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "4364c6ce2140fa1ac446e69176c9001a43cd36bebc593040ec427eb7caa77c49": {
+      "unit": "lesson",
+      "answers": {
+        "V9": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "V9": "samples/1280x720-light/step-05.png"
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    }
+  },
   "rounds": 0,
   "history": [
     {
@@ -21,7 +1595,38 @@
     {
       "passed": "2026-12-01",
       "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 48,
+      "sent": 48
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 48,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 48,
+      "sent": 48
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 1
     }
   ],
-  "imported": "nothing to import"
+  "imported": "nothing to import",
+  "kept_from_last_result": "0 verdict(s) from the result of 2026-12-01"
 }

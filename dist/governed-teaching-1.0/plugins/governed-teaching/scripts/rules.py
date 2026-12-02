@@ -27,7 +27,17 @@ QUESTIONS_MIN, QUESTIONS_MAX = 20, 100    # question-set checklist: 20 to 30 sma
 KINDS = ("number", "name", "relationship", "condition", "unanswerable")
 CAUSES = ("extraction", "retrieval", "reasoning", "reference", "scoring")
 CRITICAL_WORDS = ("default", "maximum", "minimum", "limit")
-LONG_DASH = "—"                       # house style: no em dash in our own text (quotes are verbatim)
+LONG_DASH = chr(0x2014)               # house style: no em dash in our own text (quotes are verbatim)
+# Beats (plan/12-voice-synced-motion.md): the calm rules
+BEATS_PER_STEP = 4          # at most this many beats in one step
+BEAT_SPACING = 2.5          # seconds between two beats of a step, at least
+FIRST_SECOND = 1.0          # every step changes after this, unless it is the lesson's one still step
+STILLS_PER_LESSON = 1
+READ_MS, READ_LEAD = 300, 800   # reading pace with the voice off; the engine's Lessons.readTimes
+# The picture (plan-scenes): notes are short labels, not sentences (the card and the voice say those)
+NOTE_LINES, NOTE_WORDS, NOTES_PER_STEP = 2, 10, 2
+LIT = ("active", "ok", "error")   # a part with one of these states is doing something in its step
+CAST_FIELDS = ("label", "component", "at")
 COURSE_FIELDS = ("title", "summary", "level", "version", "lessons")
 PLAN_SECTIONS = ("header", "question the course answers", "arc", "shared threads", "voice", "story style",
                  "design", "assumed")
@@ -349,6 +359,280 @@ def scene_rules(plan: dict, script: dict, statements: dict, other_plans: dict[st
     return problems
 
 
+def step_views(plan: dict) -> list[dict]:
+    """Per step, what the built page shows: the parts on screen, the parts lit (status active, ok or error;
+    without a status the focus is active, as scene_to_lesson writes it) and the lines drawn. A line is
+    lesson-wide in the engine: it is drawn in every step where both its ends are on screen, also before
+    the step that lists it."""
+    import scene_to_lesson
+    steps = [sp for sp in plan.get("steps", []) if isinstance(sp, dict)]
+    links = set()
+    for i, sp in enumerate(steps, 1):
+        for c in sp.get("connections", []):
+            try:
+                link = scene_to_lesson.parse_link(c, f"step {i}")
+            except scene_to_lesson.PlanError:
+                continue
+            links.add(tuple(sorted((link["from"], link["to"]))))
+    out = []
+    for sp in steps:
+        on = [t for t in sp.get("on_screen", []) if isinstance(t, str)]
+        status = sp.get("status") if isinstance(sp.get("status"), dict) else (
+            {sp["focus"]: "active"} if sp.get("focus") else {})
+        out.append({"on": on, "lit": sorted(t for t, v in status.items() if v in LIT and t in on),
+                    "lines": sorted(ln for ln in links if ln[0] in on and ln[1] in on)})
+    return out
+
+
+def picture_rules(plan: dict, course_lesson: bool) -> list[str]:
+    """What makes the picture teach, beyond its facts (the lessons a Sonnet builder fell short of):
+    the summary table and learn list on a course lesson; lines between parts that work together; a part
+    once on screen stays (dimmed when not in use) so the picture never jumps; notes that are short labels."""
+    problems = []
+    page = plan.get("page") if isinstance(plan.get("page"), dict) else {}
+    if course_lesson:
+        if not (page.get("table") or {}).get("rows"):
+            problems.append("page.table: a course lesson shows its summary table (rows, and a row and values per "
+                            "step); see \"Facts table\" in scene_to_lesson.md")
+        if not page.get("learn"):
+            problems.append("page.learn: a course lesson shows its \"You'll learn\" list (one entry per check "
+                            "question: {question: n, step: s})")
+    views = step_views(plan)
+    lines = {ln for v in views for ln in v["lines"]}
+    crowded = [i for i, v in enumerate(views, 1) if len(v["on"]) >= 2]
+    if crowded and not lines and not str(plan.get("unlinked", "")).strip():
+        problems.append("no line joins any two parts in the whole lesson: draw the connections the cited "
+                        "statements describe (connections), or say why none in the plan's \"unlinked\"")
+    if lines and str(plan.get("unlinked", "")).strip():
+        problems.append("the plan's \"unlinked\" says the lesson draws no line, and it draws "
+                        f"{len(lines)}: remove \"unlinked\" (a step that shows two lit parts with no line between "
+                        "them gives its own reason in that step's \"unlinked\")")
+    shown: list[str] = []
+    for i, (sp, v) in enumerate(zip([s for s in plan.get("steps", []) if isinstance(s, dict)], views), 1):
+        if len(v["lit"]) >= 2 and not v["lines"] and not str(sp.get("unlinked", "")).strip():
+            problems.append(f"step {i}: {', '.join(v['lit'])} are lit and no line joins any parts on screen: draw "
+                            "the connection between them, or say why not in the step's \"unlinked\"")
+        gone = [t for t in shown if t not in v["on"]]
+        if gone:
+            problems.append(f"step {i}: {', '.join(gone)} left the screen; a part stays from the step it arrives "
+                            "in to the end (dim it with status \"dim\" when the step does not use it), so the "
+                            "picture never jumps")
+        shown += [t for t in v["on"] if t not in shown]
+        notes = [n for n in sp.get("notes", []) if isinstance(n, dict)]
+        if len(notes) > NOTES_PER_STEP:
+            problems.append(f"step {i}: {len(notes)} notes; at most {NOTES_PER_STEP} a step (the card says the rest)")
+        for n in notes:
+            text = str(n.get("text", ""))
+            rows, words = text.split("\n"), len(text.split())
+            if len(rows) > NOTE_LINES or words > NOTE_WORDS:
+                problems.append(f"step {i}: the note \"{norm(text)[:40]}\" has {len(rows)} lines and {words} words; "
+                                f"a note is a label of at most {NOTE_LINES} lines and {NOTE_WORDS} words")
+    return problems
+
+
+def picture_advisories(plan: dict) -> list[str]:
+    """Advice, not a failure: a lesson that draws lines and never moves a packet along one. A packet must
+    be something a cited statement says travels (scene form S3), so a rule cannot demand one."""
+    views = step_views(plan)
+    lines = {ln for v in views for ln in v["lines"]}
+    moved = any(isinstance(p, dict) and (p.get("from") or p.get("burst"))
+                for sp in plan.get("steps", []) if isinstance(sp, dict) for p in sp.get("packets", []))
+    out = []
+    if lines and not moved:
+        out.append("no packet travels in the whole lesson: where a step's cited statement says something goes from "
+                   "one part to another (a call, a request, a result), send it as a labelled packet on that line")
+    return out + spread_advisories(plan)
+
+
+def spread_advisories(plan: dict) -> list[str]:
+    """Advice before the build: a step whose parts spread wider or taller than the room a 1280x720 canvas
+    has at 9 px text (teach.ROOM_ACROSS by ROOM_UPDOWN grid units, left to right x - y, top to bottom
+    x + y), so the build's "labels readable" check will likely fail. Notes and names add to the box, so
+    a step just inside can still fail; the page check measures it."""
+    import teach
+    things = {tid: t["at"] for tid, t in (plan.get("things") or {}).items()
+              if isinstance(t, dict) and isinstance(t.get("at"), list) and len(t["at"]) == 2}
+    out = []
+    for i, sp in enumerate([s for s in plan.get("steps", []) if isinstance(s, dict)], 1):
+        at = [things[t] for t in sp.get("on_screen", []) if t in things]
+        if len(at) < 2:
+            continue
+        across = [x - y for x, y in at]
+        updown = [x + y for x, y in at]
+        a, u = max(across) - min(across), max(updown) - min(updown)
+        if a > teach.ROOM_ACROSS or u > teach.ROOM_UPDOWN:
+            out.append(f"step {i}: its parts spread {a:g} grid units left to right (x - y) and {u:g} top to bottom "
+                       f"(x + y); text stays at 9 px only within about {teach.ROOM_ACROSS} by {teach.ROOM_UPDOWN}, so "
+                       f"the build's \"labels readable\" check will likely fail: bring a part in, or leave out one "
+                       f"the step's story does not use")
+    return out
+
+
+def lesson_part_advisories(plan: dict, cast: dict | None) -> list[str]:
+    """Advice, not a failure: a lesson-only part (not in the course cast) that no line joins to any part.
+    A part the lesson adds usually works with one already there (checks it, feeds it, is called by it); its
+    line shows that. Not a rule: a cited statement must say they work together (scene form)."""
+    if not cast:
+        return []
+    joined = {end for pair in __import__("teach").plan_lines(plan) for end in pair}
+    alone = [tid for tid in (plan.get("things") or {}) if tid not in (cast.get("things") or {}) and tid not in joined]
+    return [f"lesson-only part {tid} has no line to any part: if a cited statement says it works with one (sends "
+            f"it something, checks it, is called by it), draw that line, and send a packet on it on the sentence "
+            f"that says what travels" for tid in alone]
+
+
+def course_folder(lesson: Path) -> Path | None:
+    """The course a lesson or the course intro belongs to (the folder holding course.json)."""
+    if lesson.parent.name == "lessons" and (lesson.parent.parent / "course.json").exists():
+        return lesson.parent.parent
+    if (lesson.parent / "course.json").exists():
+        return lesson.parent
+    return None
+
+
+def cast_rules(plan: dict, lesson_name: str, cast: dict | None, other_plans: dict[str, dict]) -> list[str]:
+    """The course's shared cast (cast.json): every recurring thing has one id, label, component and place
+    in every lesson. A thing whose id is in the cast matches it (or the cast's kept entry for this lesson,
+    written by teach.py cast for a lesson approved before the cast). A lesson-only thing has an id no other
+    lesson uses, and does not stand in for a cast thing: it shares no component with a cast thing the
+    lesson leaves out (draw that cast thing instead)."""
+    if cast is None:
+        return ["no cast.json in the course folder: write it with the course plan (skill plan-course, \"The "
+                "cast\"), or for lessons made before it run teach.py cast <course> --from-lessons"]
+    problems = []
+    things = {k: v for k, v in (plan.get("things") or {}).items() if isinstance(v, dict)}
+    cast_things = cast.get("things") or {}
+    kept = (cast.get("kept") or {}).get(lesson_name, {})
+    for tid, t in things.items():
+        if tid in cast_things:
+            old = {**cast_things[tid], **kept.get(tid, {})}
+            for field in CAST_FIELDS:
+                if field == "label" and t.get("label") and t.get("label") == cast_things[tid].get("general_label"):
+                    continue   # the cast's wider name for the same part, for sources that speak of the kind
+                if t.get(field) != cast_things[tid].get(field) and t.get(field) != old.get(field):
+                    problems.append(f"thing {tid}: {field} {json.dumps(t.get(field))}, the cast has "
+                                    f"{json.dumps(cast_things[tid].get(field))} (cast.json: one id, label, component "
+                                    f"and place per thing for the whole course)")
+            continue
+        users = sorted(name for name, op in other_plans.items() if tid in (op.get("things") or {}))
+        if users:
+            problems.append(f"thing {tid}: also in {', '.join(users)}, and not in the cast: a thing that recurs "
+                            f"belongs in cast.json, with one label and place")
+        stand_in = sorted(cid for cid, c in cast_things.items()
+                          if c.get("component") == t.get("component") and cid not in things)
+        if stand_in:
+            problems.append(f"thing {tid}: a new part with component {t.get('component')}, the cast's "
+                            f"{stand_in[0]} (\"{cast_things[stand_in[0]].get('label')}\") drawn again under another id; "
+                            f"a lesson never draws its own copy of a cast part: use the cast's {stand_in[0]} (same id, "
+                            f"component and place; see \"A cast part under a wider label\" in scene_to_lesson.md when "
+                            f"this lesson's sources name it more generally)")
+    import teach
+    drawn = teach.plan_lines(plan)
+    kept_lines = {frozenset(p) for p in (cast.get("kept_lines") or {}).get(lesson_name, []) if isinstance(p, list)}
+    for ln in cast.get("lines") or []:
+        if not isinstance(ln, dict):
+            continue
+        a, b, style = ln.get("from"), ln.get("to"), ln.get("style")
+        pair = frozenset((a, b))
+        first = teach.together(plan, a, b)
+        if first is None or pair in kept_lines:
+            continue
+        if pair not in drawn:
+            problems.append(f"course line {a} - {b} ({style}): both ends are on screen from step {first} and the "
+                            f"lesson does not draw it; add {{\"from\": \"{a}\", \"to\": \"{b}\", \"style\": \"{style}\"}} to "
+                            f"step {first}'s connections (a course line is drawn in every lesson that shows both its "
+                            f"ends; \"unlinked\" does not excuse it)")
+        elif drawn[pair][2] != style:
+            problems.append(f"course line {a} - {b}: style {drawn[pair][2]}, the cast has {style} (one style per "
+                            f"course line)")
+    return problems
+
+
+def beat_times(step: dict, beats: list[dict], voiced: dict | None) -> tuple[list[float | None], str]:
+    """Seconds from the step's start to each beat's sentence: from the voice manifest entry when the
+    step has one with sentence times (the voice's own clock, bridges included), else at reading pace,
+    as the engine plays beats with the voice off. Returns (times, "voice" or "reading pace")."""
+    import page_voice
+    said = (voiced or {}).get("sentences")
+    if said:
+        start = {x.get("n"): x.get("start") for x in said if x.get("part") == "body"}
+        return [start.get(b.get("sentence")) for b in beats], "voice"
+    before = [len(step.get("title", "").split())]
+    for x in page_voice.body_sentences(step):
+        before.append(before[-1] + len(x.split()))
+    out = []
+    for b in beats:
+        n = b.get("sentence")
+        out.append((READ_LEAD + READ_MS * before[n - 1]) / 1000 if isinstance(n, int) and 1 <= n <= len(before) else None)
+    return out, "reading pace"
+
+
+def beat_rules(plan: dict, script: dict, manifest: dict | None) -> list[str]:
+    """The calm rules, for a plan that uses beats: at most one beat per sentence and 4 per step; at
+    least 2.5 s between beats (the voice manifest's sentence times, or reading pace without a voice);
+    every step changes after its first second unless it is marked still, at most one still per
+    lesson; no beat on a bridge line; and every beat is one the page can show (scene_to_lesson)."""
+    steps = [sp for sp in plan.get("steps", []) if isinstance(sp, dict)]
+    if not any(sp.get("beats") or sp.get("still") for sp in steps):
+        return []   # a plan without beats keeps the rules it had (its steps change when they start)
+    import page_voice
+    problems = []
+    voiced = {}
+    if manifest:
+        cards = {i: " ".join(page_voice.words(page_voice.spoken_text(page_voice.spoken_parts(st))))
+                 for i, st in enumerate(script.get("steps", []), 1)}
+        for e in manifest.get("steps", []):
+            card = " ".join(page_voice.words(e.get("card") or e.get("text", "")))
+            if e.get("step") in cards and card == cards[e["step"]]:   # a voice made from these words
+                voiced[e["step"]] = e
+    stills = [i for i, sp in enumerate(steps, 1) if sp.get("still")]
+    if len(stills) > STILLS_PER_LESSON:
+        problems.append(f"steps {stills} are marked still; a lesson has at most {STILLS_PER_LESSON} still step")
+    for i, sp in enumerate(steps, 1):
+        st = script["steps"][i - 1] if i <= len(script.get("steps", [])) else None
+        beats = [b for b in sp.get("beats") or [] if isinstance(b, dict)]
+        if st is None:
+            continue
+        if sp.get("still"):
+            if beats:
+                problems.append(f"step {i}: marked still, and has beats")
+            continue
+        if not beats:
+            problems.append(f"step {i}: no beat after its first second; give it a beat on the sentence that "
+                            "says what changes, or mark the lesson's one still step \"still\": true")
+            continue
+        if len(beats) > BEATS_PER_STEP:
+            problems.append(f"step {i}: {len(beats)} beats; at most {BEATS_PER_STEP} a step")
+        nums = [b.get("sentence") for b in beats]
+        twice = sorted({n for n in nums if nums.count(n) > 1})
+        if twice:
+            problems.append(f"step {i}: more than one beat on sentence(s) {twice}; one beat a sentence")
+        times, clock = beat_times(st, beats, voiced.get(i))
+        e = voiced.get(i) or {}
+        for b in beats:
+            row = next((x for x in e.get("sentences") or [] if x.get("part") == "body" and x.get("n") == b.get("sentence")), None)
+            if row and row.get("bridge"):
+                problems.append(f"step {i}: a beat on a bridge line")
+        known = [t for t in times if t is not None]
+        if len(known) != len(times):
+            problems.append(f"step {i}: a beat names a sentence the card does not have")
+        if known and max(known) <= FIRST_SECOND:
+            problems.append(f"step {i}: every beat lands in the first second ({clock}); nothing changes after it")
+        for a, b, ta, tb in zip(nums, nums[1:], known, known[1:]):
+            if a != b and tb - ta < BEAT_SPACING:
+                problems.append(f"step {i}: the beats on sentences {a} and {b} are {tb - ta:.1f} s apart ({clock}); "
+                                f"at least {BEAT_SPACING} s")
+    try:
+        import scene_to_lesson
+        scene_to_lesson.build(script, plan)
+    except Exception as exc:   # noqa: BLE001 - any refusal of the converter is a problem of the plan
+        if exc.__class__.__name__ == "PlanError":
+            problems.append(f"scene_to_lesson refuses the plan: {exc}")
+        else:
+            raise
+    return problems
+
+
 # ---------- publish ----------
 
 def release_rules(register: list[dict], freshness: dict, site_dir: Path) -> list[str]:
@@ -433,17 +717,45 @@ def run(stage: str, target: Path) -> list[str]:
         return script_rules(read_json(target / "script.json"), target.name, statements, earlier_lessons_text(target),
                             course_lesson=course_of(target) is not None)
     if stage == "plan-scenes":
-        course = course_of(target)
-        others = {}
+        course = course_folder(target)
+        others = other_plans(target)
+        plan, script = read_json(target / "scene-plan.json"), read_json(target / "script.json")
+        manifest = target / "page" / "voice" / "voice.json"
+        out = (scene_rules(plan, script, statements, others)
+               + picture_rules(plan, course_lesson=course_of(target) is not None)
+               + beat_rules(plan, script, read_json(manifest) if manifest.exists() else None))
         if course:
-            for f in sorted((course / "lessons").glob("*/scene-plan.json")):
-                if f.parent.resolve() != target.resolve():
-                    others[f.parent.name] = read_json(f)
-        return scene_rules(read_json(target / "scene-plan.json"), read_json(target / "script.json"), statements, others)
+            cast = course / "cast.json"
+            out += cast_rules(plan, target.name, read_json(cast) if cast.exists() else None, others)
+        return out
     if stage == "publish":
         fresh = target / "evaluation" / "freshness.json"
         return release_rules(register_rows(target), read_json(fresh) if fresh.exists() else {}, Path("site"))
     raise SystemExit(f"unknown stage {stage}")
+
+
+def other_plans(lesson: Path) -> dict[str, dict]:
+    """folder name -> scene plan, for the other lessons and the intro of the lesson's course."""
+    course = course_folder(lesson)
+    out = {}
+    if course:
+        for f in sorted(course.glob("*/scene-plan.json")) + sorted((course / "lessons").glob("*/scene-plan.json")):
+            if f.parent.resolve() != lesson.resolve():
+                out[f.parent.name] = read_json(f)
+    return out
+
+
+def advisories(stage: str, target: Path) -> list[str]:
+    """Lines to look at again that do not fail the stage."""
+    if stage == "plan-scenes" and (target / "scene-plan.json").exists():
+        plan = read_json(target / "scene-plan.json")
+        course = course_folder(target)
+        cast = read_json(course / "cast.json") if course and (course / "cast.json").exists() else None
+        still = [] if not course_of(target) or any(isinstance(sp, dict) and sp.get("beats") for sp in plan.get("steps", [])) else [
+            "a course lesson with no beats: its page is voiced, and without beats the picture does not follow the "
+            "voice; choose beats (skill plan-scenes, step 4)"]
+        return picture_advisories(plan) + lesson_part_advisories(plan, cast) + still
+    return []
 
 
 def topic_of(path: Path) -> Path:
@@ -464,5 +776,7 @@ if __name__ == "__main__":
         os.chdir(a.workspace)
     found = run(a.stage, a.target)
     print("\n".join(found))
+    for line in advisories(a.stage, a.target):
+        print(f"advisory (does not fail the stage; look again): {line}")
     print(f"rules {a.stage}: {'PASS' if not found else f'FAIL ({len(found)} problems)'}")
     sys.exit(1 if found else 0)

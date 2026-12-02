@@ -1,4 +1,4 @@
-## Form `scene`, version 3, 1 run, 1 to fail
+## Form `scene`, version 4, 3 runs, 2 to fail
 
 You are a CHECKER. You did not plan these scenes. Check that the pictures say what the words say.
 
@@ -7,7 +7,8 @@ How to answer:
 1. Read every file in this folder: `scene-plan.json`, `script.json` and `statements.json` (the
    statements the lesson cites). Read nothing else.
 2. Open `answer.json`. There is one unit per step and one for the lesson. Set every answer to `yes`
-   or `no`; for the lesson unit, write in `quotes` what each question asks for.
+   or `no`; for the lesson unit, write in `quotes` what each question asks for. A step with beats
+   lists them in `beats`: the sentence each lands on, word for word, and what it shows.
 3. For every `no`, add to that unit's `problems`: `{"q": "S1", "quote": "<words copied exactly from
    scene-plan.json>", "fix": "<what the scene should show>"}`.
 4. Do not add, remove or reorder units, or change an id or a text.
@@ -29,6 +30,13 @@ How to answer:
 - Quote: on no, the packet's label.
 - Pass: "prompts + user message" from agent to model (`tool-call-loop-001`).
 - Fail: a packet added "to keep the step alive" with nothing in the statements behind it (field note 24).
+
+### S5 Beats show their sentences [blocking, step]
+- Question: Does each beat show what its own sentence says, and nothing its sentence does not say?
+- Quote: on no, the beat's line from `beats`.
+- Pass: `sentence 2: "The agent sends the prompts to the LLM, including the user's message." -> send agent>model "prompts + user message"`: the packet travels as the sentence says, backed by `tool-call-loop-001`.
+- Fail: `sentence 1: "Pydantic AI is the Python AI SDK this course is about." -> send agent>model`: the sentence says nothing travels, so the packet shows an action its sentence does not state.
+- Only when: the step has beats
 
 ### S4 Component choice [advisory, once]
 - Question: For each thing, does its `reason` show the chosen component fits better than the other top-three hits?

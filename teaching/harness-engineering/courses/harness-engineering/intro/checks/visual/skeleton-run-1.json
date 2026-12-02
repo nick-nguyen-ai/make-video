@@ -1,0 +1,506 @@
+[
+  {
+    "id": "pictures/1440x900-light/step-01.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1440x900",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-light/step-02.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1440x900",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-light/step-03.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1440x900",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-light/step-04.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1440x900",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-light/step-05.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1440x900",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-dark/step-01-dark.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1440x900",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-dark/step-02-dark.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1440x900",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-dark/step-03-dark.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1440x900",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-dark/step-04-dark.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1440x900",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1440x900-dark/step-05-dark.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1440x900",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-light/step-01.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-light/step-02.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-light/step-03.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-light/step-04.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-light/step-05.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-dark/step-01-dark.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1280x720",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-dark/step-02-dark.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-dark/step-03-dark.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1280x720",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-dark/step-04-dark.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1280x720",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/1280x720-dark/step-05-dark.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1280x720",
+    "theme": "dark",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-01-beat-0.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-01-beat-1.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-02-beat-0.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-02-beat-1.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-03-beat-0.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-03-beat-1.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-04-beat-0.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-04-beat-1.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-05-beat-0.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "V9": ""
+    },
+    "quotes": {
+      "V9": ""
+    },
+    "problems": []
+  }
+]

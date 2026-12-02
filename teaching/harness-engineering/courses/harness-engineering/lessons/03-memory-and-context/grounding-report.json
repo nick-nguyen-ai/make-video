@@ -43,9 +43,9 @@
   "scene_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "inputs": {
-      "lesson.js": "4c04d99e1c931bfd65bd6980594d1236213e39041a72cf9d90638e3cd3ca5091",
+      "lesson.js": "c094e9bed35ca7eea20ad56d63f618afb176708ec879583bc7067c8e282b8b34",
       "support": "318d1e1298c99e7ac1e59c407cb019a3bdd3c091a71fda38941c41d0995f6fe6",
       "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
     }
@@ -53,7 +53,7 @@
   "scene_plan_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "kit_entries": 170
   }
 }

@@ -222,3 +222,54 @@ verify_stage build        intro, 01, 02, 03, 04, 05: PASS
 | **all** | | **37** | **3,869,026** |
 
 Floor: 37 agents at about 75,000 is about 2,800,000; visual checkers open 20 to 32 pictures and cost 115,000 to 165,000 each. Avoidable spend: round 1 visual (806,218, lost to the `file://` problem), the scene re-rounds from single-run flips (about 640,000), the two wasted scene runs (158,851), and the lesson 3 question cascade (about 310,000).
+
+# Voice-synced beats (plan 12, phase 2; fourth builder, 2026-12-02)
+
+Decisions 42 to 51 are in `harness-decisions.md`. No MCP picks: every beat times a part, note or packet the plans
+already had (0 `tools/call`).
+
+## Steps run
+
+| # | Stage | What | Result |
+|---|---|---|---|
+| 1 | build (voice) | `page_voice.py make` for all six with per-sentence times (about 3 to 5 min a lesson); `bridges.json` unchanged | voice text check PASS x6 |
+| 2 | plan-scenes | beats written into six scene plans (Edit tool), `check-scene-plan` and `rules.py plan-scenes` on the real sentence times | PASS x6 |
+| 3 | plan-scenes | scene form v4 (S5): 14 checker runs, 4 repair turns; 4 flags conceded (decision 45), one delegated reset (intro) | PASS x6 |
+| 4 | build | `new_lesson.py --force`, `scene_to_lesson.py --replace-page --look kit`, `check-scene`, `look.py` | PASS x6 after the engine fix (decision 49) |
+| 5 | build | visual form: 9 checker runs (3 before the engine fix, then one per lesson), 1 repair turn | PASS x6 |
+| 6 | video | template `schedule.js` plays lesson beats (decision 50); intro refreshed, `build.mjs` (no overlaps), 14 snapshot frames, offline render | 82.03 s, -15.3 LUFS, peak -1.5 dBFS, `offline.log` 0 requests |
+| 7 | publish | `site.py` (pilot pages restored as decision 41), share fragments and wrapped pages rebuilt, `intro.mp4` copied | `verify_stage publish harness-engineering: PASS` |
+| 8 | release | both plugins and the marketplace 1.0.1; bundle rebuilt; `doctor.py --offline`; tests | see below |
+
+## Done gates
+
+```
+verify_stage plan-scenes intro, 01, 02, 03, 04, 05: PASS
+verify_stage build       intro, 01, 02, 03, 04, 05: PASS
+```
+
+Beats follow the voice (look.py, headless Chrome against the audio clock), worst offset per page: intro 0.017 s,
+01 0.059 s, 02 0.065 s, 03 0.060 s, 04 0.052 s, 05 0.062 s. 41 of 41 steps now change after their first second.
+
+## Plugin problems found (continued)
+
+47. **Scene checkers quote JSON syntax**, which `forms.py` never accepts (its corpus is the JSON's string values): 4 repair turns. Fixed in the checker prompt (decision 47).
+48. **Engine: a link between two parts revealed by different beats carried the first beat's number** while it appeared with the second, so the sync check failed lesson 3 step 1 by 4.97 s. Fixed in `scene.js` (decision 49).
+49. **An engine change makes every visual verdict stale** even when every picture is byte for byte the same (`same_page_as`): the picture fingerprint includes the engine digest. The data-attribute fix above cost three visual reruns (intro, 01, 02; about 480,000 tokens). Suggest: when `look.py` records `same_page_as`, keep the verdicts.
+50. **`doctor.py --offline` failed on the phase 1 `beat_sync.mjs`** (DevTools `fetch` and `WebSocket` on 127.0.0.1, like `page_checks.mjs`). Added to `CLIENT_OK`; test `test_the_plugins_own_code_passes_the_scan`.
+51. **The video path had its own hand timing** that could not follow the page's beats. The template now plays lesson beats; test `test_the_video_plays_the_lesson_beats_at_their_sentences`.
+52. **`site.py` again dropped the pilot's lessons 02 and 03** (problem 44); restored byte for byte from the pre-run copy.
+
+## Agents started this part (all fresh, model sonnet; tokens as the Agent tool reported, all recorded with `forms.py tokens`)
+
+| Stage | Agent role | Runs | Tokens |
+|---|---|---|---|
+| plan-scenes | scene checker (6 first rounds, one voided by a reset after its repair failed; 3 second rounds; 4 dispute runs; 1 run after the intro reset) | 14 | 1,105,826 |
+| plan-scenes | scene repair turns (format only; the Agent tool reports each turn's whole agent total, so this double counts) | 4 | 311,353 |
+| build | visual checker (3 before the engine fix, 1 per lesson after it) | 9 | 1,429,238 |
+| build | visual repair turn (same counting) | 1 | 166,030 |
+| video, publish, release | none (scripts only) | 0 | 0 |
+| **all** | | **23** (plus 5 repair turns) | **3,012,447** |
+
+Avoidable spend (about 1.3M as reported): the three visual runs before the engine fix and one repair (628,324), the intro's scene dispute and
+reset on a link the checkers were right about (about 380,000), and the JSON-quote repairs (311,353 as reported).

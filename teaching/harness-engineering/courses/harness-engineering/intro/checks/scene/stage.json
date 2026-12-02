@@ -1,22 +1,37 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "intro",
-  "runs": 1,
-  "agree": 1,
-  "staged": "2026-12-01",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-02",
   "inputs": {
     "script.json": "462a346b42338ab978daf51efdd1762540da3d01a8710cb08f3e7e1b75662fb6",
     "cited statements": "dd2e21fb050c1d525825ee0d77953a393ce51456527c6d373d5f3324e544572e",
-    "scene-plan.json": "4360cfe1d64e8aff528d4727220ca29f2c0600569d37aee93f8f8eaab158b57c"
+    "scene-plan.json": "86b5ef75bc83ab9fbefdfa7f5cd1db8acf68e92a6169aa02179147f83addfa5f"
   },
   "units": 6,
   "extra": {},
-  "skeleton_sha256": "990495023fe8bc56d6fb61c85580835a8e2c0962760ec256bf8e554084927ce5",
+  "skeleton_sha256": "e9b5c7c52cd55e36704f52f387b13ea5668f6bd3382382c5447ace4a88020be2",
   "round": 1,
   "staged_runs": [
     1
   ],
   "dispute": null,
-  "unit_prints": {}
+  "unit_prints": {
+    "step 1": "e6dc23042a1edf549deb06914da1230e0ddcd7cdc1f1bb2cd490878929d3543d",
+    "step 2": "c5b69ca43f20a546677a878abe1c53d691974e77e04ef2bd8d33c40fdd3575a1",
+    "step 3": "e9e8b339bf948476c7011d0bc544dbad0758987ed17c2e7a47c46a3cb82b2df5",
+    "step 4": "f81a08db66e8744f33c1076e63a70d73a2a0ded2a92196087c45c0b31db5b771",
+    "step 5": "e3125bd1c982ed509d840228995434c16ddd453182b1bb2b8bb2571427426c31",
+    "lesson": "b544090f63d57b817e9fe441b24c5228d0c765fdb938859465252b56aaec0a0b"
+  },
+  "run_files": {
+    "run-1": {
+      "form.md": "6f3466926e0fb34028a1056866b9e64c87ae67bb8a9a391d03a814819980bed3",
+      "scene-plan.json": "86b5ef75bc83ab9fbefdfa7f5cd1db8acf68e92a6169aa02179147f83addfa5f",
+      "script.json": "95c1a2185a41e1b95516a1c2e0b1d00cf30147c139bab5b57746a5710e461e9c",
+      "statements.json": "022318a414c56b2c2c720fb93c8ef2b149fe3cd40d4fdeb18ad9d9a2a46dda2f"
+    }
+  }
 }

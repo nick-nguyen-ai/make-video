@@ -2,6 +2,21 @@
 
 Written by script. Newest first. Do not edit by hand.
 
+## 2026-12-02 - Correction: beat count
+
+- The entry below says 74 beats; the course has 73 (intro 9, lessons 14, 13, 13, 15, 9) after lesson 5 step 5 kept one beat
+- By: builder under owner delegation, 2026-12-02
+
+## 2026-12-02 - Voice-synced beats: intro and lessons 01 to 05 rebuilt
+
+- 74 beats over 41 steps (1 to 3 a step, no still step): each part, note, packet or status change lands as the voice starts the sentence that says it
+- New voice for all six (am_puck, speed 0.92) with per-sentence times; bridges kept
+- verify_stage plan-scenes PASS and verify_stage build PASS for intro, 01, 02, 03, 04, 05; look.py 'beats follow the voice' worst offset 0.065 s
+- Scene changes from checker flags: intro step 3 link removed, intro step 4 harness no longer green, lesson 2 step 3 results packet and step 7 loop removed, lesson 2 step 2 npm test packet restored, lesson 5 step 5 input on sentence 1
+- Engine fix (scene.js): a part held by two beats carries the later beat; video template plays the lesson's beats; intro video re-rendered offline (82.0 s, 0 network requests)
+- Decisions 42 to 51 in _review/harness-decisions.md (delegated: builder under owner delegation, 2026-12-02; not a person's review)
+- By: builder under owner delegation, 2026-12-02
+
 ## 2026-12-02 - Spoken bridges between steps in the page voice
 
 - Each step's voice now opens with a line that recalls the previous step and ends with a line that says what the next step covers (owner approved, 2026-12-01); the cards on screen are unchanged

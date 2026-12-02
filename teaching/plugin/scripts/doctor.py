@@ -176,7 +176,7 @@ def check_engine(r: Report) -> None:
     r.add("core", not missing, f"page engine (system-lessons, {via})",
           "install the system-lessons plugin from the same bundle (it must sit next to governed-teaching), or set "
           "LESSON_ENGINE_DIR to its skills/system-lessons/template/engine folder",
-          detail=str(eng) + "".join(f"\nmissing: {m}" for m in missing))
+          detail=f"<engine> = {skill}   (the page engine itself: {eng})" + "".join(f"\nmissing: {m}" for m in missing))
 
 
 def check_mcp(r: Report) -> None:
@@ -428,7 +428,8 @@ TEXT_ONLY = {("gsap.min.js", "https://gsap.com"): "a link in the text of a GSAP 
 # Calls that reach a network, in code. Allowed only where the target is this machine.
 CLIENT_RE = re.compile(r"\bfetch\(|\bnew WebSocket\(|XMLHttpRequest|\burlopen\(|\burllib\.request\b|"
                        r"\bhttp\.client\b|\bimport requests\b|\bhttpx\b|\bsocket\.create_connection\b")
-CLIENT_OK = {"page_checks.mjs": "drives the browser over its DevTools port on 127.0.0.1"}
+CLIENT_OK = {"page_checks.mjs": "drives the browser over its DevTools port on 127.0.0.1",
+             "beat_sync.mjs": "drives the browser over its DevTools port on 127.0.0.1"}
 # These two files hold the allowances themselves, so they name the allowed addresses.
 HOLDS_ALLOWANCES = {"doctor.py", "check_offline.mjs"}
 SKIP_DIRS = {"tests", "__pycache__", ".pytest_cache", ".hyperframes", "node_modules", "renders"}
@@ -502,9 +503,9 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, KeyError):
         version = "?"
     print(f"governed-teaching doctor (plugin {version})")
+    print(ascii_only(f"  <engine> = {engine_skill()}"))
     print(ascii_only(f"  plugin  {PLUGIN}"))
     print(ascii_only(f"  kit     {kit_folder()}"))
-    print(ascii_only(f"  engine  {engine_folder()}"))
 
     guard = start_guard() if a.offline else None
     r = Report()

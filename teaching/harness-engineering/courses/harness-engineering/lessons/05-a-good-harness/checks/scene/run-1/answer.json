@@ -1,105 +1,24 @@
-﻿{
-    "form":  "scene",
-    "version":  3,
-    "target":  "05-a-good-harness",
-    "run":  1,
-    "units":  [
-                  {
-                      "id":  "step 1",
-                      "scope":  "step",
-                      "step":  1,
-                      "point":  "More of everything is not the answer: a giant instruction file crowds out the task.",
-                      "answers":  {
-                                      "S1":  "yes",
-                                      "S2":  "yes",
-                                      "S3":  "yes"
-                                  },
-                      "problems":  [
-
-                                   ]
-                  },
-                  {
-                      "id":  "step 2",
-                      "scope":  "step",
-                      "step":  2,
-                      "point":  "Give the agent a map, not a manual.",
-                      "answers":  {
-                                      "S1":  "yes",
-                                      "S2":  "yes",
-                                      "S3":  "yes"
-                                  },
-                      "problems":  [
-
-                                   ]
-                  },
-                  {
-                      "id":  "step 3",
-                      "scope":  "step",
-                      "step":  3,
-                      "point":  "When documentation falls short, promote the rule into code.",
-                      "answers":  {
-                                      "S1":  "yes",
-                                      "S2":  "yes",
-                                      "S3":  "yes"
-                                  },
-                      "problems":  [
-
-                                   ]
-                  },
-                  {
-                      "id":  "step 4",
-                      "scope":  "step",
-                      "step":  4,
-                      "point":  "Set a budget for the loop: a good default for production agents.",
-                      "answers":  {
-                                      "S1":  "yes",
-                                      "S2":  "yes",
-                                      "S3":  "yes"
-                                  },
-                      "problems":  [
-
-                                   ]
-                  },
-                  {
-                      "id":  "step 5",
-                      "scope":  "step",
-                      "step":  5,
-                      "point":  "An eval gives the system an input and grades its output.",
-                      "answers":  {
-                                      "S1":  "yes",
-                                      "S2":  "yes",
-                                      "S3":  "yes"
-                                  },
-                      "problems":  [
-
-                                   ]
-                  },
-                  {
-                      "id":  "step 6",
-                      "scope":  "step",
-                      "step":  6,
-                      "point":  "Start simple, measure with evals, and add complexity only when simpler solutions fall short.",
-                      "answers":  {
-                                      "S1":  "yes",
-                                      "S2":  "yes",
-                                      "S3":  "yes"
-                                  },
-                      "problems":  [
-
-                                   ]
-                  },
-                  {
-                      "id":  "lesson",
-                      "scope":  "once",
-                      "answers":  {
-                                      "S4":  "yes"
-                                  },
-                      "quotes":  {
-                                     "S4":  "test-suite is a set of tests that checks the work, which an eval of tasks is; prompt is the input and agent is what is graded"
-                                 },
-                      "problems":  [
-
-                                   ]
-                  }
-              ]
+{
+  "form": "scene",
+  "version": 4,
+  "target": "05-a-good-harness",
+  "run": 1,
+  "units": [
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "point": "An eval gives the system an input and grades its output.",
+      "beats": [
+        "sentence 1: \"An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.\" -> send eval>harness \"input\""
+      ],
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "problems": []
+    }
+  ]
 }

@@ -184,16 +184,35 @@
               "tokens": 80254
             }
           }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 9,
+          "sent": 8,
+          "closed": {
+            "kept": 1
+          },
+          "runs": {
+            "run-1": {
+              "units": 8,
+              "tokens": 81179
+            }
+          }
         }
       ],
       "totals": {
         "rounds": 2,
-        "checker_runs": 3,
-        "units_sent": 27,
-        "closed_by_script_or_kept": 0,
+        "checker_runs": 4,
+        "units_sent": 35,
+        "closed_by_script_or_kept": 1,
         "repairs": 0,
-        "tokens": 241265,
-        "tokens_known_for": "3 of 3 runs"
+        "tokens": 322444,
+        "tokens_known_for": "4 of 4 runs",
+        "dollars_low": 0.6449,
+        "dollars_high": 1.1608,
+        "split_known_for": "0 of 4 turns"
       }
     },
     "visual": {
@@ -278,19 +297,53 @@
             "kept": 33
           },
           "runs": {}
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 47,
+          "sent": 47,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 47,
+              "tokens": 163032,
+              "repairs": [
+                166030
+              ],
+              "repair_splits": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 47,
+          "sent": 47,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 47,
+              "tokens": 171208
+            }
+          }
         }
       ],
       "totals": {
         "rounds": 2,
-        "checker_runs": 5,
-        "units_sent": 165,
+        "checker_runs": 7,
+        "units_sent": 259,
         "closed_by_script_or_kept": 33,
-        "repairs": 0,
-        "tokens": 719371,
-        "tokens_known_for": "5 of 5 runs",
-        "dollars_low": 1.4387,
-        "dollars_high": 2.5897,
-        "split_known_for": "0 of 5 turns"
+        "repairs": 1,
+        "tokens": 1219641,
+        "tokens_known_for": "7 of 7 runs",
+        "dollars_low": 2.4393,
+        "dollars_high": 4.3907,
+        "split_known_for": "0 of 8 turns"
       }
     }
   }

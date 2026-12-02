@@ -1,8 +1,8 @@
 {
   "form": "visual",
-  "version": 2,
+  "version": 3,
   "target": "01-running-an-agent",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "passed": true,
   "runs": 1,
   "agree": 1,
@@ -11,14 +11,14 @@
   "inputs": {
     "script.json": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
     "cited statements": "703eb065a2f5377206091d5edb28fc9ebbad7c7b60fb68f6eb2ce7e1e346f00e",
-    "look.json": "1b9db5bfce48b07b2c9f14f041b13e6b3af13552c00912e919ef5df90b2fb763"
+    "pictures": "f445a5053833e4495d9e48eb6e4e468c551f338870374f82a14418b0ef93a67f"
   },
   "round": 1,
-  "units": 33,
+  "units": 48,
   "closed": 0,
-  "sent": 33,
+  "sent": 48,
   "answers_sha256": {
-    "run-1": "6ee665ba998f9a1cc7617c67f92c71960d9d11354d6df0cf8876dd4bb0413f54"
+    "run-1": "84b0c3e28162b9b5a3489f9b9ad426a133a480030b519bec23c728f9eadaef0b"
   },
   "wrote": {}
 }

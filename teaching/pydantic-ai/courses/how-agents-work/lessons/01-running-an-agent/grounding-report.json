@@ -88,11 +88,11 @@
   "scene_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "inputs": {
-      "lesson.js": "c33396e031e41d2273f299b0e7665d0c7300dd4ec1429b635e5c42da2029a0c7",
+      "lesson.js": "6bcb11b859e4cccd1ca366f11ba7c593f9f9c4e3cbddebb7cbcded7ee9c9acd5",
       "support": "f0c378379d905f1c916fdc188da7012274a5c11f9e841a5974e17a903bd4eb27",
-      "check code": "dee8929c19fa445813e481bc10fd40aea82ebb07ada53638f41815ecf725ba47"
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
     }
   },
   "scene_plan_checks": {

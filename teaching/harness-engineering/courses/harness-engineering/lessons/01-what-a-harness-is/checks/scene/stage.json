@@ -1,22 +1,40 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "01-what-a-harness-is",
-  "runs": 1,
-  "agree": 1,
-  "staged": "2026-12-01",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-02",
   "inputs": {
     "script.json": "370f1c3a648409727124510be8b4c3d97189bab88fb90ab64b2b9ca92cdc5f1b",
     "cited statements": "7badf3f70a620a93c6a8737c5527cbefef851dd1439b63da25e3c133a9bb73d4",
-    "scene-plan.json": "a8b959a2ec9da03aa1db95b8b17b9c3b5125adcbd4a4ba7f6e63a761086689d5"
+    "scene-plan.json": "1e961627d50c5411299221e5b331f2349878e4e33297c6e247e5fa93128c70fc"
   },
   "units": 9,
   "extra": {},
-  "skeleton_sha256": "5aa58a2b530da37a6f18b8d22e7c9ccc38e535203786a10c15bc1901df87202d",
+  "skeleton_sha256": "19367229195cbe48f50a282cded7696f2a07c7591c53a04f7e6df53201ff6c4a",
   "round": 1,
   "staged_runs": [
     1
   ],
   "dispute": null,
-  "unit_prints": {}
+  "unit_prints": {
+    "step 1": "07ad06b71cdf3c6c147eefb61750299ed0d60fe3a590cfc6950982e80b4f5f14",
+    "step 2": "4b437e1c78217aca1d8c16fff3cdbe243ca93497bd34745604d799d73069c850",
+    "step 3": "8290969dfe0013b4d3674a780247c2b241203070163f0924726a3daa5bb77f5e",
+    "step 4": "bd480dd446068318fcca10756e9e4b415e4ac5564340e91147233bcc9843d766",
+    "step 5": "edbbca506f5a381d362361f6b5c70fd20c55b89e6ad83066431b6c10bd720bc1",
+    "step 6": "474cacd02f40d207909bf1fb3e9492e801dc4e531092d682c39887766f984eaf",
+    "step 7": "cb5b8b51b3a93e5cf6c149ab86920b458c5189ad458a73897454c39eaeeb7325",
+    "step 8": "4b8e49f409a56b1e32365a12328e29458fb1d32e624b22778aca5f2bf55adba9",
+    "lesson": "303d0636b9ac1d08fca846c1b0d386624946ab5fc0d49e511b5f7598d3b2c0b5"
+  },
+  "run_files": {
+    "run-1": {
+      "form.md": "6f3466926e0fb34028a1056866b9e64c87ae67bb8a9a391d03a814819980bed3",
+      "scene-plan.json": "1e961627d50c5411299221e5b331f2349878e4e33297c6e247e5fa93128c70fc",
+      "script.json": "2098da230f0575a0487341acaf7c067b4f3390802cdd4711962435c04ef7914e",
+      "statements.json": "6865d77b18ce38a0b62851af1b046de655a0662ccb7b8c519b1eeb18a62e2e16"
+    }
+  }
 }

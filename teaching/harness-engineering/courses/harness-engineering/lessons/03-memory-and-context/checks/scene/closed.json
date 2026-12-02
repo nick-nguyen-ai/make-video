@@ -1,1 +1,15 @@
-{}
+{
+  "lesson": {
+    "unit": "lesson",
+    "answers": {
+      "S4": "yes"
+    },
+    "statement": "",
+    "quotes": {
+      "S4": "the tool that produces the output, which is tool. Course plan names tool"
+    },
+    "problems": [],
+    "by": "kept: form v3, last result, 2026-12-01",
+    "date": "2026-12-01"
+  }
+}

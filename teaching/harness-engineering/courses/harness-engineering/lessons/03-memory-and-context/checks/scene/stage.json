@@ -1,22 +1,39 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "03-memory-and-context",
-  "runs": 1,
-  "agree": 1,
-  "staged": "2026-12-01",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-02",
   "inputs": {
     "script.json": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
     "cited statements": "7f1134d54e5004ec0a51444008328b8bd772479b99d872a6647386db23d70673",
-    "scene-plan.json": "602756da0fcbeaba554048d3b907824c63c2e31bde11d429bb6c07fcead7bf7d"
+    "scene-plan.json": "cf75eac203cea5c3a7e066a6d7250802fe223f88c717d453bd9566dc231f5e3d"
   },
   "units": 8,
   "extra": {},
-  "skeleton_sha256": "8094c885fd437027ada9f65c02e7d9bf890713d2d8fc96992ad8ceade727a020",
+  "skeleton_sha256": "7baa55b9aea64603d149d192a24e20a5f156b718ca7c517000b8505f93d4ea47",
   "round": 1,
   "staged_runs": [
     1
   ],
   "dispute": null,
-  "unit_prints": {}
+  "unit_prints": {
+    "step 1": "b791c04bf4a072899d4c56df873d7160e7f92c11b1fa742933bf74f8e31408f6",
+    "step 2": "25401839de61791c893c49566aea8fe54702d6c21ac456efea0994f88ab280d3",
+    "step 3": "1841c1ed9284020cb8ee01c17fe488c8d316297c2f30d5c481c36350236bc211",
+    "step 4": "ecae2377d2fb8c96b6d6749c28ead1078058eaa7b32a2a9a855b90d445dcf19c",
+    "step 5": "ef7abfa7d415cdeb308f2515fba945fac4f7333b1b0f7a427f454c539f193138",
+    "step 6": "7e1dbeb52991fa26ee4ab5f8f4492de72fa48bf7b88b29e70614c3ad4632de00",
+    "step 7": "dd8f1f604312f61a3a756abea4508aa5f0f0c74d76cfa9d79d71d1430b6b0a21",
+    "lesson": "0853f433913f8116a10e8b4665a1567b928fccb9d2984d3fdcf81536fdb5fc9c"
+  },
+  "run_files": {
+    "run-1": {
+      "form.md": "6f3466926e0fb34028a1056866b9e64c87ae67bb8a9a391d03a814819980bed3",
+      "scene-plan.json": "cf75eac203cea5c3a7e066a6d7250802fe223f88c717d453bd9566dc231f5e3d",
+      "script.json": "19761ff41d76f92159c2abee96f88dcb914a0eb18f6afe396bc20b14f1e52bf3",
+      "statements.json": "57df11c2d939d5a8b545c425a733e2432a6aeac82af9bda4e1f452380027426b"
+    }
+  }
 }

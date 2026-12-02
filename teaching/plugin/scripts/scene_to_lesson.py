@@ -71,12 +71,16 @@ LOOKS = ("paper", "coral", "player", "kit")
 BACKGROUND = "General background, not from the documentation:"   # the course's fixed marker for background lines
 
 # The fields a scene plan may carry. Anything else is an error, so no text can slip in unseen.
-PLAN_KEYS = {"lesson", "look", "things", "layout", "code_panel", "steps", "metrics", "page"}
+PLAN_KEYS = {"lesson", "look", "things", "layout", "code_panel", "steps", "metrics", "page", "unlinked"}
 PAGE_KEYS = {"eyebrow", "code_title", "code_keywords", "table", "learn"}
 THING_KEYS = {"what", "component", "label", "reason", "at", "shape"}
 SHAPE_KEYS = {"hx", "hy", "h", "cols", "rows", "count", "labelAt"}
+# unlinked (plan or step): why no line joins the parts on screen (rules.py plan-scenes); never shown
 STEP_KEYS = {"point", "on_screen", "connections", "change", "focus", "notes", "code_lines", "pictured_facts",
-             "short", "tag", "tone", "status", "packets", "row", "values", "table_note", "queues", "counts", "of"}
+             "short", "tag", "tone", "status", "packets", "row", "values", "table_note", "queues", "counts", "of",
+             "beats", "still", "unlinked"}
+BEAT_KEYS = {"sentence", "action", "target", "label"}
+BEAT_ACTIONS = ("focus", "reveal", "send", "note", "state")
 NOTE_KEYS = {"on", "text", "tone", "side"}
 LINK_KEYS = {"from", "to", "style", "bend", "arrows"}
 PACKET_KEYS = {"from", "to", "burst", "kind", "label", "dur", "wait", "with"}
@@ -183,6 +187,101 @@ def on_screen_text(lesson: dict) -> list[tuple[str, str]]:
         if s.get("tableNote"):
             out.append((f"{at} table note", s["tableNote"]))
     return [(w, t) for w, t in out if t]
+
+
+def without_beat_labels(plan: dict) -> dict:
+    """The plan with every beat's own label taken out, so a label is never its own source."""
+    out = dict(plan)
+    out["steps"] = [dict(sp, beats=[{k: v for k, v in b.items() if k != "label"} for b in sp.get("beats") or []
+                                    if isinstance(b, dict)])
+                    if isinstance(sp, dict) and sp.get("beats") else sp for sp in plan.get("steps", [])]
+    return out
+
+
+def beat_label_problems(script: dict, plan: dict) -> list[str]:
+    """A beat's label must be words of the script or of the rest of the scene plan (never new words)."""
+    sources = [flat(x) for x in strings_in(script) + strings_in(without_beat_labels(plan))]
+    found = []
+    for i, sp in enumerate(plan.get("steps", []), 1):
+        for k, b in enumerate((sp.get("beats") or []) if isinstance(sp, dict) else [], 1):
+            label = flat(b.get("label", "")) if isinstance(b, dict) else ""
+            if label and not any(label in x for x in sources):
+                found.append(f"step {i} beat {k}: the label \"{b['label'][:50]}\" is not words of the script or the scene plan")
+    return found
+
+
+def build_beats(sp: dict, ss: dict, step: dict, flows: list[dict], at: str) -> list[dict]:
+    """The engine's beats for one step (see "Beats" in scene_to_lesson.md). Each beat holds back one
+    thing the step already shows; a beat that points at a missing sentence or at something the step
+    does not show is refused."""
+    import page_voice
+    said = len(page_voice.body_sentences(ss))
+    out, last, seen = [], 0, set()
+    for k, b in enumerate(sp.get("beats") or [], 1):
+        where = f"{at} beat {k}"
+        if not isinstance(b, dict):
+            raise PlanError(f"{where}: a beat is {{sentence, action, target, label}}")
+        check_keys(b, BEAT_KEYS, where)
+        n, action, target, label = b.get("sentence"), b.get("action"), b.get("target"), b.get("label")
+        if not (isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= said):
+            raise PlanError(f"{where}: sentence {n} does not exist; the step card's body has {said} sentence(s), "
+                            "counted from 1 (the title is not counted)")
+        if n < last:
+            raise PlanError(f"{where}: beats go in the order of their sentences (sentence {n} after {last})")
+        last = n
+        if action not in BEAT_ACTIONS:
+            raise PlanError(f"{where}: action \"{action}\" is not one of {', '.join(BEAT_ACTIONS)}")
+        if not isinstance(target, str) or not target:
+            raise PlanError(f"{where}: no target")
+        status = step.get("status", {})
+        if action == "send":
+            ends = [t.strip() for t in re.split(r">|->| - ", target)]
+            if len(ends) != 2:
+                raise PlanError(f"{where}: a send target reads \"from>to\" (\"{target}\")")
+            hits = [j for j, f in enumerate(flows) if f.get("from") == ends[0] and f.get("to") == ends[1]
+                    and (label is None or flat(f.get("label", "")) == flat(label))]
+            if not hits:
+                raise PlanError(f"{where}: no packet {ends[0]} -> {ends[1]}" + (f" labelled \"{label}\"" if label else "")
+                                + " in this step's packets: a beat sends one of the step's own packets")
+            if len(hits) > 1 and label is None:
+                raise PlanError(f"{where}: {len(hits)} packets {ends[0]} -> {ends[1]}: give the packet's label to say which")
+            beat = {"sentence": n, "action": "send", "flow": next(j for j in hits if ("send", j) not in seen)
+                    if any(("send", j) not in seen for j in hits) else hits[0]}
+            key = ("send", beat["flow"])
+        else:
+            if target not in step.get("_things", ()):
+                raise PlanError(f"{where}: target \"{target}\" is not a thing of the scene plan")
+            if target not in step.get("_visible", ()):
+                raise PlanError(f"{where}: target \"{target}\" is not on screen in this step")
+            if action == "reveal":
+                if target not in step.get("add", []):
+                    raise PlanError(f"{where}: reveal \"{target}\", which this step does not add (it is already on "
+                                    f"screen from an earlier step; reveal only a part new in this step, or use focus)")
+                beat, key = {"sentence": n, "action": "reveal", "node": target}, ("node", target)
+            elif action == "focus":
+                if status.get(target) != "active":
+                    raise PlanError(f"{where}: focus \"{target}\", which the step does not light (status active, or focus)")
+                beat, key = {"sentence": n, "action": "focus", "node": target}, ("status", target)
+            elif action == "state":
+                if target not in status and target not in step.get("counts", {}) and target not in step.get("of", {}):
+                    raise PlanError(f"{where}: state \"{target}\", which the step gives no status, count or total")
+                if label in STATUSES and status.get(target) != label:
+                    raise PlanError(f"{where}: state \"{label}\", but the step gives \"{target}\" {status.get(target, 'no status')}")
+                beat, key = {"sentence": n, "action": "state", "node": target}, ("status", target)
+            else:   # note
+                notes = step.get("notes", [])
+                hits = [j for j, x in enumerate(notes) if x["node"] == target and (label is None or flat(x["text"]) == flat(label))]
+                if not hits:
+                    raise PlanError(f"{where}: no note on \"{target}\"" + (f" reading \"{label}\"" if label else "")
+                                    + " in this step's notes: a beat shows one of the step's own notes")
+                if len(hits) > 1 and label is None:
+                    raise PlanError(f"{where}: {len(hits)} notes on \"{target}\": give the note's text to say which")
+                beat, key = {"sentence": n, "action": "note", "note": hits[0]}, ("note", hits[0])
+        if key in seen or (key[0] == "status" and ("status", target) in seen):
+            raise PlanError(f"{where}: an earlier beat of this step already holds back the same thing")
+        seen.add(key)
+        out.append(beat)
+    return out
 
 
 def foreign_text(lesson: dict, script: dict, plan: dict) -> list[str]:
@@ -454,6 +553,15 @@ def build(script: dict, plan: dict, look: str | None = None, engine: Path | None
             flows.append({k: p[k] for k in ("from", "to", "burst", "kind", "label", "dur", "wait", "with") if k in p})
         if flows:
             step["flows"] = Seq(flows)
+        if sp.get("still") not in (None, True, False):
+            raise PlanError(f"{at}: still is true or false")
+        if sp.get("beats"):
+            if sp.get("still"):
+                raise PlanError(f"{at}: a still step has no beats")
+            step["_things"], step["_visible"] = things, visible
+            beats = build_beats(sp, ss, step, flows, at)
+            del step["_things"], step["_visible"]
+            step["beats"] = beats
         steps.append(step)
 
     lesson = {"title": script["title"]}
@@ -489,7 +597,7 @@ def build(script: dict, plan: dict, look: str | None = None, engine: Path | None
         lesson["learn"] = learn
     lesson["steps"] = steps
 
-    problems = foreign_text(lesson, script, plan)
+    problems = foreign_text(lesson, script, plan) + beat_label_problems(script, plan)
     if problems:
         raise PlanError("text not from the script or the scene plan:\n  " + "\n  ".join(problems))
     return lesson

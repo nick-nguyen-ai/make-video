@@ -26,14 +26,14 @@
     "reader_blocking_items": [],
     "reader_items_declared_assumed": [],
     "by": "checker (fresh subagent)",
-    "date": "2026-12-01"
+    "date": "2026-12-02"
   },
   "scene": {
     "passed": true,
     "scene_plan": "passed",
     "scene_plan_problems": [],
     "result": "every number and API name on screen is supported",
-    "date": "2026-12-01"
+    "date": "2026-12-02"
   },
   "build": {
     "passed": true,
@@ -45,6 +45,6 @@
       "the green ok badge of the dice game (step 7) sits a little to the right of the laptop screen (advisory, V5)",
       "side column at 1440x900: a strip of the code panel shows under the Back and Next buttons on steps 5 to 8 (field note 25, advisory)"
     ],
-    "date": "2026-12-01"
+    "date": "2026-12-02"
   }
 }

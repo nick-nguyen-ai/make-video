@@ -123,3 +123,13 @@ def test_unknown_protocol_version_gets_the_latest(tmp_path):
     msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "1999-01-01"}}]
     by_id, _, _ = talk(msgs, make_kit(tmp_path))
     assert by_id[1]["result"]["protocolVersion"] >= "2025-06-18"
+
+
+def test_the_server_lists_what_a_level_left_out_like_the_command_line(tmp_path):
+    kit = tmp_path / "kit"
+    kit.mkdir()
+    entries = KIT + [entry("stream", represents=["stream", "queue"], summary="Events in order.", level=["advanced"])]
+    (kit / "components.json").write_text(json.dumps(entries), encoding="utf-8")
+    by_id, _, _ = talk(HANDSHAKE + [call(2, "rank_components", {"need": "a job queue", "level": "beginner"})], kit)
+    hits = payload(by_id[2])["hits"]
+    assert hits[0]["id"] == "queue" and hits[-1]["id"] == "stream" and "outside_level" in hits[-1]

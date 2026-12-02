@@ -56,6 +56,7 @@
           { node: "model", text: "only text\nwithout tools", tone: "bad" },
           { node: "project", text: "failing tests", tone: "event" },
         ],
+        beats: [{ sentence: 1, action: "note", note: 1 }, { sentence: 3, action: "note", note: 0 }],
       },
       {
         title: "Built-in tools for failing tests",
@@ -71,6 +72,14 @@
           { node: "bash", text: "shell commands,\nscripts, git", tone: "accent" },
           { node: "files", text: "read, modify,\ncreate files", tone: "accent" },
         ],
+        flows: seq(
+          { from: "harness", to: "bash", kind: "request", label: "npm test", dur: 1200 },
+        ),
+        beats: [
+          { sentence: 2, action: "reveal", node: "files" },
+          { sentence: 3, action: "reveal", node: "bash" },
+          { sentence: 4, action: "send", flow: 0 },
+        ],
       },
       {
         title: "Claude asks, the SDK runs",
@@ -85,9 +94,13 @@
         flows: seq(
           { from: "model", to: "harness", kind: "response", label: "tool call", dur: 1200 },
           { from: "harness", to: "bash", kind: "request", label: "requested tool", dur: 1000, wait: 200 },
-          { from: "bash", to: "harness", kind: "response", label: "results", dur: 1000, wait: 200 },
           { from: "harness", to: "model", kind: "request", label: "tool results", dur: 1200, wait: 200 },
         ),
+        beats: [
+          { sentence: 1, action: "send", flow: 0 },
+          { sentence: 2, action: "send", flow: 1 },
+          { sentence: 3, action: "send", flow: 2 },
+        ],
       },
       {
         title: "Descriptions steer the calls",
@@ -100,6 +113,7 @@
         metrics: { design: "clear descriptions" },
         status: { model: "active", project: "dim", files: "dim", bash: "dim" },
         notes: [{ node: "model", text: "tool descriptions\nsteer the calls", tone: "accent" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }],
       },
       {
         title: "Clear, distinct tools",
@@ -111,6 +125,7 @@
         metrics: { design: "clear, distinct purpose" },
         status: { bash: "active", files: "active", model: "dim", project: "dim" },
         notes: [{ node: "bash", text: "a clear,\ndistinct purpose", tone: "ok" }],
+        beats: [{ sentence: 2, action: "note", note: 0 }, { sentence: 4, action: "focus", node: "files" }],
       },
       {
         title: "Return what matters",
@@ -125,6 +140,7 @@
         flows: seq(
           { from: "bash", to: "harness", kind: "response", label: "high signal", dur: 1300 },
         ),
+        beats: [{ sentence: 1, action: "send", flow: 0 }],
       },
       {
         title: "How the failing tests get fixed",
@@ -137,11 +153,7 @@
         metrics: { call: "you control the calls" },
         status: { developer: "active", project: "dim" },
         notes: [{ node: "developer", text: "you control\nthe calls", tone: "accent" }],
-        flows: seq(
-          { from: "model", to: "harness", kind: "response", label: "tool call", dur: 1200 },
-          { from: "harness", to: "bash", kind: "request", label: "requested tool", dur: 1000, wait: 200 },
-          { from: "bash", to: "harness", kind: "response", label: "results", dur: 1000, wait: 200 },
-        ),
+        beats: [{ sentence: 2, action: "reveal", node: "developer" }],
       },
     ],
   };

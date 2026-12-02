@@ -217,8 +217,43 @@ def test_the_page_checks_click_every_control_and_try_phone_width():
     assert found["error"] is None
     names = {c["name"]: c for c in found["checks"]}
     assert set(names) == {"next", "back", "replay", "play all", "theme toggle", "no sideways scroll at 375 px",
-                          "every part reachable at 1280x720", "every part reachable at 375 px"}
+                          "every part reachable at 1280x720", "every part reachable at 375 px",
+                          "labels readable at 1280x720"}
     assert all(c["passed"] for c in found["checks"]), found["checks"]
+    assert "smallest text" in names["labels readable at 1280x720"]["detail"]
+
+
+@pytest.mark.skipif(browser() is None, reason="no engine, node or browser")
+def test_small_diagram_text_fails_the_label_check(tmp_path):
+    """Parts spread far apart shrink every word; under 9 px at 1280x720 the page check fails."""
+    import subprocess
+    html = (conftest.PLUGIN / "samples" / "walkthrough" / "page" / "page.html").read_text(encoding="utf-8")
+    page = tmp_path / "page.html"
+    page.write_text(html.replace("</head>", "<style>#scene text { font-size: 5px !important; }</style></head>"),
+                    encoding="utf-8")
+    r = subprocess.run(["node", str(conftest.SCRIPTS / "page_checks.mjs"), browser(), str(page)],
+                       capture_output=True, text=True, encoding="utf-8", timeout=240)
+    names = {c["name"]: c for c in json.loads(r.stdout.strip().splitlines()[-1])["checks"]}
+    check = names["labels readable at 1280x720"]
+    assert not check["passed"] and "text under 9 px" in check["detail"] and "step 1" in check["detail"]
+    assert "the text itself is drawn small" in check["detail"]          # not a spread problem
+
+
+@pytest.mark.skipif(browser() is None, reason="no engine, node or browser")
+def test_a_wide_spread_says_which_axis_and_how_far_to_bring_it_in(tmp_path):
+    """Sonnet learned by trial that the text shrinks with the spread of x - y; the message says so."""
+    import subprocess
+    html = (conftest.PLUGIN / "samples" / "walkthrough" / "page" / "page.html").read_text(encoding="utf-8")
+    stretch = ("<script>(() => { let v; Object.defineProperty(window, 'LESSON', { configurable: true, get: () => v,"
+               " set: (x) => { for (const n of Object.values(x.nodes || {})) n.x *= 3; v = x; } }); })();</script>")
+    page = tmp_path / "page.html"
+    page.write_text(html.replace("</head>", stretch + "</head>", 1), encoding="utf-8")
+    r = subprocess.run(["node", str(conftest.SCRIPTS / "page_checks.mjs"), browser(), str(page)],
+                       capture_output=True, text=True, encoding="utf-8", timeout=240)
+    names = {c["name"]: c for c in json.loads(r.stdout.strip().splitlines()[-1])["checks"]}
+    detail = names["labels readable at 1280x720"]["detail"]
+    assert not names["labels readable at 1280x720"]["passed"]
+    assert "left to right on screen, which is x - y" in detail and "bring that spread to" in detail
 
 
 @pytest.mark.skipif(browser() is None, reason="no engine, node or browser")

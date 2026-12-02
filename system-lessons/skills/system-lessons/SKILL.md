@@ -111,6 +111,9 @@ external scripts).
 Optional voice: put `voice/voice.json` and one sound file per step next to `lesson.js` (spoken
 locally from the step card's words), and the page gets a Voice button, off by default, that reads
 each step aloud; `build.py` inlines the sound. See "Voice" in `references/lesson-format.md`.
+Optional beats: a step's `beats` time its changes to the sentences of its card (with the voice, at the
+start of each spoken sentence; without it, at reading pace), so the picture changes when the words
+say so. See "Beats" in `references/lesson-format.md`.
 
 ### 7. A narrated video (when the user asks for one)
 

@@ -1,22 +1,40 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "01-running-an-agent",
-  "runs": 1,
-  "agree": 1,
-  "staged": "2026-12-01",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-02",
   "inputs": {
     "script.json": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
     "cited statements": "703eb065a2f5377206091d5edb28fc9ebbad7c7b60fb68f6eb2ce7e1e346f00e",
-    "scene-plan.json": "eb37f772228d536134bc2a02324061ed0f64a69e3711d0a974e787e682c3e888"
+    "scene-plan.json": "5f3927893c17440dfeb18aae745268171c9e22ac467889448a92d27a8bf0e5c5"
   },
   "units": 9,
   "extra": {},
-  "skeleton_sha256": "dd21c9cb890a679d1cd3f87f203df43c08b10f4285c925faf2f4537a58cadf63",
+  "skeleton_sha256": "e2373a3bfc14dd71ea04fe0ec815199f5b31198742905bcc2037ef25a67a02d0",
   "round": 1,
   "staged_runs": [
     1
   ],
   "dispute": null,
-  "unit_prints": {}
+  "unit_prints": {
+    "step 1": "c4610b2da9c9794c8165467d3d31af843cb448d87cfd0fcd3131409c54833c08",
+    "step 2": "54fafc32e958efbf9aabe3b3458a93e692df7c170bcd9e379454e7169ba354fd",
+    "step 3": "91ccf5b784192779ea1e8fa50e15c7cf3f44f491c7ddaf6e4868113f1a25d171",
+    "step 4": "ed0d3701a86ea4acddb6cd7b12e064300ba4cc2db6fcc15437b0e057ef1b18b3",
+    "step 5": "c336d108aa1b5fd23031c01c18b1aea0e196a8eb0c1da36f5804e895e0776349",
+    "step 6": "1aab767aa3d5663ba8ce9e49950b64e6aab2546a8b44ce699cdc22a0f323755a",
+    "step 7": "45129f6ba388e51141490c3d0e52a2adacc84718295682e9c9a22328e4a80f26",
+    "step 8": "cae78415438423df1532439cfa390d1ddfdc02cada5d86e570ccc5369da8bd58",
+    "lesson": "1629366be7b89593504a71b2bddacfdfe2ab417cab6a96dec9ea383fa816a720"
+  },
+  "run_files": {
+    "run-1": {
+      "form.md": "6f3466926e0fb34028a1056866b9e64c87ae67bb8a9a391d03a814819980bed3",
+      "scene-plan.json": "5f3927893c17440dfeb18aae745268171c9e22ac467889448a92d27a8bf0e5c5",
+      "script.json": "ffd42d1105d811cebd033d4e5c54bf8b44f27b03a3a68573668d3f3cb660309e",
+      "statements.json": "f3501c4361a882b2252f45cf3f00558ebfb87ee40f26edbbd03c97c893bb5cf7"
+    }
+  }
 }

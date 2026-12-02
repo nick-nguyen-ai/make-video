@@ -2,8 +2,12 @@
   "steps": 5,
   "build_check": "lesson OK: 5 nodes, 5 steps, no overlaps",
   "scene_check": "scene check passed: every number and API name on screen is supported",
-  "snapshots_reviewed": 20,
-  "visual_issues_fixed": [],
+  "snapshots_reviewed": 29,
+  "visual_issues_fixed": [
+    "beats: 9 beats over 5 steps, each landing on its sentence (look.py: worst 0.017 s)",
+    "step 3: the harness-to-tools link removed (scene checker: no cited statement says anything travels)",
+    "step 4: the harness no longer turns green (scene checker: no cited statement says it is good)"
+  ],
   "video": {
     "path": "video/renders/intro.mp4",
     "seconds": 82.03,
@@ -11,16 +15,16 @@
     "height": 1080,
     "voice": "kokoro am_puck, speed 0.92, local",
     "loudness_lufs": -15.3,
-    "peak_dbfs": -1.4,
-    "offline_log": "0 network request(s); exit 0 (snapshot and render)"
+    "peak_dbfs": -1.5,
+    "offline_log": "0 network request(s); exit 0 (snapshot and render)",
+    "beats": "the film plays the page's 9 beats at their sentences (schedule.js reads lesson.js beats)"
   },
-  "video_build": "index.html: 82.022 s, 5 voice clips, 2 effects, no overlaps, no external addresses",
+  "video_build": "index.html: 82.022 s, 5 voice clips, 4 effects, no overlaps, no external addresses",
   "narration_matches_script": true,
-  "frames_reviewed": 5,
+  "frames_reviewed": 10,
   "could_not_do": [
-    "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
-    "Checkers shared one browser pane; some redid V7 in their own tab",
-    "Sound was measured, not heard: nobody has listened to check pronunciation (note 32); the video is held until a person listens once",
+    "Phone width: only checked by look.py at 375 px, not on a real phone",
+    "Sound was measured, not heard: nobody has listened to check pronunciation or the beat timing by ear (note 32); the video is held until a person listens once",
     "Every scene is 28 to 45 words; make_voice.py warns above 26. Kept, because the narration may not be changed",
     "The video template shows the step title and the diagram, not the step body text",
     "HyperFrames 'check' (lint, motion, contrast) was not run"

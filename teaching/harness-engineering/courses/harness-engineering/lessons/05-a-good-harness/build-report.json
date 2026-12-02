@@ -2,13 +2,15 @@
   "steps": 6,
   "build_check": "lesson OK: 6 nodes, 6 steps, no overlaps",
   "scene_check": "scene check passed: every number and API name on screen is supported",
-  "snapshots_reviewed": 24,
+  "snapshots_reviewed": 33,
   "visual_issues_fixed": [
-    "step 5: input and output labels sat on a short path in a small diagram (V1, V9); removed the unused project, tightened the grid, one input packet"
+    "beats: 9 beats, each landing on its sentence (look.py: worst 0.062 s)",
+    "step 5: input and output labels sat on a short path in a small diagram (V1, V9); removed the unused project, tightened the grid, one input packet",
+    "step 5: the input packet moved to the sentence that says an eval gives an AI an input (scene checker S5)"
   ],
   "could_not_do": [
-    "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
-    "Checkers shared one browser pane; some redid V7 in their own tab",
+    "Phone width: only checked by look.py at 375 px, not on a real phone",
+    "Beat timing measured, not heard: a person should play two lessons with Voice on",
     "Narration and video: not part of this page build (the intro video is built separately)"
   ]
 }

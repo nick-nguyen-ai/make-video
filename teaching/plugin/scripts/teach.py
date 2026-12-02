@@ -861,6 +861,254 @@ def cmd_check_scene_plan(lesson: Path, kit_path: Path | None) -> None:
     print("scene plan check passed: kit ids, positions, link styles and packets are valid")
 
 
+def course_plans(course: Path) -> list[tuple[str, Path]]:
+    """(folder name, folder) of the course intro and every lesson of course.json, in course order, that
+    has a scene plan."""
+    meta = read_json(course / "course.json") if (course / "course.json").exists() else {}
+    folders = sorted(p.parent for p in course.glob("*/scene-plan.json"))
+    folders += [course / "lessons" / slug for slug in meta.get("lessons", [])]
+    return [(f.name, f) for f in folders if (f / "scene-plan.json").exists()]
+
+
+def cast_problems(cast: dict, components: set[str], lessons: set[str], styles: set[str] | None = None) -> list[str]:
+    """The cast file's own shape: each thing has a label, a kit component and a place; each course line
+    joins two cast things with a kit connection style; kept entries name a lesson of the course and a cast
+    thing or line."""
+    import rules
+    problems = []
+    things = cast.get("things")
+    if not isinstance(things, dict) or not things:
+        return ["cast.json: no things (each recurring thing: {\"label\", \"component\", \"at\"})"]
+    extra = sorted(set(cast) - {"layout", "things", "kept", "made_by", "lines", "kept_lines"})
+    if extra:
+        problems.append(f"cast.json: unknown field(s) {', '.join(extra)}")
+    for tid, t in things.items():
+        if not isinstance(t, dict):
+            problems.append(f"cast.json: thing {tid} must be an object")
+            continue
+        unknown = sorted(set(t) - set(rules.CAST_FIELDS) - {"what", "general_label"})
+        if "general_label" in t and not str(t.get("general_label", "")).strip():
+            problems.append(f"cast.json: thing {tid} has an empty general_label")
+        if unknown:
+            problems.append(f"cast.json: thing {tid} has unknown field(s) {', '.join(unknown)}")
+        if not str(t.get("label", "")).strip():
+            problems.append(f"cast.json: thing {tid} has no label")
+        if t.get("component") not in components:
+            problems.append(f"cast.json: thing {tid}: component \"{t.get('component')}\" is not in the component kit")
+        at = t.get("at")
+        if not (isinstance(at, list) and len(at) == 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in at)):
+            problems.append(f"cast.json: thing {tid} has no place (at: [x, y] in grid units)")
+    pairs = set()
+    for k, ln in enumerate(cast.get("lines") or [], 1):
+        if not isinstance(ln, dict) or ln.get("from") not in things or ln.get("to") not in things:
+            problems.append(f"cast.json: line {k} must join two cast things ({{\"from\", \"to\", \"style\"}})")
+            continue
+        if styles is not None and ln.get("style") not in styles:
+            problems.append(f"cast.json: line {ln['from']} - {ln['to']}: style \"{ln.get('style')}\" is not a kit connection")
+        pairs.add(frozenset((ln["from"], ln["to"])))
+    for lesson, kept_pairs in (cast.get("kept_lines") or {}).items():
+        if lesson not in lessons:
+            problems.append(f"cast.json: kept_lines entry for {lesson}, which is not a lesson of the course")
+        for pair in kept_pairs or []:
+            if not (isinstance(pair, list) and frozenset(pair) in pairs):
+                problems.append(f"cast.json: kept_lines {lesson}: {pair} is not a course line")
+    for lesson, entries in (cast.get("kept") or {}).items():
+        if lesson not in lessons:
+            problems.append(f"cast.json: kept entry for {lesson}, which is not a lesson of the course")
+        for tid in entries or {}:
+            if tid not in things:
+                problems.append(f"cast.json: kept entry {lesson}/{tid} is not a cast thing")
+    return problems
+
+
+# How far apart the parts of one step can stand with text of at least 9 px at 1280x720 on the kit look,
+# in grid units on the two screen axes (left to right is x - y, top to bottom is x + y), measured on the
+# harness lessons with short notes (2026-12-02): a box of about 18 by 30.
+ROOM_ACROSS, ROOM_UPDOWN = 18, 30
+
+
+def cast_room(cast: dict) -> list[str]:
+    """Advice on the cast's spread: what is left, on each screen axis, for a lesson's own parts when the
+    lesson shows the whole cast. A cast that fills the room leaves its lessons nowhere to put a part."""
+    at = [t["at"] for t in (cast.get("things") or {}).values()
+          if isinstance(t, dict) and isinstance(t.get("at"), list) and len(t["at"]) == 2]
+    if not at:
+        return []
+    across = [x - y for x, y in at]
+    updown = [x + y for x, y in at]
+    a, u = max(across) - min(across), max(updown) - min(updown)
+    line = (f"the cast spreads {a:g} grid units left to right (x - y, {min(across):g} to {max(across):g}) and {u:g} top "
+            f"to bottom (x + y, {min(updown):g} to {max(updown):g}); a step keeps 9 px text within about "
+            f"{ROOM_ACROSS} by {ROOM_UPDOWN}")
+    if a > ROOM_ACROSS - 6 or u > ROOM_UPDOWN - 6:
+        return [line + ": a lesson that shows the whole cast has room for its own parts only at free places "
+                "inside that spread; to leave a free column or row, stand the cast closer (about 6 apart instead of 7)"]
+    return []
+
+
+def generate_cast(course: Path) -> tuple[dict, list[str]]:
+    """A cast from the course's existing scene plans: every thing id used by two or more of them, with
+    the label, component and place most of them give it (a tie: the first lesson to draw it). A lesson whose
+    scene form passed before the cast existed keeps its own values, recorded in `kept`; any other lesson
+    must change to match. Returns (cast, lines to print)."""
+    import forms
+    plans = [(name, folder, read_json(folder / "scene-plan.json")) for name, folder in course_plans(course)]
+    uses: dict[str, list[tuple[str, tuple]]] = {}
+    for name, _, plan in plans:
+        for tid, t in (plan.get("things") or {}).items():
+            if isinstance(t, dict):
+                uses.setdefault(tid, []).append((name, (t.get("label"), t.get("component"), tuple(t.get("at") or []))))
+    things, kept, notes = {}, {}, []
+    for tid, rows in uses.items():
+        if len(rows) < 2:
+            continue
+        values = [v for _, v in rows]
+        best = max(range(len(values)), key=lambda k: (values.count(values[k]), -k))   # most common, then the first
+        label, component, at = values[best]
+        things[tid] = {"label": label, "component": component, "at": list(at)}
+    passed = {}
+    for name, folder, _ in plans:
+        ok, _, result = forms.result_status("scene", folder)
+        passed[name] = ok and not result.get("blocking")
+    for name, folder, plan in plans:
+        for tid, want in things.items():
+            t = (plan.get("things") or {}).get(tid)
+            if not isinstance(t, dict):
+                continue
+            differ = {f: t.get(f) for f in ("label", "component", "at") if t.get(f) != want[f]}
+            if not differ:
+                continue
+            if passed[name]:
+                kept.setdefault(name, {})[tid] = differ
+            else:
+                notes.append(f"{name}: {tid} differs from the cast in {', '.join(differ)}; its scene form has not "
+                             f"passed, so the lesson must change to match")
+    cast = {"made_by": f"teach.py cast --from-lessons, {today()}", "things": dict(sorted(things.items()))}
+    if kept:
+        cast["kept"] = kept
+    lines, kept_lines, line_notes = generate_lines(course, cast["things"])
+    if lines:
+        cast["lines"] = lines
+    if kept_lines:
+        cast["kept_lines"] = kept_lines
+    return cast, notes + line_notes
+
+
+def plan_lines(plan: dict) -> dict[frozenset, tuple[str, str, str]]:
+    """The lines a scene plan draws: {the pair of ends: (from, to, style)}, from every step."""
+    out = {}
+    for sp in plan.get("steps") or []:
+        for c in (sp.get("connections") or []) if isinstance(sp, dict) else []:
+            if isinstance(c, dict) and c.get("from") and c.get("to"):
+                out.setdefault(frozenset((c["from"], c["to"])), (c["from"], c["to"], c.get("style", "sync")))
+            elif isinstance(c, str) and " - " in c:
+                a, b = [x.strip() for x in c.split(" - ", 1)]
+                out.setdefault(frozenset((a, b)), (a, b, "sync"))
+    return out
+
+
+def together(plan: dict, a: str, b: str) -> int | None:
+    """The first step (1-based) with both a and b on screen, or None."""
+    for i, sp in enumerate(plan.get("steps") or [], 1):
+        on = sp.get("on_screen") or [] if isinstance(sp, dict) else []
+        if a in on and b in on:
+            return i
+    return None
+
+
+def generate_lines(course: Path, things: dict) -> tuple[list[dict], dict, list[str]]:
+    """The course's standard lines: every pair of cast things that two or more lessons join, with the
+    direction and style most of them give it (a tie: the first lesson). A lesson whose scene form passed
+    before the lines existed and shows both ends without the line (or in another style) keeps that, in
+    `kept_lines`; any other lesson must draw it. Returns (lines, kept_lines, lines to print)."""
+    import forms
+    plans = [(name, folder, read_json(folder / "scene-plan.json")) for name, folder in course_plans(course)]
+    uses: dict[frozenset, list[tuple[str, str, str]]] = {}
+    for _, _, plan in plans:
+        for pair, ln in plan_lines(plan).items():
+            if pair <= set(things):
+                uses.setdefault(pair, []).append(ln)
+    lines = []
+    for pair, rows in uses.items():
+        if len(rows) >= 2:
+            best = max(range(len(rows)), key=lambda k: (rows.count(rows[k]), -k))
+            a, b, style = rows[best]
+            lines.append({"from": a, "to": b, "style": style})
+    lines.sort(key=lambda ln: (ln["from"], ln["to"]))
+    kept, notes = {}, []
+    for name, folder, plan in plans:
+        drawn = plan_lines(plan)
+        for ln in lines:
+            pair = frozenset((ln["from"], ln["to"]))
+            if together(plan, ln["from"], ln["to"]) is None or (pair in drawn and drawn[pair][2] == ln["style"]):
+                continue
+            ok, _, result = forms.result_status("scene", folder)
+            if ok and not result.get("blocking"):
+                kept.setdefault(name, []).append(sorted(pair))
+            else:
+                notes.append(f"{name}: shows {ln['from']} and {ln['to']} without the course line between them "
+                             f"({ln['style']}); its scene form has not passed, so the lesson must draw it")
+    return lines, kept, notes
+
+
+def cmd_cast(course: Path, from_lessons: bool, kit_path: Path | None, lines_from_lessons: bool = False) -> None:
+    """Check the course's cast.json and how each lesson's scene plan matches it; with --from-lessons,
+    write it first from the lessons that exist (refused when it already exists)."""
+    import rank
+    import rules
+    import scene_to_lesson as s2l
+    path = course / "cast.json"
+    if lines_from_lessons:
+        if not path.exists():
+            sys.exit(f"cast: no {path} to add lines to; write it first")
+        cast = read_json(path)
+        if cast.get("lines"):
+            sys.exit(f"cast: {path} has lines; edit them there")
+        lines, kept_lines, notes = generate_lines(course, cast.get("things") or {})
+        cast["lines"] = lines
+        if kept_lines:
+            cast["kept_lines"] = kept_lines
+        write_json(path, cast)
+        print(f"wrote {path}: {len(lines)} course line(s), kept_lines for {len(kept_lines)} lesson(s)")
+        for line in notes:
+            print(f"  {line}")
+    if from_lessons:
+        if path.exists():
+            sys.exit(f"cast: {path} exists; edit it, or delete it to make it again from the lessons")
+        cast, notes = generate_cast(course)
+        write_json(path, cast)
+        print(f"wrote {path}: {len(cast['things'])} things, kept entries for {len(cast.get('kept', {}))} lesson(s)")
+        for line in notes:
+            print(f"  {line}")
+    if not path.exists():
+        sys.exit(f"cast: no {path}; write it (skill plan-course, \"The cast\")")
+    try:
+        kit = rank.load_kit(kit_path, additions=None) if kit_path else rank.load_kit(additions=None)
+    except rank.KitError as e:
+        sys.exit(f"cast check cannot run: {e}")
+    components = {e["id"] for e in kit if e.get("type") == "component" and e.get("status") != "deprecated"}
+    components |= set(s2l.KIT_BORROWS)
+    styles = {e["id"] for e in kit if e.get("type") == "connection"}
+    cast = read_json(path)
+    plans = course_plans(course)
+    problems = cast_problems(cast, components, {name for name, _ in plans}, styles)
+    for line in problems:
+        print(line)
+    differ = 0
+    for name, folder in plans:
+        found = rules.cast_rules(read_json(folder / "scene-plan.json"), name, cast, rules.other_plans(folder))
+        differ += bool(found)
+        for line in found:
+            print(f"  {name}: {line}")
+    for line in cast_room(cast):
+        print(f"advisory: {line}")
+    print(f"cast {course.name}: {'FAIL' if problems else 'PASS'} ({len(cast.get('things') or {})} things, "
+          f"{len(cast.get('lines') or [])} line(s); "
+          f"{len(plans) - differ} of {len(plans)} lesson plans match it)")
+    if problems:
+        sys.exit(1)
+
+
 def cmd_order(topic: Path) -> None:
     print(" -> ".join(teaching_order(topic)))
 
@@ -869,7 +1117,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("register", "bundle", "verify-apply", "freshness", "eval-prepare", "eval-score",
-                 "check-script", "check-scene", "check-scene-plan", "order", "log"):
+                 "check-script", "check-scene", "check-scene-plan", "order", "log", "cast"):
         s = sub.add_parser(name)
         s.add_argument("topic", type=Path)
         s.add_argument("--version")
@@ -885,6 +1133,10 @@ def main() -> None:
         s.add_argument("--kit", type=Path, help="check-scene-plan: kit folder (default: LESSON_KIT_DIR, then the nearest "
                                                 "lesson-kit at or above the workspace)")
         s.add_argument("--workspace", type=Path, help="folder holding the topic folders (default: the current folder)")
+        s.add_argument("--from-lessons", action="store_true", help="cast: write cast.json from the course's existing "
+                                                                   "scene plans first")
+        s.add_argument("--lines-from-lessons", action="store_true", help="cast: add the course lines (pairs of cast "
+                                                                         "things two lessons join) to an existing cast.json")
     a = p.parse_args()
     if a.workspace:
         os.chdir(a.workspace)
@@ -910,6 +1162,8 @@ def main() -> None:
         cmd_order(a.topic)
     elif a.cmd == "log":
         changelog(a.folder or a.topic, a.title, a.line, a.who)
+    elif a.cmd == "cast":
+        cmd_cast(a.topic, a.from_lessons, a.kit, a.lines_from_lessons)
 
 
 if __name__ == "__main__":

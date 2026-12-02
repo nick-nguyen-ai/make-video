@@ -1,5 +1,256 @@
 {
-  "verdicts": {},
+  "verdicts": {
+    "e89b5bb7edbc62dc231672e0608f640ed6ca0e96e9fc434b41fd94e3b41cf7c4": {
+      "unit": "lesson",
+      "answers": {
+        "S4": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "S4": "A hook is a shell command, but what the lesson shows is a check that can block a tool call, which is guardrail; step is a pipeline command and command-line a window a person types in."
+      },
+      "problems": [],
+      "by": "form v3, last result",
+      "date": "2026-12-01"
+    },
+    "00f66906a11a77789c5918da56169b1612eae8cb8ab1e07390a732cfeaa0783b": {
+      "unit": "step 1",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "fd2d7554e282ffdd053fa59ed94b511fc1004d8586498b0152ff66c6aa724174": {
+      "unit": "step 2",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "820dbc3042fedc014b3acdc444d096751f3da6b1de190b7f147554486cec1f73": {
+      "unit": "step 3",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "65a58be9cbf815c63dbe9f5aca59c69c9d06bd95a0b10faf3a546ca4a4bc72ad": {
+      "unit": "step 4",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "07dfa1e36f9c8b0dac836e7f3e57b2ebe70dc51f50f843490f401761e70c131f": {
+      "unit": "step 5",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "fe97a99ace592ea2517ae6fda9f05a875213bda9577f03b31e1e853a1a592b15": {
+      "unit": "step 6",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "1dad1c52f714a107e910444a9b7d4923cffbf1050ff0fe44b34dcb0e53883c66": {
+      "unit": "step 7",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "bab8359c1f1b6c8970bd7421fdc2f06477f1eb5d1d6fb6b5b6c339857cfb571b": {
+      "unit": "step 8",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "c0903beefb3a4716e71a7b8ba7375ac88cfaa96b43e8cfe56c38c808274758b0": {
+      "unit": "step 1",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "044f54ab578d2041074ac192b80ef2d469ad25aa80eb9ad2da92f06483c135dd": {
+      "unit": "step 2",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "c03fc81dffed798e79fcc48b6517ce224148a7db01090380417abe18406f0a95": {
+      "unit": "step 3",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "28e64e7ba5572929cd7eb88b885e79ad0722f77077f45416e940ce3b0c0be259": {
+      "unit": "step 4",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "1bd5cef847bd6c10c2df15e2879f4cf6a7b45d48953de38158bb0ce9aa4da280": {
+      "unit": "step 5",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "d21d999b18f0c18f41e781975f2db144891af97d840c6e281cad609ed3be7448": {
+      "unit": "step 6",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "45dbeca87ec9d262b78f8d26ac4baf4cd4d7e5d28dedb712e59d4612ec5d504e": {
+      "unit": "step 7",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "afde72f1f940ffb83ec7780a8a5f90f5373b4ca930cec3498d01f37098b76cc8": {
+      "unit": "step 8",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes",
+        "S5": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    },
+    "aac181244b1a350e7f6db2ead168540adf3737e09a70e2d8c1bcec4872701e74": {
+      "unit": "lesson",
+      "answers": {
+        "S4": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "S4": "MCP top three: step, command-line, guardrail. A hook is a shell command, but what the lesson shows is a check that can block a tool call, which is guardrail"
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-02"
+    }
+  },
   "rounds": 0,
   "history": [
     {
@@ -33,6 +284,26 @@
     {
       "passed": "2026-12-01",
       "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 9,
+      "sent": 8
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-02",
+      "units": 9,
+      "sent": 9
+    },
+    {
+      "passed": "2026-12-02",
+      "after_rounds": 1
     }
   ],
   "imported": "nothing to import",
@@ -42,5 +313,6 @@
       "date": "2026-12-01",
       "after": 2
     }
-  ]
+  ],
+  "kept_from_last_result": "1 verdict(s) from the result of 2026-12-01"
 }

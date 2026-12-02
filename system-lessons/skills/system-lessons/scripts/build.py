@@ -79,7 +79,10 @@ def voice_script(lesson_dir: Path) -> str:
         if not f.is_file() or not kind:
             raise SystemExit(f"voice: step {s.get('step')}: {s['file']} is missing or not a sound file ({', '.join(AUDIO_TYPES)})")
         uri = f"data:{kind};base64," + base64.b64encode(f.read_bytes()).decode("ascii")
-        steps.append({"step": s["step"], "duration": s.get("duration"), "src": uri})
+        entry = {"step": s["step"], "duration": s.get("duration"), "src": uri}
+        if s.get("sentences"):   # when each sentence starts and ends: the step's beats follow them
+            entry["sentences"] = [{k: x[k] for k in ("part", "n", "start", "end") if k in x} for x in s["sentences"]]
+        steps.append(entry)
     return "<script>\nwindow.LESSON_VOICE = " + json.dumps({"steps": steps}) + ";\n</script>"
 
 
@@ -141,7 +144,7 @@ for (const l of L.links || []) for (const k of ['from', 'to']) if (!ids.has(l[k]
 if (L.routing != null && !['grid', 'straight'].includes(L.routing)) errs.push(`routing "${L.routing}" is not one of grid, straight`);
 const warns = [];
 const oneOf = (v, list, what) => { if (v != null && !list.includes(v)) errs.push(`${what}: "${v}" is not one of ${list.join(', ')}`); };
-const STEP_KEYS = ['title', 'short', 'tag', 'tone', 'add', 'remove', 'body', 'key', 'changed', 'status', 'metrics', 'queues', 'counts', 'of', 'notes', 'flows', 'code', 'row', 'tableNote'];
+const STEP_KEYS = ['title', 'short', 'tag', 'tone', 'add', 'remove', 'body', 'key', 'changed', 'status', 'metrics', 'queues', 'counts', 'of', 'notes', 'flows', 'code', 'row', 'tableNote', 'beats'];
 const TONES = ['plain', 'accent', 'bad', 'ok', 'event', 'quiet'];
 const words = (html) => String(html || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const metricIds = new Set((L.metrics || []).map((m) => m.id));
@@ -222,6 +225,31 @@ let total = {}, used = {};
   for (const l of L.links || []) {
     const c = KIT && KIT.connections[l.style];
     if (c && c.ticks && (s.status || {})[l.to] === 'error' && (s.status || {})[l.from] !== 'error') warns.push(`${at}: "${l.to}" fails and "${l.from}" depends on it; give "${l.from}" status error too`);
+  }
+  // beats: each holds back one thing of the step's own final picture until its sentence begins
+  if (s.beats != null) {
+    if (!Array.isArray(s.beats)) errs.push(`${at}: beats must be a list`);
+    else {
+      const said = window.Lessons.bodySentences(s.body).length, held = new Set();
+      let last = 0;
+      s.beats.forEach((b, k) => {
+        const bat = `${at} beat ${k + 1}`;
+        if (!Number.isInteger(b.sentence) || b.sentence < 1 || b.sentence > said) errs.push(`${bat}: sentence ${b.sentence} is not one of the card's ${said} body sentences`);
+        else if (b.sentence < last) errs.push(`${bat}: beats are in the order of their sentences (sentence ${b.sentence} after ${last})`);
+        else last = b.sentence;
+        const st = (s.status || {})[b.node];
+        const key = b.action + ':' + (b.action === 'note' ? b.note : b.action === 'send' ? b.flow : b.node);
+        if (held.has(key)) errs.push(`${bat}: holds back the same thing as an earlier beat`);
+        held.add(key);
+        if (b.action === 'reveal') { if (!(s.add || []).includes(b.node)) errs.push(`${bat}: reveal "${b.node}", which the step does not add`); }
+        else if (b.action === 'focus') { if (st !== 'active') errs.push(`${bat}: focus "${b.node}", whose status in the step is not active`); }
+        else if (b.action === 'state') { if (!st && !Object.prototype.hasOwnProperty.call(s.counts || {}, b.node) && !Object.prototype.hasOwnProperty.call(s.of || {}, b.node)) errs.push(`${bat}: state "${b.node}", which the step gives no status, count or total`); }
+        else if (b.action === 'note') { if (!(Number.isInteger(b.note) && b.note >= 0 && b.note < (s.notes || []).length)) errs.push(`${bat}: note ${b.note} is not one of the step's ${(s.notes || []).length} notes (counted from 0)`); }
+        else if (b.action === 'send') { if (!(Number.isInteger(b.flow) && b.flow >= 0 && b.flow < (s.flows || []).length)) errs.push(`${bat}: packet ${b.flow} is not one of the step's ${(s.flows || []).length} packets (counted from 0)`); }
+        else errs.push(`${bat}: action "${b.action}" is not one of reveal, focus, state, note, send`);
+        for (const k2 of Object.keys(b)) if (!['sentence', 'action', 'node', 'note', 'flow'].includes(k2)) errs.push(`${bat}: unknown field "${k2}"`);
+      });
+    }
   }
   // a background paragraph (<p class="background">) is general knowledge beside the body, not part of it
   const bodyWords = words(String(s.body || '').replace(/<p\s+class="background"[^>]*>[\s\S]*?<\/p>/g, ' '));

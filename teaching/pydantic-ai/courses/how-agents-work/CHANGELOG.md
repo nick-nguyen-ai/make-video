@@ -2,6 +2,12 @@
 
 Written by script. Newest first. Do not edit by hand.
 
+## 2026-12-02 - Lesson 1 moves with its voice
+
+- Lesson 1 "What happens when you run an agent" has a voice with bridges, and 15 beats: each change in the diagram appears as the sentence that names it begins (sync measured within 0.04 s).
+- Lesson 1 is the new walkthrough sample, so lessons compared with it are checked against it again (visual form, V9).
+- By: builder
+
 ## 2026-12-01 - Site: video swapped in place, site.py output not used
 
 - site.py, run on a scratch copy holding only this topic, now leaves out 02-using-tools and 03-reliable-answers (incomplete gate evidence), so its output was not published. The live site was changed only by the video: the course page's file name and the mp4. The published lesson pages are kept as they were. Open for the owner.

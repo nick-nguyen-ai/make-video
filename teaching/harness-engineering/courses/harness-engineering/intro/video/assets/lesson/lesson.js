@@ -22,10 +22,7 @@
       bash: { kind: "tool", x: 7, y: -7, label: "Tools" },
       project: { kind: "repository", x: 0, y: -7, label: "Your project" },
     },
-    links: [
-      { from: "harness", to: "model", style: "external-call" },
-      { from: "harness", to: "bash", style: "call-and-reply" },
-    ],
+    links: [{ from: "harness", to: "model", style: "external-call" }],
     steps: [
       {
         title: "Fix the failing tests",
@@ -39,6 +36,10 @@
           { node: "project", text: "failing tests", tone: "bad" },
           { node: "model", text: "only text\nwithout tools", tone: "event" },
         ],
+        beats: [
+          { sentence: 1, action: "reveal", node: "developer" },
+          { sentence: 2, action: "reveal", node: "model" },
+        ],
       },
       {
         title: "The harness around the model",
@@ -48,6 +49,10 @@
         body: "<p>An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. The first lesson follows the failing tests through that harness and its loop.</p>",
         status: { harness: "active", project: "dim" },
         notes: [{ node: "harness", text: "orchestrates\ntool calls", tone: "accent" }],
+        beats: [
+          { sentence: 1, action: "reveal", node: "harness" },
+          { sentence: 2, action: "focus", node: "harness" },
+        ],
       },
       {
         title: "Tools, memory, guardrails",
@@ -57,14 +62,16 @@
         body: "<p>With tools, Claude can read files, run commands, search code, and interact with external services. The second lesson shows tools and tool calls. The third lesson shows memory and context. The fourth lesson shows guardrails, permissions and hooks.</p>",
         status: { bash: "active", project: "dim" },
         notes: [{ node: "bash", text: "read files,\nrun commands", tone: "accent" }],
+        beats: [{ sentence: 1, action: "reveal", node: "bash" }, { sentence: 2, action: "focus", node: "bash" }],
       },
       {
         title: "What makes a good harness",
         short: "Keep it simple",
         tag: "How it works",
         body: "<p>For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed. The last lesson shows what makes a good harness.</p>",
-        status: { harness: "ok", project: "dim", bash: "dim" },
-        notes: [{ node: "harness", text: "the simplest\nsolution possible", tone: "ok" }],
+        status: { harness: "active", project: "dim", bash: "dim" },
+        notes: [{ node: "harness", text: "the simplest\nsolution possible", tone: "accent" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }, { sentence: 2, action: "focus", node: "harness" }],
       },
       {
         title: "Built from the sources",
@@ -73,6 +80,7 @@
         body: "<p>Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI. Each lesson shows the version it was built from and lists its sources. This course teaches what a model needs around it to work as an agent.</p>",
         status: { harness: "active" },
         notes: [{ node: "harness", text: "every fact\nhas a source", tone: "accent" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }],
       },
     ],
   };

@@ -45,7 +45,7 @@ TOOLS = [
                 "k": {"type": "integer", "minimum": 1, "maximum": MAX_K, "default": 5,
                       "description": "How many hits to return."},
                 "level": {"type": "string", "enum": ["beginner", "intermediate", "advanced"],
-                          "description": "Optional: only components that fit this lesson level."},
+                          "description": "Optional: rank only components that fit this lesson level. A component outside it that a hit's not_for line points to, or that matches the need better than the last hit, is listed after the hits with an outside_level note."},
             },
             "required": ["need"],
             "additionalProperties": False,
@@ -147,7 +147,7 @@ def tool_rank_components(args: dict):
     if level is not None and level not in ("beginner", "intermediate", "advanced"):
         raise ToolError("'level' must be beginner, intermediate or advanced")
     _, ranker = kit()
-    hits = ranker.rank(need, "component", level, k)
+    hits = ranker.rank(need, "component", level, k, outside=True)
     return {"need": need, "hits": hits}
 
 

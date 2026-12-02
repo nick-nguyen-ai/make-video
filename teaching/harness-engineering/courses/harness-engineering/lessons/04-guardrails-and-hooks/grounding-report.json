@@ -88,17 +88,17 @@
   "scene_plan_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "kit_entries": 170
   },
   "scene_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "inputs": {
-      "lesson.js": "74a8d35ee6196d4985aa1a39ed75bfd50d3982b34f875a40f8646e5906e9c94b",
+      "lesson.js": "12eb0ffaeba05c6bb2e723950ef65e23676610edab49033e67faf48172a53232",
       "support": "527d7f52ce22ff75a1a3b52676a1958bbfa00fb48bc0c969909e95e8d08972cb",
-      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+      "check code": "6832a8bfdaa6f10a1e0f3be6b4ce3bb358dc9742f63e6f0fb752e339e75dd12c"
     }
   }
 }

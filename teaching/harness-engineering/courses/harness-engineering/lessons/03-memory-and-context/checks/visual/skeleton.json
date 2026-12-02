@@ -476,6 +476,227 @@
     "problems": []
   },
   {
+    "id": "pictures/beats-1280x720-light/step-01-beat-0.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-01-beat-1.png",
+    "scope": "picture",
+    "step": 1,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-02-beat-0.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-02-beat-1.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-02-beat-2.png",
+    "scope": "picture",
+    "step": 2,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-03-beat-0.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-03-beat-1.png",
+    "scope": "picture",
+    "step": 3,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-04-beat-0.png",
+    "scope": "picture",
+    "step": 4,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-05-beat-0.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-05-beat-1.png",
+    "scope": "picture",
+    "step": 5,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-06-beat-0.png",
+    "scope": "picture",
+    "step": 6,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-06-beat-1.png",
+    "scope": "picture",
+    "step": 6,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "pictures/beats-1280x720-light/step-07-beat-0.png",
+    "scope": "picture",
+    "step": 7,
+    "size": "1280x720",
+    "theme": "light",
+    "seen": "",
+    "answers": {
+      "V1": "",
+      "V2": "",
+      "V3": "",
+      "V4": "",
+      "V5": "",
+      "V6": ""
+    },
+    "problems": []
+  },
+  {
     "id": "lesson",
     "scope": "once",
     "answers": {

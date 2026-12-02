@@ -217,10 +217,11 @@ class Ranker:
         return score
 
     def rank(self, need: str, kind: str = "component", level: str | None = None, top: int = 3,
-             look: str | None = "player", states: list[str] | None = None) -> list[dict]:
+             look: str | None = "player", states: list[str] | None = None, outside: bool = False) -> list[dict]:
         """The best `top` entries of one kind for the need, best first. Each hit is a card with its score.
         Ranks connections and packets too when asked (the retrieval test measures that), but the command
-        line and the server list those whole instead."""
+        line and the server list those whole instead. With `outside` (the command line and the server),
+        components the level left out that a choice still needs follow the hits (outside_level)."""
         out = []
         for e, bag in zip(self.entries, self.bags):
             if not _passes(e, kind, level, look, states):
@@ -229,7 +230,32 @@ class Ranker:
             if s > 0:
                 out.append((round(s, 4), e["id"], e))
         out.sort(key=lambda r: (-r[0], r[1]))
-        return [{**card(e), "score": s} for s, _, e in out[:top]]
+        hits = [{**card(e), "score": s} for s, _, e in out[:top]]
+        if level and outside:
+            hits += self.outside_level(need, kind, level, look, states, hits)
+        return hits
+
+    def outside_level(self, need: str, kind: str, level: str, look: str | None, states: list[str] | None,
+                      hits: list[dict]) -> list[dict]:
+        """Components the level filter left out that a choice still needs: one that matches the need better
+        than the last hit shown, or one a shown hit's not_for line points to ("(use x)") that matches the
+        need at all. Listed after the hits, each with a note saying why it is there, so a level never
+        silently hides the right component (a beginner lesson may still need an intermediate one)."""
+        shown = {h["id"] for h in hits}
+        floor = min((h["score"] for h in hits), default=0.0)
+        pointed = {m for h in hits for n in h.get("not_for") or [] for m in re.findall(r"\(use ([a-z0-9-]+)\)", n)}
+        extra = []
+        for e, bag in zip(self.entries, self.bags):
+            if e["id"] in shown or _passes(e, kind, level, look, states) or not _passes(e, kind, None, look, states):
+                continue
+            s = round(self.score(need, e, bag), 4)
+            if s <= 0 or (s <= floor and e["id"] not in pointed):
+                continue
+            by = sorted(h["id"] for h in hits if any(f"(use {e['id']})" in n for n in h.get("not_for") or []))
+            why = f"the not_for line of {' and '.join(by)} points to it" if by else "it matches the need better than the last hit"
+            extra.append((-s, e["id"], {**card(e), "score": s, "outside_level": (
+                f"its level is {', '.join(e.get('level', []))}, not {level}; listed because {why}")}))
+        return [c for *_, c in sorted(extra)]
 
 
 def list_kind(entries: list[dict], kind: str, level: str | None = None) -> list[dict]:
@@ -255,10 +281,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("need", nargs="?", help="what the thing is and what it does")
     p.add_argument("--kind", choices=KINDS, default="component",
                    help="component is ranked; connection and packet are listed whole")
-    p.add_argument("--level", choices=("beginner", "intermediate", "advanced"))
-    p.add_argument("--look", default="player", help="drawing look (the kit has: player)")
+    p.add_argument("--level", choices=("beginner", "intermediate", "advanced"),
+                   help="rank only components of this level; one outside it that a hit's not_for line points to, "
+                        "or that matches better than the last hit, is listed after the hits with outside_level")
+    p.add_argument("--look", default="player", help="drawing look: kit (the scene plans' name) or player (the kit's own "
+                                                    "name for the same look); both give the same components")
     p.add_argument("--state", action="append", default=[], help="a state the drawing must have, repeatable")
     p.add_argument("--top", type=int, default=3)
+    p.add_argument("--brief", action="store_true", help="one block per hit: id, summary, not_for and confused_with "
+                                                        "(what you choose by), not JSON")
     p.add_argument("--kit", help="kit folder or components.json (default: LESSON_KIT_DIR, then the nearest "
                                  "lesson-kit at or above the workspace)")
     p.add_argument("--workspace", help="workspace folder (default: the current folder)")
@@ -271,17 +302,39 @@ def main(argv: list[str] | None = None) -> int:
         print(f"rank.py: {e}", file=sys.stderr)
         return 2
     if a.kind != "component":
-        print(json.dumps(list_kind(entries, a.kind, a.level), indent=2))
+        listed = list_kind(entries, a.kind, a.level)
+        print(brief(listed) if a.brief else json.dumps(listed, indent=2))
         return 0
     if not a.need:
         p.error("a need is required to rank components")
-    hits = Ranker(entries).rank(a.need, "component", a.level, max(1, a.top), a.look, a.state)
+    hits = Ranker(entries).rank(a.need, "component", a.level, max(1, a.top), a.look, a.state, outside=True)
     if not hits:
         looks = sorted({lk for e in entries for lk in e.get("appearance", {}).get("looks", [])})
         if LOOK_ALIASES.get(a.look, a.look) not in looks:
             print(f"rank.py: no component has look '{a.look}'. Looks in the kit: {', '.join(looks)}", file=sys.stderr)
-    print(json.dumps(hits, indent=2))
+    print(brief(hits) if a.brief else json.dumps(hits, indent=2))
     return 0
+
+
+def brief(cards: list[dict]) -> str:
+    """Cards as short text: the id and summary; what it is not for; and, against each other card listed,
+    when to choose this one (its confused_with entry for that id): what a choice among them needs."""
+    out = []
+    ids = {c.get("id") for c in cards}
+    for n, c in enumerate(cards, 1):
+        if c.get("outside_level"):    # one line: what it is and why the level filter did not hide it
+            out.append(f"{n}. {c.get('id')} (outside the level: {c['outside_level']}): {c.get('summary', '')}")
+            continue
+        out.append(f"{n}. {c.get('id')}: {c.get('summary', '')}")
+        for field in ("carries", "carried_by"):
+            if c.get(field):
+                out.append(f"   {field.replace('_', ' ')}: {', '.join(map(str, c[field]))}")
+        if c.get("not_for"):
+            out.append("   not for: " + "; ".join(str(x) for x in c["not_for"]))
+        for x in c.get("confused_with") or []:
+            if isinstance(x, dict) and x.get("id") in ids:
+                out.append(f"   rather than {x['id']}: choose this when {x.get('choose_this_when', '')}")
+    return "\n".join(out) if out else "(no hit)"
 
 
 if __name__ == "__main__":

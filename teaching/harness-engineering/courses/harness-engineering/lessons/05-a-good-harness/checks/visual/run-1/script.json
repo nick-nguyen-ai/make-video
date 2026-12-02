@@ -1,0 +1,146 @@
+{
+  "id": "05-a-good-harness",
+  "title": "What makes a good harness",
+  "question": "What do the sources recommend for a harness like the one that fixes the failing tests?",
+  "answer": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short; the sources also give the agent a map rather than a manual, promote a rule into code when documentation falls short, and call a budget a good default for production agents.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "You have read the first four lessons: agent harness, Claude, loop, turn, session, tool, tool description, context, CLAUDE.md and hook. Plain English used here: architectural constraints are rules about how the parts of a codebase may depend on each other; structural tests are tests that check the code keeps that structure.",
+  "assumed_terms": [
+    "architectural constraints",
+    "structural tests",
+    "agent harness",
+    "loop",
+    "turn",
+    "session",
+    "tool description",
+    "context",
+    "CLAUDE.md",
+    "hook"
+  ],
+  "carried_example": [
+    "failing tests"
+  ],
+  "terms": [
+    {
+      "term": "eval",
+      "step": 5
+    }
+  ],
+  "steps": [
+    {
+      "title": "More of everything?",
+      "body": [
+        "The agent now works on the failing tests. Your team wants to give it more tools, more rules and a longer instruction file.",
+        "A giant instruction file crowds out the task, the code, and the relevant docs. For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed."
+      ],
+      "cites": [
+        "repo-knowledge-008",
+        "what-is-an-agent-004"
+      ]
+    },
+    {
+      "title": "A map for the failing tests",
+      "body": [
+        "Picture the agent opening your project to find the failing tests.",
+        "The team built and shipped an internal beta of a software product with 0 lines of manually-written code. The lesson was to give Codex a map, not a 1,000-page instruction manual."
+      ],
+      "background": "Codex is a coding agent made by OpenAI.",
+      "cites": [
+        "repo-knowledge-001",
+        "repo-knowledge-007"
+      ]
+    },
+    {
+      "title": "Promote rules into code",
+      "body": [
+        "When documentation falls short, the team promotes the rule into code. The architectural constraints are enforced mechanically via custom linters and structural tests.",
+        "With agents, rules become multipliers: once encoded, they apply everywhere at once. Picture a rule the agent forgets while it fixes the failing tests."
+      ],
+      "background": "A linter is a program that checks code against rules without running it.",
+      "cites": [
+        "architecture-enforcement-011",
+        "architecture-enforcement-003",
+        "architecture-enforcement-008"
+      ]
+    },
+    {
+      "title": "A budget for the failing tests",
+      "body": [
+        "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts.",
+        "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold. Setting a budget is a good default for production agents. Picture such a budget on the failing tests."
+      ],
+      "cites": [
+        "run-limits-004",
+        "run-limits-003",
+        "run-limits-005"
+      ]
+    },
+    {
+      "title": "Measure it with evals",
+      "body": [
+        "An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.",
+        "A task, also called a problem or test case, is a single test with defined inputs and success criteria. Fixing the failing tests could be such a task."
+      ],
+      "background": "Grading means scoring a piece of work against what a good result looks like.",
+      "cites": [
+        "evals-and-harness-008",
+        "evals-and-harness-010"
+      ]
+    },
+    {
+      "title": "A good harness for failing tests",
+      "body": [
+        "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+        "Picture that path for the agent that fixes the failing tests."
+      ],
+      "cites": [
+        "what-is-an-agent-019"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "What did the team give Codex instead of a 1,000-page instruction manual?",
+      "a": "A map.",
+      "cites": [
+        "repo-knowledge-007"
+      ]
+    },
+    {
+      "q": "What is a good default for production agents?",
+      "a": "Setting a budget.",
+      "cites": [
+        "run-limits-005"
+      ]
+    },
+    {
+      "q": "What is an eval?",
+      "a": "A test for an AI system: give an AI an input, then apply grading logic to its output to measure success.",
+      "cites": [
+        "evals-and-harness-008"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "repo-knowledge-008": 1,
+      "what-is-an-agent-004": 1,
+      "repo-knowledge-001": 1,
+      "repo-knowledge-007": 1,
+      "architecture-enforcement-011": 1,
+      "architecture-enforcement-003": 1,
+      "architecture-enforcement-008": 1,
+      "run-limits-004": 1,
+      "run-limits-003": 1,
+      "run-limits-005": 1,
+      "evals-and-harness-008": 1,
+      "evals-and-harness-010": 1,
+      "what-is-an-agent-019": 1
+    },
+    "source_versions": [
+      "2026-12-01"
+    ],
+    "checked": "2026-12-01"
+  }
+}

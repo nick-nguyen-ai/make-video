@@ -209,16 +209,51 @@
               "tokens": 78324
             }
           }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 7,
+          "sent": 6,
+          "closed": {
+            "kept": 1
+          },
+          "runs": {
+            "run-1": {
+              "units": 6,
+              "tokens": 80843
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "round": 2,
+          "kind": "first",
+          "units": 7,
+          "sent": 1,
+          "closed": {
+            "kept": 6
+          },
+          "runs": {
+            "run-1": {
+              "units": 1,
+              "tokens": 78213
+            }
+          }
         }
       ],
       "totals": {
         "rounds": 2,
-        "checker_runs": 3,
-        "units_sent": 21,
-        "closed_by_script_or_kept": 0,
+        "checker_runs": 5,
+        "units_sent": 28,
+        "closed_by_script_or_kept": 7,
         "repairs": 0,
-        "tokens": 235522,
-        "tokens_known_for": "3 of 3 runs"
+        "tokens": 394578,
+        "tokens_known_for": "5 of 5 runs",
+        "dollars_low": 0.7892,
+        "dollars_high": 1.4205,
+        "split_known_for": "0 of 5 turns"
       }
     },
     "visual": {
@@ -289,19 +324,33 @@
             "kept": 25
           },
           "runs": {}
+        },
+        {
+          "date": "2026-12-02",
+          "round": 1,
+          "kind": "first",
+          "units": 34,
+          "sent": 34,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 34,
+              "tokens": 146555
+            }
+          }
         }
       ],
       "totals": {
         "rounds": 2,
-        "checker_runs": 4,
-        "units_sent": 100,
+        "checker_runs": 5,
+        "units_sent": 134,
         "closed_by_script_or_kept": 25,
         "repairs": 0,
-        "tokens": 546490,
-        "tokens_known_for": "4 of 4 runs",
-        "dollars_low": 1.093,
-        "dollars_high": 1.9674,
-        "split_known_for": "0 of 4 turns"
+        "tokens": 693045,
+        "tokens_known_for": "5 of 5 runs",
+        "dollars_low": 1.3861,
+        "dollars_high": 2.495,
+        "split_known_for": "0 of 5 turns"
       }
     }
   }

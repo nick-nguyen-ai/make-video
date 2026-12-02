@@ -1,37 +1,24 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "intro",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "passed": true,
   "runs": 1,
   "agree": 1,
   "blocking": [],
-  "advisory": [
-    {
-      "unit": "step 5",
-      "step": 5,
-      "question": "S2",
-      "title": "Point visible",
-      "text": "",
-      "flagged_by": "1 of 1",
-      "quotes": [
-        "Nothing moves; a note on the harness says every fact has a source."
-      ],
-      "fix": "Make the point visible: for example light up a source badge on each earlier note or step, so the recap shows facts tied to sources instead of one static note."
-    }
-  ],
+  "advisory": [],
   "inputs": {
     "script.json": "462a346b42338ab978daf51efdd1762540da3d01a8710cb08f3e7e1b75662fb6",
     "cited statements": "dd2e21fb050c1d525825ee0d77953a393ce51456527c6d373d5f3324e544572e",
-    "scene-plan.json": "4360cfe1d64e8aff528d4727220ca29f2c0600569d37aee93f8f8eaab158b57c"
+    "scene-plan.json": "86b5ef75bc83ab9fbefdfa7f5cd1db8acf68e92a6169aa02179147f83addfa5f"
   },
   "round": 1,
   "units": 6,
-  "closed": 0,
-  "sent": 6,
+  "closed": 5,
+  "sent": 1,
   "answers_sha256": {
-    "run-1": "ce4c37f82c9530e1cfda0a48d6651834d96349fdd86d7d0e7f3895f75670c176"
+    "run-1": "b7f72b37e1693e2584518fc3777bb37319dfb4c8cd9237d2c258d4363d06eb48"
   },
   "wrote": {}
 }

@@ -1,1 +1,99 @@
-{}
+{
+  "step 1": {
+    "unit": "step 1",
+    "answers": {
+      "S1": "yes",
+      "S2": "yes",
+      "S3": "yes",
+      "S5": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-02",
+    "date": "2026-12-02"
+  },
+  "step 2": {
+    "unit": "step 2",
+    "answers": {
+      "S1": "yes",
+      "S2": "yes",
+      "S3": "yes",
+      "S5": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-02",
+    "date": "2026-12-02"
+  },
+  "step 3": {
+    "unit": "step 3",
+    "answers": {
+      "S1": "yes",
+      "S2": "yes",
+      "S3": "yes",
+      "S5": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-02",
+    "date": "2026-12-02"
+  },
+  "step 4": {
+    "unit": "step 4",
+    "answers": {
+      "S1": "yes",
+      "S2": "yes",
+      "S3": "yes",
+      "S5": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-02",
+    "date": "2026-12-02"
+  },
+  "step 5": {
+    "unit": "step 5",
+    "answers": {
+      "S1": "yes",
+      "S2": "yes",
+      "S3": "yes",
+      "S5": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-02",
+    "date": "2026-12-02"
+  },
+  "step 6": {
+    "unit": "step 6",
+    "answers": {
+      "S1": "yes",
+      "S2": "yes",
+      "S3": "yes",
+      "S5": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-02",
+    "date": "2026-12-02"
+  },
+  "lesson": {
+    "unit": "lesson",
+    "answers": {
+      "S4": "yes"
+    },
+    "statement": "",
+    "quotes": {
+      "S4": "MCP top three: tool, test-suite, repository. The project holds the code and the failing tests the tools act on, so repository; tool is Bash and the file tools, and test-suite is kept for evals."
+    },
+    "problems": [],
+    "by": "kept: form v3, last result, 2026-12-01",
+    "date": "2026-12-01"
+  }
+}

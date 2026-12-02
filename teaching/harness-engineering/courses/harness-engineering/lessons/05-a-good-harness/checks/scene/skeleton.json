@@ -4,10 +4,15 @@
     "scope": "step",
     "step": 1,
     "point": "More of everything is not the answer: a giant instruction file crowds out the task.",
+    "beats": [
+      "sentence 2: \"Your team wants to give it more tools, more rules and a longer instruction file.\" -> reveal claude-md",
+      "sentence 3: \"A giant instruction file crowds out the task, the code, and the relevant docs.\" -> note claude-md \"crowds out the task,\nthe code and the docs\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -16,10 +21,14 @@
     "scope": "step",
     "step": 2,
     "point": "Give the agent a map, not a manual.",
+    "beats": [
+      "sentence 3: \"The lesson was to give Codex a map, not a 1,000-page instruction manual.\" -> note claude-md \"a map, not\na manual\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -28,10 +37,15 @@
     "scope": "step",
     "step": 3,
     "point": "When documentation falls short, promote the rule into code.",
+    "beats": [
+      "sentence 1: \"When documentation falls short, the team promotes the rule into code.\" -> reveal hook",
+      "sentence 2: \"The architectural constraints are enforced mechanically via custom linters and structural tests.\" -> focus hook"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -40,10 +54,15 @@
     "scope": "step",
     "step": 4,
     "point": "Set a budget for the loop: a good default for production agents.",
+    "beats": [
+      "sentence 2: \"You can also use max_budget_usd / maxBudgetUsd to cap turns based on a spend threshold.\" -> reveal budget",
+      "sentence 3: \"Setting a budget is a good default for production agents.\" -> focus budget"
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -52,10 +71,14 @@
     "scope": "step",
     "step": 5,
     "point": "An eval gives the system an input and grades its output.",
+    "beats": [
+      "sentence 1: \"An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.\" -> send eval>harness \"input\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },
@@ -64,10 +87,14 @@
     "scope": "step",
     "step": 6,
     "point": "Start simple, measure with evals, and add complexity only when simpler solutions fall short.",
+    "beats": [
+      "sentence 1: \"Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.\" -> note harness \"start with\nsimple prompts\""
+    ],
     "answers": {
       "S1": "",
       "S2": "",
-      "S3": ""
+      "S3": "",
+      "S5": ""
     },
     "problems": []
   },

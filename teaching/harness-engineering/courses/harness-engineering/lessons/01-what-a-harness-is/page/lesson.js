@@ -56,6 +56,7 @@
           { node: "project", text: "failing tests", tone: "bad" },
           { node: "model", text: "only text\nwithout tools", tone: "event" },
         ],
+        beats: [{ sentence: 1, action: "state", node: "project" }, { sentence: 3, action: "reveal", node: "model" }],
       },
       {
         title: "A model with tools",
@@ -69,6 +70,7 @@
         metrics: { model: "an LLM with tools" },
         status: { bash: "active", project: "dim" },
         notes: [{ node: "bash", text: "read files,\nrun commands", tone: "accent" }],
+        beats: [{ sentence: 1, action: "reveal", node: "bash" }, { sentence: 2, action: "note", note: 0 }],
       },
       {
         title: "An agent, not a workflow",
@@ -80,6 +82,7 @@
         metrics: { agent: "LLM directs its tools" },
         status: { model: "active", project: "dim", bash: "dim" },
         notes: [{ node: "model", text: "directs its own\ntool usage", tone: "accent" }],
+        beats: [{ sentence: 2, action: "note", note: 0 }],
       },
       {
         title: "Meet the harness",
@@ -93,6 +96,10 @@
         metrics: { harness: "orchestrates tool calls" },
         status: { harness: "active", project: "dim" },
         notes: [{ node: "harness", text: "orchestrates\ntool calls", tone: "accent" }],
+        beats: [
+          { sentence: 1, action: "reveal", node: "harness" },
+          { sentence: 2, action: "focus", node: "harness" },
+        ],
       },
       {
         title: "Claude Code is a harness",
@@ -105,6 +112,7 @@
         metrics: { harness: "Claude Code" },
         status: { harness: "active", project: "dim" },
         notes: [{ node: "harness", text: "Claude Code:\na flexible agent harness", tone: "accent" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }],
       },
       {
         title: "The loop at a glance",
@@ -121,6 +129,7 @@
           { from: "model", to: "harness", kind: "response", label: "tool call", dur: 1200 },
           { from: "harness", to: "bash", kind: "request", label: "requested tool", dur: 1000, wait: 200 },
         ),
+        beats: [{ sentence: 1, action: "send", flow: 0 }, { sentence: 2, action: "send", flow: 1 }],
       },
       {
         title: "Turns for the failing tests",
@@ -136,6 +145,7 @@
         flows: seq(
           { from: "harness", to: "bash", kind: "request", label: "npm test", dur: 1200 },
         ),
+        beats: [{ sentence: 1, action: "note", note: 0 }, { sentence: 2, action: "send", flow: 0 }],
       },
       {
         title: "Failing tests: the loop ends",
@@ -147,6 +157,7 @@
         metrics: { loop: "ends with no tool calls" },
         status: { model: "ok", bash: "dim", project: "dim" },
         notes: [{ node: "model", text: "no tool calls", tone: "ok" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }, { sentence: 2, action: "state", node: "model" }],
       },
     ],
   };

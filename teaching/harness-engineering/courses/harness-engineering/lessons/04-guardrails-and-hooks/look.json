@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02T09:17:42",
+  "checked": "2026-12-02T18:26:22",
   "engine": "D:\\Project\\make-video\\system-lessons\\skills\\system-lessons\\scripts",
   "audit": {
     "passed": true,
@@ -9,13 +9,13 @@
   "steps": 8,
   "build": {
     "passed": true,
-    "output": "lesson OK: 7 nodes, 8 steps, no overlaps\nbuilt D:\\Project\\make-video\\teaching\\harness-engineering\\courses\\harness-engineering\\lessons\\04-guardrails-and-hooks\\page\\dist\\page.html (2212 KB)"
+    "output": "lesson OK: 7 nodes, 8 steps, no overlaps\nbuilt D:\\Project\\make-video\\teaching\\harness-engineering\\courses\\harness-engineering\\lessons\\04-guardrails-and-hooks\\page\\dist\\page.html (2206 KB)"
   },
-  "lesson_js_sha256": "d247f7f4e95520a66247a5738c72a797a439e6778cdc0bf001c3db3d300a44da",
+  "lesson_js_sha256": "4d30ee431cb1d9b43f0ab126545a3b9339f9848bed333820b0fa55cd21b2b7ba",
   "dist": [
     {
       "file": "page/dist/page.html",
-      "sha256": "f697d3239b2394d9feebe376bfb7d04bdd464fc458e78f89a307a9ea6cb9d967"
+      "sha256": "8850aac4f7844f149bb83c6fb4b311def4ec6f737583ad02a17640ba9d51d4a2"
     }
   ],
   "shots": [
@@ -27,7 +27,7 @@
       "width": 1440,
       "height": 900,
       "sha256": "0963f86c81201239e65ebf51a15569914aaac08d814718a4ad6155f5e8a3c2fc",
-      "input_sha256": "5d98329d669407126c433469798887e94bdb02e96381c64ba9dcceca02791069"
+      "input_sha256": "888acd63711e0cde26532476548a655ceca42a6f9831408609bf6d158b02ee34"
     },
     {
       "file": "look/1440x900-light/step-02.png",
@@ -36,8 +36,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "ea14390946cec816e04043aed599793b0e4fae0bff89e08d693b2bf80749a62a",
-      "input_sha256": "d4d9b4f26086d55bdda828bad767c7ed09e2edb6186040e553a4354d0e44f16b"
+      "sha256": "4b5ecda585d9f80f729798e5795cc5ab5e9dbe66cdb33b6ab9e1ede76ba5ed54",
+      "input_sha256": "887e2590c2c77b20152d4c30bb0f8070ef7409e958640772b992aaa9c88633b8"
     },
     {
       "file": "look/1440x900-light/step-03.png",
@@ -46,8 +46,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "e993dc6476b7fc062918f5a9b2fc6684768071d0ca82f7dca44998465fcea1a1",
-      "input_sha256": "a3a5e1a58421be8d1934e0a7960f3cc0d5961efdc1f8e098aa99ac16d4b4f129"
+      "sha256": "a7fb2aa3e845299fbf94228f265b33893270f93b65a67c1fc70a23ce95d22864",
+      "input_sha256": "d362e0030d939d6b1c6fe59801574304779aca156992d18d69dfa0166c0b0d09"
     },
     {
       "file": "look/1440x900-light/step-04.png",
@@ -56,8 +56,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "91b5130d6a3d3c44fce3ff66232551a6d0a3f11db275d08224d98621a398e991",
-      "input_sha256": "c8bf58e79bda4f72fafbfef3601b6579585cce67017c6126d71273adf1169945"
+      "sha256": "8f6d4964cdc99facb747757707950c08a57e5a460d192c86d03775e11dbde056",
+      "input_sha256": "11be93b10ee27d8790a59a1a77871f13a3a6c6bde1c009aaad7499302949915b"
     },
     {
       "file": "look/1440x900-light/step-05.png",
@@ -66,8 +66,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "fe7b43c7a0b01939a96c6678feabbb865ebe43bf0b4dfe3df7197a266b755065",
-      "input_sha256": "641a368c0f7abef58a900ec750e88a2f344ae88a8f024bd47bf2f9940a5ff142"
+      "sha256": "63c0243fc4b6bef301847f3b279911c2a7839d1643204b8a249992707ad412d9",
+      "input_sha256": "f313076e10c10c15f6e495dc46539269289f937ca1939ee641646740728e4cf2"
     },
     {
       "file": "look/1440x900-light/step-06.png",
@@ -76,8 +76,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "65e77b5b5f31e56c667f245ee8e4d14d715103846a0f20b4dd5946f35668235f",
-      "input_sha256": "0fc22f071e7c106ea219229cb27326635f0349725f30284b2b65fd1683212697"
+      "sha256": "96e368eee04b3ba95dab1d03fdeee02482098fa995facd36d5d649ab1814e7ec",
+      "input_sha256": "9236c3032c51db71bd93ca7e2946809f02cba3824d5db7f72eccce5799d880d0"
     },
     {
       "file": "look/1440x900-light/step-07.png",
@@ -86,8 +86,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "3852475fb67f0f8858932a0dcbfd7191e84602da166c43730ff1fd94cbf0f774",
-      "input_sha256": "3570a9ae6b97c02348b4408a71893026e35a701059645c43d2149f6154bced0d"
+      "sha256": "16cf066c9eaf932e5d36bd2b8bd8ee0b614a7c7579478b77adf084a485cdedc3",
+      "input_sha256": "8ddcf2a64e66c19210cdafccb92f85383667a0aee8a007beabb1598e237a8d06"
     },
     {
       "file": "look/1440x900-light/step-08.png",
@@ -96,8 +96,8 @@
       "theme": "light",
       "width": 1440,
       "height": 900,
-      "sha256": "4ed0dd90e556101648523835e3cc2c6b46cfc05d0f5c978e1f81ec75c7c383aa",
-      "input_sha256": "e22fe446395387fc25526f3333b91d04f9b814de0cab495a49ac573106ea1ba7"
+      "sha256": "395a19a3a0f62a9fc2a4574f6bd92407339940ffe02904fa1b035d072d35125f",
+      "input_sha256": "6949b3e6388751d7ddcfb5eb2a56290c368636ac2ec818c3051adf2661cae4e0"
     },
     {
       "file": "look/1440x900-dark/step-01-dark.png",
@@ -107,7 +107,7 @@
       "width": 1440,
       "height": 900,
       "sha256": "86a82f8d1e8c6f9abd8daa08cfab65de2e70dc127ee3781a380a5df9e066e16d",
-      "input_sha256": "19f72db8804a6b90c3049f46affe79de00ee284acee87a0e712f87aadac3abf6"
+      "input_sha256": "72ac78cc828374c5a5a836bd98fdc96fd41103b9e0271f269d119e03d4c5018d"
     },
     {
       "file": "look/1440x900-dark/step-02-dark.png",
@@ -116,8 +116,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "264cf52a68f8c6368c516811238592dcecf06ce0ca820bddb85b699ce1542328",
-      "input_sha256": "287837d75b9fae8aeb0d3897d190ac6562ef0e598f73cc09872d873cd70f059a"
+      "sha256": "8d1ff96548d242142a6d612c935972d723a777c28aa54756044a5ceebd1a32da",
+      "input_sha256": "40d330554629bbe7f78baa0fe2a9bdbbbc09dba1fb07558c02365aa0eb9a4507"
     },
     {
       "file": "look/1440x900-dark/step-03-dark.png",
@@ -126,8 +126,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "83cd7a32877038543716f6dad7545c830e2301a7b4c124a4140099ea1a246db9",
-      "input_sha256": "71bf2604cb5349667749a01110cab0a61aaefda9ff4edf491ec51698d43deedb"
+      "sha256": "9838bd9b01f7267da2dd4b986d977fed2bf9316887d03738bf05630722144a46",
+      "input_sha256": "6a676c06de22cf0c972ab85d2ef2ae28123b7efd86ed218f9678ebb7902ab280"
     },
     {
       "file": "look/1440x900-dark/step-04-dark.png",
@@ -136,8 +136,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "afa95b6f67df16cbf809c279e7d48e843c3903ca415c266aa9f6cfd4d6597224",
-      "input_sha256": "2d049e1167b55ea5560c96f926ba87a48db38d85666607c658ef90cae83315f1"
+      "sha256": "b76e01e3e09a5d752ac9149a0f3fe58f3b2bfea16b1ac0922cc516aa0b5d0e08",
+      "input_sha256": "4c3312b7581bec15908a307ebc38bb1a429e4e0d695558ccbfb991e197141f3f"
     },
     {
       "file": "look/1440x900-dark/step-05-dark.png",
@@ -146,8 +146,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "f76234d99dd5010985b6d6cbd208a3b8fbecb829fc9f1b1aff14ad81ac5957a7",
-      "input_sha256": "86213a80b35b3cdac353ecc1c3d742e6c724238c9e3804f38b09d7f991b3d7c2"
+      "sha256": "a69670cd6240f4db45ed0d64bb6fba6d8fc97b428959de2966c491dbcd6d1afa",
+      "input_sha256": "2122390daaea13ba5ea5ce5bc676ca4eaa05e08ae6f634ea7efbbe90e6f7616e"
     },
     {
       "file": "look/1440x900-dark/step-06-dark.png",
@@ -156,8 +156,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "8eee2d73bd23e93a607d5ac24c80177e6c593bee3b545fac6317e93ccb35ef1b",
-      "input_sha256": "c0dc995ce331802694561fa62191f2db1ab742a390d2eb3ed19c81f439bde79f"
+      "sha256": "ab53db0780ee60fd9d0f6c9715fd138b352982a65176ad7d661f9a82d0c14a16",
+      "input_sha256": "83b4d1b3aec0baf781129100c8e5d9af2b2b6b0f3742afa85c156398cd61bf07"
     },
     {
       "file": "look/1440x900-dark/step-07-dark.png",
@@ -166,8 +166,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "528e3d4453d377a57b47a86dbbdb7c03b260d0fe07a0a5a385462cce80dc0a86",
-      "input_sha256": "38ce66ec89e56dc3b0c0f596bd9134a9bd7a170ba2c6409e90a399c2d209130e"
+      "sha256": "aca7b5a14a865f630ca74ceefd95592676f1cbba6ee86c79e87bb4aa12bd7582",
+      "input_sha256": "6a11182e867ba9b1f7724807d410a02082cf577dc1d8fc981d2fcf35bc40293f"
     },
     {
       "file": "look/1440x900-dark/step-08-dark.png",
@@ -176,8 +176,8 @@
       "theme": "dark",
       "width": 1440,
       "height": 900,
-      "sha256": "3f4154c72265b9425e84e308b49ee1e2b497b2e21031351365e286199443a319",
-      "input_sha256": "6d0449b85502242f742b9c7d08f03fac211ecdaa324550cf177752471750afdd"
+      "sha256": "cbe9487bf4ca0bf5ef69c0b475632106f8c3371d536f25582a4ec523eeb9dfc9",
+      "input_sha256": "6bd7877002e7434661a6bbab5dd62e1ace535f7fe7b50c08e04f8e869ace4520"
     },
     {
       "file": "look/1280x720-light/step-01.png",
@@ -187,7 +187,7 @@
       "width": 1280,
       "height": 720,
       "sha256": "0c668ca554b8a028d8f1726c8223f4df555ceec790b72b636e0171d928512d1f",
-      "input_sha256": "7763865ec4a2e0baf3e5ddfd7b8900511bcd415e31fba96cdd12e20058e16797"
+      "input_sha256": "d3fe16562013c4b09bd0aa02ea076cb4777202e21415cce6ff87482db557b93a"
     },
     {
       "file": "look/1280x720-light/step-02.png",
@@ -196,8 +196,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "8a842430c1f83444231a663a4b11cd58f78a44fcf64271903b1d2504094649d4",
-      "input_sha256": "22130047e3d7f07300b438e9e19ce3d91a12413235100ee085d3d00af0719560"
+      "sha256": "53a621ad37738116d11eae0e6ce49a2f3badaca70c22857800ded6ae0134ea56",
+      "input_sha256": "907a2722eb60a6ae9452c8d989782bcf724b8ffd9eff22312bf3eb8f8a8ca0cf"
     },
     {
       "file": "look/1280x720-light/step-03.png",
@@ -206,8 +206,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "3559fc240c1dfcd526d2831071414881ba5ec39f3d385b332a3d1d1e281ed6d3",
-      "input_sha256": "a2adff01cbbc2a703e4e56f40e115add72ccbaca253aff86daa3fd6f4fe88240"
+      "sha256": "ed69476792c5fa3b0da758c92f3b12b508ea3cf74f3c285b711c77e5f3a4a207",
+      "input_sha256": "ce51d41990ba54ed5e702e530dad29f163dcdd0f7d7417f454e636f84a54761e"
     },
     {
       "file": "look/1280x720-light/step-04.png",
@@ -216,8 +216,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "0059676b35369e81774f1ee3fd07d9e4560fdbbeaaedb20ba5d47441249b1118",
-      "input_sha256": "85f975dfb675422c360d78325191fd2b627d876eeeaa4509ef634069df0426c8"
+      "sha256": "1fcaa60b1b667d494004080178bc60ebb1c13db33b26c5721075412f33f900b0",
+      "input_sha256": "72677237a2798c07878839d6841700df95ecc437188ebd8a5b1433b7d1bfd3a1"
     },
     {
       "file": "look/1280x720-light/step-05.png",
@@ -226,8 +226,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "0ba14f4ffd25d5046c13a7afa8838323095a4e628ef1423fb94bdc806c971a92",
-      "input_sha256": "6a65fab5d4d46bcdb80fcf56de4fcd8cc1b9cb5a3e0bf6ce0554daf576ec99bb"
+      "sha256": "4beea182d7b2b31d3e1f2d57f4132d8325ba96faf46a5f6988279214968c11eb",
+      "input_sha256": "46034d7553b4ffcb63a185b25516922252a73a57a4b4bd171add4e5f2def8e16"
     },
     {
       "file": "look/1280x720-light/step-06.png",
@@ -236,8 +236,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "ddf7f69995a801b2666703beed43aed516b1a37b6a9795913c3decee5792f9f3",
-      "input_sha256": "bb5379922aa3fd74b36be7d1bdf6a9fd7a501dbf1ce40776716beb8f5a0a7f0e"
+      "sha256": "583df3741def637e0a9bad815713ba0b7903c859ca03700626feb6f0f5a2d074",
+      "input_sha256": "3d36e2e14ec4be698bb1c18719c528860ac2f365335f48defa95c342515273a3"
     },
     {
       "file": "look/1280x720-light/step-07.png",
@@ -246,8 +246,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "75da40cd1e5fb8297dc27b2db89dc021e013e456ae968ffe23dc64fe7f933009",
-      "input_sha256": "9fa9a8171865b6df22421a904228466a7b093d80d43a8e9c94f4b627b062f2e8"
+      "sha256": "48e2c51b933c993258d0e9b57279ae23216f30d594ff6c5982d38507bf4cd99a",
+      "input_sha256": "c43b47c18c4d71c3fd105be4cd4c1d8449e5c65e9bfe3bf9fde909461045a749"
     },
     {
       "file": "look/1280x720-light/step-08.png",
@@ -256,8 +256,8 @@
       "theme": "light",
       "width": 1280,
       "height": 720,
-      "sha256": "1018de4080bcf33c4d676c9627dd390c733300b25ff5165b91fc141bf4f852e5",
-      "input_sha256": "51daca172106c1a8019cd612a0745a1ae00409c6fba8ca6482fe2b772dc912b6"
+      "sha256": "0a455fa7075a7a70c5ac9dd6e6a6617b7364cf342222f9735512dba79e28c079",
+      "input_sha256": "54fca41bfcf987114a307f329da278316d4c9d08fc29cd69db834d81b3629b63"
     },
     {
       "file": "look/1280x720-dark/step-01-dark.png",
@@ -267,7 +267,7 @@
       "width": 1280,
       "height": 720,
       "sha256": "c0e2e84bce872ffe709221cee40f065fe55f46fa427c7a588e9cb81407b65867",
-      "input_sha256": "da3421aa93a9543123d3539ccca1b61152297fb6292304c2afe7f12aacaa6f7e"
+      "input_sha256": "12b23956fcb7e794b5ed4f5144eee93adc4286018bf977c0e689fd54d307a4f4"
     },
     {
       "file": "look/1280x720-dark/step-02-dark.png",
@@ -276,8 +276,8 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "06bee54b39ed5f95445786aee58ac50bc52229dc609447b1530a45fd7f0e3adc",
-      "input_sha256": "817f18940eced1e00d247fd3c7f8908ecaef9a0aff0eab2982c73d1c55a2ad7c"
+      "sha256": "9c055bfe9970f2417c1f959c35509a713c7eda76ee894c0b8ceaff6f6e1a5f37",
+      "input_sha256": "2d3330bd0d825d8630ddbb8a8485912ebb9d8fca5384bbe9ffdd853bf5de62ca"
     },
     {
       "file": "look/1280x720-dark/step-03-dark.png",
@@ -286,8 +286,8 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "ba9446790b5c00f79e9ef9064d12165750fff305ed88e0e0acd600798ae48d7e",
-      "input_sha256": "8f9f36ebc34300bdf989746cd3d7fc93b78956155c02d2e866b5ec876257801e"
+      "sha256": "aa60db1a136d48bed449eeede38bd85f76cf248ff297b56f60c1836ffa3baa2f",
+      "input_sha256": "88b424f3d3e969e327d39ec04a8c034884ce5a9a4610a3cd4c9f1fa31655fb21"
     },
     {
       "file": "look/1280x720-dark/step-04-dark.png",
@@ -296,8 +296,8 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "060d961cf43f5598dd2c6b213ff043a60f8f5b0fc6e7a0f8a7ef6f0a530f5ebc",
-      "input_sha256": "e85749d5bcfb27e1246129e2f5dac45e369eba91abf7d11d80fd7a651ae3da5e"
+      "sha256": "4e3aaeb823edbce4c7b40a98bcac24b9f5db96d9b4d091611083dccea53b741a",
+      "input_sha256": "475f8a246845cf6cbdd9a3394f451a6a361a1174f1a0e61ddc75034a0a077670"
     },
     {
       "file": "look/1280x720-dark/step-05-dark.png",
@@ -306,8 +306,8 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "f5afe76abcdc31a1f8699b3797d664b4ae9053e5afa807e9c43b2ae8da739fe5",
-      "input_sha256": "df475135eb9659183c8e18c76e1ee16707b7d086f8e3c12d16aa078120ff1de4"
+      "sha256": "a2b0c95777916398373bc277b5e14ca3d72bc2ac6f78c8276714694c5219c817",
+      "input_sha256": "685a0e7a38bab79a74f053290c14c9967abdad0f65948b1883f3ceef3b01fbf9"
     },
     {
       "file": "look/1280x720-dark/step-06-dark.png",
@@ -316,8 +316,8 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "32d346a8314a64b090d63c377893f70b79742a0c7579e7262828d2e0d8a16213",
-      "input_sha256": "3ca04d2648f5bdbf084e52b9cc7b512807808934cfaaa060627c19652efd61c0"
+      "sha256": "b0f2022a78ffc25fc426867a6b571a9cc0a460b29a101a0b74fc7754d3c31231",
+      "input_sha256": "fcbafb255f86753ca369a5e9cd7d6bbfc856828649bb1871305c22cdfe1637f8"
     },
     {
       "file": "look/1280x720-dark/step-07-dark.png",
@@ -326,8 +326,8 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "f03160e869d7f3b558c6b9fab5067bd786007125460885ea4223b2ce41debd2d",
-      "input_sha256": "a627c441028f9cd0ab8c36081c307ff3422f74a5cab352403281c524c5a8ef69"
+      "sha256": "4a4f2b45b7ecd061be9f5a8ba44d8811e820822ace2c3f89d386227ee125bb67",
+      "input_sha256": "4b332326a60ecf4b81b45c140692304871350984955f8d9df77c840df61aa4ca"
     },
     {
       "file": "look/1280x720-dark/step-08-dark.png",
@@ -336,17 +336,313 @@
       "theme": "dark",
       "width": 1280,
       "height": 720,
-      "sha256": "b97f0f780ef6711a3687057cfddf2d77e6382bbcfa6cf8da76da65619119e0ed",
-      "input_sha256": "ddbbee2a0f2bdb25486d56f73796ddad174462dd32cf248a341916c42d44e9d4"
+      "sha256": "81b9a818f493d64413fae8082f702e0d2f687f9c21fbe315f4d5390364391aee",
+      "input_sha256": "853bcd1194b97d92000513e450bc03cbe16092416746c2e9adaa7dd965dfcd5d"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-01-beat-0.png",
+      "step": 1,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e4d31fe9dbce319a1c9bf66ba7611fcbb2edf280f0b0cbbedefbb341ed74e67a",
+      "input_sha256": "ad5534137196bf63d8209b3abd9fac16758669dea7d47c1628627ea0de5ea390"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-02-beat-0.png",
+      "step": 2,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7f8be0800bafb274a1cd36bc6be81d4ae0ed5e65a612aca6f2b45fc2ed60e2cf",
+      "input_sha256": "e132dd0160a1b69afd9bc9aa977cd9640dcb120e55156adf92671ebffd1e2a51"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-02-beat-1.png",
+      "step": 2,
+      "beat": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "01f6a095b76aaf2caef6c31fe3dfa0d302364aab81955adbe86c928aef6036ce",
+      "input_sha256": "431aaab808ae9ff69a6e328c32f507849c2a6829fcf52bbb2fd1b116c25a983c"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-03-beat-0.png",
+      "step": 3,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c4cfd50aed50a39cbdbcbd9749f0a05b9d49d8eb764020c8523e41874ca28275",
+      "input_sha256": "c89b06cd920c6bf287606e9c16c6cd9878e421a62734e9a8909cc2dac24bcc29"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-03-beat-1.png",
+      "step": 3,
+      "beat": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9d6a409dccbad2428ed3178b4c63614e81398f20abc2c1f36919ff85412ce27f",
+      "input_sha256": "10064abc873e48c35a57fa4e6e860e6e0e2964b5b8b2902f04bf72e5629d7c33"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-04-beat-0.png",
+      "step": 4,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a283b727f8d0d444b629a2a602d3bf8e5c7c5fd5de5656c05fecc86272194c1d",
+      "input_sha256": "d0af0b698bf3fcfde7171b52edf73317053b699fcdd496f1cafb4c4ee48ee196"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-04-beat-1.png",
+      "step": 4,
+      "beat": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6bb8b3eba80a88f96cdf9a6ea1c0a6b972bd7a64bf0224ed9827c71a8581a21f",
+      "input_sha256": "d8d2ae090aef9bf41adf130df4f9b1be1587581029f10430c2a9839982de7e0a"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-05-beat-0.png",
+      "step": 5,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0864dc43950e8d6445d5291cf05a781234c5542f304d2d2d9be89f1779be1ef9",
+      "input_sha256": "ad52a6061cb25f77362f298af6734d7ba840d4b791518cb2fabadf998a925aed"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-06-beat-0.png",
+      "step": 6,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "1b972ddebd5293c710669bc97e9fb7c72b8015289bb636d101b17e5eb482dc29",
+      "input_sha256": "749b20550aee218a2a22d008ee8558f84e3d6f7ad24c46a6853e852323ed94a3"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-06-beat-1.png",
+      "step": 6,
+      "beat": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2fe689752c61ca60f3723ad57927e1a4520b64fe5815c9aae8e0628e07ebb1fd",
+      "input_sha256": "987cc0f169570963aa6aef2acb080b2174dbe1feb7c2b5aed695855f3d5c8724"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-06-beat-2.png",
+      "step": 6,
+      "beat": 2,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "670a68413c5d5ff7517263ad1f4848d65a072087534907a9d9ca869ec8ceb880",
+      "input_sha256": "358ddeb8d9b1c27ec08ed05b818e2d645cf5cac38d60fc091470e903f02be326"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-07-beat-0.png",
+      "step": 7,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4c9de8c894d96bcc265b638d2bb8a1c4ac1df64206f4e30f399dec3ec37d68d2",
+      "input_sha256": "9b1cc1a81c7a88aa6397daf0fbb8dccde2a3ebe3841f69cd405038f6242e52f8"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-07-beat-1.png",
+      "step": 7,
+      "beat": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "8134b36208249b60743493a3ed5d663f538a4bdbdd4a49ef9099dace802c202c",
+      "input_sha256": "edfa1c94424e3a4a5799d5037d8ccb313664bdc7275a904b68671c6dc2cbfaa9"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-08-beat-0.png",
+      "step": 8,
+      "beat": 0,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3e50c4d9122b84bbf369d3b73ad4c53bdb9528691712a6a11d97850d2ec6eba7",
+      "input_sha256": "119cdce1b41a36a94e27e818afdc8aeed30f0c1ca66f2c868d937fd68d242193"
+    },
+    {
+      "file": "look/beats-1280x720-light/step-08-beat-1.png",
+      "step": 8,
+      "beat": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "88e302c3e40204d6fe6d21a55324e37596d0d14d460e770c79de6de4eb068e6d",
+      "input_sha256": "f0f28a6b4c99b305e9043e0d4e7e6e12a1269efcef43e6ea2473d3aea2c6ca37"
     }
   ],
   "missing": [],
-  "lesson_input_sha256": "6c3db9ba06de625c5947acaab97e85692e090b49daec9d03ff6deee624ef0094",
+  "lesson_input_sha256": "5ab299a9ff493b779025e8bd6a4cd96d57d6b02390fcddd6ecd3e28d236ba9ba",
+  "beat_sync": {
+    "voice": true,
+    "beats": [
+      {
+        "step": 1,
+        "beat": 1,
+        "sentence": 2,
+        "expected": 7.996,
+        "measured": 7.997,
+        "offset": 0.001
+      },
+      {
+        "step": 2,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 5.713,
+        "measured": 5.727,
+        "offset": 0.014
+      },
+      {
+        "step": 2,
+        "beat": 2,
+        "sentence": 2,
+        "expected": 13.21,
+        "measured": 13.216,
+        "offset": 0.006
+      },
+      {
+        "step": 3,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 4.796,
+        "measured": 4.799,
+        "offset": 0.003
+      },
+      {
+        "step": 3,
+        "beat": 2,
+        "sentence": 2,
+        "expected": 12.698,
+        "measured": 12.714,
+        "offset": 0.016
+      },
+      {
+        "step": 4,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 5.329,
+        "measured": 5.33,
+        "offset": 0.001
+      },
+      {
+        "step": 4,
+        "beat": 2,
+        "sentence": 2,
+        "expected": 13.21,
+        "measured": 13.241,
+        "offset": 0.031
+      },
+      {
+        "step": 5,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 4.817,
+        "measured": 4.822,
+        "offset": 0.005
+      },
+      {
+        "step": 6,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 4.796,
+        "measured": 4.801,
+        "offset": 0.005
+      },
+      {
+        "step": 6,
+        "beat": 2,
+        "sentence": 2,
+        "expected": 10.33,
+        "measured": 10.342,
+        "offset": 0.012
+      },
+      {
+        "step": 6,
+        "beat": 3,
+        "sentence": 3,
+        "expected": 18.167,
+        "measured": 18.168,
+        "offset": 0.001
+      },
+      {
+        "step": 7,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 5.948,
+        "measured": 5.959,
+        "offset": 0.011
+      },
+      {
+        "step": 7,
+        "beat": 2,
+        "sentence": 2,
+        "expected": 12.698,
+        "measured": 12.713,
+        "offset": 0.015
+      },
+      {
+        "step": 8,
+        "beat": 1,
+        "sentence": 1,
+        "expected": 6.396,
+        "measured": 6.41,
+        "offset": 0.014
+      },
+      {
+        "step": 8,
+        "beat": 2,
+        "sentence": 2,
+        "expected": 15.258,
+        "measured": 15.275,
+        "offset": 0.017
+      }
+    ],
+    "error": null
+  },
   "page_checks": [
     {
       "name": "every part reachable at 1280x720",
       "passed": true,
       "detail": "every part of every step is inside the diagram frame"
+    },
+    {
+      "name": "labels readable at 1280x720",
+      "passed": true,
+      "detail": "smallest text 9.7 px (step 7), at least 9 px everywhere"
     },
     {
       "name": "no sideways scroll at 375 px",
@@ -355,8 +651,8 @@
     },
     {
       "name": "every part reachable at 375 px",
-      "passed": false,
-      "detail": "step 2 \"bash\" is cut by the diagram frame (part 343-425 x 299-369, frame 17-358 x 213-500); step 2 \"model\" is cut by the diagram frame (part 343-425 x 413-484, frame 17-358 x 213-500); step 3 \"bash\" is cut by the diagram frame (part 342-423 x 309-380, frame 17-358 x 213-500); step 3 \"model\" is cut by the diagram frame (part 342-423 x 424-494, frame 17-358 x 213-500); step 5 \"project\" is cut by the diagram frame (part 298-380 x 214-293, frame 17-358 x 213-500); step 5 \"bash\" is cut by the diagram frame (part 413-495 x 279-350, frame 17-358 x 213-500)"
+      "passed": true,
+      "detail": "every part of every step can be scrolled to in the frame"
     },
     {
       "name": "next",
@@ -382,9 +678,11 @@
       "name": "play all",
       "passed": true,
       "detail": "pressed: true; walked to step 8 of 8; stopped at the end: true"
+    },
+    {
+      "name": "beats follow the voice",
+      "passed": true,
+      "detail": "15 beats, each within 0.3 s of its sentence (worst 0.031 s), measured against the audio clock"
     }
-  ],
-  "same_page_as": [
-    "ce3d1a2ebd3401185e0be1ff86c3fa53b394410781eb8c7931e3a9874aeea68e"
   ]
 }

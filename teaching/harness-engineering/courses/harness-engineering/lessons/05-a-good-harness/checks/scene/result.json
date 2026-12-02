@@ -1,8 +1,8 @@
 {
   "form": "scene",
-  "version": 3,
+  "version": 4,
   "target": "05-a-good-harness",
-  "checked": "2026-12-01",
+  "checked": "2026-12-02",
   "passed": true,
   "runs": 1,
   "agree": 1,
@@ -11,14 +11,14 @@
   "inputs": {
     "script.json": "e7a152a31691333f8e0e05c46bc87abdc69a6681ed53cade7a415271370f542b",
     "cited statements": "6111bca475d3d24b97f2d704aa3015eb2ea0fd70ea7cbebb07d4165c2deb1914",
-    "scene-plan.json": "2e98bd0025136a9f0373d523809cf430e78f6c983ca3800936ae1c61333eb00d"
+    "scene-plan.json": "99c6f98ea026d9647345e1beb6648d6f85fd40806533eae43670725d60c397bf"
   },
   "round": 2,
   "units": 7,
-  "closed": 0,
-  "sent": 7,
+  "closed": 6,
+  "sent": 1,
   "answers_sha256": {
-    "run-1": "41557f60495423db97415f1e6b61067d010d181732fa6e421bf256269d2abb7e"
+    "run-1": "4dcae7dfe2b6983e99e8a09c27b4b3ff151da3488ec38fc1bd5dbb76abd7a011"
   },
   "wrote": {}
 }

@@ -95,15 +95,15 @@
   "scene_plan_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "kit_entries": 170
   },
   "scene_checks": {
     "problems": [],
     "passed": true,
-    "checked": "2026-12-01",
+    "checked": "2026-12-02",
     "inputs": {
-      "lesson.js": "4a28932e42abd1f499f2a8c00829ce2b6e25365765026355e2afe16d7bdbb0e2",
+      "lesson.js": "614489f31d4c83f3859ea795765331bc4a3e5e0024297f548a551c6f995c4a4a",
       "support": "d44f272dde6a3390684e6991a438963e4deda51f56807ff226946635c0cbb778",
       "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
     }

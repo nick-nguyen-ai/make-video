@@ -49,6 +49,7 @@
         metrics: { session: "the context window" },
         status: { context: "active" },
         notes: [{ node: "context", text: "does not reset\nbetween turns", tone: "accent" }],
+        beats: [{ sentence: 2, action: "reveal", node: "bash" }, { sentence: 4, action: "reveal", node: "context" }],
       },
       {
         title: "What fills the window",
@@ -65,6 +66,11 @@
           { from: "bash", to: "context", kind: "event", label: "tool output", dur: 1200 },
           { from: "bash", to: "context", kind: "event", label: "tool output", dur: 1200, wait: 500 },
         ),
+        beats: [
+          { sentence: 1, action: "send", flow: 0 },
+          { sentence: 2, action: "note", note: 0 },
+          { sentence: 3, action: "send", flow: 1 },
+        ],
       },
       {
         title: "Curate what goes in",
@@ -76,6 +82,7 @@
         metrics: { curate: "smallest high-signal set" },
         status: { context: "active", bash: "dim", model: "dim" },
         notes: [{ node: "context", text: "smallest set of\nhigh-signal tokens", tone: "ok" }],
+        beats: [{ sentence: 1, action: "focus", node: "context" }, { sentence: 2, action: "note", note: 0 }],
       },
       {
         title: "Compaction for long sessions",
@@ -87,6 +94,7 @@
         metrics: { curate: "compaction" },
         status: { context: "active", bash: "dim", model: "dim" },
         notes: [{ node: "context", text: "summary in a\nnew context window", tone: "event" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }],
       },
       {
         title: "The failing tests, tomorrow",
@@ -102,6 +110,7 @@
           { node: "context", text: "fresh\ncontext window", tone: "event" },
           { node: "claude-md", text: "instructions\nyou write", tone: "accent" },
         ],
+        beats: [{ sentence: 2, action: "note", note: 0 }, { sentence: 3, action: "reveal", node: "claude-md" }],
       },
       {
         title: "Notes Claude writes itself",
@@ -114,6 +123,10 @@
         metrics: { across: "CLAUDE.md, auto memory" },
         status: { "auto-memory": "active", "claude-md": "dim", bash: "dim", model: "dim" },
         notes: [{ node: "auto-memory", text: "notes Claude\nwrites itself", tone: "accent" }],
+        beats: [
+          { sentence: 1, action: "reveal", node: "auto-memory" },
+          { sentence: 3, action: "focus", node: "auto-memory" },
+        ],
       },
       {
         title: "Context, not rules",
@@ -125,6 +138,7 @@
         metrics: { rules: "context, not configuration" },
         status: { "claude-md": "active", "auto-memory": "active", bash: "dim", model: "dim" },
         notes: [{ node: "claude-md", text: "context, not\nenforced configuration", tone: "bad" }],
+        beats: [{ sentence: 2, action: "note", note: 0 }],
       },
     ],
   };

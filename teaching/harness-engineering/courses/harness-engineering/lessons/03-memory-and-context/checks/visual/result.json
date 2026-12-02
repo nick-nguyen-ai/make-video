@@ -11,12 +11,14 @@
   "inputs": {
     "script.json": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
     "cited statements": "7f1134d54e5004ec0a51444008328b8bd772479b99d872a6647386db23d70673",
-    "pictures": "491d8f2f72cedbaa878dff0076e1c5407ef91d409f46c40b91253f3ad4b3f80a"
+    "pictures": "40ffb97bc5f91b6c2eca4b220fd9c5f2d967b114fe08d705a27cc4755af1d4d5"
   },
-  "round": 0,
-  "units": 29,
-  "closed": 29,
-  "sent": 0,
-  "answers_sha256": {},
+  "round": 1,
+  "units": 42,
+  "closed": 0,
+  "sent": 42,
+  "answers_sha256": {
+    "run-1": "3fa6409b0db874aca508c014d83963ef65cd915b3977fef0f8308acbd83b8f04"
+  },
   "wrote": {}
 }

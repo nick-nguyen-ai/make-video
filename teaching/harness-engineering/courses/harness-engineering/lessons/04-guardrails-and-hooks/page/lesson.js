@@ -22,8 +22,8 @@
       model: { kind: "language-model", x: 14, y: 0, label: "Claude" },
       bash: { kind: "tool", x: 7, y: -7, label: "Bash" },
       project: { kind: "repository", x: 0, y: -7, label: "Your project" },
-      permission: { kind: "permission", x: 0, y: 6, label: "Permissions" },
-      hook: { kind: "guardrail", x: 7, y: 9, label: "PreToolUse hook" },
+      permission: { kind: "permission", x: 7, y: 7, label: "Permissions" },
+      hook: { kind: "guardrail", x: 14, y: 7, label: "PreToolUse hook" },
     },
     links: [{ from: "harness", to: "bash", style: "call-and-reply" }],
     table: { title: "Guardrails" },
@@ -50,6 +50,7 @@
           + "<p class=\"background\"><em>General background, not from the documentation:</em> A sandbox is a sealed-off place to run code, where it cannot harm the rest of your computer.</p>",
         status: { harness: "active" },
         notes: [{ node: "harness", text: "the appropriate\nguardrails", tone: "bad" }],
+        beats: [{ sentence: 2, action: "note", note: 0 }],
       },
       {
         title: "You decide what may run",
@@ -65,6 +66,7 @@
           { node: "developer", text: "you control\nthe calls", tone: "accent" },
           { node: "permission", text: "tiered\npermission system", tone: "accent" },
         ],
+        beats: [{ sentence: 1, action: "note", note: 0 }, { sentence: 2, action: "reveal", node: "permission" }],
       },
       {
         title: "Reading and editing the tests",
@@ -79,6 +81,7 @@
           { node: "permission", text: "file reads:\nno approval", tone: "ok" },
           { node: "project", text: "file edits:\nneed approval", tone: "bad" },
         ],
+        beats: [{ sentence: 1, action: "note", note: 0 }, { sentence: 2, action: "note", note: 1 }],
       },
       {
         title: "Allow rules",
@@ -93,6 +96,7 @@
         flows: seq(
           { from: "harness", to: "bash", kind: "request", label: "npm test", dur: 1300 },
         ),
+        beats: [{ sentence: 1, action: "note", note: 0 }, { sentence: 2, action: "send", flow: 0 }],
       },
       {
         title: "Deny rules",
@@ -104,6 +108,7 @@
         metrics: { deny: "disallowed_tools" },
         status: { permission: "error", model: "dim", bash: "dim" },
         notes: [{ node: "permission", text: "disallowed_tools\nblocks listed tools", tone: "bad" }],
+        beats: [{ sentence: 1, action: "note", note: 0 }],
       },
       {
         title: "Permission modes",
@@ -118,6 +123,11 @@
           { node: "permission", text: "plan mode", tone: "accent" },
           { node: "project", text: "reads files,\nno edits", tone: "event" },
         ],
+        beats: [
+          { sentence: 1, action: "focus", node: "permission" },
+          { sentence: 2, action: "note", note: 0 },
+          { sentence: 3, action: "note", note: 1 },
+        ],
       },
       {
         title: "Hooks around the failing tests",
@@ -130,6 +140,7 @@
         metrics: { hook: "can block" },
         status: { hook: "active", permission: "dim", model: "dim" },
         notes: [{ node: "hook", text: "fires before a tool call,\ncan block it", tone: "accent" }],
+        beats: [{ sentence: 1, action: "reveal", node: "hook" }, { sentence: 2, action: "note", note: 0 }],
       },
       {
         title: "PreToolUse hooks fire in every mode",
@@ -141,6 +152,7 @@
         metrics: { hook: "every mode" },
         status: { hook: "ok", permission: "dim", model: "dim" },
         notes: [{ node: "hook", text: "in every\npermission mode", tone: "ok" }],
+        beats: [{ sentence: 1, action: "state", node: "hook" }, { sentence: 2, action: "note", note: 0 }],
       },
     ],
   };

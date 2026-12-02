@@ -3,19 +3,19 @@
   "owner": { "name": "governed-teaching maintainers" },
   "metadata": {
     "description": "Grounded, version-aware courses, lessons and videos built from source documents, with the page engine and the component kit. Runs offline.",
-    "version": "1.0.0"
+    "version": "1.0.2"
   },
   "plugins": [
     {
       "name": "governed-teaching",
       "source": "./plugins/governed-teaching",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "description": "Turn source documents into grounded notes, lessons, courses and short videos, stage by stage, with a gate after each stage. Ships the component kit."
     },
     {
       "name": "system-lessons",
       "source": "./plugins/system-lessons",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "description": "The page engine: animated, step-by-step isometric lesson pages, and narrated videos with a local voice."
     }
   ]

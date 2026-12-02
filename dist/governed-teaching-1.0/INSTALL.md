@@ -178,6 +178,6 @@ its dollar figure. Prices are in `RULES.md`, "Prices"; update them when list pri
 
 ## Status
 
-Version 1.0.0. Pilot: built and checked by AI agents in review mode, not yet reviewed by a person, and not
+Version 1.0.2. Pilot: built and checked by AI agents in review mode, not yet reviewed by a person, and not
 approved for production or internal use. Use review mode (a person passes every stage) until your own
 reviewers have approved it.

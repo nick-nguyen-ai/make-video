@@ -237,6 +237,46 @@ def checks_dir(form: str, target: Path) -> Path:
     return target / CHECKS / form
 
 
+PROMPTS = {"statements": "ingest/prompts/verify.md", "judgments": "evaluate/prompts/judge.md",
+           "course-plan": "plan-course/prompts/check-plan.md", "grounding": "write-script/prompts/judge-grounding.md",
+           "reader": "write-script/prompts/first-time-reader.md", "scene": "plan-scenes/prompts/check-scenes.md",
+           "visual": "build/prompts/check-visual.md"}
+
+
+def checker_prompt(form: str, run_dir: Path, dispute: bool = False) -> Path | None:
+    """Write the checker's message for one run folder: the text after the prompt file's `---` line, with
+    {RUN} set to the folder's absolute path. It sits beside the run folder (never inside it, so the
+    checker's files stay what stage recorded). Returns its path, or None when the form has no prompt."""
+    src = PLUGIN / "skills" / PROMPTS.get(form, "")
+    if form not in PROMPTS or not src.exists():
+        return None
+    text = src.read_text(encoding="utf-8")
+    body = text.split("\n---\n", 1)[1] if "\n---\n" in text else text
+    body = body.strip().replace("{RUN}", str(run_dir.resolve()))
+    staged = run_dir.parent / "stage.json"
+    if not dispute and staged.exists():   # ready and reset print the message again: a dispute run stays one
+        runs = (read_json(staged).get("dispute") or {}).get("runs", [])
+        dispute = run_dir.name in {f"run-{k}" for k in runs}
+    if dispute:   # the run's answer.json holds only the flagged units, with only the questions asked again
+        units = read_json(run_dir / "answer.json").get("units", []) if (run_dir / "answer.json").exists() else []
+        body = body.replace("Answer every question of every unit", "Answer every question in `answer.json`")
+        body += (f"\n\nThis is a dispute round: `answer.json` holds only the {len(units)} unit(s) an earlier checker "
+                 f"flagged ({', '.join(str(u.get('id')) for u in units)}), each with only the questions asked again. "
+                 "Answer those questions of those units; there is nothing else to answer.")
+    out = run_dir.parent / f"prompt-{run_dir.name}.md"
+    out.write_text(body + "\n", encoding="utf-8")
+    return out
+
+
+def start_lines(form: str, run_dirs: list[Path], dispute: bool = False) -> list[str]:
+    """What to do for each run folder: start ONE new checker with the ready message."""
+    out = []
+    for run_dir in run_dirs:
+        prompt = checker_prompt(form, run_dir, dispute)
+        out.append(f"  {run_dir.resolve()}" + (f"\n    send a NEW checker exactly the text of {prompt.resolve()}" if prompt else ""))
+    return out
+
+
 def ledger_path(form: str, target: Path) -> Path:
     """Kept verdicts and the round count. Beside the form's folder, which every stage replaces."""
     return checks_dir(form, target).parent / f"{form}.ledger.json"
@@ -298,7 +338,8 @@ def statement_view(s: dict) -> dict:
 
 
 PRESENT = {"the step has background": "background", "the step has narration": "narration",
-           "a course plan is present": "course_plan", "a sample is present": "sample"}
+           "a course plan is present": "course_plan", "a sample is present": "sample",
+           "the step has beats": "beats"}
 
 
 def applies(q: dict, unit: dict) -> bool:
@@ -446,8 +487,17 @@ def stage_inputs(form: str, target: Path, ids_file: Path | None) -> tuple[dict[s
         files["script.json"] = lesson / "script.json"
         files["statements.json"] = json.dumps([statement_view(s) for s in cited], indent=2, ensure_ascii=False)
         prints["scene-plan.json"] = sha256_file(plan)
-        units = [{"id": f"step {i}", "scope": "step", "step": i, "point": sp.get("point", "")}
-                 for i, sp in enumerate(read_json(plan).get("steps", []), 1)]
+        units = []
+        script_steps = read_json(lesson / "script.json")["steps"]
+        course_lines = course_lines_by_step(lesson, read_json(plan))
+        for i, sp in enumerate(read_json(plan).get("steps", []), 1):
+            unit = {"id": f"step {i}", "scope": "step", "step": i, "point": sp.get("point", "")}
+            if course_lines.get(i):   # settled by the course: the checker does not judge them (S1)
+                unit["course_lines"] = course_lines[i]
+            if sp.get("beats"):   # each beat beside the words of its own sentence (S5)
+                unit["beats"] = beat_lines(sp["beats"], script_steps[i - 1] if i <= len(script_steps) else {})
+            unit["has"] = {"beats": bool(sp.get("beats"))}
+            units.append(unit)
         units.append({"id": "lesson", "scope": "once"})
         return files, units, prints, extra
     if form == "visual":
@@ -642,6 +692,39 @@ def unit_prints(form: str, target: Path, prints: dict, units: list[dict] | None 
     return {}
 
 
+def course_lines_by_step(lesson: Path, plan: dict) -> dict[int, list[str]]:
+    """step number -> the course lines (cast.json `lines`) the step shows, as the scene checker reads them.
+    A course line is the course's standard picture, which every lesson showing both ends must draw
+    (rules.py), so it is settled by the course, not by this lesson's citations: the unit lists it and the
+    prompt tells the checker not to judge it under S1. Nothing here enters a verdict's fingerprint."""
+    import rules
+    import teach
+    course = rules.course_folder(lesson)
+    cast = read_json(course / "cast.json") if course and (course / "cast.json").exists() else {}
+    drawn = teach.plan_lines(plan)
+    out: dict[int, list[str]] = {}
+    for i, sp in enumerate(plan.get("steps", []), 1):
+        on = sp.get("on_screen") or [] if isinstance(sp, dict) else []
+        for ln in cast.get("lines") or []:
+            a, b = ln.get("from"), ln.get("to")
+            if a in on and b in on and frozenset((a, b)) in drawn:
+                out.setdefault(i, []).append(f"{a} - {b} ({ln.get('style')})")
+    return out
+
+
+def beat_lines(beats: list[dict], step: dict) -> list[str]:
+    """One line per beat for the scene checker: the sentence it lands on, word for word, and what it does."""
+    import page_voice
+    said = page_voice.body_sentences(step) if step.get("body") else []
+    out = []
+    for b in beats:
+        n = b.get("sentence")
+        text = said[n - 1] if isinstance(n, int) and 1 <= n <= len(said) else "(no such sentence)"
+        label = f" \"{b['label']}\"" if b.get("label") else ""
+        out.append(f"sentence {n}: \"{text}\" -> {b.get('action')} {b.get('target')}{label}")
+    return out
+
+
 def question_view(q: dict) -> list:
     """What a verdict answers: the question's own words. A kept verdict stays while these and the unit's
     inputs are the same, so a form edit that leaves a question alone (another question added or dropped,
@@ -650,9 +733,10 @@ def question_view(q: dict) -> list:
 
 
 def scene_data(lesson: Path) -> dict[str, object]:
-    """unit id -> what the scene checker reads for that unit. A step: the plan's lesson-wide parts (things,
-    layout, panels), that step's plan, that step's words and its cited statements. The lesson unit: the
-    lesson-wide parts (S4 reads the things and their reasons)."""
+    """unit id -> what the scene checker judges for that unit. A step: the plan's lesson-wide parts (things
+    without their places, panels), that step's plan, that step's words and its cited statements. The lesson
+    unit: the lesson-wide parts (S4 reads the things and their reasons). Places and the layout sentence are
+    left out (scene_data_from)."""
     import teach
     statements = teach.load_bundle(topic_of(lesson))["statements"]
     return scene_data_from(read_json(lesson / "scene-plan.json"), read_json(lesson / "script.json"),
@@ -662,7 +746,13 @@ def scene_data(lesson: Path) -> dict[str, object]:
 def scene_data_from(plan: dict, script: dict, views: dict[str, dict]) -> dict[str, object]:
     """scene_data from the files themselves (views: statement id -> statement_view), so a run folder's
     own copies give the same keys as the lesson's files when nothing changed."""
-    whole = {k: v for k, v in plan.items() if k != "steps"}
+    # Where parts stand is the visual form's to judge (V1 to V6 on the pictures); no scene question asks
+    # about it. So a place (a thing's `at`) and the `layout` sentence are left out of what a verdict is
+    # keyed on: moving parts to fix the picture keeps the scene verdicts, and the visual form looks again.
+    whole = {k: v for k, v in plan.items() if k not in ("steps", "layout")}
+    if isinstance(whole.get("things"), dict):
+        whole["things"] = {tid: ({f: x for f, x in t.items() if f != "at"} if isinstance(t, dict) else t)
+                           for tid, t in whole["things"].items()}
     out: dict[str, object] = {"lesson": ["lesson", whole]}
     for i, sp in enumerate(plan.get("steps", []), 1):
         st = script["steps"][i - 1] if i <= len(script["steps"]) else {}
@@ -695,6 +785,27 @@ def visual_data(lesson: Path) -> dict[str, object]:
 
 def picture_name(shot: dict) -> str:
     return f"pictures/{Path(shot['file']).parent.name}/{Path(shot['file']).name}"
+
+
+def unit_breakdown(units: list[dict]) -> str:
+    """What the units of a visual round are, so the count adds up against the pictures and the build
+    report: the step pictures per folder (size and theme), the beat pictures, and the lesson question."""
+    folders: dict[str, int] = {}
+    for u in units:
+        if str(u.get("id", "")).startswith("pictures/"):
+            folder = u["id"].split("/")[1]
+            folders[folder] = folders.get(folder, 0) + 1
+    if not folders:
+        return ""
+    beats = sum(n for f, n in folders.items() if f.startswith("beats-"))
+    steps = {f: n for f, n in folders.items() if not f.startswith("beats-")}
+    parts = [f"{sum(steps.values())} step pictures ({', '.join(f'{n} in {f}' for f, n in sorted(steps.items()))})"]
+    if beats:
+        parts.append(f"{beats} beat pictures")
+    rest = len(units) - sum(folders.values())
+    if rest:
+        parts.append(f"{rest} lesson question{'s' if rest > 1 else ''} (V9)")
+    return " = " + " + ".join(parts)
 
 
 def target_id(form: str, target: Path) -> str:
@@ -989,13 +1100,14 @@ def cmd_stage(name: str, target: Path, ids_file: Path | None, dispute: bool = Fa
         by[key] = by.get(key, 0) + 1
     record_cost(name, target, {"round": ledger["rounds"], "kind": "first", "units": len(units), "sent": len(open_),
                                "closed": by, "runs": {f"run-{k}": {"units": len(open_), "tokens": None} for k in runs}})
-    print(f"form {name} {tid}: {len(units)} units; closed by script or kept: {len(closed)} "
+    print(f"form {name} {tid}: {len(units)} units{unit_breakdown(units)}; closed by script or kept: {len(closed)} "
           f"({', '.join(f'{k} {v}' for k, v in sorted(by.items())) or 'none'}); "
           f"sent to a checker: {len(open_)}" + (f"; {imported} kept from the last result" if imported else ""))
     if not open_:
         print(f"no checker needed: run `forms.py check {name} {target}`")
         return 0
-    print(f"round {ledger['rounds']} of {BUDGET}: start ONE new checker on {folder / 'run-1'}")
+    print(f"round {ledger['rounds']} of {BUDGET}: run forms.py ready {name} {target}, then start ONE new checker on:")
+    print("\n".join(start_lines(name, [folder / "run-1"])))
     return 0
 
 
@@ -1060,8 +1172,7 @@ def stage_dispute(name: str, target: Path) -> int:
     record_cost(name, target, {"round": stage["round"], "kind": "dispute", "units": len(units), "sent": len(units),
                                "runs": {f"run-{k}": {"units": len(units), "tokens": None} for k in runs}})
     print(f"dispute: {len(pairs)} blocking flag(s) on {len(units)} unit(s); start one NEW checker per folder:")
-    for k in runs:
-        print(f"  {folder / f'run-{k}'}")
+    print("\n".join(start_lines(name, [folder / f"run-{k}" for k in runs], dispute=True)))
     return 0
 
 
@@ -1091,8 +1202,8 @@ def cmd_ready(name: str, target: Path) -> int:
                          for a in (u.get("answers") or {}).values())]
     print(f"ready {name} {stage['target']}: OK" + (": start one new checker per folder:" if blank else
                                                    " (no blank run to start; run forms.py check)"))
-    for k in blank:
-        print(f"  {folder / f'run-{k}'}")
+    if blank:
+        print("\n".join(start_lines(name, [folder / f"run-{k}" for k in blank])))
     return 0
 
 
@@ -1116,7 +1227,8 @@ def cmd_reset(name: str, target: Path, run: int) -> None:
     answer = folder / f"run-{run}" / "answer.json"
     write_json(answer, skeleton_of(form, stage["target"], run, run_skeleton(answer.parent), stage["extra"]))
     (answer.parent / "fix.md").unlink(missing_ok=True)
-    print(f"run {run} of form {name} for {stage['target']} is blank again: start a NEW checker on {answer.parent}")
+    print(f"run {run} of form {name} for {stage['target']} is blank again: start a NEW checker on")
+    print("\n".join(start_lines(name, [answer.parent])))
 
 
 # ---------- validate one run ----------
@@ -1184,7 +1296,29 @@ def validate_run(form: dict, stage: dict, run_dir: Path) -> list[str]:
                 problems.append(f"{uid}: the quote for {qid} is not word for word in the files of this run: \"{str(quote)[:70]}\". "
                                 f"Copy it again, character for character, from one file")
         problems += unit_extras(form["name"], u, corpus)
+        if form["name"] == "visual" and u.get("scope") == "picture":
+            problems += seen_names_a_part(u, run_dir)
     return problems
+
+
+def seen_names_a_part(u: dict, run_dir: Path) -> list[str]:
+    """A picture's `seen` line names at least one part on screen in that picture's step, by its label:
+    a line that could be written without the picture's step (a template) does not pass."""
+    plan_file = run_dir / "scene-plan.json"
+    if not plan_file.exists() or not str(u.get("seen", "")).strip():
+        return []
+    plan = read_json(plan_file)
+    steps = [s for s in plan.get("steps", []) if isinstance(s, dict)]
+    step = u.get("step")
+    if not isinstance(step, int) or not 1 <= step <= len(steps):
+        return []
+    things = plan.get("things") or {}
+    labels = [str((things.get(t) or {}).get("label", "")) for t in steps[step - 1].get("on_screen", [])]
+    seen = flat(u.get("seen", ""))
+    if any(lab and flat(lab) in seen for lab in labels):
+        return []
+    return [f"{u.get('id')}: seen names no part of step {step} by its label ({', '.join(l for l in labels if l)}): "
+            "open the picture and say what it shows"]
 
 
 def quoted(quote: str, corpus: str) -> bool:
@@ -1423,13 +1557,24 @@ def moved_inputs(name: str, target: Path, stage: dict) -> list[str]:
     return sorted(k for k in keys if stage["inputs"].get(k) != prints.get(k))
 
 
-def asks_the_same(name: str, folder: Path, stage: dict) -> bool:
+def asks_the_same(name: str, folder: Path, stage: dict, target: Path | None = None) -> bool:
     """The round was staged with an older version of the form, and every question the form asks now was
-    asked then in the same words (questions only dropped, or the run count changed): its result stands."""
+    asked then in the same words (questions only dropped, or the run count changed): its result stands.
+    A question added since that asks nothing of this target (its "Only when" holds for none of the
+    target's units, such as S5 on a lesson without beats) does not stop it standing."""
     if not (folder / "run-1" / "form.md").exists():
         return False
     then = {q["id"]: question_view(q) for q in staged_form(name, folder, stage)["questions"]}
-    return all(then.get(q["id"]) == question_view(q) for q in get_form(name)["questions"])
+    changed = [q for q in get_form(name)["questions"] if then.get(q["id"]) != question_view(q)]
+    if not changed:
+        return True
+    if target is None or any(q["id"] in then or q.get("only_when", "") not in PRESENT for q in changed):
+        return False
+    try:
+        raw = stage_inputs(name, target, None)[1]
+    except (OSError, ValueError, KeyError, SystemExit):
+        return False
+    return not any(applies(q, u) for q in changed for u in raw if u.get("scope") == q["scope"])
 
 
 def result_status(name: str, target: Path) -> tuple[bool, str, dict]:
@@ -1439,7 +1584,7 @@ def result_status(name: str, target: Path) -> tuple[bool, str, dict]:
         return False, f"no result: run forms.py stage {name}, the checkers, then forms.py check {name}", {}
     result, stage = read_json(folder / "result.json"), read_json(folder / "stage.json")
     version = get_form(name)["version"]
-    if (result.get("version") != version or stage.get("version") != version) and not asks_the_same(name, folder, stage):
+    if (result.get("version") != version or stage.get("version") != version) and not asks_the_same(name, folder, stage, target):
         return False, f"checked with form version {result.get('version')}, the form is now version {version}", result
     for run, sha in result.get("answers_sha256", {}).items():
         f = folder / run / "answer.json"
@@ -1482,8 +1627,8 @@ def cmd_check(name: str, target: Path) -> int:
             (run_dir / "fix.md").write_text(
                 "# Corrections to answer.json\n\nChange only what each line names, then save answer.json. Keep every "
                 "other answer as it is.\n\n" + "\n".join(f"- {line}" for line in found) + "\n", encoding="utf-8")
-            print(f"  -> repair: send the SAME checker one message: \"Read {run_dir / 'fix.md'} and correct "
-                  f"{run_dir / 'answer.json'} as it says.\" Then check again. If the repair is rejected too, run "
+            print(f"  -> repair: send the SAME checker one message: \"Read {(run_dir / 'fix.md').resolve()} and correct "
+                  f"{(run_dir / 'answer.json').resolve()} as it says.\" Then check again. If the repair is rejected too, run "
                   f"`forms.py reset {name} {target} --run {k}` and start a NEW checker. Never fix an answer by hand.")
         else:
             answers[k] = read_json(run_dir / "answer.json")

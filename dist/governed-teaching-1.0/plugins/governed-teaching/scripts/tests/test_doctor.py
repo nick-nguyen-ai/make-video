@@ -31,6 +31,13 @@ def test_scan_flags_a_fetched_address_and_allows_names(tmp_path):
     assert any("get.py:2  network call urlopen(" in b for b in bad)
 
 
+def test_the_plugins_own_code_passes_the_scan():
+    """The shipped scripts pass their own offline scan (beat_sync.mjs, like page_checks.mjs, drives the
+    browser over its DevTools port on 127.0.0.1)."""
+    bad, files = doctor.scan_code([conftest.PLUGIN])
+    assert files > 0 and bad == []
+
+
 def test_the_tripwire_sees_a_request_that_honours_the_proxy():
     guard = doctor.start_guard()
     try:
@@ -66,3 +73,16 @@ def test_optional_failures_do_not_fail_the_run(monkeypatch, capsys):
 
     monkeypatch.setattr(doctor, "check_mcp", lambda r: r.add("core", False, "server", "start it"))
     assert doctor.main([]) == 1
+
+
+def test_doctor_prints_the_engine_folder_the_build_skill_quotes():
+    """The build skill said doctor prints "<engine> in the skills:"; a Sonnet builder found no such line."""
+    out = subprocess.run([sys.executable, str(conftest.SCRIPTS / "doctor.py")], capture_output=True, text=True,
+                         timeout=600).stdout
+    second = out.splitlines()[1]
+    assert second.startswith("  <engine> = ") and second.rstrip().endswith("system-lessons")
+    skill = (conftest.PLUGIN / "skills" / "build" / "SKILL.md").read_text(encoding="utf-8")
+    assert "`  <engine> = <folder>`" in skill
+    r = doctor.Report()
+    doctor.check_engine(r)
+    assert r.items[0]["detail"].startswith("<engine> = ")

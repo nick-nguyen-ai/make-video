@@ -60,6 +60,11 @@
           + "<p class=\"background\"><em>General background, not from the documentation:</em> A language model, often shortened to LLM, is a program that reads text and writes text in reply.</p>",
         status: { program: "active" },
         notes: [{ node: "program", text: "has a question" }],
+        beats: [
+          { sentence: 1, action: "focus", node: "program" },
+          { sentence: 2, action: "reveal", node: "model" },
+          { sentence: 3, action: "note", note: 0 },
+        ],
       },
       {
         title: "Meet the agent",
@@ -73,6 +78,7 @@
         metrics: { agent: "a container" },
         status: { agent: "active" },
         notes: [{ node: "agent", text: "a container\nfor components", tone: "accent" }],
+        beats: [{ sentence: 2, action: "reveal", node: "agent" }, { sentence: 3, action: "note", note: 0 }],
       },
       {
         title: "Instructions set the rules",
@@ -86,6 +92,7 @@
         metrics: { instructions: "set the rules" },
         status: { instructions: "active", program: "dim", model: "dim" },
         notes: [{ node: "instructions", text: "written by\nthe developer", tone: "accent" }],
+        beats: [{ sentence: 1, action: "reveal", node: "instructions" }],
       },
       {
         title: "Choose a model",
@@ -99,6 +106,7 @@
         metrics: { model: "swappable" },
         status: { model: "active", program: "dim" },
         notes: [{ node: "model", text: "swappable\nwith a string", tone: "accent" }],
+        beats: [{ sentence: 1, action: "focus", node: "model" }, { sentence: 3, action: "note", note: 0 }],
       },
       {
         title: "Run the agent",
@@ -121,6 +129,11 @@
           { from: "program", to: "agent", label: "run_sync()", dur: 1200 },
           { from: "agent", to: "model", label: "prompts + user message", dur: 1400 },
         ),
+        beats: [
+          { sentence: 1, action: "send", flow: 0 },
+          { sentence: 2, action: "send", flow: 1 },
+          { sentence: 3, action: "reveal", node: "messages" },
+        ],
       },
       {
         title: "The run ends",
@@ -136,6 +149,7 @@
         flows: seq(
           { from: "model", to: "agent", kind: "response", label: "plain text", dur: 1400 },
         ),
+        beats: [{ sentence: 4, action: "send", flow: 0 }],
       },
       {
         title: "Read the answer",
@@ -150,6 +164,7 @@
         flows: seq(
           { from: "agent", to: "program", kind: "response", label: "result", dur: 1400 },
         ),
+        beats: [{ sentence: 1, action: "send", flow: 0 }],
       },
       {
         title: "How long can a run be?",
@@ -166,6 +181,7 @@
           { from: "agent", to: "model", label: "request", dur: 520 },
           { from: "model", to: "agent", kind: "response", label: "response", dur: 520 },
         ),
+        beats: [{ sentence: 1, action: "focus", node: "messages" }, { sentence: 2, action: "note", note: 0 }],
       },
     ],
   };

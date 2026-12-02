@@ -56,8 +56,9 @@ not write an essay. Checkers are the expensive part, so scripts settle everythin
 2. Right before the checker starts: `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" ready <form> <target>`.
    - `NOT READY` means an input or a run folder changed after staging: start no checker; stage again.
    - Edit nothing the form reads until step 4 has run: an edit in between wastes the whole run.
-3. Start ONE new agent on that run folder with the skill's checker prompt, `{RUN}` set to the folder.
-   Give it nothing else: no history, no other path, no earlier answer. Record its cost:
+3. Start ONE new agent on that run folder. `stage` and `ready` print the run folder's absolute path and a
+   message file beside it (`prompt-run-<k>.md`: the skill's checker prompt with `{RUN}` filled in); send
+   exactly that text. Give it nothing else: no history, no other path, no earlier answer. Record its cost:
    - `forms.py tokens <form> <target> --run <k> --tokens <n>` with the total the agent tool reports;
    - add `--input <n> --output <n> --cache-read <n> --cache-write <n>` when you know the split (see
      `README.md`, "Exact cost"), and `--model opus` when the checker was not `sonnet`.

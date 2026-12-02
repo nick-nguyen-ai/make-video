@@ -75,6 +75,39 @@
     });
   }
 
+  /*
+   * The lesson's own beats (lesson.js `beats`, the page's timeline: "Beats" in
+   * references/lesson-format.md). The film plays them as the page does with the voice on: what a
+   * beat holds back lands when the voice starts its sentence. Body sentence n is narration phrase
+   * n - 1, so a step with beats must be narrated sentence by sentence, word for word (checked
+   * here). What is held comes from the engine's own Lessons.beatHold and Lessons.bodySentences
+   * (assets/lesson/shapes.js), never a second copy of those rules. Returns null without beats.
+   */
+  const words = (t) => String(t).replace(/`/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function lessonBeats(step, s, b) {
+    const beats = step.beats || [];
+    if (!beats.length) return null;
+    const NS = root.Lessons;
+    if (!NS || !NS.beatHold || !NS.bodySentences) throw new Error(`${s.id}: the step has beats, and the lesson engine (assets/lesson/shapes.js) has no beatHold: run new_video.py --refresh`);
+    const said = NS.bodySentences(step.body);
+    if (said.length !== s.cues.length || said.some((x, k) => words(x) !== words(s.cues[k].text))) {
+      throw new Error(`${s.id}: the step has beats, so narration.json must say its ${said.length} body sentence(s) word for word, one phrase each (it has ${s.cues.length} phrase(s))`);
+    }
+    for (const key of ['enter', 'status', 'statusBase', 'also', 'flows']) {
+      if (b[key] != null) throw new Error(`${s.id}: the step has beats, which time it; remove "${key}" from its beats.js entry`);
+    }
+    const times = beats.map((x) => {
+      if (!(x.sentence >= 1 && x.sentence <= said.length)) throw new Error(`${s.id}: a beat names sentence ${x.sentence}; the card has ${said.length}`);
+      return at(s, { cue: x.sentence - 1 });
+    });
+    // when the k-th beat lands, everything it held is shown: a thing's time is the beat that holds it
+    const held = (kind, id) => {
+      for (let k = 0; k < beats.length; k++) if (NS.beatHold(beats, k)[kind].has(id) && !NS.beatHold(beats, k + 1)[kind].has(id)) return times[k];
+      return null;
+    };
+    return { beats, held, opening: NS.beatHold(beats, 0) };
+  }
+
   function plan(VO, LESSON, BEATS) {
     const sc = scenes(VO, BEATS);
     const steps = LESSON.steps;
@@ -88,12 +121,15 @@
     steps.forEach((step, i) => {
       const s = sc[i];
       const b = BEATS[i] || {};
+      const lb = lessonBeats(step, s, b);
 
-      // nodes entering this step (a node the lesson removes and adds again enters again)
+      // nodes entering this step (a node the lesson removes and adds again enters again); with
+      // beats, a node a beat reveals lands with it and the others are there when the step starts
       const enter = {};
       (step.add || []).forEach((id, k) => {
         const spec = b.enter && b.enter[id];
-        const t = spec === 'start' ? 0 : at(s, spec, 0) + (spec ? 0 : k * 0.12);
+        const t = lb ? (lb.held('nodes', id) ?? s.start)
+          : spec === 'start' ? 0 : at(s, spec, 0) + (spec ? 0 : k * 0.12);
         enter[id] = t;
         if (!(id in nodeEnter)) nodeEnter[id] = t;
         visible.add(id);
@@ -108,21 +144,41 @@
       timed.forEach((f, k) => {
         let g = groups[0];
         for (const x of groups) if (x.from <= k) g = x;
-        const t = at(s, g.at, 0, flows) + (f.rel - timed[g.from].rel);
+        // a packet a beat sends travels when its beat lands
+        const sent = lb && lb.held('flows', k);
+        const t = sent != null ? sent : at(s, g.at, 0, flows) + (f.rel - timed[g.from].rel);
         flows.push(Object.assign({}, f, { key: s.id + '-f' + k, t0: r3(t), dur: r3(f.dur) }));
       });
       const when = (spec, fallbackCue) => at(s, spec, fallbackCue, flows);
 
-      // status: the step's map lands on its time; extra changes follow
-      const status = [{ at: when(b.status, 0), map: Object.assign({}, b.statusBase || step.status || {}) }];
-      for (const x of b.also || []) status.push({ at: when(x), map: Object.assign({}, status[status.length - 1].map, x.status || {}) });
+      // status: the step's map lands on its time; extra changes follow. With beats, the step opens
+      // without the statuses its beats hold, and each lands with its beat (focus, state).
+      let status;
+      if (lb) {
+        const full = Object.assign({}, step.status || {});
+        const open = Object.assign({}, full);
+        for (const id of lb.opening.status) delete open[id];
+        status = [{ at: s.start, map: open }];
+        const landings = [...lb.opening.status].map((id) => ({ id, t: lb.held('status', id) })).sort((x, y) => x.t - y.t);
+        for (const x of landings) status.push({ at: x.t, map: Object.assign({}, status[status.length - 1].map, { [x.id]: full[x.id] }) });
+      } else {
+        status = [{ at: when(b.status, 0), map: Object.assign({}, b.statusBase || step.status || {}) }];
+        for (const x of b.also || []) status.push({ at: when(x), map: Object.assign({}, status[status.length - 1].map, x.status || {}) });
+      }
 
-      // notes: the lesson's plus the film's own, each on a time, optionally line by line
+      // notes: the lesson's plus the film's own, each on a time, optionally line by line. With
+      // beats, a note a beat holds lands with it, a note on a part a beat reveals lands with the
+      // part, and the others are there when the step starts.
       const notes = (step.notes || []).concat(b.addNotes || []).map((n, k) => {
         const nb = (b.notes && b.notes[k]) || {};
+        let noteAt = when(nb.at, NOTE_DEFAULT_CUE);
+        if (lb && k < (step.notes || []).length) {
+          if (nb.at != null) throw new Error(`${s.id}: the step has beats, which time its notes; remove notes[${k}].at from its beats.js entry`);
+          noteAt = Math.max(lb.held('notes', k) ?? s.start, lb.held('nodes', n.node) ?? s.start);
+        }
         return Object.assign({}, n, nb.override || {}, {
           key: s.id + '-n' + k,
-          at: when(nb.at, NOTE_DEFAULT_CUE),
+          at: noteAt,
           lineAt: nb.lines ? nb.lines.map((l) => when(l)) : null,
           until: nb.until ? when(nb.until) : s.end,
         });

@@ -2,14 +2,17 @@
   "steps": 7,
   "build_check": "lesson OK: 6 nodes, 7 steps, no overlaps",
   "scene_check": "scene check passed: every number and API name on screen is supported",
-  "snapshots_reviewed": 28,
+  "snapshots_reviewed": 41,
   "visual_issues_fixed": [
+    "beats: 13 beats, each landing on its sentence (look.py: worst 0.065 s)",
     "step 6: the 'high signal information' label touched the Agent harness block (V1); shortened to 'high signal'",
-    "step 2: dropped the npm test packet the scene checker flagged (S3)"
+    "step 2: dropped the npm test packet the scene checker flagged (S3)",
+    "step 2: the npm test packet is back, sent on the sentence that says Claude calls Bash to run npm test (agent-loop-009)",
+    "step 3: the results packet dropped so every packet travels once on its sentence; step 7: the recap loop dropped (scene checker S1)"
   ],
   "could_not_do": [
-    "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
-    "Checkers shared one browser pane; some redid V7 in their own tab",
+    "Phone width: only checked by look.py at 375 px, not on a real phone",
+    "Beat timing measured, not heard: a person should play two lessons with Voice on",
     "Narration and video: not part of this page build (the intro video is built separately)"
   ]
 }

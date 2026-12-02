@@ -2,13 +2,15 @@
   "steps": 8,
   "build_check": "lesson OK: 7 nodes, 8 steps, no overlaps",
   "scene_check": "scene check passed: every number and API name on screen is supported",
-  "snapshots_reviewed": 32,
+  "snapshots_reviewed": 47,
   "visual_issues_fixed": [
-    "step 7: the hook note and labels crowded the harness (V1); moved the hook further out and dropped its packets (S3)"
+    "beats: 15 beats, each landing on its sentence (look.py: worst 0.031 s)",
+    "step 7: the hook note and labels crowded the harness (V1); moved the hook further out and dropped its packets (S3)",
+    "labels: the smallest text was 7.2-8.4 px at 1280x720, under the 9 px floor; moved the permission system to [7, 7] and the hook to [14, 7] (the course cast), so the diagram fits larger: smallest text now 9.7 px (step 7)"
   ],
   "could_not_do": [
-    "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
-    "Checkers shared one browser pane; some redid V7 in their own tab",
+    "Phone width: only checked by look.py at 375 px, not on a real phone",
+    "Beat timing measured, not heard: a person should play two lessons with Voice on",
     "Narration and video: not part of this page build (the intro video is built separately)"
   ]
 }
