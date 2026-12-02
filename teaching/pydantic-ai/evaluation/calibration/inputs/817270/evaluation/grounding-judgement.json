@@ -1,0 +1,43 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 5.",
+        "problem": "Wrong number. The cited statement usage-limits-004 and the source (docs-agent lines 1224-1261, note 1) say the default `request_limit` is 50, not 5. The script check likely passed because '5' is a substring of '50'.",
+        "fix": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement supports this. The source (docs-output lines 803-837) says something different: what differs is which limit actually stops the run (the global budget on the text path, or the per-tool limit on the tool path), not how an exhausted budget is handled. As written, the beginner is also never told that running out stops the run.",
+        "fix": "Which limit actually stops the run differs by kind of output: the run's budget for text output, a per-tool limit for output tools. This course leaves the details to the documentation."
+      },
+      {
+        "step": 6,
+        "dimension": "CONDITIONS",
+        "sentence": "So with the default, a single retry uses up the budget.",
+        "problem": "Widened scope. The cited statements say only that each `ModelRetry` raised in an output validator uses one unit. 'A single retry' also covers retries after a failed Pydantic validation (step 4), and nothing cited says those draw on the same budget.",
+        "fix": "So with the default, a single `ModelRetry` uses up the budget."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output lines 803-837) says to raise `ModelRetry` to ask the model for another output. Without that, the background line ('signals a problem') suggests the run just fails. The second sentence is also repeated word for word as step 6's first sentence, which breaks the style's 'one new idea per step'. The budget belongs in step 6.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the source sentence 'Raise `ModelRetry` to ask the model for another output.' and leave the retry budget to step 6.)"
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces `request_limit` first and gives the problem (infinite loops, excessive tool calling) only in its last sentence.",
+        "fix": "Open with the problem, then the guard: \"Restricting requests can be useful in preventing infinite loops or excessive tool calling. So a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns.\""
+      }
+    ],
+    "notes": "Steps 1-4 and 8 are grounded. Their conditions are kept and their background passages are general and correct. The bank support agent appears in every step. Step 1 shows a situation, not a definition. Step 8 answers the opening question (a `SupportOutput` the program can trust, and a run that is stopped by a limit) and names a cost (a limit can cut a good run short). Narration is null in every step, so there was nothing to compare with the bodies. Re-check narration once it is written. The 'seen last lesson' cross-reference in step 3 is narrative glue and could not be checked against these sources."
+  }
+}

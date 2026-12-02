@@ -1,0 +1,39 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {
+   "step": 1,
+   "after": "Next, we look at the built-in tools for the failing tests."
+  },
+  {
+   "step": 2,
+   "before": "We just saw that text alone is not enough.",
+   "after": "Now let's see how Claude asks and the SDK runs."
+  },
+  {
+   "step": 3,
+   "before": "Earlier, we saw the built-in tools that read, edit and run.",
+   "after": "Let's turn to how descriptions steer the calls."
+  },
+  {
+   "step": 4,
+   "before": "So far we saw Claude ask while the SDK runs the tools.",
+   "after": "Coming up, tools should be clear and distinct."
+  },
+  {
+   "step": 5,
+   "before": "We just saw that tool descriptions steer the calls.",
+   "after": "Next, we look at returning only what matters."
+  },
+  {
+   "step": 6,
+   "before": "Earlier, we saw that each tool needs a clear, distinct purpose.",
+   "after": "Finally, we see how the failing tests get fixed."
+  },
+  {
+   "step": 7,
+   "before": "We just saw that tools should return what matters.",
+   "after": "That's the end of this lesson."
+  }
+ ]
+}

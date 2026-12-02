@@ -1,0 +1,86 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "01-what-a-harness-is",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "augmentations"
+      ],
+      "fix": "Not explained; the examples after it (retrieval, tools, memory) mostly cover it, but a short plain-English gloss such as 'extra abilities added to' would help."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "dynamically"
+      ],
+      "fix": "Not explained; I guessed it means 'decide as they go' in contrast to predefined paths."
+    },
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "evaluated"
+      ],
+      "fix": "Not said what evaluating an agent means (tested or scored); I could follow the idea without it."
+    },
+    {
+      "unit": "step 5",
+      "step": 5,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "autonomous agent loop"
+      ],
+      "fix": "'Autonomous' is not explained, and the loop is only explained in the next step."
+    },
+    {
+      "unit": "step 7",
+      "step": 7,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "`npm test`"
+      ],
+      "fix": "Not said that npm is a JavaScript tool and this is the project's test command; `Bash` is also not explained as a shell tool."
+    }
+  ],
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420"
+  },
+  "round": 2,
+  "units": 9,
+  "closed": 0,
+  "sent": 9,
+  "answers_sha256": {
+    "run-1": "346c00ddd61adfcf21a021425277a1aff05ccc51f78e4c86248eee558b9195a5"
+  },
+  "wrote": {
+    "reader-report.json": "07724f16dbf4b4efbe4d92a1bac4cf0f96b59662d920a7c06d91c5b5d2304a79"
+  }
+}

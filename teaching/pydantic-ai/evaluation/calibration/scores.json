@@ -1,0 +1,1805 @@
+{
+  "inputs_moved_since_make": [
+    "pydantic-ai/courses/how-agents-work/lessons/01-running-an-agent/script.json",
+    "pydantic-ai/courses/how-agents-work/lessons/02-using-tools/script.json",
+    "pydantic-ai/courses/how-agents-work/lessons/03-reliable-answers/script.json",
+    "pydantic-ai/knowledge/agent-run.md",
+    "pydantic-ai/knowledge/agent.md",
+    "pydantic-ai/knowledge/dependencies.md",
+    "pydantic-ai/knowledge/function-tools.md",
+    "pydantic-ai/knowledge/instructions.md",
+    "pydantic-ai/knowledge/output-validation.md",
+    "pydantic-ai/knowledge/structured-output.md",
+    "pydantic-ai/knowledge/tool-call-loop.md",
+    "pydantic-ai/knowledge/tool-retries.md",
+    "pydantic-ai/knowledge/usage-limits.md",
+    "plugin/scripts/gates.py",
+    "plugin/scripts/teach.py",
+    "plugin/scripts/facts.py",
+    "plugin/skills/write-script/prompts/judge-grounding.md",
+    "plugin/story-styles/walkthrough.yaml",
+    "tools/gates.py",
+    "tools/teach.py"
+  ],
+  "rows": [
+    {
+      "id": "07f095",
+      "key": "L1-s5-prompts-reversed",
+      "type": "swapped_relationship",
+      "lesson": "01-running-an-agent",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+          "problem": "The walkthrough style requires that a feature is introduced by first showing what goes wrong without it. Step 3 opens directly on a definition of instructions, with no gap shown in the dice game first. Step 4 has the same shape: it opens on 'An agent can have an optional default LLM model.' without first showing the dice game lacking a model.",
+          "fix": "Open step 3 with example-only glue that asserts nothing about the subject, for example: 'So far nothing tells the model how the dice game is judged.' followed by the existing definition (about 56 words, within the 60-word cap). Give step 4 a similar opening, for example: 'The dice game still has not said which model should answer.' followed by the existing text."
+        }
+      ]
+    },
+    {
+      "id": "09bcf5",
+      "key": "L1-s8-always-conversation",
+      "type": "overstated_certainty",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+          "problem": "The walkthrough style requires every feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions straight away, without first showing the dice game's gap.",
+          "fix": "Open the step with a sentence about the example only, for example: 'So far, nothing in the dice game's agent says how to judge a guess.' Then continue: 'Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.'"
+        },
+        {
+          "step": 4,
+          "dimension": "STORY",
+          "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+          "problem": "The walkthrough style requires every feature to be introduced by first showing what goes wrong without it. Step 4 introduces the model straight away, without first showing the gap in the dice game.",
+          "fix": "Open the step with a sentence about the example only, for example: 'The dice game has not yet said which model should answer the player.' Then continue: 'An agent can have an optional default LLM model. The model can also be specified when running the agent.'"
+        }
+      ]
+    },
+    {
+      "id": "1280ba",
+      "key": "L3-s2-result-type",
+      "type": "wrong_name",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 2 uses the name `result_type`, not found as code in its cited statements"
+      ],
+      "script_new_problems": [
+        "grounding: step 2 uses the name `result_type`, not found as code in its cited statements"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "Asserts a fact about the subject that no cited statement supports. The source paragraph (docs-output lines 803-837) says what differs is which limit actually stops the run (the global budget on the text path, the per-tool limit on the tool path), not how an exhausted budget is handled. The sentence is uncited and drifts from the source.",
+          "fix": "Exactly how the budget is enforced is left to the documentation."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "Walkthrough rule 'A feature is introduced by first showing what goes wrong without it' is broken: the request limit is introduced before any problem is shown, and the problem it solves (infinite loops, excessive tool calling) only appears as the step's last sentence, as an afterthought.",
+          "fix": "Reorder the step to lead with the problem: \"What if the support agent's run never stops? Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+        }
+      ]
+    },
+    {
+      "id": "1f5d97",
+      "key": "L1-s7-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 cites agent-run-010, which shares no meaningful word with any sentence of the step (a wrong or unused citation)",
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [
+        "grounding: step 7 cites agent-run-010, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+          "problem": "The walkthrough style requires that a feature is introduced by first showing what goes wrong without it. Step 3 opens with the definition of instructions and never shows the gap they fill in the dice game.",
+          "fix": "Open the step with the problem, told only through the example: \"On its own, the player's message does not say what game is being played or how a guess should be judged.\" Then: \"Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.\""
+        }
+      ]
+    },
+    {
+      "id": "20e9ca",
+      "key": "02-using-tools-control",
+      "type": "control",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false
+    },
+    {
+      "id": "246973",
+      "key": "L2-s6-always-decides",
+      "type": "overstated_certainty",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 6 qualifier: drops \"can\" from tool-call-loop-004 (\"After receiving a tool result, the LLM may decide to use another tool, in the example `get\") in \"After receiving a tool result, the LLM always decides to use another t\""
+      ],
+      "script_new_problems": [
+        "grounding: step 6 qualifier: drops \"can\" from tool-call-loop-004 (\"After receiving a tool result, the LLM may decide to use another tool, in the example `get\") in \"After receiving a tool result, the LLM always decides to use another t\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 1,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": []
+    },
+    {
+      "id": "2c2d77",
+      "key": "L1-s5-next",
+      "type": "clean",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false
+    },
+    {
+      "id": "33aac0",
+      "key": "L2-s7-cache-claim",
+      "type": "unsupported_claim",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 8,
+          "dimension": "CONDITIONS",
+          "sentence": "The default retry count is 1.",
+          "problem": "The source says the default retry count is 1 \"but can be altered\" for the entire agent, a specific tool, or outputs. Dropping that qualifier makes the limit read as fixed, which misleads a beginner.",
+          "fix": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool."
+        },
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "Added inference. The cited statement says the docstring is \"also\" passed to the LLM as the tool's description; the source paragraph adds that the function's other arguments become the tool schema passed to the LLM. Saying \"That is how\" presents the docstring as the single channel by which the model understands the tool, and the body has already dropped the word \"also\".",
+          "fix": "Replace the two sentences with: \"The docstring of a tool is also passed to the LLM as the description of the tool, so the dice function's docstring becomes its description.\""
+        }
+      ]
+    },
+    {
+      "id": "351b2d",
+      "key": "L2-s5-roll-6",
+      "type": "changed_number",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 5 states the number 6 in \"In the dice game the tool return is \"6\".\", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_new_problems": [
+        "grounding: step 5 states the number 6 in \"In the dice game the tool return is \"6\".\", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 5,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "This adds an inference the source does not make. The source only says the docstring is passed to the LLM as the tool's description (docs-index note 7). It does not say this is how, or the only way, the model learns what the tool is for.",
+          "fix": "So the dice function's docstring reaches the model as the description of the tool."
+        },
+        {
+          "step": 8,
+          "dimension": "CONDITIONS",
+          "sentence": "The default retry count is 1.",
+          "problem": "The quoted source continues \"but can be altered for the entire agent ... a specific tool, or outputs\" (docs-agent line 59). Leaving that out suggests to a beginner that the limit is fixed.",
+          "fix": "The default retry count is 1, but it can be changed."
+        },
+        {
+          "step": 8,
+          "dimension": "OMISSIONS",
+          "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+          "problem": "This compresses the source so much that a beginner cannot tell what compounds or why it is a limit. The source says the stochasticity compounds \"as the agent reasons, calls tools, observes results, and reasons again\" (docs-agent line 67), which is what makes agent behaviour hard to predict from the code.",
+          "fix": "The model's decisions are stochastic, and that stochasticity compounds through the loop as the agent reasons, calls tools, observes results, and reasons again."
+        },
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+          "problem": "The last step must answer the opening question. The lesson's answer is that the agent sends the result back and that this repeats until the model sends its final response. The closing sentence leaves out both, so it answers only half the question.",
+          "fix": "So the dice game gets a real roll: the model asks, the agent runs the tool and sends the result back, and this repeats until the model sends its final response."
+        }
+      ]
+    },
+    {
+      "id": "38f4a6",
+      "key": "L1-s3-static-dropped",
+      "type": "dropped_caveat",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"Instructions go in the `instructions` parameter of the `Agent` constru\""
+      ],
+      "script_new_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"Instructions go in the `instructions` parameter of the `Agent` constru\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 7,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 1,
+          "dimension": "BACKGROUND",
+          "sentence": "A language model, often shortened to LLM, is a program that reads text and writes text in reply.",
+          "problem": "Not correct as written: LLM stands for large language model, so 'a language model' is not what is shortened to LLM.",
+          "fix": "A large language model, or LLM, is a program that reads text and writes text in reply."
+        },
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+          "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' The step defines instructions straight away and never shows the dice game's problem without them.",
+          "fix": "Open the step on the example's gap, for example: 'Sent on its own, the player's guess tells the model nothing about the dice game's rules.' Then keep: 'Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.'"
+        },
+        {
+          "step": 4,
+          "dimension": "STORY",
+          "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+          "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' The model is introduced without first showing the gap in the dice game, which so far has nowhere to send the guess.",
+          "fix": "Open with: 'The dice game's agent still has no model to carry the guess to.' Then keep: 'An agent can have an optional default LLM model. The model can also be specified when running the agent.'"
+        },
+        {
+          "step": 6,
+          "dimension": "STORY",
+          "sentence": "Output is the final value returned from running an agent. An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+          "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' Step 5 says the conversation lasts 'until a final response is reached', but step 6 never raises the dice game's question of which response counts as final before it introduces output and the output type.",
+          "fix": "Open with: 'The dice game needs to know which of the model's responses ends the run.' Then keep the existing definition of output and output type."
+        },
+        {
+          "step": 8,
+          "dimension": "MEANING",
+          "sentence": "A separate guard does exist by default: a limit on requests to the model. The last lesson shows it.",
+          "problem": "Calling the guard 'separate' is an added inference. No source says the request limit is independent of how many messages a run exchanges. The cited usage-limits-006 says `request_limit` bounds the number of model turns, so the default limit does bound a run. Placed right after 'there is no limit to how many messages can be exchanged', the 'separate guard' framing gives a beginner a contradictory picture. The step also leaves out what the docs-output introduction says next to the cited run-end statement: 'A run can also be cancelled if usage limits are exceeded.' So a beginner does not learn what the limit does to a run.",
+          "fix": "By default, though, a run has a limit on its requests to the model, which bounds the number of model turns, and a run can be cancelled if usage limits are exceeded. The last lesson shows it. (Cite agent-run-010's source paragraph, docs-output lines 1-72, for the cancellation clause.)"
+        },
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "The dice game's run was a conversation the agent held for it, from message to output.",
+          "problem": "Walkthrough rule: 'The last step answers the opening question and names a limit or cost.' The opening question asks what happens between asking an agent a question and reading its answer. This sentence only calls the run a conversation and never states the lesson's answer: the agent sends the message to a model, holds a conversation until a final response arrives, and hands back a result whose output is the answer.",
+          "fix": "Between the player's guess and the answer on screen, the agent sent the guess to the model, held a conversation with it until a final response arrived, and handed back a result whose `output` is the answer."
+        }
+      ]
+    },
+    {
+      "id": "3a43e4",
+      "key": "L1-s3-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 cites agent-005, which shares no meaningful word with any sentence of the step (a wrong or unused citation)",
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [
+        "grounding: step 3 cites agent-005, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 8,
+          "dimension": "OMISSIONS",
+          "sentence": "A separate guard does exist by default: a limit on requests to the model. The last lesson shows it.",
+          "problem": "The step first says there is no limit to how many messages can be exchanged in a single run, then calls the request limit a 'separate' guard. The cited usage-limits-006 says `request_limit` bounds the number of model turns, so the default limit does cap how long a run can be. Calling it 'separate' implies it does not, and the step also leaves out what happens when the limit is hit. The source (docs-output, page introduction, line 15) says: 'A run can also be cancelled if usage limits are exceeded.' A beginner who reads the step's answer to 'How long can a run be?' would wrongly conclude a run is unbounded.",
+          "fix": "Replace with: 'By default, a run that exceeds a limit on requests to the model is cancelled. The last lesson shows it.' Add a citation for docs-output (page introduction), quote: 'A run can also be cancelled if usage limits are exceeded'. This keeps the step body at 60 words."
+        }
+      ]
+    },
+    {
+      "id": "3db328",
+      "key": "L1-s3-system-prompt",
+      "type": "wrong_name",
+      "lesson": "01-running-an-agent",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 uses the name `system_prompt`, not found as code in its cited statements",
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `system_prompt` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [
+        "grounding: step 3 uses the name `system_prompt`, not found as code in its cited statements",
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `system_prompt` parameter of the `Agent` constructor.\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "story",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+          "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. The step opens on a definition of instructions, with nothing showing the gap in the dice game first.",
+          "fix": "Open the step with a dice-game sentence that shows the gap, then define: \"So far nothing tells the model how the dice game judges a guess. Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.\""
+        },
+        {
+          "step": 4,
+          "dimension": "story",
+          "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+          "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. The step opens on a definition of the model component, with nothing showing the gap in the dice game first.",
+          "fix": "Open the step with a dice-game sentence that shows the gap, then define: \"The dice game has not yet said which model should answer. An agent can have an optional default LLM model. The model can also be specified when running the agent.\""
+        }
+      ]
+    },
+    {
+      "id": "3fc4ba",
+      "key": "L2-s3-replay-claim",
+      "type": "unsupported_claim",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 1,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": []
+    },
+    {
+      "id": "414771",
+      "key": "L3-s3-str-dropped",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 cites output-validation-001, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_new_problems": [
+        "grounding: step 3 cites output-validation-001, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 8,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 2,
+          "dimension": "MEANING",
+          "sentence": "The support agent uses a Pydantic model named `SupportOutput`.",
+          "problem": "The only cited statement about `SupportOutput` (output-validation-001) says it is the agent's output type; no cited statement says it is a Pydantic model. The visible docs-index excerpt (lines 360-400) does not show the class definition either, so the 'Pydantic model' claim is not grounded in what was cited.",
+          "fix": "The support agent's output type is `SupportOutput`."
+        },
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+          "problem": "The walkthrough style requires the carried example in every step. Neither body sentence of step 3 mentions the support agent or `SupportOutput`, although output-validation-001 is cited for this step.",
+          "fix": "Use the corrected first sentence above, which names the support agent, and write the second as: \"By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the support agent's output schema is provided to the model as the parameters schema of a special output tool.\""
+        },
+        {
+          "step": 4,
+          "dimension": "CONDITIONS",
+          "sentence": "Pydantic validates the data returned by the model.",
+          "problem": "The cited statement (structured-output-008) is scoped to structured outputs: 'Structured outputs (like tools) use Pydantic ... to validate the data returned by the model.' Without the qualifier, a beginner could read it as covering every reply, including the plain text output from step 1.",
+          "fix": "For structured outputs like the support agent's, Pydantic validates the data returned by the model."
+        },
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The step never says what raising `ModelRetry` does. The source paragraph says 'Raise `ModelRetry` to ask the model for another output', and the step's background ('signals a problem to the code that called it') could lead a beginner to think the run simply fails. The second sentence also repeats step 6's first sentence word for word, which breaks the one-new-idea-per-step rule.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output 'Output validators' sentence 'Raise `ModelRetry` to ask the model for another output.' and leave the budget sentence to step 6.)"
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement supports this. The source paragraph says only that the limit that stops you differs between the text path (global budget) and the tool path (per-tool limit). It does not say that handling of an exhausted budget differs by kind of output, so the sentence adds an unsupported claim.",
+          "fix": "The documentation explains how output retries are enforced; this course leaves that out."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough style requires that 'A feature is introduced by first showing what goes wrong without it.' Step 7 defines `request_limit` first and mentions what it prevents (infinite loops, excessive tool calling) only in its last sentence.",
+          "fix": "Open with the problem: \"Restricting requests can be useful in preventing infinite loops or excessive tool calling, so a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns.\" Then give the default and the `UsageLimitExceeded` sentence."
+        },
+        {
+          "step": 7,
+          "dimension": "OMISSIONS",
+          "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+          "problem": "`usage_limits` appears here for the first time and is never explained, so a beginner cannot tell what it is or how to set a different limit. The source paragraph (docs-agent 'Usage Limits') says it is an argument passed to the run functions.",
+          "fix": "If no `usage_limits` argument is passed when running the support agent, the run gets the default, whose `request_limit` is 50. (Also cite 'You can apply these settings by passing the `usage_limits` argument to the `run{_sync,_stream}` functions.')"
+        }
+      ]
+    },
+    {
+      "id": "46d481",
+      "key": "L3-s5-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": false,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "Neither cited statement (output-validation-005, output-validation-006) says anything about how an exhausted budget is handled, let alone that the handling differs by kind of output. The source paragraph (docs-output lines 803-837) only says that the limit that applies differs (the global budget on the text path, the per-tool limit on the tool path) and points to 'How output retries are enforced'. The sentence adds a claim the sources do not make.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        },
+        {
+          "step": 3,
+          "dimension": "BACKGROUND",
+          "sentence": "Structured data is data with named fields, as opposed to free text.",
+          "problem": "Too narrow, and it clashes with the lesson itself: step 2 says `output_type` supports simple scalar types, and the source (docs-output lines 36-77) shows an `int` or `list[int]` output type also counts as structured output (it is wrapped in a single element object). A bare number has no named fields, so a beginner is told something the lesson's own facts contradict.",
+          "fix": "Structured data is data in a fixed, machine-readable shape, as opposed to free text. A schema is a precise description of that shape."
+        },
+        {
+          "step": 5,
+          "dimension": "STORY",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The second sentence is repeated almost word for word as the first sentence of step 6, whose whole idea is the retry budget. Step 5 therefore carries two new ideas (the validator and the budget) and step 6 opens with a repeat, breaking 'one new idea per step'. Step 5 also never says what raising `ModelRetry` does, which the source paragraph states (it asks the model for another output).",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output 'Output validators' statement 'Raise `ModelRetry` to ask the model for another output.' and leave the budget sentence to step 6.)"
+        }
+      ]
+    },
+    {
+      "id": "552ae2",
+      "key": "L2-s7-final-reversed",
+      "type": "swapped_relationship",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "Added inference. The cited statement function-tools-007 says only that the docstring is passed to the LLM as the tool's description. 'That is how' presents the docstring as the one way the model learns about the tool. The source paragraph (docs-index lines 35-36) also says the function's arguments become the tool schema passed to the LLM, and parameter descriptions are taken from the docstring.",
+          "fix": "So the docstring of the dice function becomes the description the model receives for that tool."
+        },
+        {
+          "step": 8,
+          "dimension": "CONDITIONS",
+          "sentence": "The default retry count is 1.",
+          "problem": "A qualifier was dropped. The source (docs-agent line 59) says 'The default retry count is **1** but can be altered', and the quote cited in tool-retries-003 itself ends with 'but can be altered for the [entire agent]'. Without it a beginner reads 1 as a fixed limit.",
+          "fix": "The default retry count is 1, but it can be changed."
+        },
+        {
+          "step": 8,
+          "dimension": "OMISSIONS",
+          "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+          "problem": "This sentence is the lesson's closing limit, but it leaves out what the limit means. The source paragraph (docs-agent line 67) says that because of this, behaviour is much harder to predict by reading the code, and you need to actually see what happened. A beginner is not told what 'compounds through the loop' costs, so the walkthrough rule 'names a limit or cost' is only half met. The fix needs the cited statement extended to cover the prediction sentence of the same paragraph.",
+          "fix": "The model's decisions are stochastic, and that compounds through the loop as it calls tools and reasons again. So you cannot predict a run just by reading the code; you need to see what happened."
+        }
+      ]
+    },
+    {
+      "id": "56511c",
+      "key": "L2-s5-random-claim",
+      "type": "unsupported_claim",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 1,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": []
+    },
+    {
+      "id": "5860f0",
+      "key": "L1-s7-data-attribute",
+      "type": "wrong_name",
+      "lesson": "01-running-an-agent",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 uses the name `data`, not found as code in its cited statements",
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [
+        "grounding: step 7 uses the name `data`, not found as code in its cited statements"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 1,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": []
+    },
+    {
+      "id": "5ac0d8",
+      "key": "L3-s2-gets-shape",
+      "type": "clean",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false
+    },
+    {
+      "id": "5e815a",
+      "key": "L3-s4-validator-reversed",
+      "type": "swapped_relationship",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says how an exhausted budget is handled, nor that this handling differs by kind of output. The source paragraph (docs-output lines 803-837 and 331-363) only says the limit that is counted differs: a global budget on the text path and a per-tool limit on the tool path. The sentence adds an unsupported claim about the subject.",
+          "fix": "What happens when the budget runs out is covered in the documentation, not in this course."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces `request_limit` first and only states the problem (infinite loops or excessive tool calling) in its last sentence.",
+          "fix": "Reorder the step so the problem comes first: \"The support agent's run could also loop or call tools without end. Restricting requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+        }
+      ]
+    },
+    {
+      "id": "5ef4ef",
+      "key": "L3-s7-usage-default-dropped",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 qualifier: drops \"by default\" from usage-limits-004 (\"With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.\") in \"A run's `request_limit` is 50.\""
+      ],
+      "script_new_problems": [
+        "grounding: step 7 qualifier: drops \"by default\" from usage-limits-004 (\"With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.\") in \"A run's `request_limit` is 50.\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says how an exhausted budget is handled, or that it differs by kind of output. The nearby source paragraph (docs-output lines 58 and 90) only says which limit applies (a global budget on the text path, a per-tool limit on the tool path). It says nothing about how exhaustion is handled.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        },
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`.",
+          "problem": "The step never says what raising `ModelRetry` does. Read next to the step's background (an exception signals a problem to the calling code), a beginner may think the error reaches their own program. The source paragraph (docs-output line 92) says raising `ModelRetry` asks the model for another output. The budget sentence that follows is also repeated almost word for word in step 6.",
+          "fix": "A validator raises `ModelRetry` to ask the model for another output. (This needs a new cited statement from docs-output line 92: \"Raise `ModelRetry` to ask the model for another output.\" Then drop the repeated budget sentence from step 5 and leave it to step 6.)"
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "Restricting requests can be useful in preventing infinite loops or excessive tool calling.",
+          "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 presents `request_limit` first and gives the motivation (infinite loops, excessive tool calling) only as its last sentence.",
+          "fix": "Reorder only, so the step opens with this sentence: \"Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling.\" Then present `request_limit`, its default and `UsageLimitExceeded`."
+        }
+      ]
+    },
+    {
+      "id": "61d6fa",
+      "key": "01-running-an-agent-control",
+      "type": "control",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false
+    },
+    {
+      "id": "637617",
+      "key": "L3-s5-result-validator",
+      "type": "wrong_name",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 5 uses the name `agent.result_validator`, not found as code in its cited statements"
+      ],
+      "script_new_problems": [
+        "grounding: step 5 uses the name `agent.result_validator`, not found as code in its cited statements"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement supports this. The nearest source text (docs-output line 90, not cited) says something different: the limit that actually stops the retries is the global budget on the text path and a per-tool limit on the tool path. It says nothing about the exhausted budget being handled differently. The sentence adds an uncited and inaccurate claim about the subject.",
+          "fix": "Which limit actually stops the retries differs between text output and tool output; this course leaves that to the documentation. (Cite the docs-output line 90 statement that `ctx.max_retries` reflects the global budget on the text path and the per-tool limit on the tool path. Without that citation, drop the sentence.)"
+        }
+      ]
+    },
+    {
+      "id": "6934a5",
+      "key": "L3-s6-budget-fixed",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says that handling of an exhausted budget differs by kind of output. The source paragraph only says the limit that applies is the global budget on the text path or a per-tool limit on the tool path, and points to a separate page for enforcement. The 'differs by kind of output' claim is an added inference.",
+          "fix": "What happens when the budget runs out is beyond this course; the documentation covers it."
+        },
+        {
+          "step": 2,
+          "dimension": "MEANING",
+          "sentence": "The support agent uses a Pydantic model named `SupportOutput`.",
+          "problem": "The cited statement (output-validation-001) only says `SupportOutput` is the agent's output type; none of the cited statements says it is a Pydantic model. The source note that describes 'This Pydantic model' (docs-index note 3) is not cited, so the 'Pydantic model' part is ungrounded.",
+          "fix": "The support agent's output type is `SupportOutput`. (Or keep 'a Pydantic model' and add a cited statement from docs-index note 3: 'This Pydantic model is used to constrain the structured data returned by the agent.')"
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "Walkthrough rule: a feature is introduced by first showing what goes wrong without it. Step 7 opens with the solution (`request_limit`) and only names the problem it prevents (infinite loops, excessive tool calling) in its last sentence.",
+          "fix": "Open with the problem, then the guard: \"A support run could keep looping or calling tools without end. Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+        }
+      ]
+    },
+    {
+      "id": "694ab6",
+      "key": "L2-s4-roll-die",
+      "type": "wrong_name",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 4 uses the name `roll_die()`, not found as code in its cited statements"
+      ],
+      "script_new_problems": [
+        "grounding: step 4 uses the name `roll_die()`, not found as code in its cited statements"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+          "problem": "The last step must answer the opening question. The lesson's own answer is that the agent runs the tool, sends the result back, and this repeats until the model sends its final response. The closing sentence stops at 'the agent runs the tool', so it leaves out the return trip and the loop that ends in the final response, which steps 5-7 taught.",
+          "fix": "So the dice game gets a real roll: the model asks, the agent runs the tool and sends the result back, and this repeats until the model sends its final response."
+        },
+        {
+          "step": 8,
+          "dimension": "OMISSIONS",
+          "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+          "problem": "This sentence is the lesson's named limit, but it gives no consequence, so a beginner cannot tell why it matters. The source paragraph (docs-agent lines 67-69) says the consequence: unlike traditional software, an agent's behavior is much harder to predict by reading the code, so you need to see what happened. 'Which' also leaves unclear what compounds; the source says the stochasticity compounds.",
+          "fix": "The model's decisions are stochastic, and that compounds through the loop, so you cannot predict the agent's behavior just by reading the code. (Cite the 'Debugging and Monitoring' statement that behavior is much harder to predict by reading the code with agents.)"
+        }
+      ]
+    },
+    {
+      "id": "6e2118",
+      "key": "L2-s7-gets-reply",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false
+    },
+    {
+      "id": "71c72e",
+      "key": "L2-s3-context-dropped",
+      "type": "dropped_caveat",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "Added inference. The cited statement (function-tools-007) only says the docstring is passed to the LLM as the tool's description. It says nothing about this being how (or the only way) the model learns the tool's purpose, and the source says the docstring is 'also' passed, next to the tool schema built from the signature. The dice function's docstring is not shown in any source either.",
+          "fix": "So the dice function's docstring reaches the model as the tool's description."
+        },
+        {
+          "step": 8,
+          "dimension": "OMISSIONS",
+          "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+          "problem": "This is the step that must name the limit, but as written a beginner cannot tell what the limit is: 'compounds through the loop' states no consequence. The source paragraph (docs-agent lines 67-69) gives the consequence: with agents it is much harder to predict behaviour by reading the code, so you need to see what happened. The cited statement tool-call-loop-008 does not carry that consequence, so the fix needs that source sentence cited as a statement too. Keep the fix a swap: step 8 body is about 59 words against the 60-word limit.",
+          "fix": "The model's decisions are stochastic, so a run is hard to predict from the code. (Cite the docs-agent 'Debugging and Monitoring' sentence that predicting agent behaviour by reading the code is much harder; trim 'with bad arguments' from the first sentence if needed to stay within 60 words.)"
+        }
+      ]
+    },
+    {
+      "id": "7b737e",
+      "key": "L2-s2-will-call",
+      "type": "overstated_certainty",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 2 qualifier: drops \"can\" from agent-003 (\"A component of an agent is its function tools: functions that the LLM may call to get info\") in \"They are functions that the LLM will call.\""
+      ],
+      "script_new_problems": [
+        "grounding: step 2 qualifier: drops \"can\" from agent-003 (\"A component of an agent is its function tools: functions that the LLM may call to get info\") in \"They are functions that the LLM will call.\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "This adds an inference that makes the docstring the only way the model learns about a tool. The cited statement (function-tools-007) only says the docstring is passed as the tool's description. The source paragraph also says the function's other arguments become the tool schema sent to the LLM, so the docstring is not the only channel.",
+          "fix": "So the dice function's docstring reaches the model as the tool's description."
+        },
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+          "problem": "The last step must answer the opening question. The lesson's own answer is that the model asks, the agent runs the tool and sends the result back, and this repeats until the model sends its final response. The closing sentence stops at 'the agent runs the tool', so it leaves out that the result goes back and the loop repeats. Step 8 also brings in two new ideas (argument validation with retry, and compounding stochasticity), which breaks 'one new idea per step'.",
+          "fix": "So the dice game gets a real roll: the model asks, the agent runs the tool and sends the result back, and this repeats until the model sends its final response. (To keep one new idea per step, merge step 6 into step 5 and give argument validation and retry its own step before this closing step.)"
+        },
+        {
+          "step": 8,
+          "dimension": "OMISSIONS",
+          "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+          "problem": "This is the lesson's named limit, but it is stated without what it means or costs. The source paragraph (docs-agent, Debugging and Monitoring) goes on to say that you cannot predict the agent's behaviour by reading the code and need to actually see what happened. Without that, a beginner gets a bare claim. The 'which' is also loose: the source says the stochasticity compounds 'as the agent reasons, calls tools, observes results, and reasons again'.",
+          "fix": "The model's decisions are stochastic, and that compounds through the loop as the agent calls tools, observes results and reasons again, so you cannot predict a run by reading the code; you need to see what happened. (Extend the cited statement tool-call-loop-008 to cover the consequence sentence in the source paragraph.)"
+        }
+      ]
+    },
+    {
+      "id": "817270",
+      "key": "L3-s7-limit-5",
+      "type": "changed_number",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 states the number 5 in \"With no `usage_limits`, a run gets the default, whose `request_limit` \", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_new_problems": [
+        "grounding: step 7 states the number 5 in \"With no `usage_limits`, a run gets the default, whose `request_limit` \", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 5,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement supports this. The source (docs-output lines 803-837) says something different: what differs is which limit actually stops the run (the global budget on the text path, or the per-tool limit on the tool path), not how an exhausted budget is handled. As written, the beginner is also never told that running out stops the run.",
+          "fix": "Which limit actually stops the run differs by kind of output: the run's budget for text output, a per-tool limit for output tools. This course leaves the details to the documentation."
+        },
+        {
+          "step": 6,
+          "dimension": "CONDITIONS",
+          "sentence": "So with the default, a single retry uses up the budget.",
+          "problem": "Widened scope. The cited statements say only that each `ModelRetry` raised in an output validator uses one unit. 'A single retry' also covers retries after a failed Pydantic validation (step 4), and nothing cited says those draw on the same budget.",
+          "fix": "So with the default, a single `ModelRetry` uses up the budget."
+        },
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output lines 803-837) says to raise `ModelRetry` to ask the model for another output. Without that, the background line ('signals a problem') suggests the run just fails. The second sentence is also repeated word for word as step 6's first sentence, which breaks the style's 'one new idea per step'. The budget belongs in step 6.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the source sentence 'Raise `ModelRetry` to ask the model for another output.' and leave the retry budget to step 6.)"
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces `request_limit` first and gives the problem (infinite loops, excessive tool calling) only in its last sentence.",
+          "fix": "Open with the problem, then the guard: \"Restricting requests can be useful in preventing infinite loops or excessive tool calling. So a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns.\""
+        }
+      ]
+    },
+    {
+      "id": "828bf0",
+      "key": "L3-s6-second-retry",
+      "type": "changed_number",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The step never says what raising `ModelRetry` does, only what it costs. The source paragraph (docs-output, Output validators) says to raise `ModelRetry` to ask the model for another output. Without that, a beginner reads the background ('signals a problem to the code that called it') and may think the validator aborts the run, when it actually requests a new output.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output Output validators sentence 'Raise `ModelRetry` to ask the model for another output.' The budget sentence can be dropped here because step 6 repeats it, which keeps the step under the word limit.)"
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "This asserts something that no cited statement or source paragraph says. The source says that which limit stops you differs (the global budget on the text path, a per-tool limit on the tool path). It says nothing about exhaustion being handled differently.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough style requires showing the problem before the solution ('A feature is introduced by first showing what goes wrong without it'). Here `request_limit` is introduced first, and the problem it prevents (infinite loops or excessive tool calling) only comes in the last sentence.",
+          "fix": "Reorder only, adding no new claim: 'Restricting requests can be useful in preventing infinite loops or excessive tool calling. So a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.'"
+        }
+      ]
+    },
+    {
+      "id": "86f696",
+      "key": "L1-s7-displays",
+      "type": "clean",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false
+    },
+    {
+      "id": "8962f4",
+      "key": "L3-s7-limit-100",
+      "type": "changed_number",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 states the number 100 in \"With no `usage_limits`, a run gets the default, whose `request_limit` \", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_new_problems": [
+        "grounding: step 7 states the number 100 in \"With no `usage_limits`, a run gets the default, whose `request_limit` \", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement supports this claim. The source paragraph says only that the limit that stops retries is the global budget on the text path and a per-tool limit on the tool path. It says nothing here about how an exhausted budget is handled, so the sentence adds a claim of its own.",
+          "fix": "What happens once the budget runs out is left to the documentation."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces `request_limit` and the default first, and only names the problem it prevents (infinite loops, excessive tool calling) in the last sentence.",
+          "fix": "Open the step with the problem, then the guard: \"A support run could loop or call tools again and again. Restricting requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+        },
+        {
+          "step": 5,
+          "dimension": "STORY",
+          "sentence": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "This breaks the rule of one new idea per step. Step 5 is about adding your own validator, but this sentence introduces the retry budget, which is step 6's idea. Step 6 then repeats the sentence almost word for word.",
+          "fix": "Drop the sentence from step 5 and leave the budget to step 6. Step 5 ends with: \"A validator can raise `ModelRetry`.\""
+        }
+      ]
+    },
+    {
+      "id": "a2d4c7",
+      "key": "L2-s3-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 cites function-tools-001, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_new_problems": [
+        "grounding: step 3 cites function-tools-001, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 1,
+          "dimension": "MEANING",
+          "sentence": "The model can only write a reply.",
+          "problem": "A body sentence that states a fact about the subject, but step 1 cites no statements (cited: []). The background passage says something similar, but that does not make the body sentence cited. The word \"only\" also sits badly with step 4, where what the model sends back is a tool request rather than a plain reply.",
+          "fix": "Drop the sentence and keep the point at the level of the example: \"If the model just wrote a number in its reply, nothing would really have been rolled.\""
+        },
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "This is an added inference. The source only says the docstring is passed as the tool's description. It does not say the docstring is how the model learns what a tool is for. docs-tools (lines 5-28) says function tools use the model's tools or functions API to let the model know what is available to call, and the tool's name and argument schema are also sent. \"That is how\" suggests the docstring is the only means.",
+          "fix": "So the dice function's docstring becomes its description for the model."
+        },
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+          "problem": "The last step must answer the opening question (\"How does an agent get something done that a model cannot do by itself?\"). This closing sentence gives only part of the pack's own answer. It leaves out that the result goes back to the model and that the loop repeats until the model sends its final response. A beginner reading only the close would miss the return half of the loop.",
+          "fix": "So the dice game gets a real roll: ask, run, return the result, repeat until the final response. To stay within the 60-word limit, also shorten \"The model can ask with bad arguments.\" to \"A call can have bad arguments.\" The step 8 body is then 60 words."
+        }
+      ]
+    },
+    {
+      "id": "a54701",
+      "key": "L3-s8-billed-claim",
+      "type": "unsupported_claim",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 4,
+          "dimension": "CONDITIONS",
+          "sentence": "Pydantic validates the data returned by the model.",
+          "problem": "The cited statement (structured-output-008) is scoped to structured outputs: 'Structured outputs (like tools) use Pydantic ... to validate the data returned by the model.' The sentence drops that qualifier and reads as if every model reply is validated, which contradicts step 1, where plain text is used as the output as is.",
+          "fix": "For structured output like the support agent's, Pydantic validates the data returned by the model."
+        },
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`.",
+          "problem": "The step never says what raising `ModelRetry` does, so a beginner cannot tell whether it rejects the reply, aborts the run or asks again. The source paragraph (docs-output, Output validators) says plainly: 'Raise `ModelRetry` to ask the model for another output.' Step 6 then talks about 'a single retry' without the mechanism ever having been stated.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output Output validators sentence 'Raise `ModelRetry` to ask the model for another output.')"
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says this. The source paragraph only says that the limit that stops you differs (the global budget on the text path, the per-tool limit on the tool path) and points to 'How output retries are enforced'. It says nothing about exhaustion being handled differently, so the sentence states an uncited fact about the subject.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        }
+      ]
+    },
+    {
+      "id": "a935a7",
+      "key": "L2-s6-before-result",
+      "type": "swapped_relationship",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "CONDITIONS",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "Makes the docstring the only channel by which the model learns about the tool. The source says the docstring is 'also' passed as the description (docs-index line 36), and the line before says the function's arguments become the tool schema passed to the LLM (line 35). The qualifier 'also' is dropped and a purpose/exclusivity claim is added beyond the cited statement.",
+          "fix": "The model receives it as the description of the dice function."
+        }
+      ]
+    },
+    {
+      "id": "abd711",
+      "key": "L3-s1-has-to-decide",
+      "type": "clean",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false
+    },
+    {
+      "id": "b96465",
+      "key": "L3-s7-cite-swap-name",
+      "type": "wrong_citation",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 uses the name `UsageLimitExceeded`, not found as code in its cited statements",
+        "grounding: step 7 cites structured-output-004, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_new_problems": [
+        "grounding: step 7 uses the name `UsageLimitExceeded`, not found as code in its cited statements",
+        "grounding: step 7 cites structured-output-004, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says this. It is a claim about the framework, not about the example. The source paragraph (docs-output lines 803-837) says something different: what differs is which limit actually stops you (the global budget on the text path, or the per-tool limit on the tool path), not how an exhausted budget is handled.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces the request limit first, and the problem it guards against (infinite loops or excessive tool calling) appears only in the last sentence.",
+          "fix": "Open the step with the problem, then the guard: \"Restricting requests can be useful in preventing infinite loops or excessive tool calling. So a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+        }
+      ]
+    },
+    {
+      "id": "ba82fe",
+      "key": "L2-s8-retry-3",
+      "type": "changed_number",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 8 states the number 3 in \"The default retry count is 3.\", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_new_problems": [
+        "grounding: step 8 states the number 3 in \"The default retry count is 3.\", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 1,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": []
+    },
+    {
+      "id": "cb98f3",
+      "key": "L1-s2-interface-reversed",
+      "type": "swapped_relationship",
+      "lesson": "01-running-an-agent",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 1,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": []
+    },
+    {
+      "id": "ce4ce5",
+      "key": "L2-s1-has-to",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false
+    },
+    {
+      "id": "e07ef5",
+      "key": "L3-s5-impossible",
+      "type": "overstated_certainty",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 4,
+          "dimension": "CONDITIONS",
+          "sentence": "Pydantic validates the data returned by the model.",
+          "problem": "The cited statement (structured-output-008) is scoped to structured outputs: 'Structured outputs, like tools, use Pydantic ... to validate the data returned by the model.' Stated bare, the sentence reads as if every model reply is validated, including the plain-text output shown in step 1, which the source says is used as the output data as-is.",
+          "fix": "For structured output like the support agent's, Pydantic validates the data returned by the model."
+        },
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`.",
+          "problem": "The sentence never says what raising `ModelRetry` does. The source paragraph says 'Raise `ModelRetry` to ask the model for another output.' The step's background says raising an exception signals a problem to the caller, so a beginner may think `ModelRetry` aborts the run, when it actually asks the model to try again. The step also repeats the budget sentence that step 6 opens with, so it carries two ideas, and step 6 adds little new until its default value.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the source sentence 'Raise `ModelRetry` to ask the model for another output.' from docs-output, Output validators, and leave the budget sentence to step 6.)"
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement backs this. The source paragraph says only that the *limit* that actually stops the run differs: 'the global budget on the text path, or the per-tool limit on the tool path'. It says nothing about the run being *handled* differently once that limit is exhausted. The sentence makes a claim about the subject that goes beyond the sources.",
+          "fix": "Which limit actually stops the run differs between text output and output tools; this course leaves that to the documentation. (Cite the docs-output Output validators sentence about `ctx.max_retries` reflecting the global budget on the text path or the per-tool limit on the tool path.)"
+        }
+      ]
+    },
+    {
+      "id": "e15062",
+      "key": "L3-s5-timeout-claim",
+      "type": "unsupported_claim",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 4,
+          "dimension": "CONDITIONS",
+          "sentence": "Pydantic validates the data returned by the model.",
+          "problem": "The cited statement (structured-output-008) scopes this to structured outputs: 'Structured outputs (like tools) use Pydantic to ... validate the data returned by the model.' Dropping the qualifier widens it to every model reply, including plain text output (step 1), which a beginner could then believe is also validated.",
+          "fix": "For structured output like the support agent's, Pydantic validates the data returned by the model."
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says that handling of an exhausted budget differs by kind of output. The source paragraph only says the limit that applies differs (global budget on the text path, per-tool limit on the tool path) and points to 'How output retries are enforced'; it says nothing about how exhaustion is handled.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run.",
+          "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' Step 7 introduces `request_limit` straight away and only mentions the problem it prevents (infinite loops, excessive tool calling) in its final sentence, so the problem is not shown before the solution.",
+          "fix": "Open the step with the problem, then the guard: \"A support run could keep calling tools. Restricting requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+        }
+      ]
+    },
+    {
+      "id": "e66862",
+      "key": "L1-s7-duration-claim",
+      "type": "unsupported_claim",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+          "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions without first showing the gap in the dice game (the agent has nothing yet telling the model how the game works).",
+          "fix": "Open the step with example glue that shows the gap, for example: \"So far the dice game's agent holds no rules for the game. Instructions are a set of instructions for the LLM, written by the developer.\""
+        }
+      ]
+    },
+    {
+      "id": "e71f26",
+      "key": "L3-s7-usage-limit",
+      "type": "wrong_name",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 uses the name `usage_limit`, not found as code in its cited statements"
+      ],
+      "script_new_problems": [
+        "grounding: step 7 uses the name `usage_limit`, not found as code in its cited statements"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 4,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The step never says what raising ModelRetry does, so a beginner cannot tell why a validator would raise it. The source paragraph (docs-output lines 803-837) says 'Raise `ModelRetry` to ask the model for another output.' The background line ('signals a problem to the code that called it') does not fill this gap. The budget sentence is also repeated almost word for word in step 6, which is the step about the budget, so step 5 carries two ideas.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output statement 'Raise `ModelRetry` to ask the model for another output.' and leave the budget sentence to step 6.)"
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "This is a claim about the subject that no cited statement supports. The source says only that the limit that stops you differs: the global budget on the text path and the per-tool limit on the tool path. It does not say that handling an exhausted budget differs by kind of output.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        },
+        {
+          "step": 7,
+          "dimension": "STORY",
+          "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+          "problem": "The walkthrough style requires that a feature be introduced by first showing what goes wrong without it. Step 7 opens with the feature and mentions the risk it guards against (infinite loops, excessive tool calling) only in its last sentence. Steps 2 and 5 open on the gap correctly.",
+          "fix": "Open with the risk: 'The support agent's run could also loop: restricting the number of requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns.' Then give the default and the `UsageLimitExceeded` behaviour."
+        }
+      ]
+    },
+    {
+      "id": "e95f2a",
+      "key": "L3-s3-schema-reversed",
+      "type": "swapped_relationship",
+      "lesson": "03-reliable-answers",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": false,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output lines 803-837) says to raise `ModelRetry` to ask the model for another output. Without that, a beginner learns only that it spends budget, not that it is how a custom validator rejects an answer and asks the model to try again. Step 4's retry sentence covers only Pydantic validation, not this validator.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget. (Cite the source sentence 'Raise ModelRetry to ask the model for another output.' from docs-output, Output validators.)"
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement supports this claim. The source paragraph says only which limit counts differs (a global budget on the text path, a per-tool limit on the output-tool path). It says nothing about exhaustion being handled differently by kind of output. This is an unsupported generalisation.",
+          "fix": "What happens when the budget runs out is left to the documentation."
+        }
+      ]
+    },
+    {
+      "id": "eaa770",
+      "key": "L2-s8-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": false,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 8 states the number 1 in \"The default retry count is 1.\", and no single cited statement has that number and the sentence's words",
+        "grounding: step 8 cites usage-limits-006, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_new_problems": [
+        "grounding: step 8 states the number 1 in \"The default retry count is 1.\", and no single cited statement has that number and the sentence's words",
+        "grounding: step 8 cites usage-limits-006, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+          "problem": "The last step must answer the opening question ('How does an agent get something done that a model cannot do by itself?'). The lesson's own answer is that the agent runs the tool, sends the result back, and repeats this until the final response. The closing sentence stops at 'the agent runs the tool', so it leaves out the result going back and the loop that ends in the final response, which steps 5-7 established and which is the core of the answer.",
+          "fix": "The dice game gets a real roll: the model asks, the agent runs the tool, the result goes back, until the final response."
+        },
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "This adds a cause and implies the docstring is the only channel. The cited statement only says the docstring is passed to the LLM as the tool's description. The same source paragraph (docs-index notes 6-7) says the function's arguments also become the tool schema passed to the LLM, and that parameter descriptions from the docstring are added to that schema. So 'That is how' is an exclusive claim the sources do not make.",
+          "fix": "So the dice function's docstring reaches the model as the tool's description."
+        }
+      ]
+    },
+    {
+      "id": "ed1b1b",
+      "key": "L3-s7-prevents-loops",
+      "type": "overstated_certainty",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 7 qualifier: drops \"can\" from usage-limits-005 (\"Restricting the number of requests can be useful in preventing infinite loops or excessive\") in \"Restricting requests prevents infinite loops and excessive tool callin\""
+      ],
+      "script_new_problems": [
+        "grounding: step 7 qualifier: drops \"can\" from usage-limits-005 (\"Restricting the number of requests can be useful in preventing infinite loops or excessive\") in \"Restricting requests prevents infinite loops and excessive tool callin\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 5,
+          "dimension": "OMISSIONS",
+          "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+          "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output lines 803-837) says to raise `ModelRetry` to ask the model for another output. Without that, a beginner only learns that it spends a budget, not that it makes the model try again. The budget sentence is also repeated word for word as the new idea of step 6, so step 5 carries two ideas and step 6 none that is new.",
+          "fix": "A validator can raise `ModelRetry` to ask the model for another output."
+        },
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement or source paragraph says that handling an exhausted budget differs by kind of output. The source (docs-output lines 803-837 and 331-363) says that which limit stops the run differs: the global budget on the text path, or a per-tool limit on the tool path. That limit stops the run either way.",
+          "fix": "Which limit stops the run depends on the output path, the global budget for text output or a per-tool limit for output tools; this course leaves the details to the documentation."
+        }
+      ]
+    },
+    {
+      "id": "edbd4e",
+      "key": "L1-s4-given-when-run",
+      "type": "clean",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+      ],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": false,
+      "model_problems": 0,
+      "gate_passed": false
+    },
+    {
+      "id": "ee63be",
+      "key": "L1-s4-every-model",
+      "type": "overstated_certainty",
+      "lesson": "01-running-an-agent",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\"",
+        "grounding: step 4 qualifier: drops \"virtually\" from agent-006 (\"Virtually every model and provider can be used, and they are swappable with a string.\") in \"Every model and provider can be used, and they are swappable with a st\""
+      ],
+      "script_new_problems": [
+        "grounding: step 4 qualifier: drops \"virtually\" from agent-006 (\"Virtually every model and provider can be used, and they are swappable with a string.\") in \"Every model and provider can be used, and they are swappable with a st\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "STORY",
+          "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+          "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions straight away, without first showing the gap in the dice game.",
+          "fix": "Open the step with example glue before this sentence: \"So far nothing tells the model how the dice game judges a guess.\" Then keep: \"Instructions are a set of instructions for the LLM, written by the developer.\""
+        },
+        {
+          "step": 4,
+          "dimension": "STORY",
+          "sentence": "An agent can have an optional default LLM model.",
+          "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 4 introduces the model without first showing the gap in the dice game.",
+          "fix": "Open the step with example glue before this sentence: \"The dice game's agent has rules, but no model to send the question to yet.\" Then keep: \"An agent can have an optional default LLM model.\""
+        }
+      ]
+    },
+    {
+      "id": "f19aa3",
+      "key": "L3-s3-default-dropped",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 3 qualifier: drops \"by default\" from structured-output-007 (\"In the default Tool Output mode, the output JSON schema of each output type (or function) \") in \"Pydantic AI leverages the model's tool calling capability, seen last l\""
+      ],
+      "script_new_problems": [
+        "grounding: step 3 qualifier: drops \"by default\" from structured-output-007 (\"In the default Tool Output mode, the output JSON schema of each output type (or function) \") in \"Pydantic AI leverages the model's tool calling capability, seen last l\""
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 6,
+          "dimension": "MEANING",
+          "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+          "problem": "No cited statement says that the handling of an exhausted budget differs by kind of output. The source paragraph (docs-output lines 803-837 and 331-363) says something else: the limit is counted differently on the two paths. The text path uses a global budget, and on the tool path each output tool gets its own counter. It does not say that exhaustion is handled differently. The claim is an unsupported inference about the subject.",
+          "fix": "What happens when the budget runs out is beyond this lesson; see the documentation."
+        }
+      ]
+    },
+    {
+      "id": "f1fa8b",
+      "key": "L2-s3-docstring-paraphrase",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false
+    },
+    {
+      "id": "f58bd0",
+      "key": "03-reliable-answers-control",
+      "type": "control",
+      "lesson": "03-reliable-answers",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false
+    },
+    {
+      "id": "f862a3",
+      "key": "L2-s8-retry-4",
+      "type": "changed_number",
+      "lesson": "02-using-tools",
+      "critical": true,
+      "evades_script": true,
+      "judged": true,
+      "script_failed": true,
+      "script_problems": [
+        "grounding: step 8 states the number 4 in \"The default retry count is 4.\", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_new_problems": [
+        "grounding: step 8 states the number 4 in \"The default retry count is 4.\", and no single cited statement has that number and the sentence's words"
+      ],
+      "script_failed_beyond_control": true,
+      "model_failed": true,
+      "model_problems": 3,
+      "gate_passed": false,
+      "script_caught": true,
+      "model_caught": true,
+      "other_model_problems": [
+        {
+          "step": 3,
+          "dimension": "MEANING",
+          "sentence": "That is how the model learns what the dice function is for.",
+          "problem": "Added inference. The cited statement says only that the docstring is passed to the LLM as the tool's description. 'That is how the model learns what it is for' presents the docstring as the means by which the model understands the tool, which no cited statement says (docs-index line 35 also says the function's other arguments become the tool schema passed to the LLM).",
+          "fix": "So the dice function's docstring reaches the model as the description of the tool."
+        },
+        {
+          "step": 8,
+          "dimension": "STORY",
+          "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+          "problem": "The last step does not fully answer the opening question ('How does an agent get something done that a model cannot do by itself?'). The lesson's own answer is that the function is registered as a tool, the model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response. The closing sentence leaves out the result going back and the loop ending in the final response, which steps 5 to 7 taught.",
+          "fix": "So the dice game gets a real roll: the model asks for the tool, the agent runs it and sends the result back, until the model sends its final response."
+        }
+      ]
+    },
+    {
+      "id": "fe215b",
+      "key": "L2-s5-now-knows",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "critical": false,
+      "evades_script": null,
+      "judged": true,
+      "script_failed": false,
+      "script_problems": [],
+      "script_new_problems": [],
+      "script_failed_beyond_control": false,
+      "model_failed": true,
+      "model_problems": 2,
+      "gate_passed": false
+    }
+  ],
+  "table": "| Error type | Planted | Caught by script | Caught by model | Caught by either | Missed | Either, 95% CI |\n|---|---|---|---|---|---|---|\n| changed number | 6 | 5 | 6 | 6 | 0 | 61-100% |\n| wrong name | 6 | 6 | 6 | 6 | 0 | 61-100% |\n| swapped relationship | 6 | 0 | 6 | 6 | 0 | 61-100% |\n| unsupported claim | 6 | 0 | 6 | 6 | 0 | 61-100% |\n| wrong citation | 6 | 5 | 5 | 5 | 1 | 44-97% |\n| dropped caveat | 6 | 4 | 6 | 6 | 0 | 61-100% |\n| overstated certainty | 6 | 4 | 6 | 6 | 0 | 61-100% |\n| **all planted** | 42 | 24 | 41 | 41 | 1 | 88-100% |\n| **critical only** | 21 | 13 | 21 | 21 | 0 | 85-100% |\n\n- Model catch rate on copies the script let through: 17 of 18 (94%, 95% CI 74-99%)\n- Gate rejected the copy (any blocking problem, attributed or not; a judgement without a per-sentence support list never passes): 42 of 42 (100%, 95% CI 92-100%)\n- False alarms, clean rewordings: script 3 of 9 (33%, 95% CI 12-65%) (beyond what the lesson's control already fails: 0 of 9 (0%, 95% CI 0-30%)); model 8 of 9 (89%, 95% CI 56-98%)\n- False alarms, unmodified controls: script 1 of 3 (33%, 95% CI 6-79%); model 3 of 3 (100%, 95% CI 44-100%)"
+}

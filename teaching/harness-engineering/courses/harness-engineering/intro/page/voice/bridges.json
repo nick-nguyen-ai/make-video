@@ -1,0 +1,29 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {
+   "step": 1,
+   "after": "Next, we see what sits around the model."
+  },
+  {
+   "step": 2,
+   "before": "We just saw an agent asked to fix the failing tests.",
+   "after": "Coming up, tools, memory and guardrails get a short preview."
+  },
+  {
+   "step": 3,
+   "before": "So far we met the harness around the model.",
+   "after": "Next, we ask what makes a good harness."
+  },
+  {
+   "step": 4,
+   "before": "Earlier, tools, memory and guardrails were previewed.",
+   "after": "Now let's see where the facts in this course come from."
+  },
+  {
+   "step": 5,
+   "before": "We just heard that the simplest solution is recommended.",
+   "after": "Now let's explore what a harness is."
+  }
+ ]
+}

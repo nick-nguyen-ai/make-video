@@ -1,0 +1,374 @@
+{
+  "verdicts": {
+    "72840f9d9150d844c63138df62f52fee53ced70f3fe6d501d3adf5d41c697ca5": {
+      "unit": "pictures/1440x900-light/step-01.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "4a193394a6a6edfb15ff701d6b5f94a51bf1842613dfa30a6cc08dfb150f36eb": {
+      "unit": "pictures/1440x900-light/step-02.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "24a885d878baec70ef783a26dcf8beace3bd58d10d77caf9a0f42dd8a76956ab": {
+      "unit": "pictures/1440x900-light/step-03.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "37e147163ad60725c82e27446139d93be1252d4da15c68fc19f6da3bbd64dfef": {
+      "unit": "pictures/1440x900-light/step-04.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "f1c4e33b441310d66dcda6c0b8e58faac410463e115449c02a8c0203de5c2936": {
+      "unit": "pictures/1440x900-light/step-05.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "f12aae51a547c8badd26d1b49fa9c59e5a7ae7108104197288f61d35f23596fa": {
+      "unit": "pictures/1440x900-dark/step-01-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "e53a3aa029f965983e117068d6f4026437ce7f269a7a916c51fc02be5e810953": {
+      "unit": "pictures/1440x900-dark/step-02-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "b72d9255fa0bd15c50d580bce1e23db69a73a696930492b7f70e6b4713ae83fb": {
+      "unit": "pictures/1440x900-dark/step-03-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "7d8d7b049778b0a9cc29b0fd5cfab95df21c7896af51d524fcd4437e6b5cdad9": {
+      "unit": "pictures/1440x900-dark/step-04-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "cecc55ecb640ec01c252771c4302829d718bf923bed4e426a7456e1e507d74de": {
+      "unit": "pictures/1440x900-dark/step-05-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "11afdf817eff49bad0ef7448cb5eb6f2300133b8f4860106a70ef7137605bf93": {
+      "unit": "pictures/1280x720-light/step-01.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "81d57d5df6e9297eee6a54d95a81950d1cb42d94cd2a1d0b32468e7c9d34ce6a": {
+      "unit": "pictures/1280x720-light/step-02.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "14fd595ea1b46a51126e163f96dbc898f5eafb9cbd07a01bc70009f5422782bb": {
+      "unit": "pictures/1280x720-light/step-03.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "40a3954e2fce8e88326f2453054d4ba1d644d5f6b5de73b8d1eeae06d193e0a6": {
+      "unit": "pictures/1280x720-light/step-04.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "e505c8a3a9ee9532bf8312d0d4772fafad7e7c64e58a52c1f4b5e6a3af219379": {
+      "unit": "pictures/1280x720-light/step-05.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "c5e3421c477977f3b526b1380a75c84a09aec6d982a6c3fd125e394077cf6d83": {
+      "unit": "pictures/1280x720-dark/step-01-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "209d8f678d374e6dec517ce006247e6d013cb7fb07bf43dd3845fd9e61f40f1e": {
+      "unit": "pictures/1280x720-dark/step-02-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "5ba0ca4aa63a5545845cf229feee0e545d60207c4392de0f69c44d436f1e69fd": {
+      "unit": "pictures/1280x720-dark/step-03-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "11f52a09361c8e7c1389f543d9bd489a89dadf3939331be7e4e998d753f4dc32": {
+      "unit": "pictures/1280x720-dark/step-04-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "e7983355dffeb2ac7e14d2ba96b5c165c8610ace353608c0dcb9a9cefe7d044f": {
+      "unit": "pictures/1280x720-dark/step-05-dark.png",
+      "answers": {
+        "V1": "yes",
+        "V2": "yes",
+        "V3": "yes",
+        "V4": "yes",
+        "V5": "yes",
+        "V6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    },
+    "e34e2ad7b3cbe3016238e97468e496eec34068cf0517a49e743fbbeb0d29d097": {
+      "unit": "lesson",
+      "answers": {
+        "V9": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "V9": "samples/1280x720-light/step-03.png"
+      },
+      "problems": [],
+      "by": "form v2, last result",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 21,
+      "sent": 21
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-01",
+      "units": 21,
+      "sent": 21
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 2
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 21,
+      "sent": 21
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-02",
+      "units": 21,
+      "sent": 0
+    }
+  ],
+  "imported": "nothing to import",
+  "kept_from_last_result": "21 verdict(s) from the result of 2026-12-01"
+}

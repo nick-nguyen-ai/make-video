@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson Kit foundations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="lessonkit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="lk-root lks" data-theme="light" style="width: 1440px; min-height: 2420px">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<g id="lk-block"><path class="lk-l" d="M0 52L64 84V124L0 92Z"></path><path class="lk-r" d="M128 52L64 84V124L128 92Z"></path><path class="lk-t" d="M64 20L128 52L64 84L0 52Z"></path></g>
+<g id="lk-state"><path class="lk-ring" d="M22 108L64 129L106 108"></path><g class="lk-b-ok"><circle cx="116" cy="-11" r="10"></circle><path d="M111 -11l3.5 3.5 6.5-7"></path></g><g class="lk-b-err"><circle cx="116" cy="-11" r="10"></circle><path d="M112 -15l8 8M120 -15l-8 8"></path></g></g>
+<g id="g-spark" class="lk-gl"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"></path></g>
+</defs></svg>
+
+<h1 class="lks-h1">Lesson Kit foundations</h1>
+<p class="lks-lede">Warm paper, dark ink outlines, soft cards and one coral accent. Every value on this sheet is a token in lessonkit.css. Components read tokens only, so a theme is a change of values and never a change of drawing.</p>
+
+<section class="lks-sec">
+<h2 class="lks-h2">Colour tokens - light and dark</h2>
+<div class="lks-cols" style="grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr)">
+<div>
+<div class="lks-tok lks-thead"><span>Token</span><span></span><span>Light</span><span></span><span>Dark</span><span>Use</span></div>
+<div class="lks-tok"><code>--lk-bg</code><i data-theme="light" style="background: var(--lk-bg)"></i><code>#f7f4ee</code><i data-theme="dark" style="background: var(--lk-bg)"></i><code>#1c1b18</code><span>Page background</span></div>
+<div class="lks-tok"><code>--lk-canvas</code><i data-theme="light" style="background: var(--lk-canvas)"></i><code>#f5f1ea</code><i data-theme="dark" style="background: var(--lk-canvas)"></i><code>#211f1c</code><span>Diagram canvas</span></div>
+<div class="lks-tok"><code>--lk-surface</code><i data-theme="light" style="background: var(--lk-surface)"></i><code>#fffdf9</code><i data-theme="dark" style="background: var(--lk-surface)"></i><code>#292723</code><span>Cards, tags, panels (new)</span></div>
+<div class="lks-tok"><code>--lk-line</code><i data-theme="light" style="background: var(--lk-line)"></i><code>#dfdbd2</code><i data-theme="dark" style="background: var(--lk-line)"></i><code>#38352f</code><span>Hairlines</span></div>
+<div class="lks-tok"><code>--lk-line-2</code><i data-theme="light" style="background: var(--lk-line-2)"></i><code>#cfc9bf</code><i data-theme="dark" style="background: var(--lk-line-2)"></i><code>#4d4940</code><span>Borders</span></div>
+<div class="lks-tok"><code>--lk-ink</code><i data-theme="light" style="background: var(--lk-ink)"></i><code>#2a2b2f</code><i data-theme="dark" style="background: var(--lk-ink)"></i><code>#ece7dc</code><span>Text</span></div>
+<div class="lks-tok"><code>--lk-muted</code><i data-theme="light" style="background: var(--lk-muted)"></i><code>#77746f</code><i data-theme="dark" style="background: var(--lk-muted)"></i><code>#aaa499</code><span>Secondary text</span></div>
+<div class="lks-tok"><code>--lk-faint</code><i data-theme="light" style="background: var(--lk-faint)"></i><code>#a5a19a</code><i data-theme="dark" style="background: var(--lk-faint)"></i><code>#8d877c</code><span>Decoration only, never body text</span></div>
+<div class="lks-tok"><code>--lk-outline</code><i data-theme="light" style="background: var(--lk-outline)"></i><code>#2a2b2f</code><i data-theme="dark" style="background: var(--lk-outline)"></i><code>#ddd6c8</code><span>Component outlines and glyphs (new)</span></div>
+<div class="lks-tok"><code>--lk-link</code><i data-theme="light" style="background: var(--lk-link)"></i><code>#5d5a55</code><i data-theme="dark" style="background: var(--lk-link)"></i><code>#b3ada1</code><span>Connection lines (new)</span></div>
+<div class="lks-tok"><code>--lk-accent</code><i data-theme="light" style="background: var(--lk-accent)"></i><code>#e2705a</code><i data-theme="dark" style="background: var(--lk-accent)"></i><code>#ec8069</code><span>Coral accent, active ground mark</span></div>
+<div class="lks-tok"><code>--lk-accent-deep</code><i data-theme="light" style="background: var(--lk-accent-deep)"></i><code>#c9553f</code><i data-theme="dark" style="background: var(--lk-accent-deep)"></i><code>#f3a08d</code><span>Active outline, focus ring</span></div>
+<div class="lks-tok"><code>--lk-accent-ink</code><i data-theme="light" style="background: var(--lk-accent-ink)"></i><code>#7c2717</code><i data-theme="dark" style="background: var(--lk-accent-ink)"></i><code>#ffd9cf</code><span>Text on tint</span></div>
+<div class="lks-tok"><code>--lk-accent-tint</code><i data-theme="light" style="background: var(--lk-accent-tint)"></i><code>#fcece5</code><i data-theme="dark" style="background: var(--lk-accent-tint)"></i><code>#3b2620</code><span>Key idea box</span></div>
+<div class="lks-tok"><code>--lk-accent-line</code><i data-theme="light" style="background: var(--lk-accent-line)"></i><code>#f7cec0</code><i data-theme="dark" style="background: var(--lk-accent-line)"></i><code>#6e3d31</code><span>Border on tint</span></div>
+<div class="lks-tok"><code>--lk-error</code><i data-theme="light" style="background: var(--lk-error)"></i><code>#c0392b</code><i data-theme="dark" style="background: var(--lk-error)"></i><code>#f0776a</code><span>Error state</span></div>
+<div class="lks-tok"><code>--lk-ok</code><i data-theme="light" style="background: var(--lk-ok)"></i><code>#2f7a39</code><i data-theme="dark" style="background: var(--lk-ok)"></i><code>#8fce83</code><span>Ok state (new)</span></div>
+<div class="lks-tok"><code>--lk-warn</code><i data-theme="light" style="background: var(--lk-warn)"></i><code>#8a5a00</code><i data-theme="dark" style="background: var(--lk-warn)"></i><code>#f3be5c</code><span>Warning and under review (new)</span></div>
+<div class="lks-tok"><code>--lk-ok-tint</code><i data-theme="light" style="background: var(--lk-ok-tint)"></i><code>#e7f3e3</code><i data-theme="dark" style="background: var(--lk-ok-tint)"></i><code>#1f3320</code><span>Current badge, right answer (new)</span></div>
+<div class="lks-tok"><code>--lk-warn-tint</code><i data-theme="light" style="background: var(--lk-warn-tint)"></i><code>#fdf3dc</code><i data-theme="dark" style="background: var(--lk-warn-tint)"></i><code>#3a2f14</code><span>Warning callout (new)</span></div>
+<div class="lks-tok"><code>--lk-error-tint</code><i data-theme="light" style="background: var(--lk-error-tint)"></i><code>#fbe6e2</code><i data-theme="dark" style="background: var(--lk-error-tint)"></i><code>#3d1f1b</code><span>Quarantine notice (new)</span></div>
+<div class="lks-tok"><code>--lk-pkt-req</code><i data-theme="light" style="background: var(--lk-pkt-req)"></i><code>#6aa5ea</code><i data-theme="dark" style="background: var(--lk-pkt-req)"></i><code>#7fb4f0</code><span>Request packet</span></div>
+<div class="lks-tok"><code>--lk-pkt-res</code><i data-theme="light" style="background: var(--lk-pkt-res)"></i><code>#8fce83</code><i data-theme="dark" style="background: var(--lk-pkt-res)"></i><code>#9dd791</code><span>Response packet</span></div>
+<div class="lks-tok"><code>--lk-pkt-evt</code><i data-theme="light" style="background: var(--lk-pkt-evt)"></i><code>#efb041</code><i data-theme="dark" style="background: var(--lk-pkt-evt)"></i><code>#f3be5c</code><span>Event packet</span></div>
+<div class="lks-tok"><code>--lk-pkt-fail</code><i data-theme="light" style="background: var(--lk-pkt-fail)"></i><code>#e5534b</code><i data-theme="dark" style="background: var(--lk-pkt-fail)"></i><code>#f0685f</code><span>Failure packet</span></div>
+</div>
+<div>
+<div class="lks-fill lks-thead"><span>Fill</span><span></span><span>Light top / side</span><span></span><span>Dark top / side</span></div>
+<div class="lks-fill"><b>blue</b><em data-theme="light"><i style="background: var(--lk-f-blue-t)"></i><i style="background: var(--lk-f-blue-s)"></i></em><code>#d6e6f7 #b3cdec</code><em data-theme="dark"><i style="background: var(--lk-f-blue-t)"></i><i style="background: var(--lk-f-blue-s)"></i></em><code>#3a587a #28405b</code></div>
+<div class="lks-fill"><b>green</b><em data-theme="light"><i style="background: var(--lk-f-green-t)"></i><i style="background: var(--lk-f-green-s)"></i></em><code>#dbefcf #bbdca9</code><em data-theme="dark"><i style="background: var(--lk-f-green-t)"></i><i style="background: var(--lk-f-green-s)"></i></em><code>#40603a #2c4528</code></div>
+<div class="lks-fill"><b>sand</b><em data-theme="light"><i style="background: var(--lk-f-sand-t)"></i><i style="background: var(--lk-f-sand-s)"></i></em><code>#fdeec9 #f6d893</code><em data-theme="dark"><i style="background: var(--lk-f-sand-t)"></i><i style="background: var(--lk-f-sand-s)"></i></em><code>#72592a #4f3d1a</code></div>
+<div class="lks-fill"><b>orange</b><em data-theme="light"><i style="background: var(--lk-f-orange-t)"></i><i style="background: var(--lk-f-orange-s)"></i></em><code>#fddfc2 #f5c092</code><em data-theme="dark"><i style="background: var(--lk-f-orange-t)"></i><i style="background: var(--lk-f-orange-s)"></i></em><code>#764c2d #52331c</code></div>
+<div class="lks-fill"><b>violet</b><em data-theme="light"><i style="background: var(--lk-f-violet-t)"></i><i style="background: var(--lk-f-violet-s)"></i></em><code>#e7def6 #cbbbeb</code><em data-theme="dark"><i style="background: var(--lk-f-violet-t)"></i><i style="background: var(--lk-f-violet-s)"></i></em><code>#524678 #392f57</code></div>
+<div class="lks-fill"><b>pink</b><em data-theme="light"><i style="background: var(--lk-f-pink-t)"></i><i style="background: var(--lk-f-pink-s)"></i></em><code>#f9dde5 #efb9c9</code><em data-theme="dark"><i style="background: var(--lk-f-pink-t)"></i><i style="background: var(--lk-f-pink-s)"></i></em><code>#734454 #502d3a</code></div>
+<div class="lks-fill"><b>grey</b><em data-theme="light"><i style="background: var(--lk-f-grey-t)"></i><i style="background: var(--lk-f-grey-s)"></i></em><code>#f6efe4 #ded3c3</code><em data-theme="dark"><i style="background: var(--lk-f-grey-t)"></i><i style="background: var(--lk-f-grey-s)"></i></em><code>#504b42 #37342d</code></div>
+<div class="lks-fill"><b>red</b><em data-theme="light"><i style="background: var(--lk-f-red-t)"></i><i style="background: var(--lk-f-red-s)"></i></em><code>#f9dad4 #eeaea4</code><em data-theme="dark"><i style="background: var(--lk-f-red-t)"></i><i style="background: var(--lk-f-red-s)"></i></em><code>#743e37 #502924</code></div>
+<p class="lks-note">Each fill is a pair: the lit top face and the side face. The shaded side is mixed from the side colour and the outline, so it needs no third token. Dark fills are re-chosen at low lightness with the same hue order, and outlines turn light so the silhouette stays the strongest edge.</p>
+
+<h3 class="lks-h3">Both themes in use</h3>
+<div class="lks-cols" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="lk-theme lks-panel" data-theme="{{th.id}}" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<p class="lk-eyebrow">{{th.name}}</p>
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 84px; flex: none"><svg class="lk lk-violet is-active" viewBox="-4 -24 136 156" role="img" aria-label="Agent, active"><use href="#lk-block"></use><use href="#g-spark" class="lk-s-block"></use><use href="#lk-state"></use></svg></div>
+<div style="min-width: 0"><span class="lk-tag" style="display: inline-block">Agent</span><p style="margin: 8px 0 0; font-size: 13px; color: var(--lk-muted)">Outline, glyph and tag stay legible on the canvas.</p></div>
+</div>
+<div class="lk-key" style="margin-top: 0"><span class="lk-key-l">Key idea</span><p>One accent, used for what matters now.</p></div>
+<div style="display: flex; gap: 8px"><button class="lk-btn" type="button">Back</button><button class="lk-btn lk-btn-primary" type="button">Next</button></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="lks-sec">
+<div class="lks-cols" style="grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr)">
+<div>
+<h2 class="lks-h2">Type</h2>
+<p class="lks-note" style="margin-top: 0">One sans face and one monospace, both from the reader's system. No font files.</p>
+<p style="margin: 16px 0 0; font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -0.015em">Lesson title</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-6 - 40 / 1.1 - 650</p>
+<p style="margin: 14px 0 0; font-size: 28px; line-height: 1.2; font-weight: 650">Section heading</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-5 - 28 / 1.2 - 650</p>
+<p style="margin: 14px 0 0; font-size: 22px; line-height: 1.25; font-weight: 650">Step card title</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-4 - 22 / 1.25 - 650</p>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.45">Lead paragraph for a lesson.</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-3 - 18 / 1.45 - 400</p>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5">Body text in a step card. Two short paragraphs at most.</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-2 - 15 / 1.5 - 400</p>
+<p style="margin: 14px 0 0; font-size: 13px; line-height: 1.4">Small text, table cells, notes.</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-1 - 13 / 1.4 - 400</p>
+<p style="margin: 14px 0 0; font: 600 11px/1.4 var(--lk-mono); letter-spacing: 0.1em; text-transform: uppercase">Eyebrow and name tag</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">fs-0 - 11 / 1.4 - 600 - mono for eyebrows, sans for tags</p>
+<p style="margin: 14px 0 0; font: 13px/1.5 var(--lk-mono)">const answer = await agent.run(task)</p>
+<p class="lks-mono" style="margin: 2px 0 0; color: var(--lk-muted)">code - 13 / 1.5 - mono</p>
+</div>
+<div>
+<h2 class="lks-h2">Spacing, radius, outline, shadow</h2>
+<h3 class="lks-h3" style="margin-top: 0">Spacing - 4 px base</h3>
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<div style="width: 4px; height: 4px; background: var(--lk-accent)"></div><div style="width: 8px; height: 8px; background: var(--lk-accent)"></div><div style="width: 12px; height: 12px; background: var(--lk-accent)"></div><div style="width: 16px; height: 16px; background: var(--lk-accent)"></div><div style="width: 24px; height: 24px; background: var(--lk-accent)"></div><div style="width: 32px; height: 32px; background: var(--lk-accent)"></div><div style="width: 48px; height: 48px; background: var(--lk-accent)"></div><div style="width: 64px; height: 64px; background: var(--lk-accent)"></div>
+</div>
+<p class="lks-mono" style="margin: 6px 0 0; color: var(--lk-muted)">sp-1 to sp-8: 4, 8, 12, 16, 24, 32, 48, 64</p>
+<h3 class="lks-h3">Radius</h3>
+<div style="display: flex; gap: 12px; align-items: center">
+<div style="width: 56px; height: 40px; border: 1px solid var(--lk-line-2); background: var(--lk-surface); border-radius: 4px"></div><div style="width: 56px; height: 40px; border: 1px solid var(--lk-line-2); background: var(--lk-surface); border-radius: 8px"></div><div style="width: 56px; height: 40px; border: 1px solid var(--lk-line-2); background: var(--lk-surface); border-radius: 14px"></div><div style="width: 56px; height: 40px; border: 1px solid var(--lk-line-2); background: var(--lk-surface); border-radius: 999px"></div>
+</div>
+<p class="lks-mono" style="margin: 6px 0 0; color: var(--lk-muted)">4 chips - 8 controls - 14 cards - pill tags</p>
+<h3 class="lks-h3">Outline weight</h3>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: center"><div style="width: 96px; border-top: 1px solid var(--lk-line-2)"></div><span class="lks-mono">1 px page hairline</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><div style="width: 96px; border-top: 1.75px solid var(--lk-outline)"></div><span class="lks-mono">1.75 px glyph stroke</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><div style="width: 96px; border-top: 2px solid var(--lk-outline)"></div><span class="lks-mono">2 px component outline and links (3 units in the 128 unit box)</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><div style="width: 96px; border-top: 2.75px solid var(--lk-accent-deep)"></div><span class="lks-mono">2.75 px active outline (4 units)</span></div>
+</div>
+<p class="lks-note">Outline and glyph strokes are set in drawing units, so they scale with the component. Do not draw a component under 72 px wide.</p>
+<h3 class="lks-h3">Shadow</h3>
+<div class="lk-card" style="padding: 14px 16px; font-size: 13px">One soft shadow, for cards only. Diagram components cast none: depth comes from the side faces.</div>
+</div>
+<div>
+<h2 class="lks-h2">Isometric grid</h2>
+<svg viewBox="60 10 240 160" role="img" aria-label="Isometric grid: a three by three field of cells with one block standing on four of them" style="display: block; width: 100%; height: auto">
+<path d="M180 40L84 88M212 56L116 104M244 72L148 120M276 88L180 136M180 40L276 88M148 56L244 104M116 72L212 120M84 88L180 136" style="fill: none; stroke: var(--lk-line-2); stroke-width: 1"></path>
+<use href="#lk-block" class="lk-blue" transform="translate(116 -20)"></use>
+<path d="M148 150H212M148 145V155M212 145V155" style="fill: none; stroke: var(--lk-accent-deep); stroke-width: 2"></path>
+<path d="M258 32V72M253 32H263M253 72H263" style="fill: none; stroke: var(--lk-accent-deep); stroke-width: 2; stroke-dasharray: 4 3"></path>
+</svg>
+<table class="lks-table">
+<tr><th>Rule</th><th>Value</th></tr>
+<tr><td>Projection</td><td>2 to 1 isometric: every ground line rises 1 for 2 across (26.57 degrees)</td></tr>
+<tr><td>Cell (solid mark)</td><td>64 wide, 32 tall on screen at full size</td></tr>
+<tr><td>Component footprint</td><td>2 by 2 cells, drawn in a 128 unit box</td></tr>
+<tr><td>Block height (dashed mark)</td><td>40 standard, 64 tall block, 10 to 14 slabs and trays</td></tr>
+<tr><td>Light</td><td>From the top left: top face lightest, right face darkest</td></tr>
+<tr><td>Spacing</td><td>Ground centres at least 7 cells apart on a link that carries a labelled packet, 5 otherwise</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<section class="lks-sec">
+<h2 class="lks-h2">Motion</h2>
+<div class="lks-cols" style="grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr)">
+<table class="lks-table">
+<tr><th>Event</th><th>What moves</th><th>Duration</th><th>Easing</th></tr>
+<tr><td>Component enters</td><td>Rises 12 px and fades in. Its link appears with it.</td><td>320 ms</td><td>ease-out</td></tr>
+<tr><td>Component leaves</td><td>Fades out and sinks 8 px. Never slides sideways.</td><td>220 ms</td><td>ease-out</td></tr>
+<tr><td>Component dims</td><td>Fills and outline fade toward the canvas. It stays opaque, so links never show through. Position does not change.</td><td>180 ms</td><td>ease-out</td></tr>
+<tr><td>State change</td><td>Outline, ground mark and badge switch together.</td><td>180 ms</td><td>ease-out</td></tr>
+<tr><td>Packet travels</td><td>Fades in at the sender, runs along the link, fades out at the receiver. The receiver then becomes active.</td><td>220 ms per cell</td><td>ease-move</td></tr>
+<tr><td>Ok</td><td>Ground mark pulses once.</td><td>320 ms</td><td>ease-out</td></tr>
+<tr><td>Error</td><td>Component shakes once, 4 px, then rests in the error state.</td><td>320 ms</td><td>ease-out</td></tr>
+</table>
+<div>
+<p style="margin: 0"><b>One thing moves at a time.</b> A step may enter components, then send packets, never both at once.</p>
+<p style="margin: 10px 0 0"><b>Packets follow links.</b> A packet never crosses open canvas, and its label waits in a fixed slot above the link instead of travelling with it.</p>
+<p style="margin: 10px 0 0"><b>Reduced motion.</b> When the reader asks for less motion, packets appear at the receiver and components switch state with no travel or rise.</p>
+<p class="lks-mono" style="margin: 14px 0 0; color: var(--lk-muted)">ease-out: cubic-bezier(.2, .7, .2, 1)<br>ease-move: cubic-bezier(.45, 0, .25, 1)</p>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2420}}'>
+class Component extends DCLogic {
+renderVals() {
+return { themes: [{ id: 'light', name: 'Light theme' }, { id: 'dark', name: 'Dark theme' }] };
+}
+}
+</script>
+</body>
+</html>

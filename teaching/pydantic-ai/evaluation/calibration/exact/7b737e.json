@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 2 qualifier: drops \"can\" from agent-003 (\"A component of an agent is its function tools: functions that the LLM may call to get info\") in \"They are functions that the LLM will call.\""
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

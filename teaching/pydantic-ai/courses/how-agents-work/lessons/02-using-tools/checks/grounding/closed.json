@@ -1,0 +1,58 @@
+{
+  "2.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "function-tools-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "function-tools-003",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "function-tools-007",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "8.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "function-tools-008",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  }
+}

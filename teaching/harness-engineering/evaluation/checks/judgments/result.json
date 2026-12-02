@@ -1,0 +1,45 @@
+{
+  "form": "judgments",
+  "version": 3,
+  "target": "harness-engineering",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "run/answers.json": "431d3f97086d1d844e5fa9f3f76ae2a9e35045651a0ce14029a2e11012c195e6",
+    "run/answers-planted.json": "2f8f6fdf2494d1e34873e8c04e095d98eefc1eb93f0fa634ac0b1c0ca3b622c6",
+    "run/agent-planted/knowledge/agent-loop.md": "8023f8b300705346cb4fe63fb1c8bca6a59c59e43a2835906fd7b5562a4d8dd7",
+    "run/agent-planted/knowledge/architecture-enforcement.md": "72f3bb2ec9113460433be94a81f831c5295a9e4394060ce9cf37e5f2eb5003e5",
+    "run/agent-planted/knowledge/auto-memory.md": "c7732f30f81f1319b2131263d8873781b1dbd3210f0905e0b6b161d8e6d56e16",
+    "run/agent-planted/knowledge/claude-md-memory.md": "30fd838b702c6489ee25d828109251fd9f0d5678f17e23348905377d42280261",
+    "run/agent-planted/knowledge/context-engineering.md": "6c311ea5f5570dc6a90adbfd62a57b588cafe0dcd82db0aedda81d3b053703ff",
+    "run/agent-planted/knowledge/context-window.md": "1cfc0be1b555facf2c84cd0af1ff94bdba228053355db675910fa5304ee8967a",
+    "run/agent-planted/knowledge/evals-and-harness.md": "3703fcb2ce8f03712c2afbefaeeb3755d2b1aea2d248006287a56077a688f0ba",
+    "run/agent-planted/knowledge/hooks.md": "bee795707ec00c976f020f5a095b0c2983666f9b367d3eb29f3c80ebd6d5db39",
+    "run/agent-planted/knowledge/index.md": "c1601c4987587ecb303c76f670f0ce0c179347e95e9c00e5e51260d9904a561c",
+    "run/agent-planted/knowledge/permission-modes.md": "d53bd3edb9ba000cb86a5a191363c241177f914cecc9ab8d3a923ac4414fc013",
+    "run/agent-planted/knowledge/permission-system.md": "1e65ffd08c9c4fd2c5903c81379f68a08ce8a6cca1f18d40ae09422fc6e05ccd",
+    "run/agent-planted/knowledge/repo-knowledge.md": "4a3d37df39eb3833ed8fd2ce7cf2119c89bc4e60380aa6ae6248b986685b2e54",
+    "run/agent-planted/knowledge/run-limits.md": "29fc1fe9cb0a726e0ea7d91a4a2611db030c4e95ec0336e6b204777aee65dc3b",
+    "run/agent-planted/knowledge/tool-calling.md": "c93df9ec21ae010881b0762953a63d4bc11a5f4ab994430e87a07dc0c1e60ee2",
+    "run/agent-planted/knowledge/tool-design.md": "23c166402ecf36c6d4ee42d0a6db12aecfbcc40912b072dc5fa9832504456852",
+    "run/agent-planted/knowledge/what-is-an-agent.md": "9307ff48cd152edc155c4e1e7d3cc5886859d3977b49280455191b509c840468",
+    "questions.json": "41af6d7b53e6ae77221ec6094d18ece9eef8616dd9d1b9033babb8d3c83fdddc",
+    "planted.json": "9af2e59470c393d2136451af6e92a2fea7f6882054f0ddec416dc3b9967067be"
+  },
+  "round": 1,
+  "units": 26,
+  "closed": 0,
+  "sent": 26,
+  "answers_sha256": {
+    "run-1": "5815f9e8f7f6071887bd175c62d87b7f9d396c3f6e794c9aa827e9a3b660d64c"
+  },
+  "wrote": {
+    "judgments.json": "8209f884b135638643585ed74efe46fb7d977f2e302599867ff6611b8fc3ea40",
+    "judgments-planted.json": "dc665115e6cef2aa159db77a9a1a8ddc0da2127bcbc5597e7e039d801303093c",
+    "missing-facts.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  }
+}

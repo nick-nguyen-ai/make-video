@@ -1,0 +1,72 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "01-running-an-agent",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "components"
+      ],
+      "fix": "Say what the components are, for example instructions and a model."
+    },
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "swappable"
+      ],
+      "fix": "Say it means you can replace one model with another by changing the string."
+    },
+    {
+      "unit": "step 5",
+      "step": 5,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "prompts"
+      ],
+      "fix": "Say a prompt is the text sent to the model."
+    },
+    {
+      "unit": "step 8",
+      "step": 8,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "guard"
+      ],
+      "fix": "Say a guard is a safety limit that stops a run."
+    }
+  ],
+  "inputs": {
+    "script.json": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
+    "cited statements": "703eb065a2f5377206091d5edb28fc9ebbad7c7b60fb68f6eb2ce7e1e346f00e",
+    "reader/1-intro.txt": "89a015e6c3fa05d9a8daaea2de15187c3b37fe096cf31b4e9d4c8e47a916739c",
+    "reader/2-01-running-an-agent.txt": "184786aacefd69486c49531e27069dac2f553eb03fe231e7b30cc8307e545e5f"
+  },
+  "answers_sha256": {
+    "run-1": "4cdffb7725995d27e9e6cacf9a3501edede02935e6d929e92ae3739a397f859f"
+  },
+  "wrote": {
+    "reader-report.json": "aba6c4db1e536f2c3a78ac87d375ee37456e9c11ddb3d6e4e4dcc2446686717e"
+  }
+}

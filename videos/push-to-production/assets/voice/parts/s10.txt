@@ -1,0 +1,7 @@
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s10-1.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/gap.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s10-2.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/gap.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s10-3.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/gap.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s10-4.wav'

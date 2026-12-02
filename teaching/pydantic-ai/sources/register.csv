@@ -1,0 +1,11 @@
+source_id,version,file,sha256,registered,sensitivity
+docs-agent,v2.70.0,agent.md,f687abb4ca1ed7c2e35ce882b66de65756b7d5e6040aaa4c43e97a7a00950fea,2026-11-28,public
+docs-dependencies,v2.70.0,dependencies.md,edd029be1f9bd4493ad9d86785a76eb1f178d9369f715b8c770c2683347649ee,2026-11-28,public
+docs-index,v2.70.0,index.md,9a158fc64f2bb5ecd20896e92eb6383a31d1c9630593b41135967bf7698055fa,2026-11-28,public
+docs-output,v2.70.0,output.md,e18657e55056fccdc9d02a1ba6f9653e34cd85602cbbff981d02525206c15ea5,2026-11-28,public
+docs-tools,v2.70.0,tools.md,e617856e82bb4264763d8d160b990a5d8232a21b43e051ba9028aad13d95df5e,2026-11-28,public
+docs-agent,v2.77.0,agent.md,0553a4c8a13d9f73c6f2af092ae8ee5a40ada59b8bde75e126e45b29e083078b,2026-11-28,public
+docs-dependencies,v2.77.0,dependencies.md,edd029be1f9bd4493ad9d86785a76eb1f178d9369f715b8c770c2683347649ee,2026-11-28,public
+docs-index,v2.77.0,index.md,294b714344ede3f1928a476f5d1f16dbd80cf228eeb32d047f62b0e1b8ddb612,2026-11-28,public
+docs-output,v2.77.0,output.md,43ae2dccade03dc35701b90a6cb4e36c7b11a3d51d43fd307f268468ac9db340,2026-11-28,public
+docs-tools,v2.77.0,tools.md,8d0177c7c02ea873e5381769f99383b5c4f2d79cbc37d03fd544f600685198b8,2026-11-28,public

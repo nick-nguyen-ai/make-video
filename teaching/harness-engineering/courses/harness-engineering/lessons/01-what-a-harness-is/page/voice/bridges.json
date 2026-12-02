@@ -1,0 +1,44 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {
+   "step": 1,
+   "after": "Next, we see a model that is given tools."
+  },
+  {
+   "step": 2,
+   "before": "We just saw the failing tests and an agent asked to fix them.",
+   "after": "Let's turn to the difference between an agent and a workflow."
+  },
+  {
+   "step": 3,
+   "before": "Earlier, we saw a model with tools to act.",
+   "after": "Next, we meet the harness itself."
+  },
+  {
+   "step": 4,
+   "before": "So far we saw that an agent directs its own process.",
+   "after": "Coming up, we see that Claude Code is a harness."
+  },
+  {
+   "step": 5,
+   "before": "We just met the harness that lets a model act as an agent.",
+   "after": "Now let's see the loop at a glance."
+  },
+  {
+   "step": 6,
+   "before": "Earlier, Claude Code was shown as a flexible agent harness.",
+   "after": "Next, we follow the turns for the failing tests."
+  },
+  {
+   "step": 7,
+   "before": "We just saw the loop evaluate, call tools and repeat.",
+   "after": "Finally, we see how the loop ends."
+  },
+  {
+   "step": 8,
+   "before": "Earlier, we followed the turns for the failing tests.",
+   "after": "That's the end of this lesson."
+  }
+ ]
+}

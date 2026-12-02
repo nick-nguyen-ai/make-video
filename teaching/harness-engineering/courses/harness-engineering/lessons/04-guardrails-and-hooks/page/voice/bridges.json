@@ -1,0 +1,44 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {
+   "step": 1,
+   "after": "Next, we see that you decide what may run."
+  },
+  {
+   "step": 2,
+   "before": "We just saw that the agent could touch more than the failing tests.",
+   "after": "Now let's see reading and editing the tests."
+  },
+  {
+   "step": 3,
+   "before": "Earlier, we saw that you decide what may run.",
+   "after": "Let's turn to allow rules."
+  },
+  {
+   "step": 4,
+   "before": "So far we saw reading and editing fall in different tiers.",
+   "after": "Coming up, deny rules."
+  },
+  {
+   "step": 5,
+   "before": "We just saw allow rules approve specific commands.",
+   "after": "Next, we look at permission modes."
+  },
+  {
+   "step": 6,
+   "before": "Earlier, we saw deny rules block listed tools.",
+   "after": "Now let's see hooks around the failing tests."
+  },
+  {
+   "step": 7,
+   "before": "We just saw permission modes control how calls are approved.",
+   "after": "Finally, we see a hook that blocks an action in every permission mode."
+  },
+  {
+   "step": 8,
+   "before": "Earlier, we saw hooks that run at points in the lifecycle.",
+   "after": "That's the end of this lesson."
+  }
+ ]
+}

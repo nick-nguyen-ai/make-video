@@ -1,0 +1,12 @@
+[
+  {
+    "question_id": "q11",
+    "topic": "Which message type the SDK yields at the end of the loop, and what it carries (final text, token usage, cost, session ID)",
+    "source_id": "docs-agent-loop"
+  },
+  {
+    "question_id": "q16",
+    "topic": "How Anthropic views context engineering relative to prompt engineering (the relationship between the two)",
+    "source_id": "docs-context-engineering"
+  }
+]

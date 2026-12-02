@@ -1,0 +1,35 @@
+[
+  {
+    "id": "q03",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q08",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q10",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  }
+]

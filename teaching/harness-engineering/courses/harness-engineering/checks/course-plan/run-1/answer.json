@@ -1,0 +1,33 @@
+{
+  "form": "course-plan",
+  "version": 2,
+  "target": "harness-engineering",
+  "run": 1,
+  "units": [
+    {
+      "id": "course",
+      "scope": "once",
+      "answers": {
+        "C1": "yes",
+        "C2": "yes",
+        "C3": "yes",
+        "C4": "yes",
+        "C5": "yes",
+        "C6": "yes",
+        "C7": "yes",
+        "C8": "yes"
+      },
+      "quotes": {
+        "C1": "What does a language model need around it to work as an agent that can fix the failing tests in your project?",
+        "C2": "| 5 | What makes a good harness | What do the sources recommend for a harness like the one that fixes the failing tests? | Lessons 1 to 4: harness, loop, turn, tool, context, CLAUDE.md, hook | Closes the course: start simple, a map not a manual, rules in code, a budget for the loop, evals |",
+        "C3": "Lessons 1 to 3: tool call, `Bash`, tool result, CLAUDE.md, auto memory, session",
+        "C4": "is the carried example of every lesson and the introduction",
+        "C5": "One spelling per term: agent, agent harness (short: harness), model (Claude; LLM on first use), tool, tool call, tool result, built-in tools, loop, turn, session, context window, token, compaction, CLAUDE.md, auto memory, permission mode, hook, eval, task.",
+        "C6": "Lessons 1 to 5: `walkthrough` (it suits \"how something works - a mechanism, a request path, a run\").",
+        "C7": "| An eval | test-suite | Top three for \"an evaluation: a set of test tasks that grades the agent's output\": test-suite, agent, build-artifact. A set of tasks with graders is closest to a test suite; the agent is what is graded |",
+        "C8": "| The evaluation harness | Left out; the lessons use \"harness\" only for the agent harness |"
+      },
+      "problems": []
+    }
+  ]
+}

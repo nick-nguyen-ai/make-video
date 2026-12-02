@@ -1,0 +1,195 @@
+{
+  "id": "what-is-an-agent",
+  "title": "What an agent is",
+  "description": "Agents versus workflows, the augmented LLM, and when to use agents.",
+  "understand_before": [
+    "agent-loop",
+    "evals-and-harness"
+  ],
+  "statements": [
+    {
+      "id": "what-is-an-agent-001",
+      "text": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "What are agents?",
+      "quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-002",
+      "text": "Agents are systems where LLMs dynamically direct their own processes and tool usage, and keep control over how they accomplish tasks.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "What are agents?",
+      "quote": "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-003",
+      "text": "Anthropic calls all these variations agentic systems, but draws an architectural distinction between workflows and agents.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "What are agents?",
+      "quote": "At Anthropic, we categorize all these variations as agentic systems, but draw an important architectural distinction between workflows and agents:",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-004",
+      "text": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "When (and when not) to use agents",
+      "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed.",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-005",
+      "text": "Agentic systems often trade latency and cost for better task performance.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "When (and when not) to use agents",
+      "quote": "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-006",
+      "text": "Workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "When (and when not) to use agents",
+      "quote": "workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-007",
+      "text": "For many applications, optimizing single LLM calls with retrieval and in-context examples is usually enough.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "When (and when not) to use agents",
+      "quote": "For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough.",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-008",
+      "text": "The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Building block: The augmented LLM",
+      "quote": "The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-009",
+      "text": "Current models can actively use these augmentations by generating their own search queries, selecting appropriate tools, and determining what information to retain.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Building block: The augmented LLM",
+      "quote": "generating their own search queries, selecting appropriate tools, and determining what information to retain.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-010",
+      "text": "The source recommends tailoring the augmentations to your use case and giving the LLM an easy, well-documented interface to them.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Building block: The augmented LLM",
+      "quote": "tailoring these capabilities to your specific use case and ensuring they provide an easy, well-documented interface for your LLM",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-011",
+      "text": "One way to implement these augmentations is the Model Context Protocol, which lets developers integrate with a growing ecosystem of third-party tools with a simple client implementation.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Building block: The augmented LLM",
+      "quote": "one approach is through our recently released Model Context Protocol, which allows developers to integrate with a growing ecosystem of third-party tools with a simple client implementation.",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-012",
+      "text": "Agents begin with a command from, or discussion with, the human user, and once the task is clear they plan and operate independently.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "Agents begin their work with either a command from, or interactive discussion with, the human user. Once the task is clear, agents plan and operate independently",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-013",
+      "text": "Agents can pause for human feedback at checkpoints or when they encounter blockers.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "Agents can then pause for human feedback at checkpoints or when encountering blockers.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-014",
+      "text": "It is common to include stopping conditions, such as a maximum number of iterations, to maintain control.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "include stopping conditions (such as a maximum number of iterations) to maintain control.",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-015",
+      "text": "Agents are typically just LLMs using tools based on environmental feedback in a loop.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "They are typically just LLMs using tools based on environmental feedback in a loop.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-016",
+      "text": "Because agents are typically LLMs using tools in a loop, it is crucial to design toolsets and their documentation clearly and thoughtfully.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "It is therefore crucial to design toolsets and their documentation clearly and thoughtfully.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-017",
+      "text": "An agent will potentially operate for many turns, and you must have some level of trust in its decision-making.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "The LLM will potentially operate for many turns, and you must have some level of trust in its decision-making.",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-018",
+      "text": "The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Agents",
+      "quote": "The autonomous nature of agents means higher costs, and the potential for compounding errors. We recommend extensive testing in sandboxed environments, along with the appropriate guardrails.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-019",
+      "text": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Summary",
+      "quote": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-020",
+      "text": "The source lists three core principles for implementing agents.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Summary",
+      "quote": "When implementing agents, we try to follow three core principles:",
+      "critical": true
+    },
+    {
+      "id": "what-is-an-agent-021",
+      "text": "A principle is to prioritize transparency by explicitly showing the agent's planning steps.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Summary",
+      "quote": "Prioritize transparency by explicitly showing the agent’s planning steps.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-022",
+      "text": "A principle is to carefully craft your agent-computer interface (ACI) through thorough tool documentation and testing.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Summary",
+      "quote": "Carefully craft your agent-computer interface (ACI) through thorough tool documentation and testing.",
+      "critical": false
+    },
+    {
+      "id": "what-is-an-agent-023",
+      "text": "Frameworks can help you get started quickly, but the source says not to hesitate to reduce abstraction layers and build with basic components as you move to production.",
+      "source_id": "docs-building-effective-agents",
+      "heading": "Summary",
+      "quote": "Frameworks can help you get started quickly, but don't hesitate to reduce abstraction layers and build with basic components as you move to production.",
+      "critical": false
+    }
+  ]
+}

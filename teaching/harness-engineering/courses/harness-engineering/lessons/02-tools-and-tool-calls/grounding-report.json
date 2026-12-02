@@ -1,0 +1,119 @@
+{
+  "lesson": "02-tools-and-tool-calls",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 2,
+        "kind": "number",
+        "value": "1",
+        "sentence": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Bash",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Edit",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Read",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Write",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "npm test",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "number",
+        "value": "1",
+        "sentence": "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "read_logs",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "search_logs",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "tool-calling-001": 1,
+        "tool-calling-003": 1,
+        "tool-calling-004": 1,
+        "tool-calling-006": 1,
+        "agent-loop-009": 1,
+        "agent-loop-004": 1,
+        "agent-loop-005": 1,
+        "tool-design-048": 1,
+        "tool-design-050": 1,
+        "tool-design-017": 1,
+        "tool-design-026": 1,
+        "tool-design-027": 1,
+        "tool-design-033": 1,
+        "tool-design-024": 1,
+        "tool-calling-014": 1
+      },
+      "source_versions": [
+        "2026-12-01"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "3408f6c2c62281db5e5388a4947cfee3d9e0d81ef7135e4ce0f25bc44eacf782",
+    "statements": "cc2a3532c4f2591f9d29afba594325cfb6360478ff196d2efa498d7241e67e0b",
+    "common words": "000e64887e507ef40d381d23481de8176eba8dafe0455a6553ba4a339210eeda",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "eb8d62ada17feed703737d0704715f8a28c88e66c75f61eece1bb37ab7bfa8e2",
+    "qualifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "check code": "c2f62b7bd22b80eb9c35467d1aec2af4e35bb774e05132d616d8654a08e4b0bb"
+  },
+  "sentences": {
+    "settled": 14,
+    "course-meta": 1,
+    "judge": 15
+  },
+  "scene_plan_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "kit_entries": 170
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "7f6bff8139249112a03420d47b789d2461f8ce8064e45ceae4b021557bbc1558",
+      "support": "aee53d2d27424bba5853a0aec483665e5e9d5ee16f245bbd050edd0d0b3e5fa4",
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+    }
+  }
+}

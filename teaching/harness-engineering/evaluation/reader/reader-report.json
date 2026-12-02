@@ -1,0 +1,221 @@
+{
+  "1-intro.txt": {
+    "opening_answer": "It teaches what a model needs around it (the harness: tools, memory and context, guardrails) to work as an agent, for example one that fixes failing tests, and what makes a good harness.",
+    "check_answers": [],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 2,
+        "term": "its loop",
+        "why": "The loop of the agent is not described here; a beginner only guesses it means repeating steps."
+      },
+      {
+        "step": 3,
+        "term": "external services",
+        "why": "No example of what an external service is (for instance a web API)."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "2-01-what-a-harness-is.txt": {
+    "opening_answer": "It needs tools (to read files, run commands and search code) plus a harness around it, which takes inputs, makes the tool calls, returns the results to the model, and repeats in a loop until the model answers with no more tool calls.",
+    "check_answers": [
+      "An agent harness is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls and returns results.",
+      "Claude stops calling tools when it produces a response with no tool calls, a text-only final response.",
+      "Without tools Claude can only respond with text."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 2,
+        "term": "augmentations",
+        "why": "Not explained; the examples after it (retrieval, tools, memory) mostly cover it, but a short plain-English gloss such as 'extra abilities added to' would help."
+      },
+      {
+        "step": 3,
+        "term": "dynamically",
+        "why": "Not explained; I guessed it means 'decide as they go' in contrast to predefined paths."
+      },
+      {
+        "step": 4,
+        "term": "evaluated",
+        "why": "Not said what evaluating an agent means (tested or scored); I could follow the idea without it."
+      },
+      {
+        "step": 5,
+        "term": "autonomous agent loop",
+        "why": "'Autonomous' is not explained, and the loop is only explained in the next step."
+      },
+      {
+        "step": 7,
+        "term": "`npm test`",
+        "why": "Not said that npm is a JavaScript tool and this is the project's test command; `Bash` is also not explained as a shell tool."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "3-02-tools-and-tool-calls.txt": {
+    "opening_answer": "The agent uses tools: Claude asks for tool calls such as running the tests or editing files, the SDK runs them, and the results go back to Claude until the tests are fixed.",
+    "check_answers": [
+      "Bash runs shell commands, scripts and git operations.",
+      "Tool results feed back to Claude for its next decision.",
+      "A tool should return only high signal information that fits the task."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 2,
+        "term": "npm test",
+        "why": "Never said what npm is or that npm test runs the project's tests."
+      },
+      {
+        "step": 4,
+        "term": "Avoid ambiguity",
+        "why": "The word ambiguity is not explained; plain wording such as unclear meaning would help."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "4-03-memory-and-context.txt": {
+    "opening_answer": "Inside one session everything (prompts, tool outputs, history) piles up in the context window, which does not reset between turns; compaction summarises it when it gets full. Across sessions each one starts with a fresh window, and CLAUDE.md files (written by you) and auto memory (notes Claude writes itself) carry knowledge over.",
+    "check_answers": [
+      "No, the context window does not reset between turns within a session.",
+      "You write CLAUDE.md files, and Claude writes auto memory itself.",
+      "Claude decides based on whether the information would be useful in a future conversation, and it does not save something every session."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 2,
+        "term": "tool definitions",
+        "why": "Not named in the lessons; a short note that it means the written descriptions of each tool would help."
+      },
+      {
+        "step": 4,
+        "term": "reinitiating",
+        "why": "Rare word; plain 'starting again' would do."
+      },
+      {
+        "step": 5,
+        "term": "persistent context",
+        "why": "Does not say persistent means it stays from one session to the next."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "5-04-guardrails-and-hooks.txt": {
+    "opening_answer": "You use permission rules (allow and deny), permission modes like plan, and for a firm block a PreToolUse hook that runs before a tool call and can stop it, rather than relying on CLAUDE.md or auto memory.",
+    "check_answers": [
+      "It blocks the listed tools no matter what other settings say.",
+      "It fires before a tool call executes, before any permission-mode check.",
+      "No, in plan mode Claude only reads files and runs read-only commands and does not edit source files."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 1,
+        "term": "compounding errors",
+        "why": "Never says what a guardrail is in plain words; only implied by the sentence."
+      },
+      {
+        "step": 1,
+        "term": "guardrails",
+        "why": "Never says what a guardrail is in plain words; only implied by the sentence."
+      },
+      {
+        "step": 2,
+        "term": "tiered permission system",
+        "why": "Does not say what the tiers are or what tiered means."
+      },
+      {
+        "step": 3,
+        "term": "Grep",
+        "why": "Tool name never explained as a search tool."
+      },
+      {
+        "step": 3,
+        "term": "additional directories",
+        "why": "Tool name never explained as a search tool."
+      },
+      {
+        "step": 5,
+        "term": "disallowedTools",
+        "why": "Does not say where this setting is written or why two spellings."
+      },
+      {
+        "step": 7,
+        "term": "event",
+        "why": "Does not say what the points in the lifecycle are."
+      },
+      {
+        "step": 7,
+        "term": "lifecycle",
+        "why": "Does not say what the points in the lifecycle are."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "6-05-a-good-harness.txt": {
+    "opening_answer": "Keep the harness simple: a short map instead of a giant instruction file, rules promoted into code like linters and structural tests, a spend budget on the loop, and evals to measure it, adding complexity only when simpler solutions fall short.",
+    "check_answers": [
+      "A map, not a 1,000-page instruction manual.",
+      "Setting a budget, such as max_budget_usd, is a good default for production agents.",
+      "An eval is a test for an AI system: give it an input, then apply grading logic to its output to measure success."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 2,
+        "term": "internal beta",
+        "why": "Not explained what a beta is; I guessed it means an early test version."
+      },
+      {
+        "step": 3,
+        "term": "custom linters",
+        "why": "The background explains a linter, but not what makes it custom or how it is enforced."
+      },
+      {
+        "step": 3,
+        "term": "multipliers",
+        "why": "The background explains a linter, but not what makes it custom or how it is enforced."
+      },
+      {
+        "step": 4,
+        "term": "production agents",
+        "why": "Production is never explained; I guessed it means agents used for real work, not tests."
+      },
+      {
+        "step": 4,
+        "term": "spend threshold",
+        "why": "Production is never explained; I guessed it means agents used for real work, not tests."
+      },
+      {
+        "step": 5,
+        "term": "grading logic",
+        "why": "Background explains grading but not what logic means here; I guessed a scoring rule."
+      },
+      {
+        "step": 5,
+        "term": "success criteria",
+        "why": "Background explains grading but not what logic means here; I guessed a scoring rule."
+      },
+      {
+        "step": 6,
+        "term": "agentic",
+        "why": "Not linked to evals from step 5 in the same words."
+      },
+      {
+        "step": 6,
+        "term": "comprehensive evaluation",
+        "why": "Not linked to evals from step 5 in the same words."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  }
+}

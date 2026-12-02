@@ -1,0 +1,109 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "point": "There is a question and nothing yet to carry it.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "point": "The agent is the thing between your program and the model.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "point": "Instructions are put into the agent by the developer.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "point": "The model is a choice that can be swapped.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "point": "Running starts a conversation: the prompts travel to the model.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "point": "A plain text response from the model ends the run.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "point": "Your program reads the output from the result.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 8",
+    "scope": "step",
+    "step": 8,
+    "point": "A run is a whole conversation, with no limit on how many messages it holds.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "S4": ""
+    },
+    "quotes": {
+      "S4": ""
+    },
+    "problems": []
+  }
+]

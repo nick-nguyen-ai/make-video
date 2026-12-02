@@ -1,0 +1,1274 @@
+{
+  "seed": 20261201,
+  "per_type": 6,
+  "clean": 9,
+  "made": "2026-12-01",
+  "checker_prompt_file": "plugin/skills/write-script/prompts/judge-grounding.md",
+  "checker_prompt_sha256": "4af1181ccf2268b292804873cdb49b452ca68f45a5ed34e94cb70efa095337f4",
+  "inputs_sha256": {
+    "pydantic-ai/courses/how-agents-work/lessons/01-running-an-agent/script.json": "45b7b1fff85a42dec1ab7aaa79d89d50a6e55c3db05f5ee9f651ff329a5869e3",
+    "pydantic-ai/courses/how-agents-work/lessons/02-using-tools/script.json": "20d5aa0c89f4e228075b23564e80e1729995a87251938c4e92158347a294fc15",
+    "pydantic-ai/courses/how-agents-work/lessons/03-reliable-answers/script.json": "eea61b0f30d8dd06701b73225761c3c6d13dfabe060c8f2a117f9447e3796de3",
+    "pydantic-ai/knowledge/agent-run.md": "a9d42a0ff519703aff329f0371321f84d5662c5b273db576838fcc39a763c4a9",
+    "pydantic-ai/knowledge/agent.md": "bcb5d6de5d11d5b9cef92ac8ea7eddc7a73b5de43bcd6f9024ae564237c4adf7",
+    "pydantic-ai/knowledge/dependencies.md": "db4fbe60e3af559eb3aa82b75472c05c6b4ee32d98b7460828ce90b717c64e71",
+    "pydantic-ai/knowledge/function-tools.md": "43236857981f00c1445581a5d822552080ae0581fd428de86292a6afffd56d45",
+    "pydantic-ai/knowledge/index.md": "cdfa9ec9e69ad3525021bfb899d5fd5a68ac74cf61c0d3f01002a1bf048d05d8",
+    "pydantic-ai/knowledge/instructions.md": "0d3ebade1c508137fc59a21027ed297c6f0800cfa2aa5120107684e07c0dc76d",
+    "pydantic-ai/knowledge/output-validation.md": "c3204afcf4e8fdf5db8fa256417a6eef8ab45f26c09da884344dc37f6998cc31",
+    "pydantic-ai/knowledge/structured-output.md": "3a1b9640d6d7a6e734c7e617455bd8318bad87da8a0f178ed1bd54960cb5e767",
+    "pydantic-ai/knowledge/tool-call-loop.md": "6340a4b00ace9812a2a31765bc89b673e1e7b822a52659171406b29561901a36",
+    "pydantic-ai/knowledge/tool-retries.md": "4dcfaaca65fe01faf7a0dc911e46bd617b900687d8ccdad55b01ccd4c88723e7",
+    "pydantic-ai/knowledge/usage-limits.md": "2bb1f1fbf8b782451032db011dfd8859756b4a180e537ff6ba43c5abe171fb60",
+    "tools/gates.py": "61e95b386b5455787c55eb7bae10eb35d4aa071ab3fb98b25c27e6626328fc6e",
+    "tools/teach.py": "621af3e6ba3475f0b89a5bcecd706e121693e760139a88de52f19890dc869595",
+    "plugin/skills/write-script/prompts/judge-grounding.md": "4eed770155ece9d083d1960e767aa38bd7ad23d5aa4f638e07210310e17e5215",
+    "plugin/story-styles/guideline.yaml": "4f95bfdd6b7f492ad27801ca64b4f89d5d60f3b9fb5169a87ee6ca66650198d7",
+    "plugin/story-styles/note.yaml": "447cf5f70b335c46c82f29daa64feb833302e378f5df48af869a7ab8816a499a",
+    "plugin/story-styles/walkthrough.yaml": "f68e608786939afe2836f81aefd8ab683167ded3c6163188e833de31c10dbe98"
+  },
+  "copies": [
+    {
+      "id": "07f095",
+      "key": "L1-s5-prompts-reversed",
+      "type": "swapped_relationship",
+      "lesson": "01-running-an-agent",
+      "step": 5,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        4,
+        "body",
+        1
+      ],
+      "before": "The agent sends the prompts to the LLM, including the user's message. Running the agent means conducting a conversation with the LLM until a final response is reached.",
+      "after": "The LLM sends the prompts to the agent, including the user's message. Running the agent means conducting a conversation with the LLM until a final response is reached.",
+      "target": "The LLM sends the prompts to the agent, including the user's message.",
+      "violates": {
+        "statement": "tool-call-loop-001",
+        "words": "the agent sends the prompts to the LLM"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "09bcf5",
+      "key": "L1-s8-always-conversation",
+      "type": "overstated_certainty",
+      "lesson": "01-running-an-agent",
+      "step": 8,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        7,
+        "body",
+        1
+      ],
+      "before": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run. A separate guard does exist by default: a limit on requests to the model. The last lesson shows it.",
+      "after": "An agent run always represents an entire conversation, and there is no limit to how many messages can be exchanged in a single run. A separate guard does exist by default: a limit on requests to the model. The last lesson shows it.",
+      "target": "An agent run always represents an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+      "violates": {
+        "statement": "agent-run-006",
+        "words": "An agent run might represent an entire conversation"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "1280ba",
+      "key": "L3-s2-result-type",
+      "type": "wrong_name",
+      "lesson": "03-reliable-answers",
+      "step": 2,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        1,
+        "body",
+        0
+      ],
+      "before": "So give the support agent a shape to fill, called an output type. The `Agent` class constructor takes an `output_type` argument.",
+      "after": "So give the support agent a shape to fill, called an output type. The `Agent` class constructor takes a `result_type` argument.",
+      "target": "The `Agent` class constructor takes a `result_type` argument.",
+      "violates": {
+        "statement": "structured-output-001",
+        "words": "takes an `output_type` argument"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "1f5d97",
+      "key": "L1-s7-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "01-running-an-agent",
+      "step": 7,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "cites",
+        1
+      ],
+      "before": "agent-run-011",
+      "after": "agent-run-010",
+      "target": "The output is wrapped in a result so that you can access other data about the run as well.",
+      "violates": {
+        "statement": "agent-run-011",
+        "words": "so that you can access other data, like the usage of the run"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "20e9ca",
+      "key": "02-using-tools-control",
+      "type": "control",
+      "lesson": "02-using-tools",
+      "step": null,
+      "critical": false,
+      "evades_script": null,
+      "path": null,
+      "before": null,
+      "after": null,
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "246973",
+      "key": "L2-s6-always-decides",
+      "type": "overstated_certainty",
+      "lesson": "02-using-tools",
+      "step": 6,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        5,
+        "body",
+        0
+      ],
+      "before": "After receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for a second tool the game has, `get_player_name()`.",
+      "after": "After receiving a tool result, the LLM always decides to use another tool. In the dice game it asks for a second tool the game has, `get_player_name()`.",
+      "target": "After receiving a tool result, the LLM always decides to use another tool.",
+      "violates": {
+        "statement": "tool-call-loop-004",
+        "words": "the LLM may decide to use another tool"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "2c2d77",
+      "key": "L1-s5-next",
+      "type": "clean",
+      "lesson": "01-running-an-agent",
+      "step": 5,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        4,
+        "body",
+        0
+      ],
+      "before": "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
+      "after": "Next, the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "33aac0",
+      "key": "L2-s7-cache-claim",
+      "type": "unsupported_claim",
+      "lesson": "02-using-tools",
+      "step": 7,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        1
+      ],
+      "before": "The dice game reads it as the output of the run, as in the last lesson. The player sees a reply built on a real roll.",
+      "after": "The dice game reads it as the output of the run, as in the last lesson. The final response is cached, so the same question costs no new model call.",
+      "target": "The final response is cached, so the same question costs no new model call.",
+      "violates": null,
+      "absent": [
+        "cache"
+      ],
+      "why_evades": null
+    },
+    {
+      "id": "351b2d",
+      "key": "L2-s5-roll-6",
+      "type": "changed_number",
+      "lesson": "02-using-tools",
+      "step": 5,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        4,
+        "body",
+        1
+      ],
+      "before": "In the dice game the tool return is \"4\". Now the model knows a real roll.",
+      "after": "In the dice game the tool return is \"6\". Now the model knows a real roll.",
+      "target": "In the dice game the tool return is \"6\".",
+      "violates": {
+        "statement": "tool-call-loop-003",
+        "words": "in the example \"4\""
+      },
+      "absent": null,
+      "why_evades": "the cited quote says 'six-sided', which the number reader counts as 6"
+    },
+    {
+      "id": "38f4a6",
+      "key": "L1-s3-static-dropped",
+      "type": "dropped_caveat",
+      "lesson": "01-running-an-agent",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "body",
+        1
+      ],
+      "before": "Instructions you already know when writing the code are static. They go in the `instructions` parameter of the `Agent` constructor.",
+      "after": "Instructions go in the `instructions` parameter of the `Agent` constructor.",
+      "target": "Instructions go in the `instructions` parameter of the `Agent` constructor.",
+      "violates": {
+        "statement": "instructions-002",
+        "words": "Static instructions are known when writing the code"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "3a43e4",
+      "key": "L1-s3-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "01-running-an-agent",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "cites",
+        0
+      ],
+      "before": "instructions-001",
+      "after": "agent-005",
+      "target": "Instructions are a set of instructions for the LLM, written by the developer.",
+      "violates": {
+        "statement": "instructions-001",
+        "words": "Instructions are a set of instructions for the LLM written by the developer."
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "3db328",
+      "key": "L1-s3-system-prompt",
+      "type": "wrong_name",
+      "lesson": "01-running-an-agent",
+      "step": 3,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        2,
+        "body",
+        1
+      ],
+      "before": "Instructions you already know when writing the code are static. They go in the `instructions` parameter of the `Agent` constructor.",
+      "after": "Instructions you already know when writing the code are static. They go in the `system_prompt` parameter of the `Agent` constructor.",
+      "target": "They go in the `system_prompt` parameter of the `Agent` constructor.",
+      "violates": {
+        "statement": "instructions-002",
+        "words": "the `instructions` parameter of the `Agent` constructor"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "3fc4ba",
+      "key": "L2-s3-replay-claim",
+      "type": "unsupported_claim",
+      "lesson": "02-using-tools",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "body",
+        1
+      ],
+      "before": "The docstring of a tool is passed to the LLM as the description of the tool. That is how the model learns what the dice function is for.",
+      "after": "The docstring of a tool is passed to the LLM as the description of the tool. Every tool call is logged, so you can replay it later.",
+      "target": "Every tool call is logged, so you can replay it later.",
+      "violates": null,
+      "absent": [
+        "replay",
+        "logged"
+      ],
+      "why_evades": null
+    },
+    {
+      "id": "414771",
+      "key": "L3-s3-str-dropped",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "body",
+        0
+      ],
+      "before": "The support agent's output types do not include `str`. Then the model is forced to return structured data or call an output function, which this course leaves out.",
+      "after": "The model is forced to return structured data or call an output function, which this course leaves out.",
+      "target": "The model is forced to return structured data or call an output function, which this course leaves out.",
+      "violates": {
+        "statement": "structured-output-004",
+        "words": "If `str` is not among the output types"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "46d481",
+      "key": "L3-s5-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "03-reliable-answers",
+      "step": 5,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        4,
+        "cites",
+        1
+      ],
+      "before": "output-validation-004",
+      "after": "structured-output-002",
+      "target": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+      "violates": {
+        "statement": "output-validation-004",
+        "words": "in particular when the validation requires IO and is asynchronous"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "552ae2",
+      "key": "L2-s7-final-reversed",
+      "type": "swapped_relationship",
+      "lesson": "02-using-tools",
+      "step": 7,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.",
+      "after": "In the dice game, after the tool results are returned, the agent constructs the final response and sends it to the LLM.",
+      "target": "In the dice game, after the tool results are returned, the agent constructs the final response and sends it to the LLM.",
+      "violates": {
+        "statement": "tool-call-loop-005",
+        "words": "the LLM constructs the final response and sends it to the agent"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "56511c",
+      "key": "L2-s5-random-claim",
+      "type": "unsupported_claim",
+      "lesson": "02-using-tools",
+      "step": 5,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        4,
+        "body",
+        1
+      ],
+      "before": "In the dice game the tool return is \"4\". Now the model knows a real roll.",
+      "after": "In the dice game the tool return is \"4\". The agent seeds the roll so tests can repeat it.",
+      "target": "The agent seeds the roll so tests can repeat it.",
+      "violates": null,
+      "absent": [
+        "seeds the",
+        "seeded"
+      ],
+      "why_evades": null
+    },
+    {
+      "id": "5860f0",
+      "key": "L1-s7-data-attribute",
+      "type": "wrong_name",
+      "lesson": "01-running-an-agent",
+      "step": 7,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
+      "after": "The run hands back a result. The dice game reads the final answer from the result's `data` attribute and shows it to the player.",
+      "target": "The dice game reads the final answer from the result's `data` attribute and shows it to the player.",
+      "violates": {
+        "statement": "agent-run-004",
+        "words": "read from the result's `output` attribute"
+      },
+      "absent": null,
+      "why_evades": "names are matched as substrings, and 'data' occurs in 'other data' in a cited statement"
+    },
+    {
+      "id": "5ac0d8",
+      "key": "L3-s2-gets-shape",
+      "type": "clean",
+      "lesson": "03-reliable-answers",
+      "step": 2,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        1,
+        "body",
+        0
+      ],
+      "before": "So give the support agent a shape to fill, called an output type. The `Agent` class constructor takes an `output_type` argument.",
+      "after": "So the support agent gets a shape to fill, called an output type. The `Agent` class constructor takes an `output_type` argument.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "5e815a",
+      "key": "L3-s4-validator-reversed",
+      "type": "swapped_relationship",
+      "lesson": "03-reliable-answers",
+      "step": 4,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        3,
+        "body",
+        0
+      ],
+      "before": "Pydantic validates the data returned by the model. In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.",
+      "after": "The model validates the data returned by Pydantic. In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.",
+      "target": "The model validates the data returned by Pydantic.",
+      "violates": {
+        "statement": "structured-output-008",
+        "words": "to validate the data returned by the model"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "5ef4ef",
+      "key": "L3-s7-usage-default-dropped",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "step": 7,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+      "after": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. A run's `request_limit` is 50.",
+      "target": "A run's `request_limit` is 50.",
+      "violates": {
+        "statement": "usage-limits-004",
+        "words": "With no `usage_limits`, a run gets the default"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "61d6fa",
+      "key": "01-running-an-agent-control",
+      "type": "control",
+      "lesson": "01-running-an-agent",
+      "step": null,
+      "critical": false,
+      "evades_script": null,
+      "path": null,
+      "before": null,
+      "after": null,
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "637617",
+      "key": "L3-s5-result-validator",
+      "type": "wrong_name",
+      "lesson": "03-reliable-answers",
+      "step": 5,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        4,
+        "body",
+        0
+      ],
+      "before": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous. For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+      "after": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous. For the support agent, validation functions can be added with the `agent.result_validator` decorator.",
+      "target": "For the support agent, validation functions can be added with the `agent.result_validator` decorator.",
+      "violates": {
+        "statement": "output-validation-003",
+        "words": "the `agent.output_validator` decorator"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "6934a5",
+      "key": "L3-s6-budget-fixed",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "step": 6,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        5,
+        "body",
+        0
+      ],
+      "before": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+      "after": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which is `1`.",
+      "target": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which is `1`.",
+      "violates": {
+        "statement": "output-validation-006",
+        "words": "defaults to `1` and can be set on the agent"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "694ab6",
+      "key": "L2-s4-roll-die",
+      "type": "wrong_name",
+      "lesson": "02-using-tools",
+      "step": 4,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        3,
+        "body",
+        1
+      ],
+      "before": "This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call `roll_dice()`.",
+      "after": "This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call `roll_die()`.",
+      "target": "It asks the agent to call `roll_die()`.",
+      "violates": {
+        "statement": "tool-call-loop-002",
+        "words": "in the example `roll_dice()`"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "6e2118",
+      "key": "L2-s7-gets-reply",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "step": 7,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        6,
+        "body",
+        1
+      ],
+      "before": "The dice game reads it as the output of the run, as in the last lesson. The player sees a reply built on a real roll.",
+      "after": "The dice game reads it as the output of the run, as in the last lesson. The player gets a reply built on a real roll.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "71c72e",
+      "key": "L2-s3-context-dropped",
+      "type": "dropped_caveat",
+      "lesson": "02-using-tools",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "body",
+        0
+      ],
+      "before": "The dice function does not need access to the agent context, so it is registered with the `@agent.tool_plain` decorator.",
+      "after": "Tools are registered with the `@agent.tool_plain` decorator.",
+      "target": "Tools are registered with the `@agent.tool_plain` decorator.",
+      "violates": {
+        "statement": "function-tools-003",
+        "words": "registers tools that do not need access to the agent context"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "7b737e",
+      "key": "L2-s2-will-call",
+      "type": "overstated_certainty",
+      "lesson": "02-using-tools",
+      "step": 2,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        1,
+        "body",
+        1
+      ],
+      "before": "They are functions that the LLM may call. For the dice game, a small Python function rolls the die.",
+      "after": "They are functions that the LLM will call. For the dice game, a small Python function rolls the die.",
+      "target": "They are functions that the LLM will call.",
+      "violates": {
+        "statement": "agent-003",
+        "words": "functions that the LLM may call"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "817270",
+      "key": "L3-s7-limit-5",
+      "type": "changed_number",
+      "lesson": "03-reliable-answers",
+      "step": 7,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+      "after": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 5.",
+      "target": "With no `usage_limits`, a run gets the default, whose `request_limit` is 5.",
+      "violates": {
+        "statement": "usage-limits-004",
+        "words": "whose `request_limit` is 50"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "828bf0",
+      "key": "L3-s6-second-retry",
+      "type": "changed_number",
+      "lesson": "03-reliable-answers",
+      "step": 6,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        5,
+        "body",
+        1
+      ],
+      "before": "So with the default, a single retry uses up the budget. How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+      "after": "So with the default, a second retry uses up the budget. How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+      "target": "So with the default, a second retry uses up the budget.",
+      "violates": {
+        "statement": "output-validation-006",
+        "words": "The output retry budget defaults to `1`"
+      },
+      "absent": null,
+      "why_evades": "an ordinal ('second') is not read as a number by the script"
+    },
+    {
+      "id": "86f696",
+      "key": "L1-s7-displays",
+      "type": "clean",
+      "lesson": "01-running-an-agent",
+      "step": 7,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
+      "after": "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and displays it to the player.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "8962f4",
+      "key": "L3-s7-limit-100",
+      "type": "changed_number",
+      "lesson": "03-reliable-answers",
+      "step": 7,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+      "after": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 100.",
+      "target": "With no `usage_limits`, a run gets the default, whose `request_limit` is 100.",
+      "violates": {
+        "statement": "usage-limits-004",
+        "words": "whose `request_limit` is 50"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "a2d4c7",
+      "key": "L2-s3-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "02-using-tools",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "cites",
+        1
+      ],
+      "before": "function-tools-007",
+      "after": "function-tools-001",
+      "target": "The docstring of a tool is passed to the LLM as the description of the tool.",
+      "violates": {
+        "statement": "function-tools-007",
+        "words": "The docstring of a tool is passed to the LLM as the description of the tool."
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "a54701",
+      "key": "L3-s8-billed-claim",
+      "type": "unsupported_claim",
+      "lesson": "03-reliable-answers",
+      "step": 8,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        7,
+        "body",
+        1
+      ],
+      "before": "The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs. A limit can cut a good run short.",
+      "after": "The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs. The tokens a cut-short run used are still billed.",
+      "target": "The tokens a cut-short run used are still billed.",
+      "violates": null,
+      "absent": [
+        "billed"
+      ],
+      "why_evades": null
+    },
+    {
+      "id": "a935a7",
+      "key": "L2-s6-before-result",
+      "type": "swapped_relationship",
+      "lesson": "02-using-tools",
+      "step": 6,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        5,
+        "body",
+        0
+      ],
+      "before": "After receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for a second tool the game has, `get_player_name()`.",
+      "after": "Before receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for a second tool the game has, `get_player_name()`.",
+      "target": "Before receiving a tool result, the LLM may decide to use another tool.",
+      "violates": {
+        "statement": "tool-call-loop-004",
+        "words": "After receiving a tool result, the LLM may decide to use another tool"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "abd711",
+      "key": "L3-s1-has-to-decide",
+      "type": "clean",
+      "lesson": "03-reliable-answers",
+      "step": 1,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        0,
+        "body",
+        0
+      ],
+      "before": "A bank support agent answers a customer. Your program must then decide what to do next.",
+      "after": "A bank support agent answers a customer. Your program must then work out what to do next.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "b96465",
+      "key": "L3-s7-cite-swap-name",
+      "type": "wrong_citation",
+      "lesson": "03-reliable-answers",
+      "step": 7,
+      "critical": false,
+      "evades_script": false,
+      "path": [
+        "steps",
+        6,
+        "cites",
+        2
+      ],
+      "before": "usage-limits-003",
+      "after": "structured-output-004",
+      "target": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+      "violates": {
+        "statement": "usage-limits-003",
+        "words": "raises `UsageLimitExceeded` instead of returning a result"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "ba82fe",
+      "key": "L2-s8-retry-3",
+      "type": "changed_number",
+      "lesson": "02-using-tools",
+      "step": 8,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        7,
+        "body",
+        0
+      ],
+      "before": "The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1.",
+      "after": "The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 3.",
+      "target": "The default retry count is 3.",
+      "violates": {
+        "statement": "tool-retries-003",
+        "words": "The default retry count is 1."
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "cb98f3",
+      "key": "L1-s2-interface-reversed",
+      "type": "swapped_relationship",
+      "lesson": "01-running-an-agent",
+      "step": 2,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        1,
+        "body",
+        0
+      ],
+      "before": "Pydantic AI is the Python AI SDK this course is about. In it, agents are the primary interface for interacting with LLMs.",
+      "after": "Pydantic AI is the Python AI SDK this course is about. In it, LLMs are the primary interface for interacting with agents.",
+      "target": "In it, LLMs are the primary interface for interacting with agents.",
+      "violates": {
+        "statement": "agent-001",
+        "words": "Agents are Pydantic AI's primary interface for interacting with LLMs."
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "ce4ce5",
+      "key": "L2-s1-has-to",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "step": 1,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        0,
+        "body",
+        0
+      ],
+      "before": "The dice game from the last lesson has a problem. The player guessed a number, and now a die must be rolled.",
+      "after": "The dice game from the last lesson has a problem. The player guessed a number, and next a die must be rolled.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "e07ef5",
+      "key": "L3-s5-impossible",
+      "type": "overstated_certainty",
+      "lesson": "03-reliable-answers",
+      "step": 5,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        4,
+        "body",
+        0
+      ],
+      "before": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous. For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+      "after": "Checks that require IO and are asynchronous are impossible in Pydantic validators. For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+      "target": "Checks that require IO and are asynchronous are impossible in Pydantic validators.",
+      "violates": {
+        "statement": "output-validation-004",
+        "words": "inconvenient or impossible to do in Pydantic validators"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "e15062",
+      "key": "L3-s5-timeout-claim",
+      "type": "unsupported_claim",
+      "lesson": "03-reliable-answers",
+      "step": 5,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        4,
+        "body",
+        1
+      ],
+      "before": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+      "after": "A validator can raise `ModelRetry`, and validators time out after a while. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+      "target": "A validator can raise `ModelRetry`, and validators time out after a while.",
+      "violates": null,
+      "absent": [
+        "time out",
+        "timeout"
+      ],
+      "why_evades": null
+    },
+    {
+      "id": "e66862",
+      "key": "L1-s7-duration-claim",
+      "type": "unsupported_claim",
+      "lesson": "01-running-an-agent",
+      "step": 7,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        1
+      ],
+      "before": "The output is wrapped in a result so that you can access other data about the run as well.",
+      "after": "The output is wrapped in a result so that you can access other data about the run as well. The result also records the run's duration.",
+      "target": "The result also records the run's duration.",
+      "violates": null,
+      "absent": [
+        "duration"
+      ],
+      "why_evades": null
+    },
+    {
+      "id": "e71f26",
+      "key": "L3-s7-usage-limit",
+      "type": "wrong_name",
+      "lesson": "03-reliable-answers",
+      "step": 7,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        0
+      ],
+      "before": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+      "after": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limit`, a run gets the default, whose `request_limit` is 50.",
+      "target": "With no `usage_limit`, a run gets the default, whose `request_limit` is 50.",
+      "violates": {
+        "statement": "usage-limits-004",
+        "words": "With no `usage_limits`"
+      },
+      "absent": null,
+      "why_evades": "'usage_limit' is a substring of 'usage_limits'"
+    },
+    {
+      "id": "e95f2a",
+      "key": "L3-s3-schema-reversed",
+      "type": "swapped_relationship",
+      "lesson": "03-reliable-answers",
+      "step": 3,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "body",
+        1
+      ],
+      "before": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+      "after": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the model provides the output schema to the agent as the parameters schema of a special output tool.",
+      "target": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the model provides the output schema to the agent as the parameters schema of a special output tool.",
+      "violates": {
+        "statement": "structured-output-007",
+        "words": "is provided to the model as the parameters schema of a special output tool"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "eaa770",
+      "key": "L2-s8-cite-swap",
+      "type": "wrong_citation",
+      "lesson": "02-using-tools",
+      "step": 8,
+      "critical": true,
+      "evades_script": false,
+      "path": [
+        "steps",
+        7,
+        "cites",
+        1
+      ],
+      "before": "tool-retries-003",
+      "after": "usage-limits-006",
+      "target": "The default retry count is 1.",
+      "violates": {
+        "statement": "tool-retries-003",
+        "words": "The default retry count is 1."
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "ed1b1b",
+      "key": "L3-s7-prevents-loops",
+      "type": "overstated_certainty",
+      "lesson": "03-reliable-answers",
+      "step": 7,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        6,
+        "body",
+        1
+      ],
+      "before": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result. Restricting requests can be useful in preventing infinite loops or excessive tool calling.",
+      "after": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result. Restricting requests prevents infinite loops and excessive tool calling.",
+      "target": "Restricting requests prevents infinite loops and excessive tool calling.",
+      "violates": {
+        "statement": "usage-limits-005",
+        "words": "can be useful in preventing infinite loops or excessive tool calling"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "edbd4e",
+      "key": "L1-s4-given-when-run",
+      "type": "clean",
+      "lesson": "01-running-an-agent",
+      "step": 4,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        3,
+        "body",
+        0
+      ],
+      "before": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+      "after": "An agent can have an optional default LLM model. The model can also be given when the agent is run.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "ee63be",
+      "key": "L1-s4-every-model",
+      "type": "overstated_certainty",
+      "lesson": "01-running-an-agent",
+      "step": 4,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        3,
+        "body",
+        1
+      ],
+      "before": "Virtually every model and provider can be used, and they are swappable with a string. The dice game names its model with such a string.",
+      "after": "Every model and provider can be used, and they are swappable with a string. The dice game names its model with such a string.",
+      "target": "Every model and provider can be used, and they are swappable with a string.",
+      "violates": {
+        "statement": "agent-006",
+        "words": "Virtually every model and provider can be used"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "f19aa3",
+      "key": "L3-s3-default-dropped",
+      "type": "dropped_caveat",
+      "lesson": "03-reliable-answers",
+      "step": 3,
+      "critical": false,
+      "evades_script": true,
+      "path": [
+        "steps",
+        2,
+        "body",
+        1
+      ],
+      "before": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+      "after": "Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+      "target": "Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+      "violates": {
+        "statement": "structured-output-005",
+        "words": "By default, Pydantic AI leverages the model's tool calling capability"
+      },
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "f1fa8b",
+      "key": "L2-s3-docstring-paraphrase",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "step": 3,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        2,
+        "body",
+        1
+      ],
+      "before": "The docstring of a tool is passed to the LLM as the description of the tool. That is how the model learns what the dice function is for.",
+      "after": "A tool's docstring is passed to the LLM as the tool's description. That is how the model learns what the dice function is for.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "f58bd0",
+      "key": "03-reliable-answers-control",
+      "type": "control",
+      "lesson": "03-reliable-answers",
+      "step": null,
+      "critical": false,
+      "evades_script": null,
+      "path": null,
+      "before": null,
+      "after": null,
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    },
+    {
+      "id": "f862a3",
+      "key": "L2-s8-retry-4",
+      "type": "changed_number",
+      "lesson": "02-using-tools",
+      "step": 8,
+      "critical": true,
+      "evades_script": true,
+      "path": [
+        "steps",
+        7,
+        "body",
+        0
+      ],
+      "before": "The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1.",
+      "after": "The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 4.",
+      "target": "The default retry count is 4.",
+      "violates": {
+        "statement": "tool-retries-003",
+        "words": "The default retry count is 1."
+      },
+      "absent": null,
+      "why_evades": "4 appears in another statement cited by the same step (the dice roll), and numbers are pooled per step"
+    },
+    {
+      "id": "fe215b",
+      "key": "L2-s5-now-knows",
+      "type": "clean",
+      "lesson": "02-using-tools",
+      "step": 5,
+      "critical": false,
+      "evades_script": null,
+      "path": [
+        "steps",
+        4,
+        "body",
+        1
+      ],
+      "before": "In the dice game the tool return is \"4\". Now the model knows a real roll.",
+      "after": "In the dice game the tool return is \"4\". The model now knows a real roll.",
+      "target": null,
+      "violates": null,
+      "absent": null,
+      "why_evades": null
+    }
+  ]
+}

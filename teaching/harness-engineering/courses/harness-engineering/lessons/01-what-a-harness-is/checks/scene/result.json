@@ -1,0 +1,24 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "01-what-a-harness-is",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "script.json": "370f1c3a648409727124510be8b4c3d97189bab88fb90ab64b2b9ca92cdc5f1b",
+    "cited statements": "7badf3f70a620a93c6a8737c5527cbefef851dd1439b63da25e3c133a9bb73d4",
+    "scene-plan.json": "a8b959a2ec9da03aa1db95b8b17b9c3b5125adcbd4a4ba7f6e63a761086689d5"
+  },
+  "round": 1,
+  "units": 9,
+  "closed": 0,
+  "sent": 9,
+  "answers_sha256": {
+    "run-1": "e34b1eefe3f5ba37560892e43b5d7db935253363a0b87a6449a6321f7f2b1496"
+  },
+  "wrote": {}
+}

@@ -1,0 +1,89 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "intro",
+  "run": 1,
+  "reader_file": "1-intro.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Fix the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "The harness around the model",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "its loop",
+          "fix": "The loop of the agent is not described here; a beginner only guesses it means repeating steps."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Tools, memory, guardrails",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "external services",
+          "fix": "No example of what an external service is (for instance a web API)."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "What makes a good harness",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Built from the sources",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "It teaches what a model needs around it (the harness: tools, memory and context, guardrails) to work as an agent, for example one that fixes failing tests, and what makes a good harness.",
+      "check_answers": [],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "This course teaches what a model needs around it to work as an agent."
+      },
+      "problems": []
+    }
+  ]
+}

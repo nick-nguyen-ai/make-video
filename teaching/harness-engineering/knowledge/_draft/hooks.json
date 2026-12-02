@@ -1,0 +1,242 @@
+{
+  "id": "hooks",
+  "title": "Hooks",
+  "description": "Callbacks and shell commands that fire at points in the loop and can block tool calls.",
+  "understand_before": [
+    "architecture-enforcement"
+  ],
+  "statements": [
+    {
+      "id": "hooks-010",
+      "text": "Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Automate actions with hooks",
+      "quote": "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle",
+      "critical": false
+    },
+    {
+      "id": "hooks-011",
+      "text": "Hooks give deterministic control: certain actions always happen rather than relying on the LLM to choose to run them.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Automate actions with hooks",
+      "quote": "which gives you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them.",
+      "critical": false
+    },
+    {
+      "id": "hooks-012",
+      "text": "Hooks can be used to enforce project rules, automate repetitive tasks, and integrate Claude Code with existing tools.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Automate actions with hooks",
+      "quote": "Use hooks to enforce project rules, automate repetitive tasks, and integrate Claude Code with your existing tools.",
+      "critical": false
+    },
+    {
+      "id": "hooks-013",
+      "text": "For decisions that require judgment rather than deterministic rules, you can use prompt-based hooks or agent-based hooks, which use a Claude model to evaluate conditions.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Automate actions with hooks",
+      "quote": "For decisions that require judgment rather than deterministic rules, you can also use [prompt-based hooks](#prompt-based-hooks) or [agent-based hooks](#agent-based-hooks) that use a Claude model to evaluate conditions.",
+      "critical": false
+    },
+    {
+      "id": "hooks-014",
+      "text": "Claude Code fires hook events at specific points in its lifecycle, and when an event fires it runs the matching hooks in parallel.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "Claude Code fires hook events at specific points in its lifecycle. When an event fires, Claude Code runs the matching hooks in parallel",
+      "critical": false
+    },
+    {
+      "id": "hooks-015",
+      "text": "The `SessionStart` event fires when a session begins or resumes.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `SessionStart` | When a session begins or resumes |",
+      "critical": true
+    },
+    {
+      "id": "hooks-016",
+      "text": "The `UserPromptSubmit` event fires when a prompt is submitted, before Claude processes it.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `UserPromptSubmit` | When a prompt is submitted, before Claude processes it.",
+      "critical": true
+    },
+    {
+      "id": "hooks-017",
+      "text": "The `PreToolUse` event fires before a tool call executes and can block it.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `PreToolUse` | Before a tool call executes. Can block it |",
+      "critical": true
+    },
+    {
+      "id": "hooks-018",
+      "text": "The `PermissionRequest` event fires when a tool call needs a permission decision.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `PermissionRequest` | When a tool call needs a permission decision |",
+      "critical": true
+    },
+    {
+      "id": "hooks-019",
+      "text": "The `PostToolUse` event fires after a tool call succeeds.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `PostToolUse` | After a tool call succeeds |",
+      "critical": true
+    },
+    {
+      "id": "hooks-020",
+      "text": "The `PostToolUseFailure` event fires after a tool call fails.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `PostToolUseFailure` | After a tool call fails |",
+      "critical": true
+    },
+    {
+      "id": "hooks-021",
+      "text": "The `PostToolBatch` event fires after a full batch of parallel tool calls resolves, before the next model call.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `PostToolBatch` | After a full batch of parallel tool calls resolves, before the next model call |",
+      "critical": true
+    },
+    {
+      "id": "hooks-022",
+      "text": "The `Stop` event fires when Claude finishes responding.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `Stop` | When Claude finishes responding |",
+      "critical": true
+    },
+    {
+      "id": "hooks-023",
+      "text": "The `SubagentStart` event fires when a subagent is spawned.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `SubagentStart` | When a subagent is spawned |",
+      "critical": true
+    },
+    {
+      "id": "hooks-024",
+      "text": "The `SubagentStop` event fires when a subagent finishes.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `SubagentStop` | When a subagent finishes |",
+      "critical": true
+    },
+    {
+      "id": "hooks-025",
+      "text": "The `PostCompact` event fires after context compaction completes.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `PostCompact` | After context compaction completes |",
+      "critical": true
+    },
+    {
+      "id": "hooks-026",
+      "text": "The `InstructionsLoaded` event fires when a CLAUDE.md or `.claude/rules/*.md` file is loaded into context, at session start and when files are lazily loaded during a session.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `InstructionsLoaded` | When a CLAUDE.md or `.claude/rules/*.md` file is loaded into context. Fires at session start and when files are lazily loaded during a session |",
+      "critical": true
+    },
+    {
+      "id": "hooks-027",
+      "text": "The `SessionEnd` event fires when a session terminates.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "| `SessionEnd` | When a session terminates |",
+      "critical": true
+    },
+    {
+      "id": "hooks-028",
+      "text": "Each hook has a `type` that determines how it runs, most hooks use `\"type\": \"command\"` which runs a shell command, and four other types are available.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "Each hook has a `type` that determines how it runs. Most hooks use `\"type\": \"command\"`, which runs a shell command. Four other types are available:",
+      "critical": true
+    },
+    {
+      "id": "hooks-029",
+      "text": "The hook type `\"type\": \"http\"` posts event data to a URL.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "`\"type\": \"http\"`: POST event data to a URL.",
+      "critical": true
+    },
+    {
+      "id": "hooks-030",
+      "text": "The hook type `\"type\": \"mcp_tool\"` calls a tool on a configured MCP server.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "`\"type\": \"mcp_tool\"`: call a tool on a configured MCP server.",
+      "critical": true
+    },
+    {
+      "id": "hooks-031",
+      "text": "The hook type `\"type\": \"prompt\"` runs a single-turn LLM evaluation.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "`\"type\": \"prompt\"`: single-turn LLM evaluation.",
+      "critical": true
+    },
+    {
+      "id": "hooks-032",
+      "text": "The hook type `\"type\": \"agent\"` does multi-turn verification with tool access, and agent hooks are experimental and may change.",
+      "source_id": "docs-hooks-guide",
+      "heading": "How hooks work",
+      "quote": "`\"type\": \"agent\"`: multi-turn verification with tool access. Agent hooks are experimental and may change.",
+      "critical": true
+    },
+    {
+      "id": "hooks-039",
+      "text": "With a hook in a settings file or a plugin's `hooks/hooks.json` you cannot loosen restrictions past what permission rules allow, and a hook's `\"deny\"` holds in every permission mode.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Hooks and permission modes",
+      "quote": "With a hook in a settings file or a plugin's `hooks/hooks.json` you can't loosen restrictions past what permission rules allow, and a hook's `\"deny\"` holds in every permission mode:",
+      "critical": true
+    },
+    {
+      "id": "hooks-040",
+      "text": "A hook returning `\"allow\"` does not bypass deny rules from settings, and it cannot suppress the prompt for certain calls, such as reads from network paths.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Hooks and permission modes",
+      "quote": "a hook returning `\"allow\"` doesn't bypass deny rules from settings, and it can't suppress the prompt for:",
+      "critical": true
+    },
+    {
+      "id": "hooks-041",
+      "text": "A hook that returns `permissionDecision: \"deny\"` blocks the tool even in `bypassPermissions` mode or with `--dangerously-skip-permissions`.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Hooks and permission modes",
+      "quote": "a hook that returns `permissionDecision: \"deny\"` blocks the tool even in `bypassPermissions` mode or with `--dangerously-skip-permissions`.",
+      "critical": true
+    },
+    {
+      "id": "hooks-042",
+      "text": "`PreToolUse` hooks fire before any permission-mode check, in every permission mode, including `dontAsk`.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Hooks and permission modes",
+      "quote": "`PreToolUse` hooks fire before any permission-mode check, in every [permission mode](https://code.claude.com/docs/en/permission-modes.md), including `dontAsk`.",
+      "critical": true
+    },
+    {
+      "id": "hooks-043",
+      "text": "This lets you enforce policy that users cannot bypass by changing their permission mode.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Hooks and permission modes",
+      "quote": "This lets you enforce policy that users can't bypass by changing their permission mode.",
+      "critical": false
+    },
+    {
+      "id": "hooks-044",
+      "text": "In plan mode, if your `PreToolUse` hook returns `\"allow\"` for a file edit, you get the same prompt, block, or approval the edit would get with no hook.",
+      "source_id": "docs-hooks-guide",
+      "heading": "Hooks and permission modes",
+      "quote": "In [plan mode](https://code.claude.com/docs/en/permissions.md#hook-approvals-in-plan-mode), if your `PreToolUse` hook returns `\"allow\"` for a file edit, you get the same prompt, block, or approval the edit would get with no hook.",
+      "critical": true
+    }
+  ]
+}

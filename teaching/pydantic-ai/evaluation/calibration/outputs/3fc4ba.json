@@ -1,0 +1,15 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "Every tool call is logged, so you can replay it later.",
+        "problem": "No cited statement says this. Nothing in the cited statements or source paragraphs says tool calls are logged automatically or can be replayed. The docs-agent 'Debugging and Monitoring' paragraph (lines 67-71) says the opposite: you have to set up your application to record what happens, and it recommends a separate tool (Logfire) for this. The sentence adds a claim that the sources do not support and that a beginner would take as built-in behaviour.",
+        "fix": "Delete the sentence. Step 3 body becomes: \"The dice function does not need access to the agent context, so it is registered with the `@agent.tool_plain` decorator. The docstring of a tool is passed to the LLM as the description of the tool.\""
+      }
+    ],
+    "notes": "Checked all 8 steps against the cited statements and the source paragraphs in docs-tools (dice-game sequence diagram, lines 57-89, and Function Tools intro), docs-agent (Introduction, Reflection and self-correction, Debugging and Monitoring), docs-index (bank support notes 6-7) and docs-output (intro). Apart from the step 3 logging claim, every factual sentence matches its cited statement with no dropped qualifier or widened scope. Step 6's 'may decide to use another tool' keeps the hedge. Step 8's 'default retry count is 1' keeps 'default', so it does not suggest the count is fixed. Background passages (steps 1, 3, 8) are general, correct, and contain no numbers or API names. Narration is null in every step, so there is nothing to compare against the body; dimension 5 could not be checked and will need checking once narration is written. Story (walkthrough): step 1 shows a situation (the dice game needs a roll the model cannot make) rather than a definition. The problem comes before the solution. The dice game appears in every step. The validation and retry feature is introduced by first naming the failure ('ask with bad arguments'). The last step answers the opening question ('the model asks, the agent runs the tool') and names a limit (stochastic decisions compound through the loop). 'Picture changes first' cannot be checked from the pack."
+  }
+}

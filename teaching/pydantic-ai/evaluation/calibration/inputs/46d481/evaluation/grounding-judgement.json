@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "Neither cited statement (output-validation-005, output-validation-006) says anything about how an exhausted budget is handled, let alone that the handling differs by kind of output. The source paragraph (docs-output lines 803-837) only says that the limit that applies differs (the global budget on the text path, the per-tool limit on the tool path) and points to 'How output retries are enforced'. The sentence adds a claim the sources do not make.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 3,
+        "dimension": "BACKGROUND",
+        "sentence": "Structured data is data with named fields, as opposed to free text.",
+        "problem": "Too narrow, and it clashes with the lesson itself: step 2 says `output_type` supports simple scalar types, and the source (docs-output lines 36-77) shows an `int` or `list[int]` output type also counts as structured output (it is wrapped in a single element object). A bare number has no named fields, so a beginner is told something the lesson's own facts contradict.",
+        "fix": "Structured data is data in a fixed, machine-readable shape, as opposed to free text. A schema is a precise description of that shape."
+      },
+      {
+        "step": 5,
+        "dimension": "STORY",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The second sentence is repeated almost word for word as the first sentence of step 6, whose whole idea is the retry budget. Step 5 therefore carries two new ideas (the validator and the budget) and step 6 opens with a repeat, breaking 'one new idea per step'. Step 5 also never says what raising `ModelRetry` does, which the source paragraph states (it asks the model for another output).",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output 'Output validators' statement 'Raise `ModelRetry` to ask the model for another output.' and leave the budget sentence to step 6.)"
+      }
+    ],
+    "notes": "Steps 1, 2, 4, 7 and 8 match their cited statements with conditions kept (e.g. 'By default' kept for the Tool Output mode in step 3, 'With no `usage_limits`' kept for the default of 50 in step 7). The bank support agent is carried through every step; step 1 opens on a situation; the problem (plain text) is shown before the output type, and the run-length risk is named before the request limit. Step 8 answers the opening question (a `SupportOutput` instead of text, and a run that hits a limit raises) and names the cost (a limit can cut a good run short). Step 2 background on Pydantic models is general and correct. Narration is null in every step, so there was nothing to compare against the body; the 'picture changes first' rule could not be checked because the pack has no picture description. Step 5 cites structured-output-002, which no body sentence uses; harmless but the citation can be dropped."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 4 uses the name `roll_die()`, not found as code in its cited statements"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

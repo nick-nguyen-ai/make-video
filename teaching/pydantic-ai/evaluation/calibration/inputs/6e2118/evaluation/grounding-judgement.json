@@ -1,0 +1,29 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "That is how the model learns what the dice function is for.",
+        "problem": "Adds an inference the cited statement does not make. function-tools-007 says only that the docstring is passed to the LLM as the description of the tool. 'That is how the model learns' presents the docstring as the one way the model learns a tool's purpose. The same source paragraph says the function signature also becomes the tool schema passed to the LLM.",
+        "fix": "So the docstring of the dice function becomes the description of the tool that the LLM is given."
+      },
+      {
+        "step": 8,
+        "dimension": "OMISSIONS",
+        "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+        "problem": "This is the lesson's closing limit, but it leaves out what the source paragraph says the compounding means: unlike traditional software, an agent's behaviour is much harder to predict by reading the code, so you need to see what happened. Without that, a beginner gets 'compounds through the loop' with no consequence. The sentence also drops the loop's parts that the quote names (reasons, calls tools, observes results, reasons again).",
+        "fix": "The model's decisions are stochastic, and that compounds through the loop as the model asks for tools, sees their results and decides again. So a run is much harder to predict by reading the code than ordinary software, and you need to see what actually happened. (Cite the rest of the Debugging and Monitoring paragraph in docs-agent, line 67, for the second sentence.)"
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+        "problem": "The last step must answer the opening question ('How does an agent get something done that a model cannot do by itself?'). This sentence leaves out the parts of the lesson's own answer that make the reply depend on the roll: registering the function as a tool, sending the result back to the model, and repeating until the model sends its final response. As written, the roll never reaches the model.",
+        "fix": "So the dice game gets a real roll: the dice function is registered as a tool, the model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response. (Add tool-call-loop-005 to this step's cited statements.)"
+      }
+    ],
+    "notes": "Steps 1, 2, 4, 5, 6 and 7 match their cited statements; no conditions are dropped and the dice example is carried through every step. Step 1 shows a situation, not a definition, and shows the problem before tools are introduced. The background passages (steps 1, 3, 8) are general, correct and free of numbers and API names. Step 1's 'The model can only write a reply' is uncited but only restates its own background passage, so it is not flagged. Step 8 'The default retry count is 1': the source adds that it can be changed for the whole agent, for one tool or for outputs. 'Default' already signals this, so it is not flagged, but a short 'and it can be changed' would help. Step 8 packs three ideas (argument validation and retry, the recap, stochasticity), which goes against the style's 'one new idea per step'. Also, roll_dice() takes no arguments in the source diagram, so the 'bad arguments' case is not actually shown on the carried example. Narration is null in every step, so dimension 5 could not be checked. The rule 'the picture changes first' cannot be checked from the pack."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "The dice game reads the final answer from the result's `data` attribute and shows it to the player.",
+        "problem": "The cited statement agent-run-004 and its quote (`print(result_sync.output)`) say the final answer is read from the result's `output` attribute. No cited statement mentions a `data` attribute. The pack's own answer field also says 'a result whose output is the answer'. A learner who copies this gets the wrong attribute.",
+        "fix": "The dice game reads the final answer from the result's `output` attribute and shows it to the player."
+      }
+    ],
+    "notes": "The script gate let an uncited API name (`data`) through in step 7. The caller should check why, since the script is meant to cover API names. Every other fact sentence matches its cited statements, and no conditions were dropped. Step 5 leaves out 'asynchronously' from the bank-example quote. That is acceptable, because the Running Agents source says run_sync internally just calls run(). Step 8 puts 'no limit on messages' next to the default request limit. Both are cited, and the lesson correctly calls the limit a separate guard. All background passages (steps 1, 2, 4, 5) are general, correct and free of numbers and API names. Narration is null in every step, so there was nothing to check for dimension 5. Story: step 1 is a situation, not a definition, and the dice game appears in all eight steps. Step 8 names a limit (the default request limit). Its answer to the opening question ('a conversation the agent held for it, from message to output') is compressed but acceptable. Writers could make it fuller by restating the run end to end: prompts sent, conversation until a final response, result with output. On the rule about first showing what goes wrong without a feature: step 1 sets up the problem and step 2 answers it with the agent. Steps 3-7 walk through that one solution and do not set up a per-component problem. I recorded this as an observation, not a problem. Any problem-first framing for instructions or the model would have to claim something about model behaviour that no cited statement supports. The rule 'the picture changes first' cannot be checked from the pack."
+  }
+}

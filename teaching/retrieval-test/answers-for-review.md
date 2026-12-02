@@ -1,0 +1,78 @@
+# Answers to check
+
+Each line: case, the need, my proposed right answer (also acceptable in brackets). Change any you disagree with in cases-*.json, or tell me.
+
+- **l01** (component, tune) Your Python program, the dice game. It asks and receives the answer. -> **service, command-line** - no 'your program' component; a program that calls the agent is closest to service or a command-line program
+- **l02** (component, held) The agent. It coordinates the run. -> **agent**
+- **l03** (component, tune) The language model. It answers. -> **language-model** [model-provider]
+- **l04** (component, held) The developer's instructions, a single value placed into the agent. -> **instructions**
+- **l05** (component, tune) The messages exchanged in this run, accumulating in order. -> **context-window** [model-trace] - the message history of one run; queue would be wrong in the new catalogue (a queue is taken once by one worker)
+- **l06** (component, held) Your Python program, the dice game. -> **service, command-line**
+- **l07** (component, tune) The agent. It runs tools and keeps the loop going. -> **agent**
+- **l08** (component, held) The language model. It decides which tool to ask for. -> **language-model**
+- **l09** (component, tune) The dice tool, a Python function that does real work. -> **tool** [function]
+- **l10** (component, held) A second tool, a Python function. -> **tool** [function]
+- **l11** (component, tune) The messages of this run, growing with each turn of the loop. -> **context-window** [model-trace]
+- **l12** (component, held) Your Python program, here a bank support program. -> **service**
+- **l13** (component, tune) The agent. It validates the reply and prompts the model again. -> **agent** [retry-loop]
+- **l14** (component, held) The language model. -> **language-model**
+- **l15** (component, tune) The output type, a structure the reply must fit. -> **structured-output** [schema]
+- **l16** (component, held) Your own output validator, a Python function that checks and can fail. -> **guardrail, evaluator** [function]
+- **l17** (component, tune) The output retry budget, a count that runs out. -> **retry-loop, token-budget** - no exact 'retry budget' component; may be a catalogue gap
+- **l18** (component, held) The request limit, a ceiling on model turns. -> **token-budget** [rate-limiter]
+- **l19** (connection, tune) The agent sends the prompts to the model and waits for its reply. -> **external-call, call-and-reply** - the model is hosted outside, so external-call; call-and-reply also fine
+- **l20** (connection, held) The agent calls a tool, a Python function in our own program, and gets the result back. -> **call-and-reply**
+- **l21** (connection, tune) Your program calls the agent and waits for the result. -> **call-and-reply**
+- **l22** (packet, held) The prompts and the user's message travelling to the model. -> **request**
+- **l23** (packet, tune) The model's plain text answer coming back to the agent. -> **response**
+- **l24** (packet, held) The validator rejects the reply and the error goes back to the model. -> **failure**
+- **b01** (component, tune) The user, a person typing a question into the chat window. -> **user**
+- **b02** (component, held) The LLM, the model that reads the prompt and writes the next words. -> **language-model**
+- **b03** (component, tune) The agent loop that keeps calling the model until it stops asking for tools. -> **agent** [retry-loop] - an agent loop; no separate 'agent loop' component
+- **b04** (component, held) The vector store where the chunks of our documents live as embeddings. -> **vector-store** [knowledge-base]
+- **b05** (component, tune) The embedding model, it turns a piece of text into a list of numbers. -> **embedding-model**
+- **b06** (component, held) The reranker that reorders the top twenty hits before they go into the prompt. -> **reranker**
+- **b07** (component, tune) Everything the model can see on this call, the window that fills up as the chat goes on. -> **context-window** - tricky
+- **b08** (component, held) The model server, a GPU box running vLLM that answers completion requests. -> **model-provider, service** [language-model] - self-hosted model server; no 'model server' component
+- **b09** (component, tune) The eval set, a few hundred questions with the answers we expect. -> **question-set** [dataset]
+- **b10** (component, held) A judge model that scores each answer from 1 to 5. -> **evaluator**
+- **b11** (component, tune) The FastAPI backend that takes the chat request and hands it to the agent. -> **service** [api-endpoint]
+- **b12** (component, held) The Postgres database, it holds users and their orders. -> **relational-database**
+- **b13** (component, tune) Redis, sitting in front of the database so we do not fetch the same thing twice. -> **key-value-cache** - tricky
+- **b14** (component, held) The S3 bucket where uploaded PDFs get dropped. -> **object-storage**
+- **b15** (component, tune) The Kafka topic, an ordered log of every order event. -> **stream** [topic] - a Kafka topic is a kept ordered log, which this catalogue calls stream
+- **b16** (component, held) The worker that pulls jobs off the queue one at a time. -> **background-worker**
+- **b17** (component, tune) The dead letter queue, where messages end up after failing too many times. -> **dead-letter-queue**
+- **b18** (component, held) The browser, running the React app the customer actually sees. -> **browser** [web-app]
+- **b19** (component, tune) The CDN edge that serves images from somewhere close to the user. -> **cdn**
+- **b20** (component, held) The load balancer that spreads traffic across three copies of the API. -> **load-balancer**
+- **b21** (component, tune) A Kubernetes pod running two containers side by side. -> **pod**
+- **b22** (component, held) One trace, the whole path of a single request through every service, stitched together from spans. -> **trace**
+- **b23** (component, tune) The image registry, where each built version of the container is kept. -> **image-registry**
+- **b24** (component, held) The GitHub Actions runner, the machine that actually runs the workflow steps. -> **runner**
+- **b25** (component, tune) Where the deploy sits and waits until a person says yes. -> **approval, environment** [human-approval-step] - a deploy waiting for a person; human-approval-step is the agent version
+- **b26** (component, held) The secrets vault, it holds the API keys so they never sit in the code. -> **secret-store**
+- **b27** (component, tune) The access token, a short-lived pass the service shows on every call. -> **token**
+- **b28** (component, held) The identity provider that checks who you are and hands out the login. -> **identity-provider**
+- **b29** (component, tune) The customer's account record, just a row with their email and plan. -> **user-identity** - tricky
+- **b30** (component, held) The dashboard with the request rate and error rate graphs. -> **dashboard**
+- **b31** (component, tune) The alert that fires when errors go over five percent and pages someone. -> **alert**
+- **b32** (component, held) The on-call engineer who gets woken up at 3am. -> **on-call-person**
+- **b33** (component, tune) The circuit breaker, it stops calling the payment service after enough failures in a row. -> **circuit-breaker**
+- **b34** (component, held) The nightly backup, a copy of the database kept somewhere else in case things go wrong. -> **backup**
+- **b35** (component, tune) The audit log, an append-only record of who changed what and when. -> **audit-log**
+- **b36** (connection, held) The backend calls the model and waits for the full answer before doing anything else. -> **external-call, call-and-reply**
+- **b37** (connection, tune) The order service drops an event on the topic and moves on without waiting. -> **one-way-message**
+- **b38** (connection, held) Tokens flow back from the model to the browser as they are written. -> **stream-flow**
+- **b39** (connection, tune) Our agent calls the weather API, which someone else runs outside our network. -> **external-call**
+- **b40** (connection, held) The API cannot start unless the database is up, it depends on it. -> **NO MATCH IN CATALOGUE** - GAP: no 'depends on' connection in the catalogue
+- **b41** (connection, tune) Every night the warehouse gets a copy of the production tables. -> **one-way-message** [stream-flow] - GAP-ish: no 'copy / replicate' connection
+- **b42** (connection, held) The node pulls the new image from the registry when the pod is scheduled. -> **call-and-reply**
+- **b43** (connection, tune) Logs from every pod get shipped off to the log store. -> **stream-flow** [one-way-message]
+- **b44** (connection, held) The primary database keeps the read replica in the other region up to date, change by change. -> **stream-flow** - tricky; GAP-ish: no 'replication' connection
+- **b45** (connection, tune) GitHub pings our deploy service with a webhook whenever a commit lands on main. -> **one-way-message**
+- **b46** (packet, held) The user's question, travelling from the browser to the API. -> **request**
+- **b47** (packet, tune) The answer coming back, with the sources it cited. -> **response**
+- **b48** (packet, held) An order-placed event. -> **event**
+- **b49** (packet, tune) A 500 error coming back from the payment service. -> **failure**
+- **b50** (packet, held) The same request sent a second time because the first one timed out. -> **request** - tricky; no 'retried request' packet, retry is a component

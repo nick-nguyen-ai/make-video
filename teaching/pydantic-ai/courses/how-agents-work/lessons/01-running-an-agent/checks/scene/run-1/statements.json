@@ -1,0 +1,154 @@
+[
+  {
+    "id": "agent-008",
+    "text": "Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "**Pydantic AI** is the Python AI SDK: a typed, [extensible](extensibility.md) agent loop with [every model](models/overview.md) a string swap away"
+  },
+  {
+    "id": "agent-001",
+    "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "Agents are Pydantic AI's primary interface for interacting with LLMs."
+  },
+  {
+    "id": "agent-002",
+    "text": "Conceptually, you can think of an agent, the `Agent` class, as a container for a set of components.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "The [`Agent`][pydantic_ai.Agent] class has full API documentation, but conceptually you can think of an agent as a container for:"
+  },
+  {
+    "id": "instructions-001",
+    "text": "Instructions are a set of instructions for the LLM written by the developer.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "A set of instructions for the LLM written by the developer."
+  },
+  {
+    "id": "instructions-002",
+    "text": "Static instructions are known when writing the code and can be defined via the `instructions` parameter of the `Agent` constructor.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "These are known when writing the code and can be defined via the `instructions` parameter of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]."
+  },
+  {
+    "id": "agent-005",
+    "text": "An agent can have an optional default LLM model, and the model can also be specified when running the agent.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "Optional default LLM model associated with the agent. Can also be specified when running the agent."
+  },
+  {
+    "id": "agent-006",
+    "text": "Virtually every model and provider can be used, and they are swappable with a string.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Why Pydantic AI",
+    "quote": "[Virtually every model and provider](models/overview.md) (OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama, and dozens more), swappable with a string"
+  },
+  {
+    "id": "agent-run-003",
+    "text": "`agent.run_sync()` is a plain, synchronous function which returns a `RunResult` containing a completed response.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Running Agents",
+    "quote": "[`agent.run_sync()`][pydantic_ai.agent.AbstractAgent.run_sync] — a plain, synchronous function which returns a [`RunResult`][pydantic_ai.agent.AgentRunResult] containing a completed response"
+  },
+  {
+    "id": "agent-run-005",
+    "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Putting it together: a bank support agent",
+    "quote": "[Run the agent](agent.md#running-agents) asynchronously, conducting a conversation with the LLM until a final response is reached."
+  },
+  {
+    "id": "tool-call-loop-001",
+    "text": "At the start of the dice game run, the agent sends the prompts to the LLM: the system text and the user's message.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "Note over Agent: Send prompts\n    Agent ->> LLM: System: \"You're a dice game...\"<br>User: \"My guess is 4\""
+  },
+  {
+    "id": "agent-run-009",
+    "text": "\"Output\" refers to the final value returned from running an agent.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "\"Output\" refers to the final value returned from [running an agent](agent.md#running-agents)."
+  },
+  {
+    "id": "agent-004",
+    "text": "A component of an agent is its structured output type: the structured datatype the LLM must return at the end of a run, if specified.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "The structured datatype the LLM must return at the end of a run, if specified."
+  },
+  {
+    "id": "structured-output-003",
+    "text": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data."
+  },
+  {
+    "id": "agent-run-010",
+    "text": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received."
+  },
+  {
+    "id": "agent-run-004",
+    "text": "The final answer of a run is read from the result's `output` attribute, for example `result_sync.output`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Running Agents",
+    "quote": "result_sync = agent.run_sync('What is the capital of Italy?')\nprint(result_sync.output)\n#> The capital of Italy is Rome."
+  },
+  {
+    "id": "agent-run-011",
+    "text": "The output is wrapped in `AgentRunResult` or `StreamedRunResult` so that you can access other data, like the usage of the run.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "The output is wrapped in [`AgentRunResult`][pydantic_ai.agent.AgentRunResult] or [`StreamedRunResult`][pydantic_ai.result.StreamedRunResult] so that you can access other data, like [usage][pydantic_ai.usage.RunUsage] of the run"
+  },
+  {
+    "id": "agent-run-006",
+    "text": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Runs vs. Conversations",
+    "quote": "there's no limit to how many messages can be exchanged in a single run."
+  },
+  {
+    "id": "usage-limits-004",
+    "text": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Wrapping up before the request limit {#wrapping-up-before-the-request-limit}",
+    "quote": "With no `usage_limits`, a run gets the default [`UsageLimits`][pydantic_ai.usage.UsageLimits], whose `request_limit` is 50."
+  },
+  {
+    "id": "usage-limits-006",
+    "text": "`request_limit` bounds the number of model turns.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Capping tool calls",
+    "quote": "Use `request_limit` to bound the number of model turns"
+  }
+]

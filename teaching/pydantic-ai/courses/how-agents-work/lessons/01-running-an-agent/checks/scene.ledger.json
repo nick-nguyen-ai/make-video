@@ -1,0 +1,36 @@
+{
+  "verdicts": {},
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 9,
+      "sent": 9
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-01",
+      "units": 9,
+      "sent": 9
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 9,
+      "sent": 9
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    }
+  ],
+  "imported": "nothing to import",
+  "resets": [
+    {
+      "by": "coordinator - step 5 packet relabelled run_sync() as the checker proposed",
+      "date": "2026-12-01",
+      "after": 2
+    }
+  ]
+}

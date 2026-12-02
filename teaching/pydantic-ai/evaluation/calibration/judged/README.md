@@ -1,0 +1,1 @@
+The three lesson scripts exactly as they were when the calibration copies were made and judged (2026-12-01, before the owner-approved wording changes). Tests read these so the planted-error catalogue keeps matching.

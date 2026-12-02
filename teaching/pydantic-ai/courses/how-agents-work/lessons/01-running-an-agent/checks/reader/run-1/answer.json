@@ -1,0 +1,138 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "01-running-an-agent",
+  "run": 1,
+  "reader_file": "2-01-running-an-agent.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "A question for a model",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "Meet the agent",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "components",
+          "fix": "Say what the components are, for example instructions and a model."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Instructions set the rules",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Choose a model",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "swappable",
+          "fix": "Say it means you can replace one model with another by changing the string."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Run the agent",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "prompts",
+          "fix": "Say a prompt is the text sent to the model."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "The run ends",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "Read the answer",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "How long can a run be?",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "guard",
+          "fix": "Say a guard is a safety limit that stops a run."
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "The agent runs a conversation with the language model, sending instructions and the player's message, until a final response arrives, and that final value is handed back in a result.",
+      "check_answers": [
+        "Static instructions go in the instructions parameter of the Agent constructor.",
+        "Any plain text response from the model is used as the output.",
+        "Your program reads the final answer from the output attribute of the result."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and shows it to the player."
+      },
+      "problems": []
+    }
+  ]
+}

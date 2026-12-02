@@ -1,0 +1,104 @@
+{
+  "lesson": "01-running-an-agent",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "instructions",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "agent.run_sync()",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "number",
+        "value": "1",
+        "sentence": "An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "output",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "agent-008": 1,
+        "agent-001": 1,
+        "agent-002": 1,
+        "instructions-001": 1,
+        "instructions-002": 1,
+        "agent-005": 1,
+        "agent-006": 1,
+        "agent-run-003": 1,
+        "agent-run-005": 1,
+        "tool-call-loop-001": 1,
+        "agent-run-009": 1,
+        "agent-004": 2,
+        "structured-output-003": 1,
+        "agent-run-010": 1,
+        "agent-run-004": 1,
+        "agent-run-011": 1,
+        "agent-run-006": 1,
+        "usage-limits-004": 1,
+        "usage-limits-006": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
+    "statements": "d1863131bcd81297054f006621e2227a9740f0e39a6dd34392803e985d5c1998",
+    "common words": "8cc098c7f7d41def84c109c83635f89f46681149254ccc467e52e07594062719",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "9970ebb54c99bdedffa043296c8e506f10164920073ee3de64f6f30bee4455b3",
+    "qualifiers": "faea9d0f5f546e249b898cda57c1406f8d9a4e95244022cde1a8e3504bbb07f7",
+    "check code": "bf5acf5c7e55e9c170e752824c6ff447a1148a41537c7590cbe4e53551ab0e17"
+  },
+  "sentences": {
+    "settled": 6,
+    "course-meta": 1,
+    "judge": 31
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "c33396e031e41d2273f299b0e7665d0c7300dd4ec1429b635e5c42da2029a0c7",
+      "support": "f0c378379d905f1c916fdc188da7012274a5c11f9e841a5974e17a903bd4eb27",
+      "check code": "dee8929c19fa445813e481bc10fd40aea82ebb07ada53638f41815ecf725ba47"
+    }
+  },
+  "scene_plan_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "kit_entries": 170
+  }
+}

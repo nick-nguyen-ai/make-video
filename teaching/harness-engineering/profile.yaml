@@ -1,0 +1,39 @@
+mode: review               # review | auto  (auto only after calibration)
+
+roles:
+  builder: claude-main-session
+  checker: claude-fresh-subagent   # separate agent, fresh context, restricted inputs
+  approver: owner
+
+evaluation:
+  questions: 25
+  pass_accuracy: 0.95
+  pass_coverage: 0.95
+  pass_abstention: 0.95
+  pass_critical: 1.0
+  pass_references: 1.0
+
+freshness:
+  max_age_days: 14
+
+sampling:
+  passed_work_reviewed: 0.1
+
+grounding:
+  illustrations: marked
+  retries: 3
+
+learner:
+  level: beginner
+  language: en
+
+story_style: walkthrough
+
+design:
+  look: kit
+
+voice:
+  engine: kokoro
+  name: am_puck      # the male voice the owner approved for the Pydantic AI intro (speed 0.92)
+
+outputs: [page, video]

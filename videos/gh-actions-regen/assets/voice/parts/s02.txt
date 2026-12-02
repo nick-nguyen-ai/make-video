@@ -1,0 +1,5 @@
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/8d02c84f90c2c97c.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/10e3e0ebeacb6340.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/18a8f74531fd1e72.wav'

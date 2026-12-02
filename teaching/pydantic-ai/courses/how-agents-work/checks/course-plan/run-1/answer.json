@@ -1,0 +1,33 @@
+{
+  "form": "course-plan",
+  "version": 2,
+  "target": "how-agents-work",
+  "run": 1,
+  "units": [
+    {
+      "id": "course",
+      "scope": "once",
+      "answers": {
+        "C1": "yes",
+        "C2": "yes",
+        "C3": "yes",
+        "C4": "yes",
+        "C5": "yes",
+        "C6": "yes",
+        "C7": "yes",
+        "C8": "yes"
+      },
+      "quotes": {
+        "C1": "How does a program get a reliable answer out of a language model by using a Pydantic AI agent?",
+        "C2": "| 3 | Getting an answer you can rely on | How do you make an agent return data your program can trust, without letting a run go on forever? | Lessons 1 and 2: run, output, tool, retry | Closes the thread opened in lesson 1 by capping the run |",
+        "C3": "Lessons 1 and 2: run, output, tool, retry",
+        "C4": "**The dice game** (from the documentation's own example) is the carried example of lessons 1 and 2",
+        "C5": "One spelling per term: agent, model (LLM on first use), instructions, run, output, tool, tool return, output type, retry budget, request limit.",
+        "C6": "Lessons 1 to 3: `walkthrough`",
+        "C7": "| The request limit | token-budget | Top three: token-budget, retry-budget, language-model. Model turns are model usage, not retries; token-budget is a limit on how much model usage a task may spend, a total spent once |",
+        "C8": "| Dependencies (`deps_type`, `RunContext`) | Left out of the lessons; in the knowledge bundle only |"
+      },
+      "problems": []
+    }
+  ]
+}

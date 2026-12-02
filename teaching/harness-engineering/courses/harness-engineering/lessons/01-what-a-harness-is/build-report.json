@@ -1,0 +1,15 @@
+{
+  "steps": 8,
+  "build_check": "lesson OK: 5 nodes, 8 steps, no overlaps",
+  "scene_check": "scene check passed: every number and API name on screen is supported",
+  "snapshots_reviewed": 32,
+  "visual_issues_fixed": [
+    "step 6: four packet labels crowded a small diagram (V9); kept two packets and moved the parts closer (6.6 grid)",
+    "step 8: dropped the text-only response packet the scene checker flagged (S3)"
+  ],
+  "could_not_do": [
+    "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
+    "Checkers shared one browser pane; some redid V7 in their own tab",
+    "Narration and video: not part of this page build (the intro video is built separately)"
+  ]
+}

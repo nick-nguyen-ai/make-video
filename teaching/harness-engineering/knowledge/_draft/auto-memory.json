@@ -1,0 +1,136 @@
+{
+  "id": "auto-memory",
+  "title": "Auto memory",
+  "description": "Notes Claude writes for itself, the MEMORY.md index and its limits.",
+  "understand_before": [],
+  "statements": [
+    {
+      "id": "auto-memory-001",
+      "text": "Auto memory lets Claude accumulate knowledge across sessions without you writing anything.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "Auto memory lets Claude accumulate knowledge across sessions without you writing anything.",
+      "critical": false
+    },
+    {
+      "id": "auto-memory-002",
+      "text": "Claude saves four kinds of notes for itself and records the kind as a `type` field in the memory file's frontmatter.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "As it works, Claude saves four kinds of notes for itself. Claude records the kind as a `type` field in the memory file's frontmatter:",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-003",
+      "text": "The `user` memory type holds your role, expertise, and working preferences.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "`user`: your role, expertise, and working preferences",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-004",
+      "text": "The `feedback` memory type holds corrections you give Claude and approaches you confirm.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "`feedback`: corrections you give Claude and approaches you confirm",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-005",
+      "text": "The `project` memory type holds ongoing work, deadlines, and decisions that Claude cannot derive from the code or git history.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "`project`: ongoing work, deadlines, and decisions that Claude can't derive from the code or git history",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-006",
+      "text": "The `reference` memory type holds where to find information outside the project, such as an issue tracker or dashboard.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "`reference`: where to find information outside the project, such as an issue tracker or dashboard",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-007",
+      "text": "Claude skips anything it can derive from the codebase, such as architecture, file paths, or debugging fixes, and anything the CLAUDE.md files already say.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "Claude skips anything it can derive from the codebase, such as architecture, file paths, or debugging fixes. It also skips anything your CLAUDE.md files already say.",
+      "critical": false
+    },
+    {
+      "id": "auto-memory-008",
+      "text": "Claude does not save something every session, and it decides what is worth remembering based on whether the information would be useful in a future conversation.",
+      "source_id": "docs-memory",
+      "heading": "Auto memory",
+      "quote": "Claude doesn't save something every session. It decides what's worth remembering based on whether the information would be useful in a future conversation.",
+      "critical": false
+    },
+    {
+      "id": "auto-memory-009",
+      "text": "While auto memory is on, the first 200 lines or 25KB of `MEMORY.md`, whichever comes first, load at session start.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "While auto memory is on, the first 200 lines or 25KB of `MEMORY.md`, whichever comes first, load at session start.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-010",
+      "text": "Claude keeps `MEMORY.md` concise by moving detailed notes into separate topic files.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "Claude keeps `MEMORY.md` concise by moving detailed notes into separate topic files.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-011",
+      "text": "After Claude writes to `MEMORY.md`, Claude Code measures the file against the 200-line and 25KB read limits.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "After Claude writes to `MEMORY.md`, Claude Code measures the file against the 200-line and 25KB read limits.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-012",
+      "text": "If the index file is over the read limit, the write still succeeds, but Claude Code returns an error telling Claude to rewrite the index, because everything past the limit is dropped on the next load.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "If the file is over a limit, the write still succeeds, but Claude Code returns an [error telling Claude to rewrite the index](https://code.claude.com/docs/en/errors.md#memory-index-is-over-its-read-limit), because everything past the limit is dropped on the next load.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-013",
+      "text": "The read limit applies only to `MEMORY.md`, while Claude gets the whole of each CLAUDE.md file that loads at launch as long as the file is 4 MiB or smaller, and Claude Code skips a file over 4 MiB and loads none of it.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "This limit applies only to `MEMORY.md`. Claude gets the whole of each CLAUDE.md file that loads at launch, as long as the file is 4 MiB or smaller. Claude Code skips a file over 4 MiB and loads none of it.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-014",
+      "text": "Claude Code does not load topic files such as `user_role.md` or `feedback_testing.md` at startup, and Claude reads them on demand using its standard file tools when it needs the information.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "Claude Code doesn't load topic files such as `user_role.md` or `feedback_testing.md` at startup. Claude reads them on demand using its standard file tools when it needs the information.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-015",
+      "text": "The main conversation's auto memory is not loaded into subagents, except for a fork, which inherits the parent conversation and system prompt.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "The main conversation's auto memory isn't loaded into [subagents](https://code.claude.com/docs/en/sub-agents.md#what-loads-at-startup); the exception is a [fork](https://code.claude.com/docs/en/sub-agents.md#fork-the-current-conversation), which inherits the parent conversation and system prompt.",
+      "critical": true
+    },
+    {
+      "id": "auto-memory-016",
+      "text": "When Claude writes a memory file that begins with YAML frontmatter, Claude Code records the write time in a `modified` frontmatter field as an ISO 8601 timestamp.",
+      "source_id": "docs-memory",
+      "heading": "How it works",
+      "quote": "When Claude writes a memory file that begins with YAML frontmatter, Claude Code records the write time in a `modified` frontmatter field as an ISO 8601 timestamp.",
+      "critical": true
+    }
+  ]
+}

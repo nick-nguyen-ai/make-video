@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement supports this, and the source paragraph says something different. docs-output lines 88-90 say what differs by path is which limit actually stops you: the global budget on the text path, or the per-tool limit on the tool path. It does not say that the handling of an exhausted budget differs.",
+        "fix": "Which limit actually stops the retries differs between text output and output tools; this course leaves those details to the documentation."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`.",
+        "problem": "The step never says what raising `ModelRetry` does, and the background only says an exception signals a problem to the caller. A beginner will read that as the run failing. docs-output line 92 says to raise `ModelRetry` to ask the model for another output. A cited statement for that line must be added.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. The step opens with the guard, and the problem from the opening question (a run that goes on forever) appears only as the last sentence, as a benefit.",
+        "fix": "Reorder only, without inventing a cause for the loop: 'The support agent's run also needs a ceiling: restricting requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.'"
+      }
+    ],
+    "notes": "Step 2, 'The support agent uses a Pydantic model named `SupportOutput`.': no cited statement says that `SupportOutput` is a Pydantic model, but docs-index notes 3, 9 and 11 support it. It is a missing citation, not a wrong sentence, so it is not counted as a problem. Cite docs-index note 3 or note 9 alongside output-validation-001. Step 3 background ('Structured data is data with named fields') sits slightly awkwardly beside step 2's scalar and list types, but docs-output line 14 says non-object types are wrapped in a single element object, so it does not contradict the source. Narration is null in all 8 steps, so dimension 5 could not be checked. The rule 'The picture changes first, and the text says why' cannot be checked because the pack has no picture data. Steps 1, 3, 4 and 8 are clean. The bank support agent appears in every step, step 1 opens on a situation, and step 8 answers the opening question and names a cost (a limit can cut a good run short). The cited statements for step 7 omit that the request count counts model responses committed to the run's history, not every request sent to the provider (docs-agent line 46). 'bounds the number of model turns' is still accurate, so this is not flagged."
+  }
+}

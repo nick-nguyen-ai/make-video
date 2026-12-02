@@ -1,0 +1,22 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 5,
+        "dimension": "MEANING",
+        "sentence": "For the support agent, validation functions can be added with the `agent.result_validator` decorator.",
+        "problem": "Wrong API name. The cited statement (output-validation-003) and the source (docs-output, Output validators, line 88) name the decorator `agent.output_validator`. `agent.result_validator` appears nowhere in the sources, so a learner copying it would write code that does not match the documented API.",
+        "fix": "For the support agent, validation functions can be added with the `agent.output_validator` decorator."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement supports this. The nearest source text (docs-output line 90, not cited) says something different: the limit that actually stops the retries is the global budget on the text path and a per-tool limit on the tool path. It says nothing about the exhausted budget being handled differently. The sentence adds an uncited and inaccurate claim about the subject.",
+        "fix": "Which limit actually stops the retries differs between text output and tool output; this course leaves that to the documentation. (Cite the docs-output line 90 statement that `ctx.max_retries` reflects the global budget on the text path and the per-tool limit on the tool path. Without that citation, drop the sentence.)"
+      }
+    ],
+    "notes": "Steps 1-4, 7 and 8 match their cited statements. Dropped qualifiers do not mislead: step 1 covers only the no-output-type case, step 2 leaves out output functions (step 3 says the course leaves them out), and step 6 says only 'can be set on the agent' and leaves out the per-run and per-tool settings. Step 2 calls `SupportOutput` a Pydantic model. The cited statement does not say this, but docs-index notes 3 and 9 in the same source paragraph support it, so it is not flagged. Background passages (steps 2, 3, 5) are general, correct and contain no numbers or API names. Every step has `narration: null`, so there is nothing to compare for dimension 5. Story: step 1 opens on a situation, the bank support agent is carried through all 8 steps, and the last step answers the opening question (a `SupportOutput` the program can trust, and a limit that stops the run by raising `UsageLimitExceeded`). It names a cost: a limit can cut a good run short. Minor style point, not flagged: step 6 repeats step 5's sentence about `ModelRetry` consuming a unit of the budget."
+  }
+}

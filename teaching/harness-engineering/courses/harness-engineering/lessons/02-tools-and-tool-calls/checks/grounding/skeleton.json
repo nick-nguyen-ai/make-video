@@ -1,0 +1,639 @@
+[
+  {
+    "id": "1.1",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Text is not enough",
+    "cites": [
+      "tool-calling-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.2",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The agent from the first lesson has to fix the failing tests.",
+    "cites": [
+      "tool-calling-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.3",
+    "scope": "sentence",
+    "step": 1,
+    "text": "It must run the tests, open the files and edit the code.",
+    "cites": [
+      "tool-calling-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.4",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+    "cites": [
+      "tool-calling-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.1",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Built-in tools for failing tests",
+    "cites": [
+      "tool-calling-003",
+      "tool-calling-004",
+      "tool-calling-006",
+      "agent-loop-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.2",
+    "scope": "sentence",
+    "step": 2,
+    "text": "The SDK includes the same built-in tools that power Claude Code.",
+    "cites": [
+      "tool-calling-003",
+      "tool-calling-004",
+      "tool-calling-006",
+      "agent-loop-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.3",
+    "scope": "sentence",
+    "step": 2,
+    "text": "The file operation tools `Read`, `Edit`, and `Write` read, modify, and create files.",
+    "cites": [
+      "tool-calling-003",
+      "tool-calling-004",
+      "tool-calling-006",
+      "agent-loop-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.4",
+    "scope": "sentence",
+    "step": 2,
+    "text": "The execution tool `Bash` runs shell commands, scripts, and git operations.",
+    "cites": [
+      "tool-calling-003",
+      "tool-calling-004",
+      "tool-calling-006",
+      "agent-loop-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.5",
+    "scope": "sentence",
+    "step": 2,
+    "text": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+    "cites": [
+      "tool-calling-003",
+      "tool-calling-004",
+      "tool-calling-006",
+      "agent-loop-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.1",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Claude asks, the SDK runs",
+    "cites": [
+      "agent-loop-004",
+      "agent-loop-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.2",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+    "cites": [
+      "agent-loop-004",
+      "agent-loop-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.3",
+    "scope": "sentence",
+    "step": 3,
+    "text": "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+    "cites": [
+      "agent-loop-004",
+      "agent-loop-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.4",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Each run of the failing tests comes back to Claude this way.",
+    "cites": [
+      "agent-loop-004",
+      "agent-loop-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.1",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Descriptions steer the calls",
+    "cites": [
+      "tool-design-048",
+      "tool-design-050"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.2",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Tool descriptions and specs are loaded into the agent's context, so they can collectively steer agents toward effective tool-calling behaviors.",
+    "cites": [
+      "tool-design-048",
+      "tool-design-050"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.3",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Avoid ambiguity by clearly describing expected inputs and outputs.",
+    "cites": [
+      "tool-design-048",
+      "tool-design-050"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.4",
+    "scope": "sentence",
+    "step": 4,
+    "text": "A tool that runs the failing tests needs such a description too.",
+    "cites": [
+      "tool-design-048",
+      "tool-design-050"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.1",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Clear, distinct tools",
+    "cites": [
+      "tool-design-017",
+      "tool-design-026",
+      "tool-design-027"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.2",
+    "scope": "sentence",
+    "step": 5,
+    "text": "More tools do not always lead to better outcomes.",
+    "cites": [
+      "tool-design-017",
+      "tool-design-026",
+      "tool-design-027"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.3",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Each tool you build should have a clear, distinct purpose.",
+    "cites": [
+      "tool-design-017",
+      "tool-design-026",
+      "tool-design-027"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.4",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Too many tools or overlapping tools can distract agents from pursuing efficient strategies.",
+    "cites": [
+      "tool-design-017",
+      "tool-design-026",
+      "tool-design-027"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.5",
+    "scope": "sentence",
+    "step": 5,
+    "text": "The failing tests need a way to run the tests and a way to change the code.",
+    "cites": [
+      "tool-design-017",
+      "tool-design-026",
+      "tool-design-027"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.1",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Return what matters",
+    "cites": [
+      "tool-design-033",
+      "tool-design-024"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.2",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Tool implementations should return only high signal information back to agents and prioritize contextual relevance over flexibility.",
+    "cites": [
+      "tool-design-033",
+      "tool-design-024"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.3",
+    "scope": "sentence",
+    "step": 6,
+    "text": "In the example, instead of a `read_logs` tool, the source suggests a `search_logs` tool which only returns relevant log lines and some surrounding context.",
+    "cites": [
+      "tool-design-033",
+      "tool-design-024"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.4",
+    "scope": "sentence",
+    "step": 6,
+    "text": "The same advice holds for a tool that runs the failing tests.",
+    "cites": [
+      "tool-design-033",
+      "tool-design-024"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.1",
+    "scope": "sentence",
+    "step": 7,
+    "text": "How the failing tests get fixed",
+    "cites": [
+      "agent-loop-005",
+      "tool-calling-014"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.2",
+    "scope": "sentence",
+    "step": 7,
+    "text": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+    "cites": [
+      "agent-loop-005",
+      "tool-calling-014"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.3",
+    "scope": "sentence",
+    "step": 7,
+    "text": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+    "cites": [
+      "agent-loop-005",
+      "tool-calling-014"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.4",
+    "scope": "sentence",
+    "step": 7,
+    "text": "The fourth lesson shows how.",
+    "cites": [
+      "agent-loop-005",
+      "tool-calling-014"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "quotes": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "problems": []
+  }
+]

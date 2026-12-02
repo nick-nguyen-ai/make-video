@@ -1,0 +1,4 @@
+title: Pydantic AI
+description: How agents built with the Pydantic AI library work - what an agent is, how it uses tools, and how it returns an answer you can rely on.
+source_name: the Pydantic AI documentation
+source_url: "https://github.com/pydantic/pydantic-ai/blob/{version}/docs/{file}"

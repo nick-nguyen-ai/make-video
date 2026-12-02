@@ -1,0 +1,19 @@
+{
+  "form": "course-plan",
+  "version": 2,
+  "target": "how-agents-work",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "course-plan.md": "27691fe0bcc003dd1ff05f650e78f0bc4d697c63a94c0ef9e9fa4697e22d8631",
+    "course.json": "906c54f9cf5aaea6e081243eafa5f508ecabe962bcd5cf099c4996f2f6c60a65"
+  },
+  "answers_sha256": {
+    "run-1": "3d94344e025742e4c3e95b51cab794446b15e949e7fd515d635cd974be5e3f2e"
+  },
+  "wrote": {}
+}

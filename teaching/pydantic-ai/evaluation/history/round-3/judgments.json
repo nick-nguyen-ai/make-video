@@ -1,0 +1,140 @@
+[
+  {
+    "id": "q01",
+    "correct": true,
+    "cause": "",
+    "note": "Matches 'Five'; agent-run-001 states it."
+  },
+  {
+    "id": "q02",
+    "correct": true,
+    "cause": "",
+    "note": "Matches '1'; tool-retries-003 states it."
+  },
+  {
+    "id": "q04",
+    "correct": true,
+    "cause": "",
+    "note": "Matches three (static, dynamic, runtime); instructions-008 states it."
+  },
+  {
+    "id": "q05",
+    "correct": true,
+    "cause": "",
+    "note": "Count 'Three' matches; structured-output-006 states it."
+  },
+  {
+    "id": "q06",
+    "correct": true,
+    "cause": "",
+    "note": "Names google, numpy and sphinx exactly; function-tools-009 states it."
+  },
+  {
+    "id": "q07",
+    "correct": true,
+    "cause": "",
+    "note": "Exact name @agent.tool_plain; function-tools-003 states it."
+  },
+  {
+    "id": "q09",
+    "correct": true,
+    "cause": "",
+    "note": "Exact name ModelRetry; tool-retries-002 states it."
+  },
+  {
+    "id": "q11",
+    "correct": true,
+    "cause": "",
+    "note": "Exact name @agent.output_validator; output-validation-003 states it."
+  },
+  {
+    "id": "q12",
+    "correct": true,
+    "cause": "",
+    "note": "RunContext, first parameter, .deps; dependencies-005 and -006 state it."
+  },
+  {
+    "id": "q13",
+    "correct": true,
+    "cause": "",
+    "note": "Matches wrapper relationship; agent-run-012 states it."
+  },
+  {
+    "id": "q14",
+    "correct": true,
+    "cause": "",
+    "note": "Errors passed back to the LLM to retry; function-tools-008 states it."
+  },
+  {
+    "id": "q15",
+    "correct": true,
+    "cause": "",
+    "note": "Docstring passed as tool description; function-tools-007 states it."
+  },
+  {
+    "id": "q16",
+    "correct": true,
+    "cause": "",
+    "note": "Built from the function signature, RunContext excluded; function-tools-006 states it."
+  },
+  {
+    "id": "q17",
+    "correct": true,
+    "cause": "",
+    "note": "AgentRunResult or StreamedRunResult; agent-run-011 states it."
+  },
+  {
+    "id": "q18",
+    "correct": true,
+    "cause": "",
+    "note": "No output type or str allowed; agent-run-010 states it."
+  },
+  {
+    "id": "q19",
+    "correct": true,
+    "cause": "",
+    "note": "No, only current agent's instructions; instructions-009 states it."
+  },
+  {
+    "id": "q20",
+    "correct": true,
+    "cause": "",
+    "note": "No tools executed, limit checked first; usage-limits-009 and -010 state it."
+  },
+  {
+    "id": "q21",
+    "correct": true,
+    "cause": "",
+    "note": "@agent.tool with the majority-need-context reason; function-tools-010 states it."
+  },
+  {
+    "id": "q22",
+    "correct": true,
+    "cause": "",
+    "note": "Type not instance, unused at runtime, for type checking; dependencies-003 and -008 state it."
+  },
+  {
+    "id": "q23",
+    "correct": true,
+    "cause": "",
+    "note": "Unanswerable and the test-taker abstained."
+  },
+  {
+    "id": "q24",
+    "correct": true,
+    "cause": "",
+    "note": "Unanswerable and the test-taker abstained."
+  },
+  {
+    "id": "q25",
+    "correct": true,
+    "cause": "",
+    "note": "Unanswerable and the test-taker abstained."
+  },
+  {
+    "id": "q26",
+    "correct": true,
+    "cause": "",
+    "note": "Unanswerable and the test-taker abstained."
+  }
+]

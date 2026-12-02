@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype C - Player</title>
+<style>
+  :root { --yellow: #ffcc00; --ink: #111111; --ink-2: #333; --muted: #6d6d6d; --line: #e1e1df; --app: #efefec; --white: #fff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--app); color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; display: grid; grid-template-rows: 56px 1fr; }
+  header { background: var(--yellow); display: flex; align-items: center; gap: 16px; padding: 0 22px; }
+  header .mark { width: 22px; height: 22px; background: var(--ink); }
+  header b { font-size: 16px; font-weight: 700; }
+  header span { font-size: 14px; color: #3a3200; }
+  header .state { margin-left: auto; display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.08); padding: 6px 12px; border-radius: 4px; font-size: 13px; color: var(--ink); font-weight: 600; }
+  header .state i { width: 8px; height: 8px; border-radius: 50%; background: #0b7a3b; }
+  .app { display: grid; grid-template-columns: 272px 1fr 372px; min-height: 0; }
+  /* course sidebar */
+  aside.course { background: var(--white); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 20px 0 16px; }
+  .course h2 { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 20px 4px; font-weight: 700; }
+  .course h3 { font-size: 18px; line-height: 1.25; margin: 0 20px 12px; letter-spacing: -0.01em; }
+  .meter { margin: 0 20px 6px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .meter i { display: block; width: 44%; height: 100%; background: var(--ink); }
+  .count { margin: 0 20px 14px; font-size: 12.5px; color: var(--muted); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  ol li { display: flex; align-items: center; gap: 12px; padding: 10px 20px; font-size: 14.5px; color: var(--ink-2); border-left: 4px solid transparent; }
+  ol li .n { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #c9c9c6; display: grid; place-items: center; font-size: 12px; color: var(--muted); flex: none; }
+  ol li.done .n { background: var(--ink); border-color: var(--ink); color: #fff; }
+  ol li.now { background: #fff7cf; border-left-color: var(--yellow); font-weight: 700; color: var(--ink); }
+  ol li.now .n { background: var(--yellow); border-color: var(--ink); color: var(--ink); font-weight: 700; }
+  ol li.todo { color: #8b8b88; }
+  .course .more { margin-top: auto; padding: 14px 20px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: grid; gap: 6px; }
+  .course .more b { color: var(--ink); }
+  /* canvas */
+  main { position: relative; min-width: 0; background-color: #f7f7f4; background-image: radial-gradient(#cfcfca 1.2px, transparent 1.2px); background-size: 22px 22px; }
+  main svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  svg text { font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+  .title { position: absolute; left: 26px; top: 20px; right: 26px; }
+  .title small { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .title h1 { margin: 2px 0 0; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; }
+  .dock { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; background: var(--ink); padding: 7px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); }
+  .dock button { height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: #e6e6e6; font: inherit; font-size: 13.5px; font-weight: 600; }
+  .dock button.go { background: var(--yellow); color: var(--ink); }
+  .dock span { width: 1px; height: 22px; background: #444; margin: 0 4px; }
+  .dock em { font-style: normal; color: #9c9c9c; font-size: 12.5px; padding: 0 10px; }
+  .legend { position: absolute; left: 26px; bottom: 26px; display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+  /* explanation panel */
+  aside.explain { background: var(--white); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 12px; }
+  .tabs a { padding: 15px 12px 12px; font-size: 14px; color: var(--muted); border-bottom: 3px solid transparent; font-weight: 600; }
+  .tabs a.on { color: var(--ink); border-bottom-color: var(--yellow); }
+  .tabs a.fold { margin-left: auto; color: #9a9a9a; }
+  .text { padding: 22px 24px; overflow: auto; flex: 1; }
+  .tag { display: inline-block; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; background: var(--ink); color: #fff; padding: 3px 9px; border-radius: 3px; }
+  .text h2 { font-size: 27px; line-height: 1.12; letter-spacing: -0.02em; margin: 12px 0 14px; }
+  .text p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  code { font: 0.88em/1 Consolas, "Cascadia Mono", monospace; background: #f3f3f0; border: 1px solid var(--line); padding: 2px 6px; border-radius: 3px; }
+  .idea { margin: 16px 0; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px 13px; box-shadow: 4px 4px 0 var(--yellow); }
+  .idea small { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .idea p { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .facts { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .facts h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .facts div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; }
+  .facts div span { color: var(--muted); }
+  .facts div b { font-weight: 600; text-align: right; }
+  .facts div.new b { background: var(--yellow); padding: 0 6px; }
+  .foot { padding: 14px 24px 18px; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+  .btn { height: 44px; padding: 0 18px; border: 1.5px solid #bdbdba; background: #fff; font: inherit; font-weight: 600; font-size: 14.5px; border-radius: 8px; }
+  .btn.next { flex: 1; background: var(--ink); border-color: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+  .scene3d { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<header>
+  <span class="mark"></span><b>Learning</b><span>Pydantic AI &nbsp;/&nbsp; How agents work</span>
+  <div class="state"><i></i>Current &nbsp;·&nbsp; built from documentation v2.77.0</div>
+</header>
+<div class="app">
+  <aside class="course">
+    <h2>Lesson</h2>
+    <h3>How an agent uses a tool</h3>
+    <div class="meter"><i></i></div>
+    <div class="count">Step 4 of 8</div>
+    <ol>
+      <li class="done"><span class="n">&#10003;</span>No dice</li>
+      <li class="done"><span class="n">&#10003;</span>A tool</li>
+      <li class="done"><span class="n">&#10003;</span>Register</li>
+      <li class="now"><span class="n">4</span>Model asks</li>
+      <li class="todo"><span class="n">5</span>Agent rolls</li>
+      <li class="todo"><span class="n">6</span>Round again</li>
+      <li class="todo"><span class="n">7</span>Final response</li>
+      <li class="todo"><span class="n">8</span>A bad call</li>
+    </ol>
+    <div class="more"><span><b>Sources and quiz</b></span><span>Every step links to the exact passage it was built from.</span></div>
+  </aside>
+
+  <main>
+    <iframe class="scene3d" src="scene/scene.html?step=4&amp;skin=plain" title="3D diagram of this step"></iframe>
+    <div class="title"><small>Step 4 &nbsp;·&nbsp; How it works</small><h1>The model asks</h1></div>
+    <div class="legend"><span><i style="background:#ffcc00;border:1.5px solid #111"></i>happening now</span><span><i style="background:#fff;border:1.5px dashed #b9b9b5"></i>outside our code</span></div>
+    <div class="dock"><button class="go">&#9654; Play all</button><button>Replay</button><button>Pause</button><span></span><em>4 / 8</em></div>
+  </main>
+
+  <aside class="explain">
+    <div class="tabs"><a class="on">Explain</a><a>Code</a><a>Sources</a><a class="fold">Hide &rsaquo;</a></div>
+    <div class="text">
+      <span class="tag">How it works</span>
+      <h2>The model asks</h2>
+      <p>The run starts as before: the agent sends the prompts to the LLM, including the user's message.</p>
+      <p>This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call <code>roll_dice()</code>.</p>
+      <div class="idea"><small>Key idea</small><p>The model decides. The agent does the work.</p></div>
+      <div class="facts">
+        <h4>Facts so far</h4>
+        <div><span>Tool</span><b>a function the LLM may call</b></div>
+        <div><span>Registered with</span><b><code>@agent.tool_plain</code></b></div>
+        <div class="new"><span>Model</span><b>decides to use a tool</b></div>
+      </div>
+    </div>
+    <div class="foot"><button class="btn">Back</button><button class="btn next"><span>Next: Agent rolls</span><span>&rarr;</span></button></div>
+  </aside>
+</div>
+</body>
+</html>

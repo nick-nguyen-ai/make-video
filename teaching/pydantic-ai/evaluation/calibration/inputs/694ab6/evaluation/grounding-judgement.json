@@ -1,0 +1,29 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 4,
+        "dimension": "MEANING",
+        "sentence": "It asks the agent to call `roll_die()`.",
+        "problem": "The cited statement and the source diagram (docs-tools lines 65-67) name the tool `roll_dice()`, not `roll_die()`. Step 6 takes `get_player_name()` from the same source example, so the lesson is following the source's dice game, and the misspelled name gives the learner a function that does not exist in it.",
+        "fix": "It asks the agent to call `roll_dice()`."
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+        "problem": "The last step must answer the opening question. The lesson's own answer is that the agent runs the tool, sends the result back, and this repeats until the model sends its final response. The closing sentence stops at 'the agent runs the tool', so it leaves out the return trip and the loop that ends in the final response, which steps 5-7 taught.",
+        "fix": "So the dice game gets a real roll: the model asks, the agent runs the tool and sends the result back, and this repeats until the model sends its final response."
+      },
+      {
+        "step": 8,
+        "dimension": "OMISSIONS",
+        "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+        "problem": "This sentence is the lesson's named limit, but it gives no consequence, so a beginner cannot tell why it matters. The source paragraph (docs-agent lines 67-69) says the consequence: unlike traditional software, an agent's behavior is much harder to predict by reading the code, so you need to see what happened. 'Which' also leaves unclear what compounds; the source says the stochasticity compounds.",
+        "fix": "The model's decisions are stochastic, and that compounds through the loop, so you cannot predict the agent's behavior just by reading the code. (Cite the 'Debugging and Monitoring' statement that behavior is much harder to predict by reading the code with agents.)"
+      }
+    ],
+    "notes": "Steps 1-3 and 5-7 match their cited statements. Their glue sentences about the dice game add nothing about the subject. The backgrounds in steps 1, 3 and 8 are general and correct, with no numbers or API names. Step 8's 'The default retry count is 1' keeps the word 'default', so the source's note that it can be changed is not contradicted. Narration is null in every step, so there was nothing to compare with the body. The story-style rule 'the picture changes first' could not be checked because the pack has no picture data. The carried dice-game example appears in every step. Step 1 opens on a situation, not a definition."
+  }
+}

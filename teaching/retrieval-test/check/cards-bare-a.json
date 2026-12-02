@@ -1,0 +1,701 @@
+[
+ {
+  "case": "l01",
+  "kind": "component",
+  "need": "Your Python program, the dice game. It asks and receives the answer.",
+  "candidates": [
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses."
+   },
+   {
+    "id": "key-value-cache",
+    "summary": "A fast in-memory store that keeps recent answers by key for a short time."
+   },
+   {
+    "id": "user",
+    "summary": "A person who sends requests to the system and reads its answers."
+   }
+  ]
+ },
+ {
+  "case": "l02",
+  "kind": "component",
+  "need": "The agent. It coordinates the run.",
+  "candidates": [
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action."
+   },
+   {
+    "id": "runner",
+    "summary": "The machine that picks up a job and executes its steps."
+   },
+   {
+    "id": "batch-job",
+    "summary": "A run that processes a large set of records in one go, then stops."
+   }
+  ]
+ },
+ {
+  "case": "l03",
+  "kind": "component",
+  "need": "The language model. It answers.",
+  "candidates": [
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request."
+   },
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   }
+  ]
+ },
+ {
+  "case": "l04",
+  "kind": "component",
+  "need": "The developer's instructions, a single value placed into the agent.",
+  "candidates": [
+   {
+    "id": "instructions",
+    "summary": "Standing rules that tell a model how to behave on every request."
+   },
+   {
+    "id": "developer",
+    "summary": "A person who writes code and proposes changes to the system."
+   },
+   {
+    "id": "key-value-cache",
+    "summary": "A fast in-memory store that keeps recent answers by key for a short time."
+   }
+  ]
+ },
+ {
+  "case": "l05",
+  "kind": "component",
+  "need": "The messages exchanged in this run, accumulating in order.",
+  "candidates": [
+   {
+    "id": "workflow",
+    "summary": "An automated sequence of jobs that runs when a code event happens."
+   },
+   {
+    "id": "trigger",
+    "summary": "The condition that starts a workflow run."
+   },
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   }
+  ]
+ },
+ {
+  "case": "l06",
+  "kind": "component",
+  "need": "Your Python program, the dice game.",
+  "candidates": [
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses."
+   },
+   {
+    "id": "configuration",
+    "summary": "The set of settings a program reads to decide how to run."
+   },
+   {
+    "id": "log",
+    "summary": "Timestamped text lines a program writes about what it did."
+   }
+  ]
+ },
+ {
+  "case": "l07",
+  "kind": "component",
+  "need": "The agent. It runs tools and keeps the loop going.",
+  "candidates": [
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action."
+   },
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action."
+   },
+   {
+    "id": "human-approval-step",
+    "summary": "A pause where an agent waits for a person to allow an action."
+   }
+  ]
+ },
+ {
+  "case": "l08",
+  "kind": "component",
+  "need": "The language model. It decides which tool to ask for.",
+  "candidates": [
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action."
+   },
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request."
+   }
+  ]
+ },
+ {
+  "case": "l09",
+  "kind": "component",
+  "need": "The dice tool, a Python function that does real work.",
+  "candidates": [
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action."
+   },
+   {
+    "id": "function",
+    "summary": "One named piece of code inside a program that does one job."
+   },
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses."
+   }
+  ]
+ },
+ {
+  "case": "l10",
+  "kind": "component",
+  "need": "A second tool, a Python function.",
+  "candidates": [
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action."
+   },
+   {
+    "id": "function",
+    "summary": "One named piece of code inside a program that does one job."
+   },
+   {
+    "id": "reviewer",
+    "summary": "A person who examines a proposed change and gives feedback on it."
+   }
+  ]
+ },
+ {
+  "case": "l11",
+  "kind": "component",
+  "need": "The messages of this run, growing with each turn of the loop.",
+  "candidates": [
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   },
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action."
+   },
+   {
+    "id": "human-approval-step",
+    "summary": "A pause where an agent waits for a person to allow an action."
+   }
+  ]
+ },
+ {
+  "case": "l12",
+  "kind": "component",
+  "need": "Your Python program, here a bank support program.",
+  "candidates": [
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses."
+   },
+   {
+    "id": "citation",
+    "summary": "A pointer from part of an answer to the passage that supports it."
+   },
+   {
+    "id": "on-call-person",
+    "summary": "The person on duty who answers alerts and fixes a running system."
+   }
+  ]
+ },
+ {
+  "case": "l13",
+  "kind": "component",
+  "need": "The agent. It validates the reply and prompts the model again.",
+  "candidates": [
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request."
+   },
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action."
+   }
+  ]
+ },
+ {
+  "case": "l14",
+  "kind": "component",
+  "need": "The language model.",
+  "candidates": [
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request."
+   },
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   }
+  ]
+ },
+ {
+  "case": "l15",
+  "kind": "component",
+  "need": "The output type, a structure the reply must fit.",
+  "candidates": [
+   {
+    "id": "build-artifact",
+    "summary": "The packaged output of a build, stored so it can be deployed."
+   },
+   {
+    "id": "schema",
+    "summary": "The written definition of what fields data has and their types."
+   },
+   {
+    "id": "guardrail",
+    "summary": "A check that inspects input or output and can block it."
+   }
+  ]
+ },
+ {
+  "case": "l16",
+  "kind": "component",
+  "need": "Your own output validator, a Python function that checks and can fail.",
+  "candidates": [
+   {
+    "id": "function",
+    "summary": "One named piece of code inside a program that does one job."
+   },
+   {
+    "id": "guardrail",
+    "summary": "A check that inspects input or output and can block it."
+   },
+   {
+    "id": "health-check",
+    "summary": "The status report a service gives about whether it can do its job."
+   }
+  ]
+ },
+ {
+  "case": "l17",
+  "kind": "component",
+  "need": "The output retry budget, a count that runs out.",
+  "candidates": [
+   {
+    "id": "retry",
+    "summary": "One more attempt at a call that has just failed."
+   },
+   {
+    "id": "token-budget",
+    "summary": "A limit on how much model usage a task may spend."
+   },
+   {
+    "id": "build-artifact",
+    "summary": "The packaged output of a build, stored so it can be deployed."
+   }
+  ]
+ },
+ {
+  "case": "l18",
+  "kind": "component",
+  "need": "The request limit, a ceiling on model turns.",
+  "candidates": [
+   {
+    "id": "token-budget",
+    "summary": "A limit on how much model usage a task may spend."
+   },
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   },
+   {
+    "id": "rate-limiter",
+    "summary": "A gate that allows only a set number of requests per time window."
+   }
+  ]
+ },
+ {
+  "case": "l19",
+  "kind": "connection",
+  "need": "The agent sends the prompts to the model and waits for its reply.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   }
+  ]
+ },
+ {
+  "case": "l20",
+  "kind": "connection",
+  "need": "The agent calls a tool, a Python function in our own program, and gets the result back.",
+  "candidates": [
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   }
+  ]
+ },
+ {
+  "case": "l21",
+  "kind": "connection",
+  "need": "Your program calls the agent and waits for the result.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   }
+  ]
+ },
+ {
+  "case": "l22",
+  "kind": "packet",
+  "need": "The prompts and the user's message travelling to the model.",
+  "candidates": [
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   }
+  ]
+ },
+ {
+  "case": "l23",
+  "kind": "packet",
+  "need": "The model's plain text answer coming back to the agent.",
+  "candidates": [
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   }
+  ]
+ },
+ {
+  "case": "l24",
+  "kind": "packet",
+  "need": "The validator rejects the reply and the error goes back to the model.",
+  "candidates": [
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   }
+  ]
+ },
+ {
+  "case": "b01",
+  "kind": "component",
+  "need": "The user, a person typing a question into the chat window.",
+  "candidates": [
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   },
+   {
+    "id": "user",
+    "summary": "A person who sends requests to the system and reads its answers."
+   },
+   {
+    "id": "user-identity",
+    "summary": "The account record that stands for one person inside a system."
+   }
+  ]
+ },
+ {
+  "case": "b02",
+  "kind": "component",
+  "need": "The LLM, the model that reads the prompt and writes the next words.",
+  "candidates": [
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request."
+   },
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "command-line",
+    "summary": "A text window where a person types commands to run tools."
+   }
+  ]
+ },
+ {
+  "case": "b03",
+  "kind": "component",
+  "need": "The agent loop that keeps calling the model until it stops asking for tools.",
+  "candidates": [
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action."
+   },
+   {
+    "id": "tool-call",
+    "summary": "One request from a model to run a named tool with given arguments."
+   },
+   {
+    "id": "retry-loop",
+    "summary": "A cycle where an agent checks its result and tries again until it passes."
+   }
+  ]
+ },
+ {
+  "case": "b04",
+  "kind": "component",
+  "need": "The vector store where the chunks of our documents live as embeddings.",
+  "candidates": [
+   {
+    "id": "vector-store",
+    "summary": "A store that finds items whose embeddings are closest in meaning to a query."
+   },
+   {
+    "id": "document-store",
+    "summary": "A database that keeps each record as one self-contained nested document."
+   },
+   {
+    "id": "secret-store",
+    "summary": "A locked store that keeps secrets and hands them only to allowed callers."
+   }
+  ]
+ },
+ {
+  "case": "b05",
+  "kind": "component",
+  "need": "The embedding model, it turns a piece of text into a list of numbers.",
+  "candidates": [
+   {
+    "id": "embedding-model",
+    "summary": "A model that turns text into a list of numbers capturing its meaning."
+   },
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "vector-store",
+    "summary": "A store that finds items whose embeddings are closest in meaning to a query."
+   }
+  ]
+ },
+ {
+  "case": "b06",
+  "kind": "component",
+  "need": "The reranker that reorders the top twenty hits before they go into the prompt.",
+  "candidates": [
+   {
+    "id": "reranker",
+    "summary": "A second pass that reorders found passages by how well they answer."
+   },
+   {
+    "id": "prompt-version",
+    "summary": "One saved, numbered revision of a prompt that can be compared or restored."
+   },
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request."
+   }
+  ]
+ },
+ {
+  "case": "b07",
+  "kind": "component",
+  "need": "Everything the model can see on this call, the window that fills up as the chat goes on.",
+  "candidates": [
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request."
+   },
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "model-trace",
+    "summary": "The step-by-step record of one model or agent run."
+   }
+  ]
+ },
+ {
+  "case": "b08",
+  "kind": "component",
+  "need": "The model server, a GPU box running vLLM that answers completion requests.",
+  "candidates": [
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   },
+   {
+    "id": "model-provider",
+    "summary": "An outside service that hosts language models and answers requests for them."
+   },
+   {
+    "id": "reverse-proxy",
+    "summary": "A gate that receives requests on behalf of servers and relays them."
+   }
+  ]
+ },
+ {
+  "case": "b09",
+  "kind": "component",
+  "need": "The eval set, a few hundred questions with the answers we expect.",
+  "candidates": [
+   {
+    "id": "question-set",
+    "summary": "A written list of test questions, each with its expected answer."
+   },
+   {
+    "id": "evaluator",
+    "summary": "A step that scores a model's output against a standard."
+   },
+   {
+    "id": "experiment",
+    "summary": "One controlled run that compares model or prompt variants on the same questions."
+   }
+  ]
+ },
+ {
+  "case": "b10",
+  "kind": "component",
+  "need": "A judge model that scores each answer from 1 to 5.",
+  "candidates": [
+   {
+    "id": "evaluator",
+    "summary": "A step that scores a model's output against a standard."
+   },
+   {
+    "id": "model-registry",
+    "summary": "The catalogue of model versions and which one is approved for use."
+   },
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   }
+  ]
+ },
+ {
+  "case": "b11",
+  "kind": "component",
+  "need": "The FastAPI backend that takes the chat request and hands it to the agent.",
+  "candidates": [
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses."
+   },
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action."
+   },
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time."
+   }
+  ]
+ },
+ {
+  "case": "b12",
+  "kind": "component",
+  "need": "The Postgres database, it holds users and their orders.",
+  "candidates": [
+   {
+    "id": "relational-database",
+    "summary": "A data store that keeps rows in tables and answers queries."
+   },
+   {
+    "id": "user-identity",
+    "summary": "The account record that stands for one person inside a system."
+   },
+   {
+    "id": "user",
+    "summary": "A person who sends requests to the system and reads its answers."
+   }
+  ]
+ },
+ {
+  "case": "b13",
+  "kind": "component",
+  "need": "Redis, sitting in front of the database so we do not fetch the same thing twice.",
+  "candidates": [
+   {
+    "id": "key-value-cache",
+    "summary": "A fast in-memory store that keeps recent answers by key for a short time."
+   },
+   {
+    "id": "relational-database",
+    "summary": "A data store that keeps rows in tables and answers queries."
+   },
+   {
+    "id": "api-gateway",
+    "summary": "The single entry point that receives API requests and forwards them to services."
+   }
+  ]
+ }
+]

@@ -1,0 +1,778 @@
+{
+  "verdicts": {
+    "69be796dff27b878a1019f01d83262658a9f369c84d156ac67fbbc6ec309b892": {
+      "unit": "1.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "bd2fac4874ddef641db24325e787d4c79ef01dcb5da808fbbd39c2c0173d5674": {
+      "unit": "1.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "0ae8d37c5feedb3084f7e6d55f33d6188637f7dc72a79232c4ccd30118c28be2": {
+      "unit": "1.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "a9ce6c43ab46754a2f552d093196a1eaafd3c130864249b97c4bc2b906f4951e": {
+      "unit": "1.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "5241d01c2961fe3d38b600fa68e2ce5d833c61af2f27e686671a4a8aaf53dc9b": {
+      "unit": "step 1",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "576c45d24d8cd76703dc1b619c6f241f4db725e8e8939ecbdb4056f0446abf5e": {
+      "unit": "2.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "101d430b3a3cfa361152fcdba7f6aa8cfa5a4a61e37792c9907bfe7e585fd0d8": {
+      "unit": "2.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-008",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "0416b220ba33b88f6a78b7918b2f2125c5edca84b9e73158a8fadb44ead51474": {
+      "unit": "2.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-001",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "18175014b2a57c01c739b24237aa94c1e988ae1bc51e6d47c88c5f2bca24081f": {
+      "unit": "2.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-002",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "6a1696ae5e6b8d2eda78334080b2d491a1bcc2d8a3866876d6890ccea7bd5921": {
+      "unit": "2.5",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "d725fa763c4180d27bd77838a664320c1a0826adc13ec68a738e4d9ad5cf76fb": {
+      "unit": "step 2",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "7785585f6a3661de33817a3d33b0aea63290d91377fd188fb334065eae85e637": {
+      "unit": "3.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "instructions-001",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "1ece17d4e47980e07e54c72e64f3bc41425bf9720b4a2ee2053c1741c09226e6": {
+      "unit": "3.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "instructions-001",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "42c28a948e31da6888f0b5d53786f13e6c49d5f826f4f630f0900a53dd507ed9": {
+      "unit": "3.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "52ae74fbccfbb76921c51d56d6913e66e851cd9586a212ca675c7c1050379027": {
+      "unit": "3.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "instructions-002",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "de6c6060bc05686988d9a5cb0e28311764c6dda0fd45b89a1dd5049f8d2bc133": {
+      "unit": "3.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "instructions-002",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "4cd063ad0f0cf93a0d3d2087f5923220dcb36fa0e1d22a5fd9663e7cd76dac2c": {
+      "unit": "4.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "4fc9af8a73e072f4d3fc65bb3c032a75e4fe0cacef86c7b042b47954866e858a": {
+      "unit": "4.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-005",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "c34425f187c0f144e82b8e7488a9433111e796f5c8b5f717147373498e325aec": {
+      "unit": "4.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-005",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "763c794d4cae12356cea6c0fd626324fdcf0768e4482c4d934ec51306cd6b643": {
+      "unit": "4.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-006",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "d3605f19785a0bab5ebd413dce2648156aa1c6ab233c3ce5e76272de0e58f5e5": {
+      "unit": "4.5",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "ef12555fff7f313fc4619e03f022449f07994946d9f119403cf0bfd147124e30": {
+      "unit": "step 4",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "d90dbb60474359eab6819c60c3761823c7d9aa82d1b36b6d68606ba05735587b": {
+      "unit": "5.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "9e6f54fbce036f0a6ada9d8a19fd47bf878b1146bb5df79866f5207afcdbe03c": {
+      "unit": "5.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-003",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G2",
+          "quote": "passes the player's message",
+          "fix": "The dice game calls `agent.run_sync()`, a plain, synchronous function."
+        },
+        {
+          "q": "G3",
+          "quote": "passes the player's message",
+          "fix": "The dice game calls `agent.run_sync()`, a plain, synchronous function."
+        }
+      ],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "b1abff81470ecff2aa534c45ddcf7301885a1df96d84e92f53abbbd1df39e443": {
+      "unit": "5.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-001",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "579243a7c3667da1f7ab7e70a34e7d44389c29507001b4829201e739604357c4": {
+      "unit": "5.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-005",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "ff990832e6a1d01dd0969dd9685f7565129bf74c4cd362ce9c89764d7cfe5076": {
+      "unit": "5.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-005",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "1a918b0ff8b5b7d75bf5b98277740c2398007d83d3d4a5faf52f826bcd6653d3": {
+      "unit": "step 5",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "626a166c4746e6ffe2aa5859b27464a689179b6c3dbbdb1e9408121c4a44e47a": {
+      "unit": "6.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "agent-run-010",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "247f513ec6998b739056dd25556f785bca580fc4c2c7d12faea9cfcb78412e30": {
+      "unit": "6.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-009",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "fee9fa1de2b6598a92665b101f014985cfca1d6681637d6bbae5e4fe11f53ee3": {
+      "unit": "6.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-004",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G4",
+          "quote": "The structured datatype the LLM must return at the end of a run, if specified.",
+          "fix": "An agent can have a structured output type: the structured datatype the LLM must return at the end of a run, if one is specified."
+        }
+      ],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "7bc6db030d18044fab6627f2eeba757d6b42d061af15f2c8d0470eaefc05402c": {
+      "unit": "6.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "b9f021cca464c7f8b35dfb30f8e5e06590b5c2c3b46ab45bfcee27879cdd0cf6": {
+      "unit": "6.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "structured-output-003",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "and the run ends when it arrives",
+          "fix": "Any plain text response from the model is then used as the output, and the run ends when it arrives."
+        },
+        {
+          "q": "G12",
+          "quote": ", and the run ends when it arrives",
+          "fix": "Any plain text response from the model is then used as the output."
+        },
+        {
+          "q": "G12",
+          "quote": "and the run ends when it arrives",
+          "fix": "Any plain text response from the model is then used as the output, and the run ends when it arrives."
+        }
+      ],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "61cefca1f82359e7bdbbdf9c7c3b3137566e820295404c263dce754b3a2c53c5": {
+      "unit": "step 6",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "3fc1c18f63aa9f41b0066fc39bed3b9e310290fe8c6f63fb223df2ad3232e258": {
+      "unit": "7.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "1d1113a19672df13490fdae64a3312306c42b20a4fcc9a31bbdde5153ddb270c": {
+      "unit": "7.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-004",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "4611db7383ddd946a82c1d11f71242365bcdb245648c1a5f1b685ce71cde02d4": {
+      "unit": "7.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-004",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G2",
+          "quote": "shows it to the player",
+          "fix": "The final answer of a run is read from the result's `output` attribute."
+        },
+        {
+          "q": "G3",
+          "quote": "shows it to the player",
+          "fix": "The final answer of a run is read from the result's `output` attribute."
+        }
+      ],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "e166bee2a1f505c69fd3e04410e0748479b8fd802f7443870d54cad78ad0b141": {
+      "unit": "7.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-011",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "c2b5d55fe7b1b2ae5fd9cad4dd18e19b1433cc45d491a3c063a42958cbae247a": {
+      "unit": "8.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "4691c7ba91846695b5457c2ec8ebb92fcdfd3a14aa701f1b25c78a8b9a9ffd5c": {
+      "unit": "8.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "862afee6caca884356df361c698fcb919be70d7b07a319f3c2b600ed795357bb": {
+      "unit": "8.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-006",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "1c4758bc46e4dc55276b1df04e5182a0e1b5ce5afeee685dfe3f08f9d3fef801": {
+      "unit": "8.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "usage-limits-004",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "A separate guard does exist by default: a limit on requests to the model.",
+          "fix": "A separate guard does exist by default: a limit on requests to the model."
+        },
+        {
+          "q": "G12",
+          "quote": "A separate guard does exist by default: a limit on requests to the model.",
+          "fix": "With no `usage_limits`, a run gets a default request limit of 50, and `request_limit` bounds the number of model turns."
+        }
+      ],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "72bf73c0845e70e02e989b848e8feea89387d79b7bbc650b050d8e29ec6b1f5c": {
+      "unit": "8.5",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "c35f3ca09d343c60280627543a86c3aea513a280fc7a32020ae66b4ae08d97d9": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "G9": "The first step shows a situation, not a definition.",
+        "G10": "One spelling per term: agent, model (LLM on first use), instructions, run, output, tool, tool return, output type, retry budget, request limit."
+      },
+      "problems": [],
+      "by": "form v4, 3 runs",
+      "date": "2026-12-01"
+    },
+    "28c3269b1f7e6a079e39ebb6b749475447479c0f44e4b87e0e4121d7fbca7c02": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "G9": "The last step answers the opening question and names a limit or cost.",
+        "G10": "One spelling per term: agent, model (LLM on first use), instructions, run, output, tool, tool return, output type, retry budget, request limit.",
+        "G11": "Something has to carry that question to the model and bring an answer back."
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 0,
+  "history": [
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 44,
+      "sent": 0
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 44,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    }
+  ],
+  "imported": "2026-12-01"
+}

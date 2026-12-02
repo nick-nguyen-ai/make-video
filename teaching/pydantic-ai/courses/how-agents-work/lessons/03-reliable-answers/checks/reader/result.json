@@ -1,0 +1,105 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-reliable-answers",
+  "checked": "2026-12-01",
+  "passed": false,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R2",
+      "title": "Words explained",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "dataclasses",
+        "simple scalar types",
+        "type unions"
+      ],
+      "fix": "Never explained what a type union is."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R2",
+      "title": "Words explained",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "output function",
+        "parameters schema",
+        "special output tool"
+      ],
+      "fix": "Not explained what a parameters schema of a tool is."
+    }
+  ],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "`SupportOutput`"
+      ],
+      "fix": "Not shown what fields SupportOutput has."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "tool calling capability"
+      ],
+      "fix": "Lesson 2 shows tools but not this phrase."
+    },
+    {
+      "unit": "step 5",
+      "step": 5,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "`ModelRetry`",
+        "output validator"
+      ],
+      "fix": "Unclear what raising it does beyond using a retry."
+    },
+    {
+      "unit": "step 7",
+      "step": 7,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "`usage_limits`",
+        "model turns"
+      ],
+      "fix": "Not defined; guessed as one request to the model."
+    }
+  ],
+  "inputs": {
+    "script.json": "8bbe80a75f2193c9f1de52db37657f5cda740fdbe25ebd3398ee17bbd49dddcc",
+    "cited statements": "a4bea95a15e2f3e4c484f934b96173068f6e119489a2536928066b8a48c96d9e",
+    "reader/1-intro.txt": "89a015e6c3fa05d9a8daaea2de15187c3b37fe096cf31b4e9d4c8e47a916739c",
+    "reader/2-01-running-an-agent.txt": "d58100cc32c03878057709ac1aad7e2d5964d06ad5ed76da6e7df1af95c91c70",
+    "reader/3-02-using-tools.txt": "8b1aaac29a11f2654b8ef08f34177e0b94f30622a1b3ff5af5cde8d56eed167c",
+    "reader/4-03-reliable-answers.txt": "808c1002592b915eec0f16351f1422312dee34a00c053ad4c107d4bf0d6e040a"
+  },
+  "answers_sha256": {
+    "run-1": "adeaf4167507c9eac60f4e2db9610859a4a91c43225eedaf967db2b915d6bfa5"
+  },
+  "wrote": {
+    "reader-report.json": "40863d90478567b5544a1a5cb6ef900cec55408577ff67192c55c7a81862be2b"
+  }
+}

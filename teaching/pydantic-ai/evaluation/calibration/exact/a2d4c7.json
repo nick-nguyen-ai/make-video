@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 3 cites function-tools-001, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

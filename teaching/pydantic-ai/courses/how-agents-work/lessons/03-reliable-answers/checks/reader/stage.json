@@ -1,0 +1,21 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-reliable-answers",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "8bbe80a75f2193c9f1de52db37657f5cda740fdbe25ebd3398ee17bbd49dddcc",
+    "cited statements": "a4bea95a15e2f3e4c484f934b96173068f6e119489a2536928066b8a48c96d9e",
+    "reader/1-intro.txt": "89a015e6c3fa05d9a8daaea2de15187c3b37fe096cf31b4e9d4c8e47a916739c",
+    "reader/2-01-running-an-agent.txt": "d58100cc32c03878057709ac1aad7e2d5964d06ad5ed76da6e7df1af95c91c70",
+    "reader/3-02-using-tools.txt": "8b1aaac29a11f2654b8ef08f34177e0b94f30622a1b3ff5af5cde8d56eed167c",
+    "reader/4-03-reliable-answers.txt": "808c1002592b915eec0f16351f1422312dee34a00c053ad4c107d4bf0d6e040a"
+  },
+  "units": 9,
+  "extra": {
+    "reader_file": "4-03-reliable-answers.txt"
+  },
+  "skeleton_sha256": "32ba5e9896e4d176f92037971c5151360e4f958e91837dccf5da5662c1f1f61a"
+}

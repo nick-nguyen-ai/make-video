@@ -1,0 +1,161 @@
+{
+  "id": "02-tools-and-tool-calls",
+  "title": "Tools and tool calls",
+  "question": "How does the agent that fixes the failing tests act on your project?",
+  "answer": "Through tool calls: Claude requests them, the SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "You have read the first lesson: agent, agent harness, Claude, Claude Code, the SDK, the loop, turn and session. Plain English used here: specs are the written details of what a tool takes and returns; high signal information is information that matters for the task; contextual relevance over flexibility means returning what fits the task rather than everything a tool could return.",
+  "assumed_terms": [
+    "specs",
+    "high signal information",
+    "contextual relevance over flexibility",
+    "agent harness",
+    "Claude Code",
+    "SDK",
+    "loop",
+    "turn",
+    "session"
+  ],
+  "carried_example": [
+    "failing tests"
+  ],
+  "terms": [
+    {
+      "term": "built-in tools",
+      "step": 2
+    },
+    {
+      "term": "tool description",
+      "step": 4
+    }
+  ],
+  "steps": [
+    {
+      "title": "Text is not enough",
+      "body": [
+        "The agent from the first lesson has to fix the failing tests. It must run the tests, open the files and edit the code.",
+        "Tools give your agent the ability to take action, and without tools Claude can only respond with text."
+      ],
+      "cites": [
+        "tool-calling-001"
+      ]
+    },
+    {
+      "title": "Built-in tools for failing tests",
+      "body": [
+        "The SDK includes the same built-in tools that power Claude Code. The file operation tools `Read`, `Edit`, and `Write` read, modify, and create files.",
+        "The execution tool `Bash` runs shell commands, scripts, and git operations. In the example, in turn 1 Claude calls `Bash` to run `npm test`."
+      ],
+      "cites": [
+        "tool-calling-003",
+        "tool-calling-004",
+        "tool-calling-006",
+        "agent-loop-009"
+      ]
+    },
+    {
+      "title": "Claude asks, the SDK runs",
+      "body": [
+        "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+        "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision. Each run of the failing tests comes back to Claude this way."
+      ],
+      "cites": [
+        "agent-loop-004",
+        "agent-loop-005"
+      ]
+    },
+    {
+      "title": "Descriptions steer the calls",
+      "body": [
+        "Tool descriptions and specs are loaded into the agent's context, so they can collectively steer agents toward effective tool-calling behaviors.",
+        "Avoid ambiguity by clearly describing expected inputs and outputs. A tool that runs the failing tests needs such a description too."
+      ],
+      "background": "An agent's context is the text the model can see while it works.",
+      "cites": [
+        "tool-design-048",
+        "tool-design-050"
+      ]
+    },
+    {
+      "title": "Clear, distinct tools",
+      "body": [
+        "More tools do not always lead to better outcomes. Each tool you build should have a clear, distinct purpose.",
+        "Too many tools or overlapping tools can distract agents from pursuing efficient strategies. The failing tests need a way to run the tests and a way to change the code."
+      ],
+      "cites": [
+        "tool-design-017",
+        "tool-design-026",
+        "tool-design-027"
+      ]
+    },
+    {
+      "title": "Return what matters",
+      "body": [
+        "Tool implementations should return only high signal information back to agents and prioritize contextual relevance over flexibility.",
+        "In the example, instead of a `read_logs` tool, the source suggests a `search_logs` tool which only returns relevant log lines and some surrounding context. The same advice holds for a tool that runs the failing tests."
+      ],
+      "cites": [
+        "tool-design-033",
+        "tool-design-024"
+      ]
+    },
+    {
+      "title": "How the failing tests get fixed",
+      "body": [
+        "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+        "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute. The fourth lesson shows how."
+      ],
+      "cites": [
+        "agent-loop-005",
+        "tool-calling-014"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "Which built-in tool runs shell commands?",
+      "a": "`Bash`.",
+      "cites": [
+        "tool-calling-006"
+      ]
+    },
+    {
+      "q": "Where do tool results go?",
+      "a": "Each set of tool results feeds back to Claude for the next decision.",
+      "cites": [
+        "agent-loop-005"
+      ]
+    },
+    {
+      "q": "What should a tool return to an agent?",
+      "a": "Only high signal information.",
+      "cites": [
+        "tool-design-033"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "tool-calling-001": 1,
+      "tool-calling-003": 1,
+      "tool-calling-004": 1,
+      "tool-calling-006": 1,
+      "agent-loop-009": 1,
+      "agent-loop-004": 1,
+      "agent-loop-005": 1,
+      "tool-design-048": 1,
+      "tool-design-050": 1,
+      "tool-design-017": 1,
+      "tool-design-026": 1,
+      "tool-design-027": 1,
+      "tool-design-033": 1,
+      "tool-design-024": 1,
+      "tool-calling-014": 1
+    },
+    "source_versions": [
+      "2026-12-01"
+    ],
+    "checked": "2026-12-01"
+  }
+}

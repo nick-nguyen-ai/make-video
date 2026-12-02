@@ -1,0 +1,19 @@
+[
+ {"case": "program", "pick": "service", "sure": "low", "why": "The only candidate that names a running program, though a dice game is not really a request-serving service."},
+ {"case": "agent", "pick": "agent", "sure": "high", "why": "A program using a language model to decide its next action fits a component that runs tools and keeps the loop going."},
+ {"case": "model", "pick": "language-model", "sure": "high", "why": "The language model component is the model itself, which decides which tool to ask for."},
+ {"case": "roll", "pick": "tool", "sure": "high", "why": "The dice tool is a function an agent can call to take an action."},
+ {"case": "name", "pick": "tool", "sure": "high", "why": "A second tool that an agent can call is a function an agent can call to take an action."},
+ {"case": "messages", "pick": null, "sure": "low", "why": "Context-window is the limited space per request, and its own versus line says it is not a record of the whole run over time, which is what the messages are."},
+ {"case": "retries", "pick": "retry", "sure": "low", "why": "Retry is one more attempt at a failed call, which matches a retry count of one, though the need is phrased as a budget."},
+ {"case": "program-agent", "pick": "call-and-reply", "sure": "high", "why": "The program sends a request to the agent and waits for the output, and both parts are ours."},
+ {"case": "agent-model", "pick": "external-call", "sure": "high", "why": "The hosted language model is a part we do not own, and the agent waits for its reply."},
+ {"case": "agent-tool", "pick": null, "sure": "high", "why": "The tool is our own function, so external-call does not fit, and blocked-route and ghost-link describe a closed or unused line rather than a working call with a result back."},
+ {"case": "p-prompt", "pick": "request", "sure": "high", "why": "The prompts and user message going from the agent to the model are a question travelling to the part that will act on it."},
+ {"case": "p-description", "pick": null, "sure": "high", "why": "A tool description is information sent to the model, not an event, a request for action, or a failure, so no candidate fits."},
+ {"case": "p-call", "pick": "request", "sure": "high", "why": "The model asking the agent to call roll_dice() is a command travelling to the part that will act on it."},
+ {"case": "p-result", "pick": "response", "sure": "high", "why": "The tool's result coming back to the agent is the answer travelling back to the part that asked."},
+ {"case": "p-return", "pick": "response", "sure": "high", "why": "The tool return passed back to the model is the answer travelling back to the part that asked."},
+ {"case": "p-final", "pick": "response", "sure": "high", "why": "The model's final response coming back to the agent is the answer travelling back to the part that asked."},
+ {"case": "p-retry", "pick": "request", "sure": "low", "why": "Request is the only candidate offered; a failure packet would fit the invalid-arguments error better, but it is not on the list."}
+]

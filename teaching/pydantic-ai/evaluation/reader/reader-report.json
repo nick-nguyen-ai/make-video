@@ -1,0 +1,336 @@
+{
+  "1-01-running-an-agent.txt": {
+    "opening_answer": "My program builds an agent, which is a container holding things like the instructions I wrote for the model and the name of the model to use. When I call agent.run_sync() with the player's message, the agent sends the prompts, including that message, to the language model and holds a conversation with it until a final response arrives. Because this agent names no output type, the model's plain text reply becomes the output and the run ends. The run hands back a result, and my program reads the answer from the result's output attribute.",
+    "check_answers": [
+      "Static instructions go in the `instructions` parameter of the `Agent` constructor.",
+      "Any plain text response from the model is used as the output.",
+      "It reads the final answer from the `output` attribute of the result that the run hands back."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "term": "\"the prompts\" - never said what a prompt is or what the prompts are besides the user's message (I guessed: the instructions plus the message)",
+        "step": 5
+      },
+      {
+        "term": "\"a set of components\" - which components is only shown by the following steps, never listed",
+        "step": 2
+      },
+      {
+        "term": "\"structured output type\" / \"datatype the LLM must return\" - I only half understood it here; it did not matter because the dice game uses none",
+        "step": 6
+      },
+      {
+        "term": "\"a conversation ... until a final response\" - with a single question I could not see why it is more than one message and one reply (lesson 2 clears this up)",
+        "step": 5
+      },
+      {
+        "term": "\"other data about the run\" - no example of what that data is",
+        "step": 7
+      },
+      {
+        "term": "\"a limit on requests to the model\" - what a request is, compared with a message, is not said",
+        "step": 8
+      }
+    ],
+    "could_answer_opening_question": true
+  },
+  "2-02-using-tools.txt": {
+    "opening_answer": "The model can only write text, so the developer gives the agent a tool: an ordinary Python function, registered with a decorator, whose docstring tells the model what it is for. During a run the model does not answer straight away; it asks the agent to call the tool, the agent runs the function and sends the result back to the model as a tool return. This can repeat with other tools, and then the model writes the final response using the real results. So the model decides and the agent does the work.",
+    "check_answers": [
+      "The `@agent.tool_plain` decorator.",
+      "The agent runs the tool; the model only asks for it.",
+      "The default retry count is 1."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "term": "\"agent context\" - never explained what it is; I only learned that the dice function does not need it",
+        "step": 3
+      },
+      {
+        "term": "\"Pydantic\" as the thing that validates - I only know Pydantic AI as the library name; what plain Pydantic is, is not said (validate itself is explained)",
+        "step": 8
+      },
+      {
+        "term": "\"which compounds through the loop\" - I understood that chance is involved, but not what compounding means here or why it matters",
+        "step": 8
+      },
+      {
+        "term": "\"The default retry count is 1\" - I took it to mean the model gets one more try after bad arguments; what happens after that is not said",
+        "step": 8
+      },
+      {
+        "term": "\"tool return\" - understood from context as the result sent back, not defined",
+        "step": 5
+      },
+      {
+        "term": "\"So the dice game gets a real roll\" follows the sentence about errors and retries, so the \"So\" confused me for a moment",
+        "step": 8
+      }
+    ],
+    "could_answer_opening_question": true
+  },
+  "3-03-reliable-answers.txt": {
+    "opening_answer": "You give the agent an output type, a shape with named fields such as the SupportOutput model, through the output_type argument of the Agent constructor. The model is then forced to return structured data in that shape, the data is checked when it arrives, and if the check fails the model is asked to try again; you can add your own checks with the agent.output_validator decorator, which raise ModelRetry. To stop a run going on forever there are two guards: an output retry budget that defaults to 1, and a request_limit that defaults to 50, after which the run raises UsageLimitExceeded instead of returning a result. The price is that a limit can cut short a run that was actually going well.",
+    "check_answers": [
+      "It defaults to 1.",
+      "The default `request_limit` is 50.",
+      "The run raises `UsageLimitExceeded` instead of returning a result."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "term": "\"the output schema is provided to the model as the parameters schema of a special output tool\" - the densest sentence in the course; I got only the rough idea that the shape is handed to the model as if it were a tool to call",
+        "step": 3
+      },
+      {
+        "term": "\"ModelRetry\" - the text says what raising it costs, but never states plainly that it makes the model try again; I guessed from the name and from step 4",
+        "step": 5
+      },
+      {
+        "term": "\"output retry budget\" - used in step 5 one step before step 6 explains it",
+        "step": 5
+      },
+      {
+        "term": "\"requires IO and is asynchronous\" - IO not explained, asynchronous only guessable as the opposite of synchronous from lesson 1",
+        "step": 5
+      },
+      {
+        "term": "\"Pydantic validators\" - not explained; I assumed they are the built-in checks from step 4",
+        "step": 5
+      },
+      {
+        "term": "\"simple scalar types\", \"dataclasses\", \"type unions\" - list of unfamiliar kinds of type; only the Pydantic model one is explained",
+        "step": 2
+      },
+      {
+        "term": "\"output types do not include `str`\" - plural, although the agent was given one output type; why str is the special case is only implied",
+        "step": 3
+      },
+      {
+        "term": "\"leverages\" / \"tool calling capability\" - understood only by linking back to lesson 2",
+        "step": 3
+      },
+      {
+        "term": "\"the agent is prompted to try again\" - I expected the model, not the agent, to be the one asked again",
+        "step": 4
+      },
+      {
+        "term": "\"usage_limits\" - appears without saying what it is or where it is given",
+        "step": 7
+      },
+      {
+        "term": "\"model turns\" versus \"requests\" - two words apparently for the same thing",
+        "step": 7
+      },
+      {
+        "term": "Step 8 repeats the UsageLimitExceeded sentence from step 7 almost word for word",
+        "step": 8
+      }
+    ],
+    "could_answer_opening_question": true
+  },
+  "4-function-tools.txt": {
+    "opening_answer": "A function tool is a function that the language model may call while it is writing a response, so that it can perform an action or fetch extra information. You register one by putting a decorator on the function: `@agent.tool` when the tool needs access to the agent context (the default choice), or `@agent.tool_plain` when it does not; you can also pass functions through the `tools` keyword argument of `Agent`. The model learns what the tool is for from its docstring and what to pass from its parameters.",
+    "check_answers": [],
+    "blocking": [],
+    "minor": [
+      {
+        "term": "\"agent context\" - used in step 2 without explanation; step 3 talks about dependencies and RunContext but never says outright that this is the agent context",
+        "step": 2
+      },
+      {
+        "term": "\"RunContext type\" / \"dependencies\" (data and services) - named but no example, so I know the word, not what one looks like",
+        "step": 3
+      },
+      {
+        "term": "\"instances of `Tool`\" - what Tool is, is not said",
+        "step": 2
+      },
+      {
+        "term": "\"Pydantic\" on its own (Pydantic can serialize, Pydantic validates) - never said what it is apart from Pydantic AI",
+        "step": 5
+      },
+      {
+        "term": "\"function signature\" and \"the schema for that tool call\" - schema is explained, the link from parameters to schema I only roughly followed",
+        "step": 4
+      },
+      {
+        "term": "\"The default retry count is 1\" - retry of what exactly, and what happens afterwards, is not said",
+        "step": 5
+      }
+    ],
+    "could_answer_opening_question": true
+  },
+  "2-01-running-an-agent.txt": {
+    "opening_answer": "The agent runs a conversation with the language model, sending instructions and the player's message, until a final response arrives, and that final value is handed back in a result.",
+    "check_answers": [
+      "Static instructions go in the instructions parameter of the Agent constructor.",
+      "Any plain text response from the model is used as the output.",
+      "Your program reads the final answer from the output attribute of the result."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 2,
+        "term": "components",
+        "why": "Say what the components are, for example instructions and a model."
+      },
+      {
+        "step": 4,
+        "term": "swappable",
+        "why": "Say it means you can replace one model with another by changing the string."
+      },
+      {
+        "step": 5,
+        "term": "prompts",
+        "why": "Say a prompt is the text sent to the model."
+      },
+      {
+        "step": 8,
+        "term": "guard",
+        "why": "Say a guard is a safety limit that stops a run."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "1-intro.txt": {
+    "opening_answer": "It teaches how an agent carries a question to a language model, how the model uses tools, and how the agent returns an answer that my program can rely on.",
+    "check_answers": [],
+    "blocking": [
+      {
+        "step": 2,
+        "term": "interface",
+        "why": "Say what an interface is, that the agent is the object you call to talk to the model."
+      },
+      {
+        "step": 4,
+        "term": "UsageLimitExceeded",
+        "why": "Explain what a class is, since the background line covers constructor and argument but not class."
+      },
+      {
+        "step": 4,
+        "term": "class",
+        "why": "Explain what a class is, since the background line covers constructor and argument but not class."
+      },
+      {
+        "step": 4,
+        "term": "output_type",
+        "why": "Explain what a class is, since the background line covers constructor and argument but not class."
+      }
+    ],
+    "minor": [
+      {
+        "step": 2,
+        "term": "LLMs",
+        "why": "Say LLM means language model, the same thing as above."
+      },
+      {
+        "step": 3,
+        "term": "mechanism",
+        "why": "Use a simpler word such as way."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "3-02-using-tools.txt": {
+    "opening_answer": "The agent lets the model ask for a function (a tool) to be run, runs it itself, and sends the result back, looping until the model gives a final answer.",
+    "check_answers": [
+      "The decorator @agent.tool_plain registers a tool that does not need the agent context.",
+      "The agent runs the tool; the model only asks for it to be called.",
+      "The default retry count is 1."
+    ],
+    "blocking": [],
+    "minor": [
+      {
+        "step": 4,
+        "term": "prompts",
+        "why": "Say what a prompt is: the text the agent sends to the model."
+      },
+      {
+        "step": 8,
+        "term": "compounds",
+        "why": "Say in plain words that small chance errors add up with each round of the loop."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  },
+  "4-03-reliable-answers.txt": {
+    "opening_answer": "Give the agent an output type so the model's reply is checked and shaped as structured data, with retries when a check fails, and use a request limit (default 50) so a run cannot go on forever.",
+    "check_answers": [
+      "It defaults to 1.",
+      "The default request_limit is 50.",
+      "The run raises UsageLimitExceeded instead of returning a result."
+    ],
+    "blocking": [
+      {
+        "step": 2,
+        "term": "dataclasses",
+        "why": "Never explained what a type union is."
+      },
+      {
+        "step": 2,
+        "term": "simple scalar types",
+        "why": "Never explained what a type union is."
+      },
+      {
+        "step": 2,
+        "term": "type unions",
+        "why": "Never explained what a type union is."
+      },
+      {
+        "step": 3,
+        "term": "output function",
+        "why": "Not explained what a parameters schema of a tool is."
+      },
+      {
+        "step": 3,
+        "term": "parameters schema",
+        "why": "Not explained what a parameters schema of a tool is."
+      },
+      {
+        "step": 3,
+        "term": "special output tool",
+        "why": "Not explained what a parameters schema of a tool is."
+      }
+    ],
+    "minor": [
+      {
+        "step": 2,
+        "term": "`SupportOutput`",
+        "why": "Not shown what fields SupportOutput has."
+      },
+      {
+        "step": 3,
+        "term": "tool calling capability",
+        "why": "Lesson 2 shows tools but not this phrase."
+      },
+      {
+        "step": 5,
+        "term": "`ModelRetry`",
+        "why": "Unclear what raising it does beyond using a retry."
+      },
+      {
+        "step": 5,
+        "term": "output validator",
+        "why": "Unclear what raising it does beyond using a retry."
+      },
+      {
+        "step": 7,
+        "term": "`usage_limits`",
+        "why": "Not defined; guessed as one request to the model."
+      },
+      {
+        "step": 7,
+        "term": "model turns",
+        "why": "Not defined; guessed as one request to the model."
+      }
+    ],
+    "could_answer_opening_question": true,
+    "notes": "form reader v2, 1 run(s); written by forms.py"
+  }
+}

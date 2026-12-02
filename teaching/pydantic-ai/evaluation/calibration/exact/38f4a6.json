@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"Instructions go in the `instructions` parameter of the `Agent` constru\""
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

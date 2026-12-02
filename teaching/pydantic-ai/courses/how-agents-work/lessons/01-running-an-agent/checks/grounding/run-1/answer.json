@@ -1,0 +1,25 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "01-running-an-agent",
+  "run": 1,
+  "units": [
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "quotes": {
+        "G8": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "G9": "The last step answers the opening question and names a limit or cost.",
+        "G10": "One spelling per term: agent, model (LLM on first use), instructions, run, output, tool, tool return, output type, retry budget, request limit.",
+        "G11": "Something has to carry that question to the model and bring an answer back."
+      },
+      "problems": []
+    }
+  ]
+}

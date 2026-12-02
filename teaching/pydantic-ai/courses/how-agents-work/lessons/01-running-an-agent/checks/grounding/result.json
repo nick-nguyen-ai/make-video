@@ -1,0 +1,56 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "01-running-an-agent",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "6.5",
+      "step": 6,
+      "question": "G12",
+      "title": "One statement",
+      "text": "Any plain text response from the model is then used as the output, and the run ends when it arrives.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        ", and the run ends when it arrives",
+        "and the run ends when it arrives"
+      ],
+      "fix": "Any plain text response from the model is then used as the output, and the run ends when it arrives.",
+      "by": "kept: form v4, 3 runs, 2026-12-01"
+    },
+    {
+      "unit": "8.4",
+      "step": 8,
+      "question": "G12",
+      "title": "One statement",
+      "text": "A separate guard does exist by default: a limit on requests to the model.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "A separate guard does exist by default: a limit on requests to the model."
+      ],
+      "fix": "A separate guard does exist by default: a limit on requests to the model.",
+      "by": "kept: form v4, 3 runs, 2026-12-01"
+    }
+  ],
+  "inputs": {
+    "script.json": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
+    "cited statements": "703eb065a2f5377206091d5edb28fc9ebbad7c7b60fb68f6eb2ce7e1e346f00e",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "27691fe0bcc003dd1ff05f650e78f0bc4d697c63a94c0ef9e9fa4697e22d8631",
+    "samples/script.json": "ffd42d1105d811cebd033d4e5c54bf8b44f27b03a3a68573668d3f3cb660309e"
+  },
+  "round": 1,
+  "units": 44,
+  "closed": 43,
+  "sent": 1,
+  "answers_sha256": {
+    "run-1": "b64917a9b56157d6fab8b080486bb503ddc014c8aaa5c20d8c5723b555c0bfba"
+  },
+  "wrote": {
+    "grounding-judgement.json": "249a16e9177fa9e35b564384bdac4806052b599fab415ef6972e5b347f4167d3"
+  }
+}

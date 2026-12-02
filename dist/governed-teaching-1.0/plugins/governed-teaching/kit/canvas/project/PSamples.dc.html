@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player sample components</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1440px; min-height: 1480px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<h1 class="ps-h1">Fifteen samples, one per domain</h1>
+<p class="ps-lede">With colour this restrained, the silhouette and the glyph do the work. Each card shows the glyph alone at 24 pixels in black, then the finished part with its name tag. Only the language model is yellow, because it is the one part here we do not own.</p>
+
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="pp-theme pp-stage ps-sec" data-theme="{{th.id}}" style="padding: 24px; border: 1px solid var(--line); margin-top: 28px">
+<p class="pp-label" style="margin-bottom: 14px">{{th.name}}</p>
+<div class="ps-cols" style="grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{items}}" as="c" hint-placeholder-count="15">
+<div class="ps-card">
+<div style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span class="pp-label" style="font-size: 10.5px">{{c.domain}}</span><svg class="ps-g" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="{{c.g}}"></use></svg></div>
+<div style="width: 132px"><svg class="{{c.cls}}" viewBox="-20 -28 168 176" role="img" aria-label="{{c.alt}}"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="{{c.base}}"></use><use href="{{c.g}}" class="{{c.slot}}"></use><use href="#pl-xmark" class="{{c.slot}}"></use><use href="#pl-badge"></use></svg></div>
+<span class="tag">{{c.name}}</span>
+<code>{{c.recipe}}</code>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1480}}'>
+class Component extends DCLogic {
+renderVals() {
+var rows = [
+['People and clients', 'User', 'person', 'speech-bubble', 'pale', ''],
+['Frontend and edge', 'API gateway', 'gate', 'fan-out', 'white', ''],
+['Backend', 'Service', 'block', 'cog', 'white', ''],
+['Data', 'Relational database', 'cyl', 'table', 'white', ''],
+['Messaging', 'Queue', 'lane', 'bars-arrow', 'white', ''],
+['AI and agents', 'Language model', 'block', 'neural-nodes', 'yellow', ' pl-outside'],
+['Retrieval', 'Document source', 'doc', 'folder', 'white', ''],
+['Model operations', 'Evaluator', 'block', 'balance', 'white', ''],
+['Cloud infrastructure', 'Virtual machine', 'tall', 'chip', 'light', ''],
+['Containers', 'Container', 'box', 'layers', 'white', ''],
+['CI/CD', 'Workflow', 'pipe', 'play-circle', 'white', ''],
+['Observability', 'Dashboard', 'device', 'bar-chart', 'pale', ''],
+['Security and identity', 'Secret', 'cube', 'masked', 'white', ''],
+['Reliability', 'Circuit breaker', 'gate', 'open-switch', 'white', ''],
+['Governance', 'Quarantine', 'area', 'barrier', 'light', '']
+];
+var base = { person: 'person', gate: 'gate', block: 'block', cyl: 'cylinder', lane: 'lane', tall: 'tall block', box: 'container box', pipe: 'pipeline track', device: 'device', cube: 'cube', doc: 'document', cloud: 'cloud outline', tray: 'tray', area: 'boundary area' };
+var items = rows.map(function (r) {
+return { domain: r[0], name: r[1], base: '#pl-' + r[2], g: '#g-' + r[3], slot: 'pl-s-' + r[2], cls: 'pl pl-f-' + r[4] + r[5], recipe: base[r[2]] + ' + ' + r[3] + ' + ' + r[4] + (r[5] ? ' outside' : ''), alt: r[1] + ': ' + base[r[2]] + ' with ' + r[3] + ' mark' };
+});
+return { items: items, themes: [{ id: 'light', name: 'Light' }, { id: 'dark', name: 'Dark' }] };
+}
+}
+</script>
+</body>
+</html>

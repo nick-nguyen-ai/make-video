@@ -1,0 +1,211 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "03-reliable-answers",
+  "checked": "2026-12-01",
+  "passed": false,
+  "runs": 3,
+  "agree": 2,
+  "blocking": [
+    {
+      "unit": "4.5",
+      "step": 4,
+      "question": "G2",
+      "title": "Cited",
+      "text": "So the support program can rely on the shape.",
+      "flagged_by": "3 of 3",
+      "quotes": [
+        "So the support program can rely on the shape."
+      ],
+      "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+    },
+    {
+      "unit": "4.5",
+      "step": 4,
+      "question": "G3",
+      "title": "Meaning",
+      "text": "So the support program can rely on the shape.",
+      "flagged_by": "3 of 3",
+      "quotes": [
+        "So the support program can rely on the shape."
+      ],
+      "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+    },
+    {
+      "unit": "8.2",
+      "step": 8,
+      "question": "G2",
+      "title": "Cited",
+      "text": "The support program now gets a `SupportOutput`, not text it must guess at.",
+      "flagged_by": "2 of 3",
+      "quotes": [
+        "not text it must guess at"
+      ],
+      "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+    },
+    {
+      "unit": "8.2",
+      "step": 8,
+      "question": "G3",
+      "title": "Meaning",
+      "text": "The support program now gets a `SupportOutput`, not text it must guess at.",
+      "flagged_by": "2 of 3",
+      "quotes": [
+        "not text it must guess at"
+      ],
+      "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+    }
+  ],
+  "advisory": [
+    {
+      "unit": "1.1",
+      "step": 1,
+      "question": "G2",
+      "title": "Cited",
+      "text": "Text is hard to use",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "Text is hard to use"
+      ],
+      "fix": "Any plain text response from the model will be used as the output data."
+    },
+    {
+      "unit": "1.1",
+      "step": 1,
+      "question": "G3",
+      "title": "Meaning",
+      "text": "Text is hard to use",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "Text is hard to use"
+      ],
+      "fix": "Any plain text response from the model will be used as the output data."
+    },
+    {
+      "unit": "1.6",
+      "step": 1,
+      "question": "G2",
+      "title": "Cited",
+      "text": "The support program would have to guess what the text means.",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "The support program would have to guess what the text means."
+      ],
+      "fix": "In that case any plain text response from the model will be used as the output data."
+    },
+    {
+      "unit": "1.6",
+      "step": 1,
+      "question": "G3",
+      "title": "Meaning",
+      "text": "The support program would have to guess what the text means.",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "The support program would have to guess what the text means."
+      ],
+      "fix": "In that case any plain text response from the model will be used as the output data."
+    },
+    {
+      "unit": "2.2",
+      "step": 2,
+      "question": "G12",
+      "title": "One statement",
+      "text": "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+      "flagged_by": "3 of 3",
+      "quotes": [
+        "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+        "an output type: the structured datatype the LLM must return at the end of a run"
+      ],
+      "fix": "The support agent is given an output type."
+    },
+    {
+      "unit": "3.4",
+      "step": 3,
+      "question": "G12",
+      "title": "One statement",
+      "text": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+      "flagged_by": "3 of 3",
+      "quotes": [
+        ", seen last lesson:",
+        "seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool",
+        "tool calling capability, seen last lesson: the output schema is provided"
+      ],
+      "fix": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data."
+    },
+    {
+      "unit": "4.5",
+      "step": 4,
+      "question": "G5",
+      "title": "Not misleading",
+      "text": "So the support program can rely on the shape.",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "So the support program can rely on the shape."
+      ],
+      "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+    },
+    {
+      "unit": "5.4",
+      "step": 5,
+      "question": "G2",
+      "title": "Cited",
+      "text": "A validator can raise `ModelRetry`.",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "A validator can raise `ModelRetry`."
+      ],
+      "fix": "Each `ModelRetry` raised in an output validator consumes one unit of the run's output retry budget."
+    },
+    {
+      "unit": "6.2",
+      "step": 6,
+      "question": "G12",
+      "title": "One statement",
+      "text": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+      "flagged_by": "3 of 3",
+      "quotes": [
+        "budget, which defaults to `1` and can be set on the agent",
+        "which defaults to `1` and can be set on the agent"
+      ],
+      "fix": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget."
+    },
+    {
+      "unit": "8.5",
+      "step": 8,
+      "question": "G12",
+      "title": "One statement",
+      "text": "A limit can cut a good run short.",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "A limit can cut a good run short."
+      ],
+      "fix": "A run that reaches its `request_limit` can be cut short even when the model has already gathered what it needs."
+    },
+    {
+      "unit": "lesson",
+      "step": null,
+      "question": "G10",
+      "title": "Course fit",
+      "text": "",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "model (LLM on first use)"
+      ],
+      "fix": "Write 'language model (LLM)' the first time the model is named in step 1."
+    }
+  ],
+  "inputs": {
+    "script.json": "8bbe80a75f2193c9f1de52db37657f5cda740fdbe25ebd3398ee17bbd49dddcc",
+    "cited statements": "a4bea95a15e2f3e4c484f934b96173068f6e119489a2536928066b8a48c96d9e",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "27691fe0bcc003dd1ff05f650e78f0bc4d697c63a94c0ef9e9fa4697e22d8631"
+  },
+  "answers_sha256": {
+    "run-1": "83643b031afb7f9de00e40325b723b7ed02f3968390ec80ff3430582618e5cdf",
+    "run-2": "0a8d693806eff6c828e6e452c310c2c77c1b5099b8d8e97f89ef6a7ac2bf0661",
+    "run-3": "3bb6996b731f05b3f3867c9585ef03ab6a677b0034ffb87f0a0d5b8cc5848514"
+  },
+  "wrote": {
+    "grounding-judgement.json": "8cf5918030c9fd0b047895daa1e6b22cb22c79dac4e3495deae944e5804aca7a"
+  }
+}

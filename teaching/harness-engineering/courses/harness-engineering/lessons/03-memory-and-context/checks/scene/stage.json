@@ -1,0 +1,22 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "03-memory-and-context",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
+    "cited statements": "7f1134d54e5004ec0a51444008328b8bd772479b99d872a6647386db23d70673",
+    "scene-plan.json": "602756da0fcbeaba554048d3b907824c63c2e31bde11d429bb6c07fcead7bf7d"
+  },
+  "units": 8,
+  "extra": {},
+  "skeleton_sha256": "8094c885fd437027ada9f65c02e7d9bf890713d2d8fc96992ad8ceade727a020",
+  "round": 1,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

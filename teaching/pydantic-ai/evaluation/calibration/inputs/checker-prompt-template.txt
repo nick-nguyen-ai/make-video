@@ -1,0 +1,25 @@
+You are a fresh agent. Your working folder is {FOLDER}. Read only files inside it. The source paragraph around each quote is in {FOLDER}\sources\ (one file per source page, each part labelled with its line numbers). When you have written the file, reply with one line: the lesson id, passed true or false, and the number of problems.
+
+You are the CHECKER at the script gate. A script has already confirmed that every number and API
+name in each step appears in the statements it cites. You check what a script cannot. Read the
+packs in `{FOLDER}\evaluation\grounding-pack\` (per step: text, background, narration, and the
+cited statements with their quotes), the source paragraph around each quote, and the story style
+files in `{FOLDER}\plugin\story-styles\`. Use only these, never your own knowledge.
+
+For every sentence that states a fact about the subject:
+
+1. MEANING: it says what a cited statement says. No added inference, cause, purpose or
+   generalisation. Sentences about the lesson's own example and narrative glue are allowed if they
+   assert nothing about the subject beyond the cited statements.
+2. CONDITIONS: no qualifier dropped, scope not widened.
+3. OMISSIONS: with the source paragraph in view, is anything left out that misleads a beginner?
+4. BACKGROUND passages: general, correct, no numbers or API names, contradict nothing.
+5. NARRATION: the same facts as the body, no more and no fewer.
+6. STORY: the style's rules; the last step answers the opening question; the carried example is
+   in every step.
+
+Flag only real problems. Quote the sentence and give the corrected sentence.
+
+Write `{FOLDER}\evaluation\grounding-judgement.json`: `{ "<lesson id>": { "passed": bool,
+"problems": [ { "step", "dimension", "sentence", "problem", "fix" } ], "notes": "..." } }`.
+A lesson passes only with zero problems.

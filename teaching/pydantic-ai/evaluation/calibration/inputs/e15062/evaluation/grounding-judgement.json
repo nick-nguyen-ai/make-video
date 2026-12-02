@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 4,
+        "dimension": "CONDITIONS",
+        "sentence": "Pydantic validates the data returned by the model.",
+        "problem": "The cited statement (structured-output-008) scopes this to structured outputs: 'Structured outputs (like tools) use Pydantic to ... validate the data returned by the model.' Dropping the qualifier widens it to every model reply, including plain text output (step 1), which a beginner could then believe is also validated.",
+        "fix": "For structured output like the support agent's, Pydantic validates the data returned by the model."
+      },
+      {
+        "step": 5,
+        "dimension": "MEANING",
+        "sentence": "A validator can raise `ModelRetry`, and validators time out after a while.",
+        "problem": "'validators time out after a while' is stated in no cited statement and nowhere in the source paragraph; it is an invented fact.",
+        "fix": "A validator can raise `ModelRetry`."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement says that handling of an exhausted budget differs by kind of output. The source paragraph only says the limit that applies differs (global budget on the text path, per-tool limit on the tool path) and points to 'How output retries are enforced'; it says nothing about how exhaustion is handled.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run.",
+        "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' Step 7 introduces `request_limit` straight away and only mentions the problem it prevents (infinite loops, excessive tool calling) in its final sentence, so the problem is not shown before the solution.",
+        "fix": "Open the step with the problem, then the guard: \"A support run could keep calling tools. Restricting requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+      }
+    ],
+    "notes": "All steps carry the bank support agent; step 1 opens on a situation, not a definition; step 8 answers the opening question (a `SupportOutput` instead of guessed text, and the request limit stops a run) and names the cost (a limit can cut a good run short). Background passages in steps 2, 3 and 5 are general, correct, and free of numbers and API names. Narration is null in every step, so dimension 5 had nothing to check; if narration is required at this gate, it is missing. The rule 'the picture changes first, and the text says why' could not be checked because the pack holds no picture description. Borderline, not flagged: step 2 'The support agent uses a Pydantic model named `SupportOutput`' - the cited statement only makes `SupportOutput` the output type; that it is a Pydantic model comes from the source paragraph (note 3 'This Pydantic model is used to constrain the structured data returned by the agent' together with note 11), so it is correct but would be cleaner with that note cited. Optional improvement for step 5: saying what `ModelRetry` does ('Raise `ModelRetry` to ask the model for another output', docs-output, Output validators) would help a beginner, but needs that sentence added as a cited statement first. Considered and left: step 6 'So with the default, a single retry uses up the budget.' is an inference, but it follows arithmetically from the two cited statements (default `1`, one unit per `ModelRetry`) and adds nothing beyond them. Step 5 and step 6 both repeat the sentence that each `ModelRetry` consumes a unit of the output retry budget; after the step 5 fix the budget idea belongs to step 6 only, which better fits 'one new idea per step'."
+  }
+}

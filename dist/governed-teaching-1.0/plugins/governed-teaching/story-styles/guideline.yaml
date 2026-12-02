@@ -1,0 +1,16 @@
+name: guideline
+suits: Rules and standards - what must be done and why.
+shape:
+  - State the rule in one sentence.
+  - Why it exists - what goes wrong without it.
+  - A correct case and an incorrect case side by side.
+  - The exceptions and limits exactly as the source states them.
+  - A closing check the learner can apply.
+rules_for_the_checker:
+  - The rule is stated once, in one sentence, in the first two steps.
+  - The correct and incorrect cases differ in exactly the thing the rule is about.
+  - No exception is softened or dropped.
+checks:
+  steps: [4, 7]
+  max_words: 60
+  max_title_words: 6

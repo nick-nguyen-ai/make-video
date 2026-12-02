@@ -1,0 +1,126 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "02-using-tools",
+  "run": 1,
+  "reader_file": "3-02-using-tools.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "The model has no dice",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "A tool is a function",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Register the tool",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "The model asks",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "prompts",
+          "fix": "Say what a prompt is: the text the agent sends to the model."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "The agent rolls",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Round again",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "The final response",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "When a dice call goes wrong",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "compounds",
+          "fix": "Say in plain words that small chance errors add up with each round of the loop."
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "The agent lets the model ask for a function (a tool) to be run, runs it itself, and sends the result back, looping until the model gives a final answer.",
+      "check_answers": [
+        "The decorator @agent.tool_plain registers a tool that does not need the agent context.",
+        "The agent runs the tool; the model only asks for it to be called.",
+        "The default retry count is 1."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response."
+      },
+      "problems": []
+    }
+  ]
+}

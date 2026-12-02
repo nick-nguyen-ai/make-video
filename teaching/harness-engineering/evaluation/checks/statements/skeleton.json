@@ -1,0 +1,26 @@
+[
+  {
+    "id": "agent-loop-012",
+    "scope": "item",
+    "text": "In the Return result step of the loop, the SDK yields a final `AssistantMessage` with the text response (no tool calls), followed by a `ResultMessage` with the final text, token usage, cost, and session ID.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "context-engineering-040",
+    "scope": "item",
+    "text": "Anthropic views context engineering as the natural progression of prompt engineering.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  }
+]

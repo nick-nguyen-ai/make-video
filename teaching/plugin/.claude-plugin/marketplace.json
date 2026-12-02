@@ -1,0 +1,12 @@
+{
+  "name": "governed-teaching",
+  "owner": { "name": "governed-teaching" },
+  "metadata": { "description": "Grounded, version-aware courses, lessons and videos built from source documents." },
+  "plugins": [
+    {
+      "name": "governed-teaching",
+      "source": "./",
+      "description": "Turn source documents into grounded notes, lessons, courses and short videos, stage by stage, with a gate after each stage."
+    }
+  ]
+}

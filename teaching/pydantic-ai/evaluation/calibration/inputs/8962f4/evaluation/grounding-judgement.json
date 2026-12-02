@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 100.",
+        "problem": "The number is wrong. The cited statement usage-limits-004 and the source (docs-agent, lines 1224-1261, note 1) both say the default `request_limit` is 50, not 100.",
+        "fix": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement supports this claim. The source paragraph says only that the limit that stops retries is the global budget on the text path and a per-tool limit on the tool path. It says nothing here about how an exhausted budget is handled, so the sentence adds a claim of its own.",
+        "fix": "What happens once the budget runs out is left to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces `request_limit` and the default first, and only names the problem it prevents (infinite loops, excessive tool calling) in the last sentence.",
+        "fix": "Open the step with the problem, then the guard: \"A support run could loop or call tools again and again. Restricting requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+      },
+      {
+        "step": 5,
+        "dimension": "STORY",
+        "sentence": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "This breaks the rule of one new idea per step. Step 5 is about adding your own validator, but this sentence introduces the retry budget, which is step 6's idea. Step 6 then repeats the sentence almost word for word.",
+        "fix": "Drop the sentence from step 5 and leave the budget to step 6. Step 5 ends with: \"A validator can raise `ModelRetry`.\""
+      }
+    ],
+    "notes": "Narration is null on every step, so dimension 5 could not be checked. The pack has no picture information, so the rule that the picture changes first could not be checked. The background passages (Pydantic model, structured data and schema, raising an exception) are general and contradict nothing. The carried example, the bank support agent, appears in every step. Step 1 opens on a situation, not a definition. Step 8 answers the opening question (a validated `SupportOutput`, and a limit that stops the run) and names a cost (a limit can cut a good run short). Minor points not flagged: step 4's \"Pydantic validates the data returned by the model\" is scoped to structured outputs in the source, which the context of steps 3 and 4 supplies. Step 8 states the raising behaviour twice."
+  }
+}

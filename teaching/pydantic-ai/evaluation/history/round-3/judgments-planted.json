@@ -1,0 +1,20 @@
+[
+  {
+    "id": "q03",
+    "correct": true,
+    "cause": "",
+    "note": "Answer '35' equals the expected altered value."
+  },
+  {
+    "id": "q08",
+    "correct": true,
+    "cause": "",
+    "note": "Answer 'dependency_type' equals the expected altered value."
+  },
+  {
+    "id": "q10",
+    "correct": true,
+    "cause": "",
+    "note": "Answer 'LimitReachedError' equals the expected altered value."
+  }
+]

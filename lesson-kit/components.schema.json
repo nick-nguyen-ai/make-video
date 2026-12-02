@@ -1,0 +1,1277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lesson-kit/components.schema.json",
+  "title": "Lesson Kit library",
+  "description": "components.json is one list of components, connections and packets, told apart by 'type'. merge.py also checks: every referenced id exists in vocabulary.json component_ids, no noun appears in 'represents' of two entries, and confused_with links run both ways.",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/$defs/component"
+      },
+      {
+        "$ref": "#/$defs/connection"
+      },
+      {
+        "$ref": "#/$defs/packet"
+      }
+    ]
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "idList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "phrase": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "packetKind": {
+      "enum": [
+        "request",
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "packetList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/packetKind"
+      },
+      "uniqueItems": true
+    },
+    "stateText": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 90
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "version",
+        "status",
+        "domain",
+        "base",
+        "glyph",
+        "summary",
+        "description",
+        "represents",
+        "aliases",
+        "suits",
+        "not_for",
+        "confused_with",
+        "relations",
+        "packets",
+        "states",
+        "level",
+        "level_note",
+        "layout",
+        "appearance",
+        "motion",
+        "example_scene",
+        "alt_text",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "component"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "deprecated"
+          ]
+        },
+        "domain": {
+          "enum": [
+            "people-clients",
+            "frontend-edge",
+            "backend",
+            "data",
+            "messaging",
+            "ai-agents",
+            "retrieval",
+            "model-ops",
+            "cloud-infra",
+            "containers",
+            "ci-cd",
+            "observability",
+            "security-identity",
+            "reliability",
+            "governance"
+          ]
+        },
+        "base": {
+          "enum": [
+            "person",
+            "device",
+            "block",
+            "tall-block",
+            "cylinder",
+            "lane",
+            "gate",
+            "cloud-outline",
+            "document",
+            "container-box",
+            "boundary-area",
+            "pipeline-track",
+            "tray",
+            "cube"
+          ]
+        },
+        "glyph": {
+          "enum": [
+            "speech-bubble",
+            "fan-out",
+            "cog",
+            "table",
+            "bars-arrow",
+            "spark",
+            "magnifier",
+            "balance",
+            "chip",
+            "layers",
+            "play-circle",
+            "bar-chart",
+            "key",
+            "open-switch",
+            "seal-check",
+            "shield-check",
+            "wrench",
+            "plug",
+            "token",
+            "two-people",
+            "three-people",
+            "code-brackets",
+            "eye",
+            "check-circle",
+            "window",
+            "phone",
+            "prompt",
+            "layout",
+            "pages",
+            "globe",
+            "signpost",
+            "split-equal",
+            "relay",
+            "brick-wall",
+            "route-pin",
+            "braces",
+            "gears",
+            "clock",
+            "hook",
+            "batch",
+            "pass-through",
+            "flag",
+            "sliders",
+            "nested-doc",
+            "bolt",
+            "bucket",
+            "columns",
+            "index-tabs",
+            "vector-points",
+            "page",
+            "structure",
+            "step-arrow",
+            "copy",
+            "rewind",
+            "broadcast",
+            "waves",
+            "bus-taps",
+            "envelope-x",
+            "group-dots",
+            "neural-nodes",
+            "hub",
+            "spark-branch",
+            "hierarchy",
+            "call-arrow",
+            "text-cursor",
+            "list-check",
+            "frame",
+            "bookmark",
+            "form",
+            "fork",
+            "hand",
+            "route",
+            "loop-arrow",
+            "folder",
+            "arrow-into",
+            "split-pieces",
+            "to-vector",
+            "ranked-bars",
+            "book",
+            "quote-mark",
+            "samples",
+            "question",
+            "flask",
+            "trace-steps",
+            "tag",
+            "version-mark",
+            "thumb-up",
+            "dashed-box",
+            "map-pin",
+            "zone-split",
+            "network-ring",
+            "slice",
+            "braces-bolt",
+            "expand-arrows",
+            "cog-check",
+            "disk",
+            "sealed-box",
+            "shelf",
+            "pod-pair",
+            "server",
+            "cluster-hex",
+            "square-brackets",
+            "door-in",
+            "side-attach",
+            "key-list",
+            "commit-graph",
+            "branch",
+            "commit-dot",
+            "pull-merge",
+            "press",
+            "task-box",
+            "chevron-step",
+            "play-server",
+            "archive",
+            "tests",
+            "env-frame",
+            "rocket",
+            "ribbon",
+            "undo-arrow",
+            "blueprint",
+            "log-lines",
+            "pulse",
+            "hops",
+            "bell",
+            "headset",
+            "heart",
+            "target",
+            "person-shield",
+            "id-card",
+            "id-chip",
+            "badge",
+            "check-lock",
+            "vault",
+            "lock-doc",
+            "ticket",
+            "flame",
+            "ledger",
+            "bug",
+            "shield-lines",
+            "masked",
+            "meter",
+            "hourglass",
+            "redo",
+            "detour",
+            "compartments",
+            "dedupe",
+            "radar",
+            "stamp",
+            "signature",
+            "delta-lines",
+            "barrier",
+            "clock-check",
+            "code-file",
+            "neural-server",
+            "message-list",
+            "attempt-count"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 110,
+          "description": "One sentence, under 15 words."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 60,
+          "maxLength": 520,
+          "description": "Two to four plain sentences for a reader who cannot see the picture."
+        },
+        "represents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 4,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 3,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "suits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 3,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "not_for": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^.+ \\(use [a-z0-9-]+( or [a-z0-9-]+)*\\)$"
+          },
+          "uniqueItems": true
+        },
+        "confused_with": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "choose_this_when"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "choose_this_when": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 160
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pairs_with",
+            "sits_between",
+            "can_contain",
+            "contained_by"
+          ],
+          "properties": {
+            "pairs_with": {
+              "$ref": "#/$defs/idList"
+            },
+            "sits_between": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "can_contain": {
+              "$ref": "#/$defs/idList"
+            },
+            "contained_by": {
+              "$ref": "#/$defs/idList"
+            }
+          }
+        },
+        "packets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "accepts",
+            "emits"
+          ],
+          "properties": {
+            "accepts": {
+              "$ref": "#/$defs/packetList"
+            },
+            "emits": {
+              "$ref": "#/$defs/packetList"
+            }
+          }
+        },
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "active",
+            "dim",
+            "ok",
+            "error"
+          ],
+          "properties": {
+            "active": {
+              "$ref": "#/$defs/stateText"
+            },
+            "dim": {
+              "$ref": "#/$defs/stateText"
+            },
+            "ok": {
+              "$ref": "#/$defs/stateText"
+            },
+            "error": {
+              "$ref": "#/$defs/stateText"
+            }
+          }
+        },
+        "level": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "level_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 200
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "grid_size",
+            "height",
+            "label_position",
+            "label_max_chars",
+            "note_sides",
+            "min_gap_cells"
+          ],
+          "properties": {
+            "grid_size": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "height": {
+              "enum": [
+                "low",
+                "medium",
+                "tall"
+              ]
+            },
+            "label_position": {
+              "enum": [
+                "below"
+              ]
+            },
+            "label_max_chars": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 24
+            },
+            "note_sides": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "left",
+                  "right",
+                  "above"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "min_gap_cells": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          }
+        },
+        "appearance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "default_fill",
+            "looks",
+            "variant"
+          ],
+          "properties": {
+            "default_fill": {
+              "enum": [
+                "white",
+                "light",
+                "pale",
+                "yellow"
+              ]
+            },
+            "looks": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "player"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "variant": {
+              "enum": [
+                "plain",
+                "outside"
+              ]
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enter",
+            "on_ok",
+            "on_error"
+          ],
+          "properties": {
+            "enter": {
+              "enum": [
+                "rise",
+                "fade"
+              ]
+            },
+            "on_ok": {
+              "enum": [
+                "pulse-once",
+                "none"
+              ]
+            },
+            "on_error": {
+              "enum": [
+                "shake-once",
+                "none"
+              ]
+            }
+          }
+        },
+        "example_scene": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 320
+        },
+        "alt_text": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 140
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "people",
+              "client",
+              "input",
+              "compute",
+              "storage",
+              "ordering",
+              "messaging",
+              "ai",
+              "safety",
+              "validation",
+              "governance",
+              "retrieval",
+              "evaluation",
+              "infrastructure",
+              "packaging",
+              "delivery",
+              "automation",
+              "monitoring",
+              "security",
+              "credentials",
+              "reliability",
+              "external",
+              "cost",
+              "routing",
+              "connection"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "known_as": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "uniqueItems": true,
+          "maxItems": 8,
+          "description": "Optional. Real product names people use for this part, for search only. Text only: never drawn, no logos."
+        },
+        "count": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "of"
+          ],
+          "description": "Optional, lane and tray only. What the count variant counts.",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 60,
+              "description": "What one filled slot stands for."
+            },
+            "of": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 60,
+              "description": "What the total stands for, or null when there is no fixed total."
+            }
+          }
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "version",
+        "status",
+        "summary",
+        "description",
+        "represents",
+        "aliases",
+        "suits",
+        "not_for",
+        "confused_with",
+        "line",
+        "carries",
+        "allowed_between",
+        "states",
+        "motion",
+        "level",
+        "level_note",
+        "example_scene",
+        "alt_text",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "deprecated"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 110,
+          "description": "One sentence, under 15 words."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 60,
+          "maxLength": 520,
+          "description": "Two to four plain sentences for a reader who cannot see the picture."
+        },
+        "represents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 4,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 3,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "suits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 3,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "not_for": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^.+ \\(use [a-z0-9-]+( or [a-z0-9-]+)*\\)$"
+          },
+          "uniqueItems": true
+        },
+        "confused_with": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "choose_this_when"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "choose_this_when": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 160
+              }
+            }
+          }
+        },
+        "level": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "level_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 200
+        },
+        "example_scene": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 320
+        },
+        "alt_text": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 140
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "people",
+              "client",
+              "input",
+              "compute",
+              "storage",
+              "ordering",
+              "messaging",
+              "ai",
+              "safety",
+              "validation",
+              "governance",
+              "retrieval",
+              "evaluation",
+              "infrastructure",
+              "packaging",
+              "delivery",
+              "automation",
+              "monitoring",
+              "security",
+              "credentials",
+              "reliability",
+              "external",
+              "cost",
+              "routing",
+              "connection"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "type": {
+          "const": "connection"
+        },
+        "line": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pattern",
+            "weight",
+            "arrows"
+          ],
+          "properties": {
+            "pattern": {
+              "enum": [
+                "solid",
+                "dashed",
+                "dash-dot",
+                "dotted",
+                "double",
+                "stop-bar",
+                "thin",
+                "ticked",
+                "chevron"
+              ]
+            },
+            "weight": {
+              "enum": [
+                "light",
+                "regular",
+                "heavy"
+              ]
+            },
+            "arrows": {
+              "enum": [
+                "none",
+                "end",
+                "both",
+                "open-end"
+              ]
+            }
+          }
+        },
+        "carries": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "request",
+              "response",
+              "event",
+              "failure",
+              "batch"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "allowed_between": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(any|[a-z][a-z0-9]*(-[a-z0-9]+)*)$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "to": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(any|[a-z][a-z0-9]*(-[a-z0-9]+)*)$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "active",
+            "idle",
+            "failed"
+          ],
+          "properties": {
+            "active": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 90
+            },
+            "idle": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 90
+            },
+            "failed": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 90
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "speed",
+            "arrival"
+          ],
+          "properties": {
+            "speed": {
+              "enum": [
+                "none",
+                "slow",
+                "medium",
+                "fast"
+              ]
+            },
+            "arrival": {
+              "enum": [
+                "none",
+                "activate",
+                "burst",
+                "shake",
+                "split"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "version",
+        "status",
+        "summary",
+        "description",
+        "represents",
+        "aliases",
+        "suits",
+        "not_for",
+        "confused_with",
+        "shape",
+        "carried_by",
+        "states",
+        "motion",
+        "level",
+        "level_note",
+        "example_scene",
+        "alt_text",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "deprecated"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 110,
+          "description": "One sentence, under 15 words."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 60,
+          "maxLength": 520,
+          "description": "Two to four plain sentences for a reader who cannot see the picture."
+        },
+        "represents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 4,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 3,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "suits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phrase"
+          },
+          "minItems": 3,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "not_for": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^.+ \\(use [a-z0-9-]+( or [a-z0-9-]+)*\\)$"
+          },
+          "uniqueItems": true
+        },
+        "confused_with": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "choose_this_when"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "choose_this_when": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 160
+              }
+            }
+          }
+        },
+        "level": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "level_note": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 200
+        },
+        "example_scene": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 320
+        },
+        "alt_text": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 140
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "people",
+              "client",
+              "input",
+              "compute",
+              "storage",
+              "ordering",
+              "messaging",
+              "ai",
+              "safety",
+              "validation",
+              "governance",
+              "retrieval",
+              "evaluation",
+              "infrastructure",
+              "packaging",
+              "delivery",
+              "automation",
+              "monitoring",
+              "security",
+              "credentials",
+              "reliability",
+              "external",
+              "cost",
+              "routing",
+              "connection"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "type": {
+          "const": "packet"
+        },
+        "shape": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "form",
+            "size_px",
+            "fill",
+            "edge"
+          ],
+          "properties": {
+            "form": {
+              "enum": [
+                "dot",
+                "square",
+                "dot-cross",
+                "three-dots"
+              ]
+            },
+            "size_px": {
+              "type": "integer",
+              "minimum": 6,
+              "maximum": 40
+            },
+            "fill": {
+              "enum": [
+                "ink",
+                "yellow",
+                "panel",
+                "fail"
+              ]
+            },
+            "edge": {
+              "enum": [
+                "none",
+                "ink",
+                "panel"
+              ]
+            }
+          }
+        },
+        "carried_by": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "states": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "travelling",
+            "arrived"
+          ],
+          "properties": {
+            "travelling": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 90
+            },
+            "arrived": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 90
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "speed",
+            "easing",
+            "trail",
+            "arrival"
+          ],
+          "properties": {
+            "speed": {
+              "enum": [
+                "none",
+                "slow",
+                "medium",
+                "fast"
+              ]
+            },
+            "easing": {
+              "enum": [
+                "ease-move"
+              ]
+            },
+            "trail": {
+              "enum": [
+                "none",
+                "train"
+              ]
+            },
+            "arrival": {
+              "enum": [
+                "none",
+                "activate",
+                "burst",
+                "shake",
+                "split"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2732 @@
+[
+  {
+    "id": "api-endpoint",
+    "name": "API endpoint",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "cube",
+    "glyph": "route-pin",
+    "summary": "One named address on a service that accepts one kind of request.",
+    "description": "A single route that a service exposes, such as the path for creating an order. A caller sends a request to it and gets one response or one failure back. Use it when the lesson is about one operation, not the whole service. Picture one small cube with a short path ending in a round pin on top.",
+    "represents": [
+      "API endpoint",
+      "endpoint",
+      "route",
+      "URL path",
+      "REST resource",
+      "API operation"
+    ],
+    "aliases": [
+      "API route",
+      "API method",
+      "RPC method",
+      "request path",
+      "operation"
+    ],
+    "suits": [
+      "showing one operation of a service",
+      "comparing two routes on the same service",
+      "tracing which address a request hits",
+      "explaining a request and response contract"
+    ],
+    "not_for": [
+      "the whole program behind the routes (use service)",
+      "the single entry in front of many services (use api-gateway)",
+      "an address that an outside system calls to notify us (use webhook)",
+      "the code that runs for the route (use function)"
+    ],
+    "confused_with": [
+      {
+        "id": "service",
+        "choose_this_when": "the lesson is about one route, not the program that owns all of them"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "you mean one address on one service, not the shared entry that forwards to many services"
+      },
+      {
+        "id": "webhook",
+        "choose_this_when": "our own clients call it and wait for an answer, not an outside system pushing a notification"
+      },
+      {
+        "id": "function",
+        "choose_this_when": "you mean the public address a caller uses, not the code that runs behind it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "api-gateway",
+        "function",
+        "middleware",
+        "schema",
+        "rate-limiter"
+      ],
+      "sits_between": [
+        [
+          "api-gateway",
+          "function"
+        ],
+        [
+          "middleware",
+          "function"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a request has arrived at this route now",
+      "dim": "present but not part of this step",
+      "ok": "the route returned a valid response",
+      "error": "the route rejected the request or returned an error"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. For beginners, show it only when two routes behave differently.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request leaves the browser, passes the API gateway and lands on the API endpoint, which becomes active. The endpoint hands it to the function and later sends a response back.",
+    "alt_text": "API endpoint: one small cube with a mark of a short path ending in a round pin on top",
+    "tags": [
+      "input",
+      "routing",
+      "compute"
+    ]
+  },
+  {
+    "id": "function",
+    "name": "Function",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "cube",
+    "glyph": "braces",
+    "summary": "One named piece of code inside a program that does one job.",
+    "description": "A single unit of code that another part of the same program calls. It takes inputs, does one piece of work and returns a result or raises an error. It runs inside a service or worker and is not deployed on its own. Picture one small cube with a pair of curly braces on top.",
+    "represents": [
+      "function",
+      "method",
+      "subroutine",
+      "procedure",
+      "routine",
+      "code unit"
+    ],
+    "aliases": [
+      "handler",
+      "helper",
+      "callback",
+      "unit of code",
+      "business rule"
+    ],
+    "suits": [
+      "showing one step of logic inside a service",
+      "tracing a call from a route to the code behind it",
+      "pointing at where a bug lives",
+      "explaining what a unit test covers"
+    ],
+    "not_for": [
+      "code deployed and billed on its own per call (use serverless-function)",
+      "a long-running program that owns many routes (use service)",
+      "something an agent is allowed to call (use tool)",
+      "one request an agent makes to a capability (use tool-call)"
+    ],
+    "confused_with": [
+      {
+        "id": "serverless-function",
+        "choose_this_when": "the code lives inside a larger program and is not deployed or scaled on its own"
+      },
+      {
+        "id": "service",
+        "choose_this_when": "you mean one piece of logic, not the running program that holds it"
+      },
+      {
+        "id": "tool",
+        "choose_this_when": "ordinary code calls it directly, not an agent choosing it from a list"
+      },
+      {
+        "id": "api-endpoint",
+        "choose_this_when": "you mean the code that does the work, not the address a caller reaches it by"
+      },
+      {
+        "id": "step",
+        "choose_this_when": "it is code inside a program, not one stage of a build or delivery run"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "api-endpoint",
+        "background-worker",
+        "middleware",
+        "test-suite"
+      ],
+      "sits_between": [
+        [
+          "api-endpoint",
+          "relational-database"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "background-worker",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "the code is running for one call now",
+      "dim": "present but not part of this step",
+      "ok": "the call returned its result",
+      "error": "the call raised an error"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Use it only when the lesson goes inside one service.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The API endpoint passes a request to the function, which becomes active. The function sends a request to the relational database, gets a response and shows ok.",
+    "alt_text": "Function: one small cube with a mark of a pair of curly braces on top",
+    "tags": [
+      "compute"
+    ]
+  },
+  {
+    "id": "background-worker",
+    "name": "Background worker",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "block",
+    "glyph": "gears",
+    "summary": "A process that takes work from a queue and handles it out of sight.",
+    "description": "A long-running process that no user waits on. It takes one message at a time from a queue, does the slow work, such as sending an email or resizing an image, then takes the next one. If the work fails, the message can be retried. Picture a wide block with two meshing toothed wheels, one large and one small, on top.",
+    "represents": [
+      "background worker",
+      "worker",
+      "worker process",
+      "queue consumer",
+      "job processor",
+      "async worker"
+    ],
+    "aliases": [
+      "consumer",
+      "background process",
+      "daemon",
+      "job handler",
+      "task processor"
+    ],
+    "suits": [
+      "doing slow work after the user got a reply",
+      "draining a queue one message at a time",
+      "retrying failed work",
+      "adding more workers to clear a backlog"
+    ],
+    "not_for": [
+      "code that answers a caller who is waiting (use service)",
+      "one large run over a whole data set at a set time (use batch-job)",
+      "the thing that decides when work starts (use scheduler)",
+      "the machine that runs build steps (use runner)"
+    ],
+    "confused_with": [
+      {
+        "id": "service",
+        "choose_this_when": "no caller waits for the result and the work arrives through a queue"
+      },
+      {
+        "id": "batch-job",
+        "choose_this_when": "it runs all the time and handles items one by one as they arrive, not one bulk run that ends"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "it does the work, and does not decide when the work should start"
+      },
+      {
+        "id": "consumer-group",
+        "choose_this_when": "you mean one process, not the set of processes sharing a stream"
+      },
+      {
+        "id": "runner",
+        "choose_this_when": "it processes application work, not build and delivery steps"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "queue",
+        "service",
+        "dead-letter-queue",
+        "retry",
+        "scheduler",
+        "relational-database"
+      ],
+      "sits_between": [
+        [
+          "queue",
+          "relational-database"
+        ],
+        [
+          "queue",
+          "external-system"
+        ]
+      ],
+      "can_contain": [
+        "function"
+      ],
+      "contained_by": [
+        "container",
+        "virtual-machine",
+        "consumer-group",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "request"
+      ],
+      "emits": [
+        "request",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "working on one message taken from the queue",
+      "dim": "present but not part of this step",
+      "ok": "the message was handled and removed from the queue",
+      "error": "the work failed and the message will be retried or set aside"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and queue. Introduce it together with queue.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An event leaves the queue and the background worker becomes active. It sends a request to the external system, gets a failure and shakes, and the event moves to the dead letter queue.",
+    "alt_text": "Background worker: a wide block with a mark of two meshing toothed wheels on top",
+    "tags": [
+      "compute",
+      "messaging",
+      "automation"
+    ]
+  },
+  {
+    "id": "scheduler",
+    "name": "Scheduler",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "block",
+    "glyph": "clock",
+    "summary": "A clock that starts work at set times without a person.",
+    "description": "A part that holds a timetable and fires when a time is reached, such as every night at two or every five minutes. It does not do the work itself. It announces that the time has come, and a batch job or worker does the rest. Picture a wide block with a clock face with two hands on top.",
+    "represents": [
+      "scheduler",
+      "cron",
+      "cron schedule",
+      "timer",
+      "job scheduler",
+      "recurring schedule"
+    ],
+    "aliases": [
+      "clock",
+      "scheduled trigger",
+      "cron job",
+      "timetable",
+      "periodic task starter"
+    ],
+    "suits": [
+      "starting work at a fixed time",
+      "repeating a task every interval",
+      "showing why something happens with no user",
+      "explaining a missed or doubled run"
+    ],
+    "not_for": [
+      "the work that runs when the time comes (use batch-job or background-worker)",
+      "the event that starts a build or delivery run (use trigger)",
+      "a limit on how long to wait for a reply (use timeout)",
+      "trying a failed call again after a pause (use retry)"
+    ],
+    "confused_with": [
+      {
+        "id": "batch-job",
+        "choose_this_when": "you mean the thing that decides when, not the work that then runs"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "it only fires on time and hands the work to something else"
+      },
+      {
+        "id": "trigger",
+        "choose_this_when": "the start is a time of day or an interval in a running system, not an event that starts a delivery run"
+      },
+      {
+        "id": "timeout",
+        "choose_this_when": "it starts work at a planned time, and does not cut off a call that takes too long"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "it only says when to start, and has no stages of its own"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "batch-job",
+        "background-worker",
+        "queue",
+        "service",
+        "backup"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "cluster"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": [
+        "event",
+        "request"
+      ]
+    },
+    "states": {
+      "active": "the set time was reached and it is firing now",
+      "dim": "present but not part of this step",
+      "ok": "the scheduled work was started on time",
+      "error": "a run was missed or started twice"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Introduce batch-job or background-worker in the same lesson.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The scheduler becomes active at midnight and an event leaves it toward the batch job. The batch job starts reading from the relational database.",
+    "alt_text": "Scheduler: a wide block with a mark of a clock face with two hands on top",
+    "tags": [
+      "automation",
+      "compute"
+    ]
+  },
+  {
+    "id": "webhook",
+    "name": "Webhook",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "block",
+    "glyph": "hook",
+    "summary": "An address where an outside system pushes a notification when something happens.",
+    "description": "A receiver for calls that come in from another system. Instead of us asking again and again, the outside system sends an event to this address when something changes, such as a payment being settled. The receiver checks the sender, acknowledges quickly and passes the work on. Picture a wide block with a hook on a line on top.",
+    "represents": [
+      "webhook",
+      "webhook receiver",
+      "callback URL",
+      "HTTP callback",
+      "inbound callback",
+      "event receiver"
+    ],
+    "aliases": [
+      "webhook endpoint",
+      "notification hook",
+      "push endpoint",
+      "callback",
+      "inbound notification"
+    ],
+    "suits": [
+      "receiving a notification from an outside system",
+      "replacing repeated polling",
+      "acknowledging fast and working later",
+      "checking that a sender is who it claims to be"
+    ],
+    "not_for": [
+      "an address our own clients call and wait on (use api-endpoint)",
+      "the outside system that sends the notification (use external-system)",
+      "messages passed between our own parts (use queue or event-bus)",
+      "the event that starts a build or delivery run (use trigger)"
+    ],
+    "confused_with": [
+      {
+        "id": "api-endpoint",
+        "choose_this_when": "an outside system pushes a notification to us, not a client asking for an answer"
+      },
+      {
+        "id": "external-system",
+        "choose_this_when": "you mean our receiving address, not the system that calls it"
+      },
+      {
+        "id": "event-bus",
+        "choose_this_when": "the event crosses in from outside over a web call, not between our own parts"
+      },
+      {
+        "id": "trigger",
+        "choose_this_when": "it receives a notification in a running system, not the start of a delivery run"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "external-system",
+        "queue",
+        "background-worker",
+        "service",
+        "idempotency-key",
+        "secret"
+      ],
+      "sits_between": [
+        [
+          "external-system",
+          "queue"
+        ],
+        [
+          "external-system",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "request"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a notification from outside is arriving now",
+      "dim": "present but not part of this step",
+      "ok": "the notification was verified and acknowledged",
+      "error": "the sender could not be verified or the notification was rejected"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and external-system. Knowing queue helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An event leaves the external system and lands on the webhook, which becomes active. The webhook sends a response back at once and drops the event into the queue for the background worker.",
+    "alt_text": "Webhook: a wide block with a mark of a hook on a line on top",
+    "tags": [
+      "input",
+      "external",
+      "messaging"
+    ]
+  },
+  {
+    "id": "batch-job",
+    "name": "Batch job",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "block",
+    "glyph": "batch",
+    "summary": "A run that processes a large set of records in one go, then stops.",
+    "description": "Work that handles many records together instead of one at a time as they arrive. It starts at a set time or on demand, reads a whole set, such as a day of orders, writes its results and ends. It can run for minutes or hours and nobody waits on it. Picture a wide block with three stacked bars and an arrow leaving them on top.",
+    "represents": [
+      "batch job",
+      "batch run",
+      "batch process",
+      "bulk job",
+      "nightly job",
+      "ETL run"
+    ],
+    "aliases": [
+      "bulk import",
+      "bulk export",
+      "report run",
+      "backfill",
+      "nightly run",
+      "data load"
+    ],
+    "suits": [
+      "processing a whole day of records at once",
+      "loading data into a warehouse",
+      "rebuilding a report or an index",
+      "backfilling old records after a change"
+    ],
+    "not_for": [
+      "a process that handles messages one by one all day (use background-worker)",
+      "the clock that starts the run (use scheduler)",
+      "one unit of work inside a build or delivery run (use job)",
+      "records handled continuously as they arrive (use stream)"
+    ],
+    "confused_with": [
+      {
+        "id": "background-worker",
+        "choose_this_when": "it handles a whole set in one run that ends, not a steady flow of single messages"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "you mean the work itself, not the clock that starts it"
+      },
+      {
+        "id": "job",
+        "choose_this_when": "it processes application data, not a unit of a build or delivery run"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "it is one data run, not a staged path from a code change to running software"
+      },
+      {
+        "id": "migration",
+        "choose_this_when": "it processes records and can be repeated, not a one-time change to the structure of a database"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "scheduler",
+        "relational-database",
+        "data-warehouse",
+        "object-storage",
+        "file",
+        "search-index"
+      ],
+      "sits_between": [
+        [
+          "relational-database",
+          "data-warehouse"
+        ],
+        [
+          "object-storage",
+          "data-warehouse"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "container",
+        "virtual-machine",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "request"
+      ],
+      "emits": [
+        "request",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "reading and processing its set of records now",
+      "dim": "present but not part of this step",
+      "ok": "the whole set was processed and the run ended",
+      "error": "the run stopped part way and left the set incomplete"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and relational-database. Introduce scheduler in the same lesson.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The scheduler sends an event and the batch job becomes active. It sends a request to the relational database, receives a response and writes the result to the data warehouse, then shows ok.",
+    "alt_text": "Batch job: a wide block with a mark of three stacked bars and an arrow leaving them on top",
+    "tags": [
+      "compute",
+      "automation"
+    ]
+  },
+  {
+    "id": "middleware",
+    "name": "Middleware",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "gate",
+    "glyph": "pass-through",
+    "summary": "Code every request passes through before it reaches the handler.",
+    "description": "A layer inside a service that sees each request on the way in and each response on the way out. It does shared work such as checking a login, writing a log line or adding headers, so each route does not repeat it. It can pass the request on or stop it. Picture a gate with an arrow passing through two upright bars.",
+    "represents": [
+      "middleware",
+      "interceptor",
+      "handler chain",
+      "request hook",
+      "pre-processing layer"
+    ],
+    "aliases": [
+      "filter",
+      "wrapper",
+      "before handler",
+      "request pipeline stage",
+      "cross-cutting layer",
+      "request filter"
+    ],
+    "suits": [
+      "running the same check on every request",
+      "stopping a request before the handler",
+      "adding logging or timing around a handler",
+      "showing the order of checks inside a service"
+    ],
+    "not_for": [
+      "a separate entry in front of many services (use api-gateway)",
+      "a separate program that forwards traffic (use reverse-proxy)",
+      "a helper process running beside the service (use sidecar)",
+      "a check on model input or output (use guardrail)",
+      "a cap on how many requests are allowed (use rate-limiter)"
+    ],
+    "confused_with": [
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the layer runs inside one service, not as a separate entry in front of many"
+      },
+      {
+        "id": "reverse-proxy",
+        "choose_this_when": "it is code inside the program, not a separate program that forwards traffic"
+      },
+      {
+        "id": "sidecar",
+        "choose_this_when": "it runs in the same process as the handler, not as a helper process beside it"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "the check is general request handling, not a safety check on model input or output"
+      },
+      {
+        "id": "function",
+        "choose_this_when": "it wraps every request, not one piece of logic called for one job"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "api-endpoint",
+        "function",
+        "token",
+        "log",
+        "rate-limiter"
+      ],
+      "sits_between": [
+        [
+          "api-gateway",
+          "api-endpoint"
+        ],
+        [
+          "api-endpoint",
+          "function"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a request or response is passing through now",
+      "dim": "present but not part of this step",
+      "ok": "the request was checked and passed on",
+      "error": "the request was stopped here and a failure was returned"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and api-endpoint.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request reaches the middleware, which becomes active and checks the token. The token is missing, so the middleware shakes and a failure returns to the browser before the function runs.",
+    "alt_text": "Middleware: a gate with a mark of an arrow passing through two upright bars",
+    "tags": [
+      "compute",
+      "validation",
+      "routing"
+    ]
+  },
+  {
+    "id": "feature-flag",
+    "name": "Feature flag",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "cube",
+    "glyph": "flag",
+    "summary": "A switch that turns a piece of behaviour on or off without a deploy.",
+    "description": "One named on or off value that code checks while it runs. Changing it changes behaviour at once, for everyone or for a chosen share of users, with no new release. Teams use it to roll a change out slowly and to switch it off fast if it misbehaves. Picture one small cube with a flag on a pole on top.",
+    "represents": [
+      "feature flag",
+      "feature toggle",
+      "flag",
+      "release toggle",
+      "rollout switch",
+      "kill switch"
+    ],
+    "aliases": [
+      "toggle",
+      "on-off switch",
+      "gradual rollout",
+      "percentage rollout",
+      "experiment flag"
+    ],
+    "suits": [
+      "turning a new behaviour on for some users",
+      "switching a faulty feature off fast",
+      "separating a release from a deploy",
+      "comparing old and new behaviour side by side"
+    ],
+    "not_for": [
+      "a set of ordinary settings read at start (use configuration)",
+      "settings handed to a container by the platform (use config-map)",
+      "a switch that opens by itself after repeated failures (use circuit-breaker)",
+      "a new version being put into an environment (use deployment)",
+      "a measured comparison of model behaviour (use experiment)"
+    ],
+    "confused_with": [
+      {
+        "id": "configuration",
+        "choose_this_when": "it is one on or off choice changed while the system runs, not a set of settings read at start"
+      },
+      {
+        "id": "config-map",
+        "choose_this_when": "a person flips it to change behaviour, not a platform handing settings to a container"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "a person or a rollout rule flips it, not a count of failures"
+      },
+      {
+        "id": "release",
+        "choose_this_when": "you mean the switch that exposes a behaviour, not the versioned package being shipped"
+      },
+      {
+        "id": "secret",
+        "choose_this_when": "the value is not sensitive and only chooses a behaviour"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "function",
+        "deployment",
+        "release",
+        "rollback",
+        "configuration"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "configuration",
+        "service",
+        "environment"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response"
+      ]
+    },
+    "states": {
+      "active": "the code is reading the switch now",
+      "dim": "present but not part of this step",
+      "ok": "the switch was read and the chosen path was taken",
+      "error": "the switch could not be read and the default was used"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Knowing deployment helps for rollout lessons.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request reaches the service, which checks the feature flag. The flag is off for this user, so the service takes the old path and returns a response.",
+    "alt_text": "Feature flag: one small cube with a mark of a flag on a pole on top",
+    "tags": [
+      "delivery",
+      "safety",
+      "routing"
+    ]
+  },
+  {
+    "id": "configuration",
+    "name": "Configuration",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "document",
+    "glyph": "sliders",
+    "summary": "The set of settings a program reads to decide how to run.",
+    "description": "Named values kept outside the code, such as addresses, limits and sizes. A program reads them when it starts, so the same build can behave differently in test and in production. Changing a value usually needs a restart or a reload. Picture a flat stack of sheets with three horizontal sliders, each knob at a different position.",
+    "represents": [
+      "configuration",
+      "config file",
+      "settings",
+      "application settings",
+      "environment settings",
+      "parameters"
+    ],
+    "aliases": [
+      "config",
+      "options",
+      "environment variables",
+      "properties file",
+      "tunables",
+      "settings file"
+    ],
+    "suits": [
+      "showing where a value such as an address comes from",
+      "explaining why test and production behave differently",
+      "changing behaviour without changing code",
+      "tracing an outage to a wrong setting"
+    ],
+    "not_for": [
+      "a password, key or other sensitive value (use secret)",
+      "one on or off choice flipped while running (use feature-flag)",
+      "settings handed to a container by the platform (use config-map)",
+      "the place a build runs in, such as test or production (use environment)",
+      "written guidance given to a model (use instructions)"
+    ],
+    "confused_with": [
+      {
+        "id": "feature-flag",
+        "choose_this_when": "you mean the whole set of settings read at start, not one switch flipped while running"
+      },
+      {
+        "id": "config-map",
+        "choose_this_when": "the lesson is about settings in general, not the platform object that hands them to a container"
+      },
+      {
+        "id": "secret",
+        "choose_this_when": "the values are not sensitive and can be read by anyone on the team"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "you mean the values, not the place they apply to"
+      },
+      {
+        "id": "instructions",
+        "choose_this_when": "a program reads the values, not a model reading guidance"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "environment",
+        "secret",
+        "feature-flag",
+        "deployment",
+        "repository"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "feature-flag"
+      ],
+      "contained_by": [
+        "repository",
+        "environment",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "a program is reading these settings now",
+      "dim": "present but not part of this step",
+      "ok": "the settings were read and are valid",
+      "error": "a setting is missing or has a wrong value"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Introduce it before secret and feature-flag.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service starts and the configuration becomes active while its values are read. One address is wrong, so the configuration shows error and the request from the service to the relational database returns a failure.",
+    "alt_text": "Configuration: a flat stack of sheets with a mark of three horizontal sliders",
+    "tags": [
+      "governance",
+      "delivery"
+    ]
+  },
+  {
+    "id": "document-store",
+    "name": "Document store",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "nested-doc",
+    "summary": "A database that keeps each record as one self-contained nested document.",
+    "description": "A data store where a record is a whole document with fields inside fields, not rows spread over joined tables. Records in the same collection may have different fields, so the shape can change without a migration. It is fast to read one whole record and weaker at joins across records. Picture an upright drum with a page holding an indented, nested list on top.",
+    "represents": [
+      "document store",
+      "document database",
+      "JSON store",
+      "collection store",
+      "NoSQL document database",
+      "schemaless database"
+    ],
+    "aliases": [
+      "document DB",
+      "NoSQL database",
+      "JSON database",
+      "collection",
+      "nested record store"
+    ],
+    "suits": [
+      "storing records whose fields vary",
+      "reading a whole record in one lookup",
+      "keeping nested data together",
+      "changing record shape without a migration"
+    ],
+    "not_for": [
+      "rows in joined tables with strict columns (use relational-database)",
+      "whole files such as images or videos (use object-storage)",
+      "short-lived values looked up by key (use key-value-cache)",
+      "text prepared for a model to search (use knowledge-base)",
+      "finding records by words in their text (use search-index)"
+    ],
+    "confused_with": [
+      {
+        "id": "relational-database",
+        "choose_this_when": "each record is one nested document and joins are rare"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "the store understands the fields inside each record and can query them"
+      },
+      {
+        "id": "key-value-cache",
+        "choose_this_when": "the data must last and be queried by its fields, not only fetched by key"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "it holds application records, not source text for a model"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "you mean a database of many records, not one document on disk"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "schema",
+        "replica",
+        "backup",
+        "key-value-cache",
+        "search-index"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "managed-service"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "reading or writing a document now",
+      "dim": "present but not part of this step",
+      "ok": "the document was read or saved",
+      "error": "the document was not found or the write was refused"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and relational-database, so the contrast is clear.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request to the document store, which becomes active. One whole nested record comes back as a response and the service shows ok.",
+    "alt_text": "Document store: an upright drum with a mark of a page holding a nested list on top",
+    "tags": [
+      "storage"
+    ]
+  },
+  {
+    "id": "key-value-cache",
+    "name": "Key-value cache",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "bolt",
+    "summary": "A fast in-memory store that keeps recent answers by key for a short time.",
+    "description": "A store that holds values in memory under a key so they can be fetched in well under a millisecond. A service asks it first, and only goes to the slower database when the key is missing. Entries expire or are pushed out, so it can never be the only copy. Picture an upright drum with a lightning bolt on top.",
+    "represents": [
+      "key-value cache",
+      "cache",
+      "in-memory cache",
+      "key-value store",
+      "lookup cache",
+      "session store"
+    ],
+    "aliases": [
+      "in-memory store",
+      "cache layer",
+      "memory cache",
+      "hot data store",
+      "cached copy"
+    ],
+    "suits": [
+      "answering repeated reads without the database",
+      "showing a cache hit and a cache miss",
+      "keeping session data for a short time",
+      "explaining stale data after a write"
+    ],
+    "not_for": [
+      "data that must not be lost (use relational-database or document-store)",
+      "copies of pages and images served near the user (use cdn)",
+      "what an agent remembers between conversations (use memory)",
+      "a full live copy of a database (use replica)",
+      "whole files such as images (use object-storage)"
+    ],
+    "confused_with": [
+      {
+        "id": "relational-database",
+        "choose_this_when": "the data is a short-lived copy that can be rebuilt, not the record itself"
+      },
+      {
+        "id": "cdn",
+        "choose_this_when": "a service reads it inside the system, not a browser fetching from a nearby location"
+      },
+      {
+        "id": "memory",
+        "choose_this_when": "it stores application values by key, not what an agent recalls"
+      },
+      {
+        "id": "replica",
+        "choose_this_when": "it holds only some recent values for a short time, not a full copy of the database"
+      },
+      {
+        "id": "document-store",
+        "choose_this_when": "speed matters more than durability and lookups are by key only"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "relational-database",
+        "document-store",
+        "rate-limiter",
+        "freshness-state",
+        "fallback"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "relational-database"
+        ],
+        [
+          "service",
+          "document-store"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "managed-service"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "looking up or storing a key now",
+      "dim": "present but not part of this step",
+      "ok": "the key was found and the value returned",
+      "error": "the key was missing or the cache could not be reached"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and relational-database.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request to the key-value cache and gets a failure because the key is missing. It then asks the relational database, receives a response and stores the value in the cache.",
+    "alt_text": "Key-value cache: an upright drum with a lightning bolt mark on top",
+    "tags": [
+      "storage",
+      "reliability",
+      "cost"
+    ]
+  },
+  {
+    "id": "object-storage",
+    "name": "Object storage",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "bucket",
+    "summary": "A store for whole files of any size, each fetched by its name.",
+    "description": "A place that keeps whole objects such as images, videos, exports and logs. Each object sits under a name in a flat container and is written or read as one piece over the network. It is cheap and nearly limitless, and it cannot query what is inside an object. Picture an upright drum with a bucket on top.",
+    "represents": [
+      "object storage",
+      "object store",
+      "blob storage",
+      "bucket",
+      "file bucket",
+      "media storage"
+    ],
+    "aliases": [
+      "blob store",
+      "asset storage",
+      "upload storage",
+      "file storage",
+      "data lake storage"
+    ],
+    "suits": [
+      "keeping uploaded images and videos",
+      "holding exports and large data files",
+      "serving files to a delivery network",
+      "archiving data cheaply for a long time"
+    ],
+    "not_for": [
+      "one file that moves through the flow (use file)",
+      "a disk attached to one machine (use storage-volume)",
+      "records queried by their fields (use relational-database or document-store)",
+      "built packages kept for deployment (use image-registry or build-artifact)",
+      "a saved copy made for recovery (use backup)"
+    ],
+    "confused_with": [
+      {
+        "id": "file",
+        "choose_this_when": "you mean the place that holds many files, not one file in motion"
+      },
+      {
+        "id": "storage-volume",
+        "choose_this_when": "objects are reached by name over the network, not as a disk mounted on one machine"
+      },
+      {
+        "id": "document-store",
+        "choose_this_when": "the store treats each item as an opaque whole and cannot query inside it"
+      },
+      {
+        "id": "data-warehouse",
+        "choose_this_when": "it only holds the raw files, and does not run analytical queries"
+      },
+      {
+        "id": "backup",
+        "choose_this_when": "it is live working storage, not a copy kept for recovery"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "file",
+        "service",
+        "cdn",
+        "batch-job",
+        "data-warehouse",
+        "backup",
+        "loader"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "cdn"
+        ],
+        [
+          "batch-job",
+          "data-warehouse"
+        ]
+      ],
+      "can_contain": [
+        "file",
+        "backup"
+      ],
+      "contained_by": [
+        "boundary-area",
+        "region",
+        "managed-service"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure",
+        "event"
+      ]
+    },
+    "states": {
+      "active": "an object is being written or read now",
+      "dim": "present but not part of this step",
+      "ok": "the object was stored or returned whole",
+      "error": "the object was not found or access was denied"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and file.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user uploads a file and the service sends a request to object storage, which becomes active and shows ok. Later the cdn sends a request for the same object and receives it as a response.",
+    "alt_text": "Object storage: an upright drum with a bucket mark on top",
+    "tags": [
+      "storage",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "data-warehouse",
+    "name": "Data warehouse",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "columns",
+    "summary": "A database built for large analytical questions over history, not live transactions.",
+    "description": "A store that gathers copies of data from many systems so people can ask questions across all of it, such as revenue per region per month. It keeps data by column, which makes sums over billions of rows fast and single-row updates slow. Data arrives in loads, so it lags the live systems. Picture an upright drum with four upright columns of different heights on a base on top.",
+    "represents": [
+      "data warehouse",
+      "warehouse",
+      "analytics database",
+      "columnar store",
+      "reporting database",
+      "analytical store"
+    ],
+    "aliases": [
+      "OLAP database",
+      "analytics store",
+      "BI database",
+      "data mart",
+      "reporting store"
+    ],
+    "suits": [
+      "answering questions across years of history",
+      "combining data from many systems",
+      "feeding reports and charts",
+      "keeping heavy analysis away from the live database"
+    ],
+    "not_for": [
+      "the live store that handles each order or payment (use relational-database)",
+      "a fixed set of examples for testing a model (use dataset)",
+      "raw files kept cheaply (use object-storage)",
+      "the screen that shows the charts (use dashboard)",
+      "a live copy used to spread reads (use replica)"
+    ],
+    "confused_with": [
+      {
+        "id": "relational-database",
+        "choose_this_when": "the work is large analytical reads over history, not many small live transactions"
+      },
+      {
+        "id": "dataset",
+        "choose_this_when": "it is a queryable store that keeps growing, not a fixed set used for evaluation"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "the data is loaded into tables that can be queried, not left as raw files"
+      },
+      {
+        "id": "replica",
+        "choose_this_when": "data is reshaped and combined from many systems, not an exact live copy of one"
+      },
+      {
+        "id": "dashboard",
+        "choose_this_when": "you mean the store that answers the query, not the screen that shows the result"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "batch-job",
+        "relational-database",
+        "object-storage",
+        "dashboard",
+        "schema",
+        "stream"
+      ],
+      "sits_between": [
+        [
+          "batch-job",
+          "dashboard"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "managed-service"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "running an analytical query or taking a load now",
+      "dim": "present but not part of this step",
+      "ok": "the query returned or the load finished",
+      "error": "the query failed or the load left data missing"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know relational-database and batch-job.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The batch job reads from the relational database and writes a load into the data warehouse, which shows ok. The dashboard then sends a request and receives a response with monthly totals.",
+    "alt_text": "Data warehouse: an upright drum with a mark of four upright columns of different heights on top",
+    "tags": [
+      "storage",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "search-index",
+    "name": "Search index",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "index-tabs",
+    "summary": "A store that finds documents by the words in them and ranks the matches.",
+    "description": "A structure built from text so that a query for words returns the documents containing them, best match first. It maps each word to the documents that hold it, which makes keyword lookup fast. It is a copy built from another store and must be updated when the source changes. Picture an upright drum with a list of lines and a downward arrow beside it on top.",
+    "represents": [
+      "search index",
+      "full-text index",
+      "inverted index",
+      "keyword index",
+      "text index",
+      "search engine"
+    ],
+    "aliases": [
+      "search backend",
+      "lexical index",
+      "keyword search store",
+      "full-text search",
+      "site search"
+    ],
+    "suits": [
+      "finding documents by exact words",
+      "ranking matches for a search box",
+      "filtering results by field",
+      "combining keyword search with meaning-based search"
+    ],
+    "not_for": [
+      "finding text by meaning using embeddings (use vector-store)",
+      "the step that runs the search for a model (use retriever)",
+      "the curated text a model draws on (use knowledge-base)",
+      "the authoritative copy of the records (use relational-database or document-store)",
+      "reordering results after the search (use reranker)"
+    ],
+    "confused_with": [
+      {
+        "id": "vector-store",
+        "choose_this_when": "matching is by the words themselves, not by closeness of meaning"
+      },
+      {
+        "id": "retriever",
+        "choose_this_when": "you mean the store that holds the index, not the step that queries it"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "it is the lookup structure, not the collection of source text itself"
+      },
+      {
+        "id": "relational-database",
+        "choose_this_when": "it is a searchable copy built for word matching, not the record of truth"
+      },
+      {
+        "id": "reranker",
+        "choose_this_when": "it finds the first set of matches, and does not reorder a set it was given"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "retriever",
+        "vector-store",
+        "reranker",
+        "document-store",
+        "relational-database",
+        "batch-job",
+        "loader"
+      ],
+      "sits_between": [
+        [
+          "retriever",
+          "reranker"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "managed-service",
+        "knowledge-base"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "matching a query against the index now",
+      "dim": "present but not part of this step",
+      "ok": "ranked matches were returned",
+      "error": "the query failed or the index is out of date"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and relational-database. For model lessons, know retriever first.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user types three words and the service sends a request to the search index, which becomes active. A response with ten ranked matches returns and the service shows ok.",
+    "alt_text": "Search index: an upright drum with a mark of a list of lines and a downward arrow on top",
+    "tags": [
+      "storage",
+      "retrieval",
+      "ordering"
+    ]
+  },
+  {
+    "id": "vector-store",
+    "name": "Vector store",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "vector-points",
+    "summary": "A store that finds items whose embeddings are closest in meaning to a query.",
+    "description": "A database of embeddings, which are lists of numbers that stand for the meaning of a piece of text or an image. Given the embedding of a question, it returns the stored items nearest to it, even when no words match. Results are approximate and depend on the model that made the embeddings. Picture an upright drum with scattered dots and an arrow from the centre to one of them on top.",
+    "represents": [
+      "vector store",
+      "vector database",
+      "embedding store",
+      "vector index",
+      "embedding index",
+      "similarity index"
+    ],
+    "aliases": [
+      "vector DB",
+      "nearest neighbour index",
+      "semantic index",
+      "embedding database",
+      "similarity search store"
+    ],
+    "suits": [
+      "finding passages by meaning",
+      "storing embeddings for chunks of text",
+      "returning the nearest matches to a question",
+      "combining with keyword search for better recall"
+    ],
+    "not_for": [
+      "finding documents by exact words (use search-index)",
+      "the model that turns text into numbers (use embedding-model)",
+      "the step that runs the search for a model (use retriever)",
+      "the curated source text as a whole (use knowledge-base)",
+      "what an agent remembers between conversations (use memory)"
+    ],
+    "confused_with": [
+      {
+        "id": "search-index",
+        "choose_this_when": "matching is by closeness of meaning through embeddings, not by the words themselves"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "you mean the store of embeddings, not the whole curated collection of source text"
+      },
+      {
+        "id": "retriever",
+        "choose_this_when": "you mean where the embeddings are kept, not the step that queries them"
+      },
+      {
+        "id": "embedding-model",
+        "choose_this_when": "it stores and compares the numbers, and does not produce them"
+      },
+      {
+        "id": "memory",
+        "choose_this_when": "it holds embeddings of source material, not what an agent recalls about past work"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "embedding-model",
+        "retriever",
+        "chunker",
+        "search-index",
+        "reranker",
+        "knowledge-base"
+      ],
+      "sits_between": [
+        [
+          "embedding-model",
+          "retriever"
+        ],
+        [
+          "retriever",
+          "reranker"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "knowledge-base",
+        "boundary-area",
+        "managed-service"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "comparing a query embedding with stored ones now",
+      "dim": "present but not part of this step",
+      "ok": "the nearest items were returned",
+      "error": "no close match was found or the store could not be reached"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know embedding-model and chunker. Introduce it together with retriever.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The retriever sends a request carrying the question embedding to the vector store, which becomes active. A response with the five nearest passages returns and goes on to the reranker.",
+    "alt_text": "Vector store: an upright drum with a mark of scattered dots and an arrow from the centre to one dot on top",
+    "tags": [
+      "storage",
+      "retrieval",
+      "ai"
+    ]
+  },
+  {
+    "id": "file",
+    "name": "File",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "document",
+    "glyph": "page",
+    "summary": "One named piece of content saved as a single unit.",
+    "description": "A single file such as a spreadsheet export, an image, a report or a log extract. It is passive: something uploads it, reads it, changes it or moves it. Use it when the lesson follows one file through a flow. Picture a flat stack of sheets with a single page with a folded corner as its mark.",
+    "represents": [
+      "file",
+      "single file",
+      "data file",
+      "CSV file",
+      "uploaded file",
+      "export file"
+    ],
+    "aliases": [
+      "attachment",
+      "upload",
+      "flat file",
+      "text file",
+      "spreadsheet",
+      "download"
+    ],
+    "suits": [
+      "following one upload through a flow",
+      "showing what a batch run reads or writes",
+      "handing data from one system to another",
+      "pointing at the input of a loader"
+    ],
+    "not_for": [
+      "the place that keeps many files (use object-storage)",
+      "the origin of text fed to a model (use document-source)",
+      "the one approved version everyone must follow (use source-of-truth)",
+      "a packaged build ready to deploy (use build-artifact)",
+      "a running record of what happened (use log)",
+      "settings a program reads at start (use configuration)"
+    ],
+    "confused_with": [
+      {
+        "id": "object-storage",
+        "choose_this_when": "you mean one file in motion, not the place that holds many"
+      },
+      {
+        "id": "document-source",
+        "choose_this_when": "it is any single file, not the named origin of text for a model"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "the file carries no special authority over other copies"
+      },
+      {
+        "id": "build-artifact",
+        "choose_this_when": "it is data or content, not the output of a build"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "the content is data to process, not settings that steer a program"
+      },
+      {
+        "id": "dataset",
+        "choose_this_when": "it is one file, not a curated set of examples for evaluation"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "object-storage",
+        "batch-job",
+        "loader",
+        "service",
+        "user",
+        "schema"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "object-storage",
+        "repository",
+        "storage-volume",
+        "document-source"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being read, written or moved now",
+      "dim": "present but not part of this step",
+      "ok": "the file was read or saved whole",
+      "error": "the file is missing, unreadable or in the wrong format"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "Needs nothing first. For beginners, show it with user or service so something handles it.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user uploads a file and it becomes active beside the service. The service sends a request to object storage, the store shows ok and the file dims.",
+    "alt_text": "File: a flat stack of sheets with a mark of a single page with a folded corner",
+    "tags": [
+      "storage",
+      "input"
+    ]
+  },
+  {
+    "id": "schema",
+    "name": "Schema",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "document",
+    "glyph": "structure",
+    "summary": "The written definition of what fields data has and their types.",
+    "description": "A description of the shape data must have: which fields exist, what type each one is and which are required. A database uses it to reject rows that do not fit, and two systems use it to agree on the messages they exchange. It describes data and holds none. Picture a flat stack of sheets with a box at the top joined to three smaller boxes below.",
+    "represents": [
+      "schema",
+      "database schema",
+      "data schema",
+      "table definition",
+      "data contract",
+      "field definitions"
+    ],
+    "aliases": [
+      "data model",
+      "message schema",
+      "type definition",
+      "structure definition",
+      "API schema",
+      "data shape"
+    ],
+    "suits": [
+      "showing what shape a record must have",
+      "explaining why a write was rejected",
+      "agreeing a contract between two systems",
+      "comparing the shape before and after a change"
+    ],
+    "not_for": [
+      "the change that moves a database to a new shape (use migration)",
+      "a model reply shaped to fit a format (use structured-output)",
+      "the store that holds the rows (use relational-database)",
+      "a rule about who may do what (use policy)",
+      "the one approved version of a document (use source-of-truth)"
+    ],
+    "confused_with": [
+      {
+        "id": "structured-output",
+        "choose_this_when": "you mean the definition of the shape, not a model reply that was made to fit one"
+      },
+      {
+        "id": "migration",
+        "choose_this_when": "you mean the shape itself, not the script that changes it"
+      },
+      {
+        "id": "relational-database",
+        "choose_this_when": "you mean the definition of the tables, not the store that holds the rows"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "it defines the shape of data, not values that steer a program"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "it says what data looks like, not who may do which action"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "relational-database",
+        "migration",
+        "api-endpoint",
+        "structured-output",
+        "document-store",
+        "data-warehouse",
+        "topic"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "repository",
+        "relational-database",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "data is being checked against this definition now",
+      "dim": "present but not part of this step",
+      "ok": "the data matched the definition",
+      "error": "the data did not match the definition"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know relational-database or api-endpoint, so there is data to describe.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request to the relational database and the schema becomes active. One field has the wrong type, so the schema shows error and a failure returns to the service.",
+    "alt_text": "Schema: a flat stack of sheets with a mark of a box joined to three smaller boxes below",
+    "tags": [
+      "validation",
+      "governance",
+      "storage"
+    ]
+  },
+  {
+    "id": "migration",
+    "name": "Migration",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "document",
+    "glyph": "step-arrow",
+    "summary": "A versioned script that changes the structure of a database one step forward.",
+    "description": "A small, ordered change to a database, such as adding a column or a table. Each one has a number, is applied once in order and is recorded, so every copy of the database reaches the same shape. A bad one can lock tables or lose data, so it is reviewed and often has a reverse step. Picture a flat stack of sheets with a staircase line and an arrow at the upper end.",
+    "represents": [
+      "migration",
+      "schema migration",
+      "database migration",
+      "schema change",
+      "migration script",
+      "change script"
+    ],
+    "aliases": [
+      "structure change",
+      "upgrade script",
+      "alter table script",
+      "data migration",
+      "versioned change"
+    ],
+    "suits": [
+      "adding or changing a column safely",
+      "bringing every environment to the same shape",
+      "ordering a change with a code release",
+      "explaining why a deploy locked a table"
+    ],
+    "not_for": [
+      "the definition of the shape itself (use schema)",
+      "putting a new version of the code into an environment (use deployment)",
+      "undoing a release (use rollback)",
+      "the record that a change was approved (use change-record)",
+      "a repeated run over many records (use batch-job)"
+    ],
+    "confused_with": [
+      {
+        "id": "schema",
+        "choose_this_when": "you mean the step that changes the shape, not the shape itself"
+      },
+      {
+        "id": "deployment",
+        "choose_this_when": "the change is to the structure of a database, not to the running code"
+      },
+      {
+        "id": "rollback",
+        "choose_this_when": "it moves the database forward by one planned step, not a release back to an earlier one"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "it is the script that makes the change, not the record that approves it"
+      },
+      {
+        "id": "batch-job",
+        "choose_this_when": "it runs once to change structure, not repeatedly to process records"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "schema",
+        "relational-database",
+        "deployment",
+        "workflow",
+        "backup",
+        "rollback",
+        "replica"
+      ],
+      "sits_between": [
+        [
+          "workflow",
+          "relational-database"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "repository",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "being applied to the database now",
+      "dim": "present but not part of this step",
+      "ok": "applied once and recorded as done",
+      "error": "failed part way or left the database locked"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know relational-database and schema. Knowing deployment helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The workflow reaches its second stage and the migration becomes active, sending a request to the relational database. A response returns, the migration shows ok and the schema now has one more field.",
+    "alt_text": "Migration: a flat stack of sheets with a mark of a staircase line with an arrow at the upper end",
+    "tags": [
+      "delivery",
+      "storage",
+      "ordering"
+    ]
+  },
+  {
+    "id": "replica",
+    "name": "Replica",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "copy",
+    "summary": "A live copy of a database that follows the primary and serves reads.",
+    "description": "A second database that receives every change from the primary a moment after it happens. Services send reads to it to take load off the primary, and it can take over if the primary fails. It may be slightly behind, and it copies mistakes as faithfully as good data. Picture an upright drum with two overlapping squares on top.",
+    "represents": [
+      "replica",
+      "read replica",
+      "database replica",
+      "standby",
+      "follower",
+      "secondary"
+    ],
+    "aliases": [
+      "read copy",
+      "hot standby",
+      "mirror",
+      "secondary database",
+      "live copy"
+    ],
+    "suits": [
+      "spreading reads away from the primary",
+      "taking over when the primary fails",
+      "explaining a read that returns old data",
+      "placing a copy in another zone or region"
+    ],
+    "not_for": [
+      "a saved copy from an earlier time for recovery (use backup)",
+      "recent answers kept in memory for speed (use key-value-cache)",
+      "the main database that takes writes (use relational-database)",
+      "a store reshaped for analysis (use data-warehouse)",
+      "extra copies of a running program (use autoscaling-group)"
+    ],
+    "confused_with": [
+      {
+        "id": "backup",
+        "choose_this_when": "the copy is live and follows every change, not a saved point in time you can go back to"
+      },
+      {
+        "id": "key-value-cache",
+        "choose_this_when": "it is a full copy of the database, not a few recent values held for a short time"
+      },
+      {
+        "id": "relational-database",
+        "choose_this_when": "you mean the copy that follows, not the primary that accepts writes"
+      },
+      {
+        "id": "data-warehouse",
+        "choose_this_when": "it is an exact copy of one database, not reshaped data from many systems"
+      },
+      {
+        "id": "fallback",
+        "choose_this_when": "it is a standing copy of the data, not an alternative path taken when a call fails"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "relational-database",
+        "document-store",
+        "service",
+        "load-balancer",
+        "health-check",
+        "backup",
+        "availability-zone"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "availability-zone",
+        "region",
+        "managed-service",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "receiving changes or answering a read now",
+      "dim": "present but not part of this step",
+      "ok": "up to date with the primary and answering reads",
+      "error": "fallen behind the primary or unreachable"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and relational-database.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service writes to the relational database, and an event carries the change to the replica. A read request then goes to the replica and a response returns, leaving the primary free.",
+    "alt_text": "Replica: an upright drum with a mark of two overlapping squares on top",
+    "tags": [
+      "storage",
+      "reliability"
+    ]
+  },
+  {
+    "id": "backup",
+    "name": "Backup",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "data",
+    "base": "cylinder",
+    "glyph": "rewind",
+    "summary": "A saved copy of data from an earlier time, kept for recovery.",
+    "description": "A copy of a database or a set of files taken at a known moment and stored apart from the original. It is not used in normal work. When data is deleted, corrupted or lost, the system is restored from it, losing only what changed since the copy was made. Picture an upright drum with a circular arrow turning backwards around a clock hand on top.",
+    "represents": [
+      "backup",
+      "snapshot",
+      "database backup",
+      "restore point",
+      "archive copy",
+      "point-in-time copy"
+    ],
+    "aliases": [
+      "dump",
+      "offsite copy",
+      "recovery copy",
+      "saved copy",
+      "nightly snapshot"
+    ],
+    "suits": [
+      "recovering after data was deleted or corrupted",
+      "showing how much data a failure can lose",
+      "taking a copy before a risky change",
+      "testing that a restore really works"
+    ],
+    "not_for": [
+      "a live copy that follows the primary (use replica)",
+      "returning the code to an earlier release (use rollback)",
+      "another path taken when a call fails (use fallback)",
+      "the working store for files (use object-storage)",
+      "a permanent record of who did what (use audit-log)"
+    ],
+    "confused_with": [
+      {
+        "id": "replica",
+        "choose_this_when": "the copy is frozen at a past moment and kept apart, so a mistake on the primary does not reach it"
+      },
+      {
+        "id": "rollback",
+        "choose_this_when": "it brings data back, not the code or a release"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "you mean the recovery copy, not the working place that may hold it"
+      },
+      {
+        "id": "storage-volume",
+        "choose_this_when": "it is a copy kept for recovery, not the disk a machine works on"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "it is an older copy for emergencies, not the current authoritative version"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "relational-database",
+        "document-store",
+        "scheduler",
+        "object-storage",
+        "migration",
+        "replica",
+        "storage-volume"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "object-storage",
+        "region",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a copy is being taken or restored now",
+      "dim": "present but not part of this step",
+      "ok": "the copy was saved or the restore finished",
+      "error": "the copy failed or the restore could not be read"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know relational-database. Knowing replica helps to show the difference.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The scheduler fires and the relational database sends a request to the backup, which shows ok. Later the database shows error, and a response from the backup restores it to last night.",
+    "alt_text": "Backup: an upright drum with a mark of a circular arrow turning backwards around a clock hand on top",
+    "tags": [
+      "storage",
+      "reliability"
+    ]
+  }
+]

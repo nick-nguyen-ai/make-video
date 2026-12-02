@@ -1,0 +1,163 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-reliable-answers",
+  "run": 1,
+  "reader_file": "4-03-reliable-answers.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Text is hard to use",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "Ask for a shape",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "dataclasses",
+          "fix": "Never defined; say it is a plain Python class that just holds named fields."
+        },
+        {
+          "q": "R3",
+          "quote": "type unions",
+          "fix": "Never explained; say it means a type that allows one of several types."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "The model must comply",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "output function",
+          "fix": "Skipped by the lesson, but the reader does not know what it is."
+        },
+        {
+          "q": "R3",
+          "quote": "parameters schema",
+          "fix": "Schema is explained, but what a tool's parameters are is not tied to it."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Checked on arrival",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Add your own check",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "IO",
+          "fix": "Not explained; say it means input and output, like reading files or calling a service."
+        },
+        {
+          "q": "R2",
+          "quote": "asynchronous",
+          "fix": "Only synchronous was explained in lesson 1; say what asynchronous means and why it makes Pydantic checks inconvenient."
+        },
+        {
+          "q": "R3",
+          "quote": "Pydantic validators",
+          "fix": "Never said what a validator is in Pydantic or how it differs from the output validator."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Retries are a budget",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "A ceiling on the run",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "usage_limits",
+          "fix": "Never shown as a parameter; say where it is set and what it holds."
+        },
+        {
+          "q": "R3",
+          "quote": "model turns",
+          "fix": "Not defined; say a turn is one request sent to the model."
+        }
+      ]
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "What reliability costs",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "You give the agent an output type (a Pydantic model) through the output_type argument. The model must return data of that shape, Pydantic checks it on arrival, and the agent asks the model to try again if the check fails. You can add your own validator that raises ModelRetry. Retries come from a small budget, and request_limit (50 by default) makes a run that goes on too long raise UsageLimitExceeded instead of running forever.",
+      "check_answers": [
+        "It defaults to 1, and it can be set on the agent.",
+        "The default request_limit is 50.",
+        "The run raises UsageLimitExceeded instead of returning a result."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "The `Agent` class constructor takes an `output_type` argument. ... A run that hits a limit raises `UsageLimitExceeded` instead of returning a result."
+      },
+      "problems": []
+    }
+  ]
+}

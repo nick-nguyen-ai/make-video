@@ -1,0 +1,5 @@
+file 'D:/Project/make-video/teaching/pydantic-ai/courses/how-agents-work/intro/video-kit/assets/voice/parts/00f4d3f48b311a82.wav'
+file 'D:/Project/make-video/teaching/pydantic-ai/courses/how-agents-work/intro/video-kit/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/teaching/pydantic-ai/courses/how-agents-work/intro/video-kit/assets/voice/parts/d60bd211a34ccd79.wav'
+file 'D:/Project/make-video/teaching/pydantic-ai/courses/how-agents-work/intro/video-kit/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/teaching/pydantic-ai/courses/how-agents-work/intro/video-kit/assets/voice/parts/78f6871d6f9380c5.wav'

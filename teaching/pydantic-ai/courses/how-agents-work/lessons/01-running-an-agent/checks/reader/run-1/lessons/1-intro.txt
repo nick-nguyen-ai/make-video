@@ -1,0 +1,22 @@
+LESSON: How Pydantic AI agents work
+
+Before you start: You can read simple Python functions, and you know what a language model is.
+
+Opening question: What will this course teach you?
+
+Step 1. A question for a model
+Your program has a question for a language model. Something has to carry it there and bring an answer back. This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on.
+
+Step 2. The agent holds the conversation
+Agents are Pydantic AI's primary interface for interacting with LLMs. Running the agent means conducting a conversation with the LLM until a final response is reached.
+
+Step 3. Tools let the model act
+Function tools provide a mechanism for models to perform actions and retrieve extra information. The LLM decides to use a tool and asks the agent to call it. The agent runs the tool and sends the result back.
+
+Step 4. An answer you can rely on
+The `Agent` class constructor takes an `output_type` argument. If validation of the output fails, the agent is prompted to try again. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.
+[General background, not from the documentation] A constructor is the function that creates an object, and an argument is a value passed to a function. Validation means checking that data has the expected form, and to raise an error is how code signals a problem.
+
+Step 5. Built from the documentation
+Every fact in this course is tied to an exact passage of the Pydantic AI documentation. Each lesson shows the version it was built from, and lists its sources. This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on.
+

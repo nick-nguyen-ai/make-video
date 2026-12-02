@@ -1,0 +1,8 @@
+[
+  { "question_id": "q04", "topic": "the explicit count of instruction types that can be combined on one agent", "source_id": "docs-agent" },
+  { "question_id": "q06", "topic": "the docstring styles from which tool parameter descriptions are extracted", "source_id": "docs-tools" },
+  { "question_id": "q13", "topic": "the relationship between the synchronous and asynchronous run methods", "source_id": "docs-dependencies" },
+  { "question_id": "q20", "topic": "when the tool call limit is checked and how parallel tool calls over the limit are handled", "source_id": "docs-agent" },
+  { "question_id": "q21", "topic": "which tool decorator is considered the default and the stated reason", "source_id": "docs-tools" },
+  { "question_id": "q22", "topic": "whether the dependency type argument is used at runtime and what it is for", "source_id": "docs-dependencies" }
+]

@@ -1,0 +1,91 @@
+{
+  "id": "context-window",
+  "title": "The context window",
+  "description": "What the context window is and what fills it over a session.",
+  "understand_before": [
+    "context-engineering",
+    "claude-md-memory"
+  ],
+  "statements": [
+    {
+      "id": "context-window-001",
+      "text": "The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session.",
+      "source_id": "docs-agent-loop",
+      "heading": "The context window",
+      "quote": "The context window is the total amount of information available to Claude during a session. It does not reset between turns within a session.",
+      "critical": false
+    },
+    {
+      "id": "context-window-002",
+      "text": "Everything accumulates in the context window: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.",
+      "source_id": "docs-agent-loop",
+      "heading": "The context window",
+      "quote": "Everything accumulates: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.",
+      "critical": false
+    },
+    {
+      "id": "context-window-003",
+      "text": "Content that stays the same across turns (system prompt, tool definitions, CLAUDE.md) is automatically prompt cached, which reduces cost and latency for repeated prefixes.",
+      "source_id": "docs-agent-loop",
+      "heading": "The context window",
+      "quote": "Content that stays the same across turns (system prompt, tool definitions, CLAUDE.md) is automatically [prompt cached](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), which reduces cost and latency for repeated prefixes.",
+      "critical": false
+    },
+    {
+      "id": "context-window-004",
+      "text": "The system prompt loads on every request and is a small fixed cost that is always present.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "**System prompt** | Every request | Small fixed cost, always present",
+      "critical": false
+    },
+    {
+      "id": "context-window-005",
+      "text": "CLAUDE.md files load at session start via `settingSources`, and their full content is in every request but prompt-cached.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "**CLAUDE.md files** | Session start, via [`settingSources`](https://code.claude.com/docs/en/agent-sdk/claude-code-features) | Full content in every request (but prompt-cached)",
+      "critical": true
+    },
+    {
+      "id": "context-window-006",
+      "text": "Tool definitions load on every request for core built-in tools such as Bash, Read, and Edit, and on demand for MCP tools and other built-in tools, which tool search defers by default.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "Every request for core built-in tools such as Bash, Read, and Edit; on demand for MCP tools and other built-in tools, which [tool search](https://code.claude.com/docs/en/agent-sdk/mcp.md#mcp-tool-search) defers by default",
+      "critical": true
+    },
+    {
+      "id": "context-window-007",
+      "text": "Conversation history accumulates over turns and grows with each turn: prompts, responses, tool inputs, and tool outputs.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "**Conversation history** | Accumulates over turns | Grows with each turn: prompts, responses, tool inputs, tool outputs",
+      "critical": false
+    },
+    {
+      "id": "context-window-008",
+      "text": "Skill descriptions load at session start via setting sources as short summaries, and the full content loads only when the skill is invoked.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "**Skill descriptions** | Session start, via setting sources | Short summaries; full content loads only when invoked",
+      "critical": true
+    },
+    {
+      "id": "context-window-009",
+      "text": "Large tool outputs consume significant context, and reading a big file or running a command with verbose output can use thousands of tokens in a single turn.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "Large tool outputs consume significant context. Reading a big file or running a command with verbose output can use thousands of tokens in a single turn.",
+      "critical": false
+    },
+    {
+      "id": "context-window-010",
+      "text": "Context accumulates across turns, so longer sessions with many tool calls build up significantly more context than short ones.",
+      "source_id": "docs-agent-loop",
+      "heading": "What consumes context",
+      "quote": "Context accumulates across turns, so longer sessions with many tool calls build up significantly more context than short ones.",
+      "critical": false
+    }
+  ]
+}

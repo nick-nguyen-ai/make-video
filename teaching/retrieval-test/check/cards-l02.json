@@ -1,0 +1,806 @@
+[
+ {
+  "case": "program",
+  "kind": "component",
+  "need": "Your Python program, the dice game.",
+  "candidates": [
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses.",
+    "not_for": [
+     "work that runs later without a caller waiting (use background-worker)",
+     "one short piece of code run on demand (use function)",
+     "one route of an API (use api-endpoint)"
+    ],
+    "versus": [
+     "background-worker: choose service when a caller is waiting for the answer",
+     "function: choose service when the program stays running between requests",
+     "container: choose service when the lesson is about what the code does, not how it is packaged",
+     "web-app: choose service when the code owns the business rules or data, and does not build what the person sees",
+     "api-endpoint: choose service when the lesson is about the program that owns all the routes, not one route",
+     "serverless-function: choose service when the program stays running between requests, not only while it handles one call",
+     "managed-service: choose service when the software is written and run by us, not supplied and run by the provider",
+     "pod: choose service when the lesson is about what the code does for its callers, not about how the cluster places copies",
+     "service-identity: choose service when you mean the program doing the work, not the account it runs as"
+    ]
+   },
+   {
+    "id": "configuration",
+    "summary": "The set of settings a program reads to decide how to run.",
+    "not_for": [
+     "a password, key or other sensitive value (use secret)",
+     "one on or off choice flipped while running (use feature-flag)",
+     "settings handed to a container by the platform (use config-map)",
+     "the place a build runs in, such as test or production (use environment)",
+     "written guidance given to a model (use instructions)"
+    ],
+    "versus": [
+     "feature-flag: choose configuration when you mean the whole set of settings read at start, not one switch flipped while running",
+     "config-map: choose configuration when the lesson is about settings in general, not the platform object that hands them to a container",
+     "secret: choose configuration when the values are not sensitive and can be read by anyone on the team",
+     "environment: choose configuration when you mean the values, not the place they apply to",
+     "instructions: choose configuration when a program reads the values, not a model reading guidance",
+     "file: choose configuration when the content is settings that steer a program, not data to process",
+     "schema: choose configuration when it holds values that steer a program, not the definition of the shape of data",
+     "prompt-version: choose configuration when it is system settings, not model-facing wording that is tested by evaluation",
+     "infrastructure-plan: choose configuration when it holds settings an application reads, not a preview of changes to machines and networks",
+     "secret-store: choose configuration when the values are ordinary settings that would grant no access if exposed",
+     "policy: choose configuration when the content says how the software should run, not what is allowed"
+    ]
+   },
+   {
+    "id": "log",
+    "summary": "Timestamped text lines a program writes about what it did.",
+    "not_for": [
+     "a protected record of who did what and when (use audit-log)",
+     "one request followed across several services (use trace)",
+     "the steps of one model or agent run (use model-trace)",
+     "a number tracked over time (use metric)",
+     "ordered events that other programs read and replay (use stream)"
+    ],
+    "versus": [
+     "audit-log: choose log when the lines are for debugging and may be dropped or rotated, not kept as proof of who did what",
+     "trace: choose log when the lines are loose text from one program, not linked timings of one request across services",
+     "model-trace: choose log when the lines are plain text from any program, not the nested steps of one model or agent run",
+     "metric: choose log when the detail is in the words of each line, not in a number counted over time",
+     "stream: choose log when the entries are text for people to debug with, not events other programs consume",
+     "file: choose log when the content is a growing record of what happened, not a single piece of stored data",
+     "dead-letter-queue: choose log when only a text line about the failure is written, and the failed message itself is not kept",
+     "change-record: choose log when it is produced continuously by running software, not written once per change by a person"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "agent",
+  "kind": "component",
+  "need": "The agent. It runs tools and keeps the loop going.",
+  "candidates": [
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action.",
+    "not_for": [
+     "the model that only produces text (use language-model)",
+     "an agent started by another agent (use sub-agent)",
+     "a part that only assigns work to agents (use orchestrator)"
+    ],
+    "versus": [
+     "language-model: choose agent when the component acts and loops, not only turns text into text",
+     "sub-agent: choose agent when it is the top agent that the user or system talks to",
+     "orchestrator: choose agent when it does the work itself instead of only handing it out",
+     "planner: choose agent when it carries out the steps as well as deciding them",
+     "retry-loop: choose agent when you show a whole goal-seeking program, not only its check and redo cycle",
+     "runner: choose agent when it is a model that decides what to do next, not a machine that runs fixed build steps"
+    ]
+   },
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action.",
+    "not_for": [
+     "the message that asks for a tool to run (use tool-call)",
+     "the outside system a tool reaches (use external-system)",
+     "searching stored text for a model (use retriever)"
+    ],
+    "versus": [
+     "tool-call: choose tool when you mean the thing that runs, not the request to run it",
+     "function: choose tool when an agent chooses when to call it",
+     "retriever: choose tool when the capability is general, not specifically text search",
+     "sub-agent: choose tool when the helper runs one fixed operation and does not reason in its own loop",
+     "loader: choose tool when it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+    ]
+   },
+   {
+    "id": "human-approval-step",
+    "summary": "A pause where an agent waits for a person to allow an action.",
+    "not_for": [
+     "the person who decides (use approver)",
+     "the record that permission was given (use approval)",
+     "an automatic rule that blocks content (use guardrail)",
+     "a standing right to do an action (use permission)",
+     "a person reading a code change (use reviewer or pull-request)"
+    ],
+    "versus": [
+     "approver: choose human-approval-step when you mean the waiting point in the flow, not the person who decides",
+     "approval: choose human-approval-step when you show the pause itself, not the record that permission was given",
+     "guardrail: choose human-approval-step when a person decides each time, not an automatic rule",
+     "permission: choose human-approval-step when consent is asked for this one action, not granted in advance",
+     "reviewer: choose human-approval-step when you mean the waiting point in an agent's flow, not the person who examines the change",
+     "feedback: choose human-approval-step when it happens before the action and blocks it until a person allows it",
+     "pull-request: choose human-approval-step when a person confirms an action of a running agent, not reviews a code change before merge"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "model",
+  "kind": "component",
+  "need": "The language model. It decides which tool to ask for.",
+  "candidates": [
+   {
+    "id": "language-model",
+    "summary": "A model that turns input text into output text, one request at a time.",
+    "not_for": [
+     "a loop that decides and acts through tools (use agent)",
+     "the outside company that hosts the model (use model-provider)",
+     "turning text into vectors for search (use embedding-model)",
+     "reordering found passages by relevance (use reranker)",
+     "a store of saved model versions (use model-registry)"
+    ],
+    "versus": [
+     "agent: choose language-model when the component only turns text into text and does not loop or act",
+     "model-provider: choose language-model when you mean the model itself, not the outside party that hosts it",
+     "embedding-model: choose language-model when the output is written text, not a vector of numbers",
+     "evaluator: choose language-model when the model produces the answer rather than scoring one",
+     "model-registry: choose language-model when you mean the model that is running, not the catalogue of its versions"
+    ]
+   },
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action.",
+    "not_for": [
+     "the message that asks for a tool to run (use tool-call)",
+     "the outside system a tool reaches (use external-system)",
+     "searching stored text for a model (use retriever)"
+    ],
+    "versus": [
+     "tool-call: choose tool when you mean the thing that runs, not the request to run it",
+     "function: choose tool when an agent chooses when to call it",
+     "retriever: choose tool when the capability is general, not specifically text search",
+     "sub-agent: choose tool when the helper runs one fixed operation and does not reason in its own loop",
+     "loader: choose tool when it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+    ]
+   },
+   {
+    "id": "prompt",
+    "summary": "The text sent to a language model for one request.",
+    "not_for": [
+     "standing rules that apply to every request (use instructions)",
+     "a saved and numbered revision of the text (use prompt-version)",
+     "the space the text must fit in (use context-window)",
+     "a text screen where a person types commands (use command-line)"
+    ],
+    "versus": [
+     "instructions: choose prompt when the text belongs to one request, not standing rules for every request",
+     "prompt-version: choose prompt when you show the text in use, not a saved revision of it",
+     "context-window: choose prompt when you mean the written text, not the limited space it must fit in",
+     "question-set: choose prompt when it is one input sent for real, not a list of test questions",
+     "command-line: choose prompt when you mean text sent to a language model, not a command typed to run a tool",
+     "tool-call: choose prompt when the text travels into the model, not from the model outward"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "roll",
+  "kind": "component",
+  "need": "The dice tool, a Python function that does real work.",
+  "candidates": [
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action.",
+    "not_for": [
+     "the message that asks for a tool to run (use tool-call)",
+     "the outside system a tool reaches (use external-system)",
+     "searching stored text for a model (use retriever)"
+    ],
+    "versus": [
+     "tool-call: choose tool when you mean the thing that runs, not the request to run it",
+     "function: choose tool when an agent chooses when to call it",
+     "retriever: choose tool when the capability is general, not specifically text search",
+     "sub-agent: choose tool when the helper runs one fixed operation and does not reason in its own loop",
+     "loader: choose tool when it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+    ]
+   },
+   {
+    "id": "function",
+    "summary": "One named piece of code inside a program that does one job.",
+    "not_for": [
+     "code deployed and billed on its own per call (use serverless-function)",
+     "a long-running program that owns many routes (use service)",
+     "something an agent is allowed to call (use tool)",
+     "one request an agent makes to a capability (use tool-call)"
+    ],
+    "versus": [
+     "serverless-function: choose function when the code lives inside a larger program and is not deployed or scaled on its own",
+     "service: choose function when you mean one piece of logic, not the running program that holds it",
+     "tool: choose function when ordinary code calls it directly, not an agent choosing it from a list",
+     "api-endpoint: choose function when you mean the code that does the work, not the address a caller reaches it by",
+     "step: choose function when it is code inside a program, not one stage of a build or delivery run",
+     "middleware: choose function when it is one piece of logic called for one job, not a layer wrapped around every request",
+     "tool-call: choose function when it is the code that runs, not a model's request to run it"
+    ]
+   },
+   {
+    "id": "service",
+    "summary": "A running program that receives requests and returns responses.",
+    "not_for": [
+     "work that runs later without a caller waiting (use background-worker)",
+     "one short piece of code run on demand (use function)",
+     "one route of an API (use api-endpoint)"
+    ],
+    "versus": [
+     "background-worker: choose service when a caller is waiting for the answer",
+     "function: choose service when the program stays running between requests",
+     "container: choose service when the lesson is about what the code does, not how it is packaged",
+     "web-app: choose service when the code owns the business rules or data, and does not build what the person sees",
+     "api-endpoint: choose service when the lesson is about the program that owns all the routes, not one route",
+     "serverless-function: choose service when the program stays running between requests, not only while it handles one call",
+     "managed-service: choose service when the software is written and run by us, not supplied and run by the provider",
+     "pod: choose service when the lesson is about what the code does for its callers, not about how the cluster places copies",
+     "service-identity: choose service when you mean the program doing the work, not the account it runs as"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "name",
+  "kind": "component",
+  "need": "A second tool, a Python function.",
+  "candidates": [
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action.",
+    "not_for": [
+     "the message that asks for a tool to run (use tool-call)",
+     "the outside system a tool reaches (use external-system)",
+     "searching stored text for a model (use retriever)"
+    ],
+    "versus": [
+     "tool-call: choose tool when you mean the thing that runs, not the request to run it",
+     "function: choose tool when an agent chooses when to call it",
+     "retriever: choose tool when the capability is general, not specifically text search",
+     "sub-agent: choose tool when the helper runs one fixed operation and does not reason in its own loop",
+     "loader: choose tool when it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+    ]
+   },
+   {
+    "id": "function",
+    "summary": "One named piece of code inside a program that does one job.",
+    "not_for": [
+     "code deployed and billed on its own per call (use serverless-function)",
+     "a long-running program that owns many routes (use service)",
+     "something an agent is allowed to call (use tool)",
+     "one request an agent makes to a capability (use tool-call)"
+    ],
+    "versus": [
+     "serverless-function: choose function when the code lives inside a larger program and is not deployed or scaled on its own",
+     "service: choose function when you mean one piece of logic, not the running program that holds it",
+     "tool: choose function when ordinary code calls it directly, not an agent choosing it from a list",
+     "api-endpoint: choose function when you mean the code that does the work, not the address a caller reaches it by",
+     "step: choose function when it is code inside a program, not one stage of a build or delivery run",
+     "middleware: choose function when it is one piece of logic called for one job, not a layer wrapped around every request",
+     "tool-call: choose function when it is the code that runs, not a model's request to run it"
+    ]
+   },
+   {
+    "id": "reviewer",
+    "summary": "A person who examines a proposed change and gives feedback on it.",
+    "not_for": [
+     "the person with authority to permit the change (use approver)",
+     "an automated score against a standard (use evaluator)",
+     "an automated check that blocks content (use guardrail)",
+     "the pause in a flow that waits for a person (use human-approval-step)"
+    ],
+    "versus": [
+     "approver: choose reviewer when the person gives an opinion on quality, and someone else holds the authority to permit",
+     "evaluator: choose reviewer when a human reads and comments, not an automated scorer",
+     "developer: choose reviewer when the person examines a change they did not write",
+     "human-approval-step: choose reviewer when you mean the person, not the waiting point in the flow",
+     "feedback: choose reviewer when you mean the person who gives the judgement, not the rating itself",
+     "pull-request: choose reviewer when you mean the person who reads the proposal, not the proposal being read",
+     "on-call-person: choose reviewer when the person reads a proposed change, and does not act on a running system",
+     "vulnerability-scan: choose reviewer when a person reads the change and judges it, not an automatic check against known weaknesses"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "messages",
+  "kind": "component",
+  "need": "The messages of this run, growing with each turn of the loop.",
+  "candidates": [
+   {
+    "id": "context-window",
+    "summary": "The limited space holding all the text a model reads in one request.",
+    "not_for": [
+     "a spending limit across many requests (use token-budget)",
+     "facts kept between conversations (use memory)",
+     "a library of source documents to search (use knowledge-base)",
+     "the text of one request (use prompt)"
+    ],
+    "versus": [
+     "token-budget: choose context-window when the limit applies inside one request, not across a whole task",
+     "memory: choose context-window when the content is only what the model sees now and is gone afterwards",
+     "prompt: choose context-window when you mean the space and its limit, not the text placed in it",
+     "knowledge-base: choose context-window when the text is already in front of the model, not waiting to be found",
+     "chunker: choose context-window when you mean the limit that passages must fit into, not the step that sizes them",
+     "model-trace: choose context-window when it is what the model can see at one moment, not a record of the whole run over time"
+    ]
+   },
+   {
+    "id": "agent",
+    "summary": "A program that uses a language model to decide its next action.",
+    "not_for": [
+     "the model that only produces text (use language-model)",
+     "an agent started by another agent (use sub-agent)",
+     "a part that only assigns work to agents (use orchestrator)"
+    ],
+    "versus": [
+     "language-model: choose agent when the component acts and loops, not only turns text into text",
+     "sub-agent: choose agent when it is the top agent that the user or system talks to",
+     "orchestrator: choose agent when it does the work itself instead of only handing it out",
+     "planner: choose agent when it carries out the steps as well as deciding them",
+     "retry-loop: choose agent when you show a whole goal-seeking program, not only its check and redo cycle",
+     "runner: choose agent when it is a model that decides what to do next, not a machine that runs fixed build steps"
+    ]
+   },
+   {
+    "id": "human-approval-step",
+    "summary": "A pause where an agent waits for a person to allow an action.",
+    "not_for": [
+     "the person who decides (use approver)",
+     "the record that permission was given (use approval)",
+     "an automatic rule that blocks content (use guardrail)",
+     "a standing right to do an action (use permission)",
+     "a person reading a code change (use reviewer or pull-request)"
+    ],
+    "versus": [
+     "approver: choose human-approval-step when you mean the waiting point in the flow, not the person who decides",
+     "approval: choose human-approval-step when you show the pause itself, not the record that permission was given",
+     "guardrail: choose human-approval-step when a person decides each time, not an automatic rule",
+     "permission: choose human-approval-step when consent is asked for this one action, not granted in advance",
+     "reviewer: choose human-approval-step when you mean the waiting point in an agent's flow, not the person who examines the change",
+     "feedback: choose human-approval-step when it happens before the action and blocks it until a person allows it",
+     "pull-request: choose human-approval-step when a person confirms an action of a running agent, not reviews a code change before merge"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "retries",
+  "kind": "component",
+  "need": "The tool retry count, a small budget of one retry.",
+  "candidates": [
+   {
+    "id": "retry",
+    "summary": "One more attempt at a call that has just failed.",
+    "not_for": [
+     "an agent producing a new answer after a failed check (use retry-loop)",
+     "undoing a change and going back to the earlier version (use rollback)",
+     "returning a substitute answer instead of trying again (use fallback)",
+     "stopping all calls to a failing dependency for a while (use circuit-breaker)",
+     "keeping a message that failed every attempt (use dead-letter-queue)"
+    ],
+    "versus": [
+     "retry-loop: choose retry when ordinary code repeats the identical call after a failure, with no model revising its own output",
+     "rollback: choose retry when the same action is attempted again, not undone",
+     "timeout: choose retry when the point is the next attempt after a failure, not the time limit that declared the failure",
+     "circuit-breaker: choose retry when the caller keeps trying a few more times instead of stopping all calls for a while",
+     "fallback: choose retry when the caller still wants the real answer and asks again, instead of accepting a substitute",
+     "idempotency-key: choose retry when you mean the repeated attempt itself, not the value that makes repeating it safe",
+     "dead-letter-queue: choose retry when attempts are still being made, not finally set aside"
+    ]
+   },
+   {
+    "id": "token-budget",
+    "summary": "A limit on how much model usage a task may spend.",
+    "not_for": [
+     "limiting requests per second (use rate-limiter)",
+     "how much text fits in one model request (use context-window)",
+     "a measured signal on a chart (use metric)"
+    ],
+    "versus": [
+     "rate-limiter: choose token-budget when the limit is a total to spend, not a speed",
+     "context-window: choose token-budget when the limit applies across many requests, not inside one",
+     "metric: choose token-budget when the count has a ceiling that stops work",
+     "service-level-objective: choose token-budget when the limit is model usage or money to spend, not allowed failures against a reliability target",
+     "token: choose token-budget when it is a count of text units a model may spend, not an access proof",
+     "timeout: choose token-budget when the limit is measured in units that are spent, not in time"
+    ]
+   },
+   {
+    "id": "tool",
+    "summary": "A function an agent can call to read data or take an action.",
+    "not_for": [
+     "the message that asks for a tool to run (use tool-call)",
+     "the outside system a tool reaches (use external-system)",
+     "searching stored text for a model (use retriever)"
+    ],
+    "versus": [
+     "tool-call: choose tool when you mean the thing that runs, not the request to run it",
+     "function: choose tool when an agent chooses when to call it",
+     "retriever: choose tool when the capability is general, not specifically text search",
+     "sub-agent: choose tool when the helper runs one fixed operation and does not reason in its own loop",
+     "loader: choose tool when it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "program-agent",
+  "kind": "connection",
+  "need": "Your program calls the agent and waits for the output.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer.",
+    "not_for": [
+     "sending without waiting for an answer (use one-way-message)",
+     "a continuous flow of data (use stream-flow)",
+     "calling a part we do not own (use external-call)"
+    ],
+    "versus": [
+     "one-way-message: choose call-and-reply when the sender needs the answer before it can continue",
+     "external-call: choose call-and-reply when both ends are parts we own and run",
+     "stream-flow: choose call-and-reply when it is one question and one answer, not a flow"
+    ]
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through.",
+    "not_for": [
+     "a route that works but is unused this step (use ghost-link)",
+     "a route taken only sometimes (use conditional-route)"
+    ],
+    "versus": [
+     "ghost-link: choose blocked-route when the route was tried and stopped, not merely unused",
+     "conditional-route: choose blocked-route when the route is closed now, not waiting on a condition",
+     "external-call: choose blocked-route when the stop happens on our side, before the outside part is reached",
+     "failure: choose blocked-route when you mean the closed line, not what travels back along it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "agent-model",
+  "kind": "connection",
+  "need": "The agent sends the messages to the hosted language model and waits for its reply.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer.",
+    "not_for": [
+     "sending without waiting for an answer (use one-way-message)",
+     "a continuous flow of data (use stream-flow)",
+     "calling a part we do not own (use external-call)"
+    ],
+    "versus": [
+     "one-way-message: choose call-and-reply when the sender needs the answer before it can continue",
+     "external-call: choose call-and-reply when both ends are parts we own and run",
+     "stream-flow: choose call-and-reply when it is one question and one answer, not a flow"
+    ]
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting.",
+    "not_for": [
+     "a call that needs the answer before continuing (use call-and-reply)",
+     "a continuous flow of data (use stream-flow)",
+     "a route only taken when a condition holds (use conditional-route)"
+    ],
+    "versus": [
+     "stream-flow: choose one-way-message when it is single messages, not a continuous flow",
+     "call-and-reply: choose one-way-message when the sender carries on at once and expects no reply"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "agent-tool",
+  "kind": "connection",
+  "need": "The agent runs a tool, a function inside our own program, and gets its result back.",
+  "candidates": [
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through.",
+    "not_for": [
+     "a route that works but is unused this step (use ghost-link)",
+     "a route taken only sometimes (use conditional-route)"
+    ],
+    "versus": [
+     "ghost-link: choose blocked-route when the route was tried and stopped, not merely unused",
+     "conditional-route: choose blocked-route when the route is closed now, not waiting on a condition",
+     "external-call: choose blocked-route when the stop happens on our side, before the outside part is reached",
+     "failure: choose blocked-route when you mean the closed line, not what travels back along it"
+    ]
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step.",
+    "not_for": [
+     "a route that was refused (use blocked-route)",
+     "a route that may be taken next (use conditional-route)"
+    ],
+    "versus": [
+     "blocked-route: choose ghost-link when the route works; it is just not used now",
+     "conditional-route: choose ghost-link when the route is not part of what this step explains"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-prompt",
+  "kind": "packet",
+  "need": "The prompts and the user's message travelling from the agent to the model.",
+  "candidates": [
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   },
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it.",
+    "not_for": [
+     "the answer coming back (use response)",
+     "something announced with no reply expected (use event)"
+    ],
+    "versus": [
+     "response: choose request when it goes out to ask, it does not bring an answer back",
+     "event: choose request when the sender expects an answer"
+    ]
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-description",
+  "kind": "packet",
+  "need": "The tool's description, sent to the model so it knows what the tool is for.",
+  "candidates": [
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected.",
+    "not_for": [
+     "asking for something (use request)",
+     "many items moved at once (use batch)"
+    ],
+    "versus": [
+     "request: choose event when nobody is asked to reply",
+     "batch: choose event when it is a single happening, not many items together"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-call",
+  "kind": "packet",
+  "need": "The model asking the agent to call roll_dice().",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it.",
+    "not_for": [
+     "the answer coming back (use response)",
+     "something announced with no reply expected (use event)"
+    ],
+    "versus": [
+     "response: choose request when it goes out to ask, it does not bring an answer back",
+     "event: choose request when the sender expects an answer"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-result",
+  "kind": "packet",
+  "need": "The tool's result, the number 4, coming back to the agent.",
+  "candidates": [
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-return",
+  "kind": "packet",
+  "need": "The tool return, the result passed from the agent back to the model.",
+  "candidates": [
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-final",
+  "kind": "packet",
+  "need": "The model's final response coming back to the agent.",
+  "candidates": [
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "p-retry",
+  "kind": "packet",
+  "need": "The agent tells the model the arguments were invalid so it retries.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it.",
+    "not_for": [
+     "the answer coming back (use response)",
+     "something announced with no reply expected (use event)"
+    ],
+    "versus": [
+     "response: choose request when it goes out to ask, it does not bring an answer back",
+     "event: choose request when the sender expects an answer"
+    ]
+   }
+  ]
+ }
+]

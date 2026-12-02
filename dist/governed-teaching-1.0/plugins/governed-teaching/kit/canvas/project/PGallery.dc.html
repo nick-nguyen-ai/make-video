@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player catalogue gallery</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+.gx-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px 12px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.gx-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px}
+.gx-gl{display:flex;align-items:center;gap:10px}
+.gx-out{font:700 10px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:3px;background:var(--yellow);color:var(--on-yellow)}
+.gx-card code{display:block;width:100%;text-align:center;font:10.5px/1.35 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 2880px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<h1 class="ps-h1">{{title}}</h1>
+<p class="ps-lede">Every component in the Player style. Each card shows the glyph alone at 24 and 48 pixels in black, then the finished part: base shape, upright glyph and default face. Yellow with a dashed outline marks the few parts we do not own. No component needed a new base shape.</p>
+
+<div class="ps-cols ps-sec" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: start">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="pp-theme pp-stage" data-theme="{{th.id}}" style="padding: 24px; border: 1px solid var(--line)">
+<p class="pp-label">{{th.name}}</p>
+<sc-for list="{{domains}}" as="d" hint-placeholder-count="8">
+<div>
+<h2 class="ps-h2" style="margin-top: 28px">{{d.name}} <span style="color: var(--muted); letter-spacing: 0">- {{d.count}}</span></h2>
+<div class="ps-cols" style="grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{d.cards}}" as="c" hint-placeholder-count="10">
+<div class="gx-card">
+<div class="gx-top"><div class="gx-gl"><svg class="ps-g" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="{{c.g}}"></use></svg><svg class="ps-g ps-g48" width="48" height="48" viewBox="0 0 24 24" aria-hidden="true"><use href="{{c.g}}"></use></svg></div><sc-if value="{{c.out}}" hint-placeholder-val="{{ false }}"><span class="gx-out">Outside</span></sc-if></div>
+<div style="width: 118px"><svg class="{{c.cls}}" viewBox="-20 -28 168 176" role="img" aria-label="{{c.alt}}"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="{{c.base}}"></use><use href="{{c.g}}" class="{{c.slot}}"></use><use href="#pl-xmark" class="{{c.slot}}"></use><use href="#pl-badge"></use></svg></div>
+<span class="tag">{{c.name}}</span>
+<code>{{c.id}}<br>{{c.recipe}}</code>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"half":{"editor":"enum","options":["first","second"],"default":"first"},"$preview":{"width":2880,"height":5600}}'>
+class Component extends DCLogic {
+renderVals() {
+var first = [
+['People and clients', 'user person speech-bubble pale - User|team person two-people pale - Team|crowd person three-people pale - Crowd|developer person code-brackets pale - Developer|reviewer person eye pale - Reviewer|approver person check-circle pale - Approver|browser device window pale - Browser|mobile-app device phone pale - Mobile_app|command-line device prompt pale - Command_line|your-program device code-file pale - Your_program|external-system cloud plug yellow o External_system'],
+['Frontend and edge', 'web-app block layout white - Web_app|static-site doc pages white - Static_site|cdn block globe white - CDN|dns block signpost white - DNS|load-balancer gate split-equal white - Load_balancer|api-gateway gate fan-out white - API_gateway|reverse-proxy gate relay white - Reverse_proxy|web-application-firewall gate brick-wall white - Web_application_firewall'],
+['Backend', 'service block cog white - Service|api-endpoint cube route-pin white - API_endpoint|function cube braces white - Function|background-worker block gears white - Background_worker|scheduler block clock white - Scheduler|webhook block hook white - Webhook|batch-job block batch white - Batch_job|middleware gate pass-through white - Middleware|feature-flag cube flag white - Feature_flag|configuration doc sliders white - Configuration|boundary-area area dashed-box light - Boundary_area'],
+['Data', 'relational-database cyl table white - Relational_database|document-store cyl nested-doc white - Document_store|key-value-cache cyl bolt white - Key-value_cache|object-storage cyl bucket white - Object_storage|data-warehouse cyl columns white - Data_warehouse|search-index cyl index-tabs white - Search_index|vector-store cyl vector-points white - Vector_store|file doc page white - File|schema doc structure white - Schema|migration doc step-arrow white - Migration|replica cyl copy white - Replica|backup cyl rewind white - Backup'],
+['Messaging', 'queue lane bars-arrow white - Queue|topic lane broadcast white - Topic|stream lane waves white - Stream|event-bus lane bus-taps white - Event_bus|dead-letter-queue lane envelope-x white - Dead_letter_queue|consumer-group area group-dots light - Consumer_group'],
+['AI and agents', 'language-model block neural-nodes yellow o Language_model|model-server tall neural-server light - Model_server|model-provider cloud hub yellow o Model_provider|agent block spark white - Agent|sub-agent block spark-branch white - Sub-agent|orchestrator block hierarchy white - Orchestrator|tool block wrench white - Tool|tool-call cube call-arrow white - Tool_call|prompt doc text-cursor white - Prompt|instructions doc list-check white - Instructions|context-window tray frame pale - Context_window|message-history lane message-list pale - Message_history|memory cyl bookmark white - Memory|structured-output doc form white - Structured_output|guardrail gate shield-check white - Guardrail|router gate fork white - Router|human-approval-step gate hand white - Human_approval_step|planner block route white - Planner|retry-loop block loop-arrow white - Retry_loop|token-budget tray token pale - Token_budget'],
+['Retrieval', 'document-source doc folder white - Document_source|loader block arrow-into white - Loader|chunker block split-pieces white - Chunker|embedding-model block to-vector white - Embedding_model|retriever block magnifier white - Retriever|reranker block ranked-bars white - Reranker|knowledge-base cyl book white - Knowledge_base|citation cube quote-mark white - Citation'],
+['Model operations', 'dataset cyl samples white - Dataset|question-set doc question white - Question_set|evaluator block balance white - Evaluator|experiment block flask white - Experiment|model-trace lane trace-steps white - Model_trace|model-registry tall tag light - Model_registry|prompt-version doc version-mark white - Prompt_version|feedback cube thumb-up white - Feedback']
+];
+var second = [
+['Cloud infrastructure', 'region area map-pin light - Region|availability-zone area zone-split light - Availability_zone|virtual-network area network-ring light - Virtual_network|subnet area slice light - Subnet|serverless-function cube braces-bolt white - Serverless_function|autoscaling-group area expand-arrows light - Autoscaling_group|managed-service cloud cog-check yellow o Managed_service|storage-volume cyl disk white - Storage_volume|virtual-machine tall chip light - Virtual_machine'],
+['Containers', 'image box sealed-box white - Image|image-registry tall shelf light - Image_registry|pod area pod-pair light - Pod|node tall server light - Node|cluster area cluster-hex light - Cluster|namespace area square-brackets light - Namespace|ingress gate door-in white - Ingress|sidecar box side-attach white - Sidecar|config-map doc key-list white - Config_map|container box layers white - Container'],
+['CI/CD', 'repository cyl commit-graph white - Repository|branch lane branch white - Branch|commit cube commit-dot white - Commit|pull-request doc pull-merge white - Pull_request|trigger cube press white - Trigger|job block task-box white - Job|step cube chevron-step white - Step|runner tall play-server light - Runner|build-artifact box archive white - Build_artifact|test-suite doc tests white - Test_suite|environment area env-frame light - Environment|deployment block rocket white - Deployment|release cube ribbon white - Release|rollback block undo-arrow white - Rollback|infrastructure-plan doc blueprint white - Infrastructure_plan|workflow pipe play-circle white - Workflow'],
+['Observability', 'log doc log-lines white - Log|metric cube pulse white - Metric|trace lane hops white - Trace|alert cube bell white - Alert|on-call-person person headset pale - On-call_person|health-check cube heart white - Health_check|service-level-objective doc target white - Service_level_objective|dashboard device bar-chart pale - Dashboard'],
+['Security and identity', 'identity-provider block person-shield white - Identity_provider|user-identity cube id-card white - User_identity|service-identity cube id-chip white - Service_identity|role doc badge white - Role|permission cube check-lock white - Permission|secret-store cyl vault white - Secret_store|key cube key white - Key|certificate doc lock-doc white - Certificate|token cube ticket white - Token|firewall gate flame white - Firewall|audit-log doc ledger white - Audit_log|vulnerability-scan block bug white - Vulnerability_scan|policy doc shield-lines white - Policy|secret cube masked white - Secret'],
+['Reliability', 'rate-limiter gate meter white - Rate_limiter|timeout cube hourglass white - Timeout|retry cube redo white - Retry|retry-budget tray attempt-count pale - Retry_budget|fallback block detour white - Fallback|bulkhead area compartments light - Bulkhead|idempotency-key cube dedupe white - Idempotency_key|health-probe block radar white - Health_probe|circuit-breaker gate open-switch white - Circuit_breaker'],
+['Governance', 'version-stamp cube stamp white - Version_stamp|approval cube signature white - Approval|change-record doc delta-lines white - Change_record|quarantine area barrier light - Quarantine|freshness-state cube clock-check white - Freshness_state|source-of-truth doc seal-check white - Source_of_truth']
+];
+var baseName = { person: 'person', gate: 'gate', block: 'block', cyl: 'cylinder', lane: 'lane', tall: 'tall block', box: 'container box', pipe: 'pipeline track', device: 'device', cube: 'cube', doc: 'document', cloud: 'cloud outline', tray: 'tray', area: 'boundary area' };
+var isSecond = (this.props.half ?? 'first') === 'second';
+var domains = (isSecond ? second : first).map(function (d) {
+var cards = d[1].split('|').map(function (row) {
+var r = row.split(' ');
+var out = r[4] === 'o';
+var name = r[5].replace(/_/g, ' ');
+return { id: r[0], name: name, out: out, g: '#g-' + r[2], base: '#pl-' + r[1], slot: 'pl-s-' + r[1], cls: 'pl pl-f-' + r[3] + (out ? ' pl-outside' : ''), recipe: baseName[r[1]] + ' + ' + r[2] + ' + ' + r[3], alt: name + ': ' + baseName[r[1]] + ' with ' + r[2] + ' mark' };
+});
+return { name: d[0], count: cards.length, cards: cards };
+});
+return {
+title: isSecond ? 'Catalogue - domains 9 to 15' : 'Catalogue - domains 1 to 8',
+domains: domains,
+themes: [{ id: 'light', name: 'Light theme' }, { id: 'dark', name: 'Dark theme' }]
+};
+}
+}
+</script>
+</body>
+</html>

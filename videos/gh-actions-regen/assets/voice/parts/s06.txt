@@ -1,0 +1,7 @@
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/365bd587d53c80ca.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/ecd650688012a19e.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/15e34eed74979d5f.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/videos/gh-actions-regen/assets/voice/parts/0eb2a9d97e8174be.wav'

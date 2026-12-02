@@ -1,0 +1,70 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "title": "A question for a model",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "title": "The agent holds the conversation",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "title": "Tools let the model act",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "title": "An answer you can rely on",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "title": "Built from the documentation",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "opening_answer": "",
+    "check_answers": [],
+    "answers": {
+      "R1": ""
+    },
+    "quotes": {
+      "R1": ""
+    },
+    "problems": []
+  }
+]

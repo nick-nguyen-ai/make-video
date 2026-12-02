@@ -1,0 +1,555 @@
+{
+  "verdicts": {
+    "3f678c04b0623af0487f648d9b430a84de3887a2443772db9d18c5e15c5ff61c": {
+      "unit": "1.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b56cf130bc0bbff518549ba65769196036f4fa3e55d8a6f8000513c1984b806a": {
+      "unit": "1.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c2fbd6202a9fafff921c72e2e5732606a38dbe48f51cf155e835517500014eec": {
+      "unit": "1.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "25baea9e8db8c13225f5e568d1ef42b378a009463b10fd25322b18389e108df8": {
+      "unit": "1.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "459e0971dedf07f00a9f45b461f1b366f90675227539f0977476901ea7a58229": {
+      "unit": "1.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-window-001",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "aabb3827b9815941ad0437c21d706ae60c9b4b0a78075a420f6316eb22dbe5e8": {
+      "unit": "2.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "391a23495ec2e57d20ad9815e4fe16c5677ed7cef8ab00b7748980954ffdf5e1": {
+      "unit": "2.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-window-002",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "c81845a5523e3fae2713537eef840eb63180b3e0c11897d52f95fbcf808275ff": {
+      "unit": "2.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-window-009",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "253bdc4c3aad42199674236910a2086961c9ef0fdda3a5d4ac150bb0e53aaa78": {
+      "unit": "2.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "979b1d7906101c27cb578f52010733f7818990b7d8751330e57e52ebddf2dad5": {
+      "unit": "step 2",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "abe030dbd782725a5aebcd55843874c6c7a13f011a114e92becfea4780125094": {
+      "unit": "3.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0e7fa5a5afabc15ae1cefe961e9cd3694db4d64aa66c585bdc24b0ca1c1d6260": {
+      "unit": "3.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-engineering-004",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "8476d52a82e8a133dbe7dbbca7035153a48010b45a11a99fa9403249ccf181b0": {
+      "unit": "3.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-engineering-011",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "46551b6588ca0681645ea55123bc5c1726e40bbe6cb70313d036b959ca47b241": {
+      "unit": "3.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "dd26e22f3111dbab8741fc91062b6a701de70d9173fcc18b80ab6030cb8c56f3": {
+      "unit": "4.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "448ac1135baca4e1c6265b4f8c1f57c5f156d1daf7119d5c32221766dd685c73": {
+      "unit": "4.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-engineering-030",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "a3afe7fbabd452e938919bc0bfd4ed162bdd4e607e47dd23b88ddd30f6ff6dea": {
+      "unit": "4.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "context-engineering-034",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "73df289ed18f2668198d4e6e6b98540c67e86b533c15d289108e45d0d328ca0b": {
+      "unit": "4.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "bbd464b992a89e488c9cb8d1be5429faef6dfbada684f3c591b18f295607dae8": {
+      "unit": "5.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7426cb4eb2cfda0412453d0655a3d7d4ffae8bd99fa0f2af94851dfa3ec41bc6": {
+      "unit": "5.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7e1166f79c2fbc1171e5accdc94d10d7fc6932c81dac0edb30bd12c0cdf8edd5": {
+      "unit": "5.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "claude-md-memory-001",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "e368d8c52b1dcad7e8101d08a0b581c1857acfb2fba5a8da7c4dc8be1846af70": {
+      "unit": "5.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "claude-md-memory-002",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "55bda31d1eb18f2ee0e64ba110b1ef52048fe50613e9ec7c36ba0d6b1f20367c": {
+      "unit": "6.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "35e33725ca779975df078bbb9301e63c1fcc382e510e5d47026c91c7726b0ed1": {
+      "unit": "6.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "claude-md-memory-003",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "665ca1bb386336ddcd6332359342a1342493e085ff289a81d5f0be035e169935": {
+      "unit": "6.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f81928a5dc14bd6207cf6989507b0f1f92263a2f9e85e6776a21ef94a0251ce5": {
+      "unit": "6.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "auto-memory-008",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "9501735d3f8425ffa5ed3a1855a2d3b730f3eb1226b33e049c1cf8c77f09344f": {
+      "unit": "7.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d6e2593b45e2a42830156ac49854ad2bf0d358db450b5983d1c50eb07537097b": {
+      "unit": "7.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "context-window-001",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "142edacbee11f5597705f92fd86030773f11ee5fc3ca4700ec27edc7b58ceb40": {
+      "unit": "7.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "claude-md-memory-010",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "383fe0936f10b0d9ad4a53171bbc5d2a4955738a0c0ff9f8a5c7b44fa9236a35": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "G9": "The first step shows a situation, not a definition.",
+        "G10": "session, context window, token, compaction, CLAUDE.md, auto memory",
+        "G11": "The dice game's run was a conversation the agent held for it, from message to output."
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e3c639a4973bde2fcea05010575f6328c5371f8f4eeaebd97bd7265b8f68198a": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "G9": "The agent is fixing the failing tests. It runs tests, reads files and writes replies. Where does all of that go?",
+        "G10": "One spelling per term: agent, agent harness (short: harness), model (Claude; LLM on first use), tool, tool call, tool result, built-in tools, loop, turn, session, context window, token, compaction, CLAUDE.md, auto memory, permission mode, hook, eval, task.",
+        "G11": "The dice game's run was a conversation the agent held for it, from message to output."
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 32,
+      "sent": 18
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-01",
+      "units": 30,
+      "sent": 18
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 2
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 30,
+      "sent": 0
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 30,
+      "sent": 0
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 30,
+      "sent": 0
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 30,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    }
+  ],
+  "imported": "nothing to import"
+}

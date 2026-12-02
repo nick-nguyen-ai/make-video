@@ -1,0 +1,247 @@
+{
+  "lesson": "01-running-an-agent",
+  "story_style": "walkthrough",
+  "question": "What happens between asking an agent a question and reading its answer?",
+  "answer": "The agent sends your message to a model, holds a conversation with it until a final response arrives, and hands you a result whose output is the answer.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "A question for a model",
+      "body": [
+        "Your Python program is running a dice game. A player has made a guess, and you want a language model to tell them how it went.",
+        "Something has to carry that question to the model and bring an answer back."
+      ],
+      "note": null,
+      "background": "A language model, often shortened to LLM, is a program that reads text and writes text in reply.",
+      "narration": null,
+      "cited": []
+    },
+    {
+      "step": 2,
+      "title": "Meet the agent",
+      "body": [
+        "Pydantic AI is the Python AI SDK this course is about. In it, agents are the primary interface for interacting with LLMs.",
+        "You can think of an agent, the `Agent` class, as a container for a set of components. The dice game will fill that container in the next steps."
+      ],
+      "note": null,
+      "background": "An SDK is a library: code written by others that your program can use.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-008",
+          "text": "Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away.",
+          "source_id": "docs-index",
+          "heading": "(page introduction)",
+          "quote": "**Pydantic AI** is the Python AI SDK: a typed, [extensible](extensibility.md) agent loop with [every model](models/overview.md) a string swap away"
+        },
+        {
+          "id": "agent-001",
+          "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "Agents are Pydantic AI's primary interface for interacting with LLMs."
+        },
+        {
+          "id": "agent-002",
+          "text": "Conceptually, you can think of an agent, the `Agent` class, as a container for a set of components.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "The [`Agent`][pydantic_ai.Agent] class has full API documentation, but conceptually you can think of an agent as a container for:"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Instructions set the rules",
+      "body": [
+        "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "Instructions you already know when writing the code are static. They go in the `instructions` parameter of the `Agent` constructor."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "instructions-001",
+          "text": "Instructions are a set of instructions for the LLM written by the developer.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "A set of instructions for the LLM written by the developer."
+        },
+        {
+          "id": "instructions-002",
+          "text": "Static instructions are known when writing the code and can be defined via the `instructions` parameter of the `Agent` constructor.",
+          "source_id": "docs-agent",
+          "heading": "Instructions",
+          "quote": "These are known when writing the code and can be defined via the `instructions` parameter of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]."
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Choose a model",
+      "body": [
+        "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "Virtually every model and provider can be used, and they are swappable with a string. The dice game names its model with such a string."
+      ],
+      "note": null,
+      "background": "A provider is a company or service that runs language models.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-005",
+          "text": "An agent can have an optional default LLM model, and the model can also be specified when running the agent.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "Optional default LLM model associated with the agent. Can also be specified when running the agent."
+        },
+        {
+          "id": "agent-006",
+          "text": "Virtually every model and provider can be used, and they are swappable with a string.",
+          "source_id": "docs-index",
+          "heading": "Why Pydantic AI",
+          "quote": "[Virtually every model and provider](models/overview.md) (OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama, and dozens more), swappable with a string"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Run the agent",
+      "body": [
+        "Next, the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
+        "The agent sends the prompts to the LLM, including the user's message. Running the agent means conducting a conversation with the LLM until a final response is reached."
+      ],
+      "note": {
+        "title": "Key idea",
+        "text": "Running an agent means conducting a conversation with the LLM until a final response is reached."
+      },
+      "background": "A synchronous function finishes its work before your program moves on to the next line.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-run-003",
+          "text": "`agent.run_sync()` is a plain, synchronous function which returns a `RunResult` containing a completed response.",
+          "source_id": "docs-agent",
+          "heading": "Running Agents",
+          "quote": "[`agent.run_sync()`][pydantic_ai.agent.AbstractAgent.run_sync] — a plain, synchronous function which returns a [`RunResult`][pydantic_ai.agent.AgentRunResult] containing a completed response"
+        },
+        {
+          "id": "agent-run-005",
+          "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+          "source_id": "docs-index",
+          "heading": "Putting it together: a bank support agent",
+          "quote": "[Run the agent](agent.md#running-agents) asynchronously, conducting a conversation with the LLM until a final response is reached."
+        },
+        {
+          "id": "tool-call-loop-001",
+          "text": "At the start of the dice game run, the agent sends the prompts to the LLM: the system text and the user's message.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over Agent: Send prompts\n    Agent ->> LLM: System: \"You're a dice game...\"<br>User: \"My guess is 4\""
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "title": "The run ends",
+      "body": [
+        "Output is the final value returned from running an agent. An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "The dice game agent specifies none. Any plain text response from the model is then used as the output, and the run ends when it arrives."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-run-009",
+          "text": "\"Output\" refers to the final value returned from running an agent.",
+          "source_id": "docs-output",
+          "heading": "(page introduction)",
+          "quote": "\"Output\" refers to the final value returned from [running an agent](agent.md#running-agents)."
+        },
+        {
+          "id": "agent-004",
+          "text": "One component of an agent is its structured output type: the structured datatype the LLM must return at the end of a run, if one is specified.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "The structured datatype the LLM must return at the end of a run, if specified."
+        },
+        {
+          "id": "structured-output-003",
+          "text": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data.",
+          "source_id": "docs-output",
+          "heading": "Structured output data {#structured-output}",
+          "quote": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data."
+        },
+        {
+          "id": "agent-run-010",
+          "text": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received.",
+          "source_id": "docs-output",
+          "heading": "(page introduction)",
+          "quote": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received."
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "title": "Read the answer",
+      "body": [
+        "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
+        "The output is wrapped in a result so that you can access other data about the run as well."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-run-004",
+          "text": "The final answer of a run is read from the result's `output` attribute, for example `result_sync.output`.",
+          "source_id": "docs-agent",
+          "heading": "Running Agents",
+          "quote": "result_sync = agent.run_sync('What is the capital of Italy?')\nprint(result_sync.output)\n#> The capital of Italy is Rome."
+        },
+        {
+          "id": "agent-run-011",
+          "text": "The output is wrapped in `AgentRunResult` or `StreamedRunResult` so that you can access other data, like the usage of the run.",
+          "source_id": "docs-output",
+          "heading": "(page introduction)",
+          "quote": "The output is wrapped in [`AgentRunResult`][pydantic_ai.agent.AgentRunResult] or [`StreamedRunResult`][pydantic_ai.result.StreamedRunResult] so that you can access other data, like [usage][pydantic_ai.usage.RunUsage] of the run"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "title": "How long can a run be?",
+      "body": [
+        "The dice game's run was a conversation the agent held for it, from message to output.",
+        "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run. A separate guard does exist by default: a limit on requests to the model. The last lesson shows it."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-run-006",
+          "text": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+          "source_id": "docs-agent",
+          "heading": "Runs vs. Conversations",
+          "quote": "there's no limit to how many messages can be exchanged in a single run."
+        },
+        {
+          "id": "usage-limits-004",
+          "text": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.",
+          "source_id": "docs-agent",
+          "heading": "Wrapping up before the request limit {#wrapping-up-before-the-request-limit}",
+          "quote": "With no `usage_limits`, a run gets the default [`UsageLimits`][pydantic_ai.usage.UsageLimits], whose `request_limit` is 50."
+        },
+        {
+          "id": "usage-limits-006",
+          "text": "`request_limit` bounds the number of model turns.",
+          "source_id": "docs-agent",
+          "heading": "Capping tool calls",
+          "quote": "Use `request_limit` to bound the number of model turns"
+        }
+      ]
+    }
+  ]
+}

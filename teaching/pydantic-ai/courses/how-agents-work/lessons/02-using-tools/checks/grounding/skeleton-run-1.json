@@ -1,0 +1,660 @@
+[
+  {
+    "id": "1.1",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The model has no dice",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.2",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The dice game from the last lesson has a problem.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.3",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The player guessed a number, and now a die must be rolled.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.1",
+    "scope": "sentence",
+    "step": 2,
+    "text": "A tool is a function",
+    "cites": [
+      "function-tools-001",
+      "agent-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.2",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Function tools are the answer.",
+    "cites": [
+      "function-tools-001",
+      "agent-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.4",
+    "scope": "sentence",
+    "step": 2,
+    "text": "They are functions that the LLM may call.",
+    "cites": [
+      "function-tools-001",
+      "agent-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.5",
+    "scope": "sentence",
+    "step": 2,
+    "text": "For the dice game, a small Python function rolls the die.",
+    "cites": [
+      "function-tools-001",
+      "agent-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.1",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Register the tool",
+    "cites": [
+      "function-tools-003",
+      "function-tools-007"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.4",
+    "scope": "sentence",
+    "step": 3,
+    "text": "So the model gets the dice function's docstring as the tool's description.",
+    "cites": [
+      "function-tools-003",
+      "function-tools-007"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.1",
+    "scope": "sentence",
+    "step": 4,
+    "text": "The model asks",
+    "cites": [
+      "tool-call-loop-001",
+      "tool-call-loop-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.2",
+    "scope": "sentence",
+    "step": 4,
+    "text": "At the start of the dice game run, the agent sends the prompts to the LLM, including the user's message.",
+    "cites": [
+      "tool-call-loop-001",
+      "tool-call-loop-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.3",
+    "scope": "sentence",
+    "step": 4,
+    "text": "This time the LLM decides to use a tool.",
+    "cites": [
+      "tool-call-loop-001",
+      "tool-call-loop-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.4",
+    "scope": "sentence",
+    "step": 4,
+    "text": "It does not answer yet.",
+    "cites": [
+      "tool-call-loop-001",
+      "tool-call-loop-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.5",
+    "scope": "sentence",
+    "step": 4,
+    "text": "It asks the agent to call `roll_dice()`.",
+    "cites": [
+      "tool-call-loop-001",
+      "tool-call-loop-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.6",
+    "scope": "sentence",
+    "step": 4,
+    "text": "The LLM decides to use a tool and asks the agent to call it.",
+    "cites": [
+      "tool-call-loop-001",
+      "tool-call-loop-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.1",
+    "scope": "sentence",
+    "step": 5,
+    "text": "The agent rolls",
+    "cites": [
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.2",
+    "scope": "sentence",
+    "step": 5,
+    "text": "The agent runs the tool.",
+    "cites": [
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.3",
+    "scope": "sentence",
+    "step": 5,
+    "text": "The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+    "cites": [
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.4",
+    "scope": "sentence",
+    "step": 5,
+    "text": "In the dice game the tool return is \"4\".",
+    "cites": [
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.1",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Round again",
+    "cites": [
+      "tool-call-loop-004",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.2",
+    "scope": "sentence",
+    "step": 6,
+    "text": "After receiving a tool result, the LLM may decide to use another tool.",
+    "cites": [
+      "tool-call-loop-004",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.3",
+    "scope": "sentence",
+    "step": 6,
+    "text": "In the dice game it asks for another tool the game has, `get_player_name()`.",
+    "cites": [
+      "tool-call-loop-004",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.4",
+    "scope": "sentence",
+    "step": 6,
+    "text": "The agent runs that tool as well and returns its result.",
+    "cites": [
+      "tool-call-loop-004",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.5",
+    "scope": "sentence",
+    "step": 6,
+    "text": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+    "cites": [
+      "tool-call-loop-004",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.1",
+    "scope": "sentence",
+    "step": 7,
+    "text": "The final response",
+    "cites": [
+      "tool-call-loop-005",
+      "agent-run-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.2",
+    "scope": "sentence",
+    "step": 7,
+    "text": "In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.",
+    "cites": [
+      "tool-call-loop-005",
+      "agent-run-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.3",
+    "scope": "sentence",
+    "step": 7,
+    "text": "Output is the final value returned from running an agent.",
+    "cites": [
+      "tool-call-loop-005",
+      "agent-run-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.4",
+    "scope": "sentence",
+    "step": 7,
+    "text": "The player sees a reply built on a real roll.",
+    "cites": [
+      "tool-call-loop-005",
+      "agent-run-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "8.1",
+    "scope": "sentence",
+    "step": 8,
+    "text": "When a dice call goes wrong",
+    "cites": [
+      "function-tools-008",
+      "tool-retries-003",
+      "tool-retries-004",
+      "tool-call-loop-008",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "8.3",
+    "scope": "sentence",
+    "step": 8,
+    "text": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+    "cites": [
+      "function-tools-008",
+      "tool-retries-003",
+      "tool-retries-004",
+      "tool-call-loop-008",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "8.4",
+    "scope": "sentence",
+    "step": 8,
+    "text": "The model's decisions are stochastic, which compounds through the loop.",
+    "cites": [
+      "function-tools-008",
+      "tool-retries-003",
+      "tool-retries-004",
+      "tool-call-loop-008",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 8",
+    "scope": "step",
+    "step": 8,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "G8": "",
+      "G9": "",
+      "G10": ""
+    },
+    "quotes": {
+      "G8": "",
+      "G9": "",
+      "G10": ""
+    },
+    "problems": []
+  }
+]

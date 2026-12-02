@@ -1,0 +1,22 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "intro",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168"
+  },
+  "units": 6,
+  "extra": {
+    "reader_file": "1-intro.txt"
+  },
+  "skeleton_sha256": "042a273f4256baa724eb0e2044b5d9dcaa79b48f134848de3ed49f59e8453279",
+  "round": 2,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

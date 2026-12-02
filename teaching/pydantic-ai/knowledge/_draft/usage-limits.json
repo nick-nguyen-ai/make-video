@@ -1,0 +1,88 @@
+{
+  "id": "usage-limits",
+  "title": "Usage limits",
+  "description": "Caps on tokens, requests, tool calls and cost that stop a run from going on too long or costing too much.",
+  "understand_before": [],
+  "statements": [
+    {
+      "id": "usage-limits-001",
+      "text": "Pydantic AI offers a `UsageLimits` structure to help you limit your usage (tokens, requests, tool calls, and cost) on model runs.",
+      "source_id": "docs-agent",
+      "heading": "Usage Limits",
+      "quote": "Pydantic AI offers a [`UsageLimits`][pydantic_ai.usage.UsageLimits] structure to help you limit your\nusage (tokens, requests, tool calls, and cost) on model runs.",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-002",
+      "text": "You apply usage limits by passing the `usage_limits` argument to the `run{_sync,_stream}` functions.",
+      "source_id": "docs-agent",
+      "heading": "Usage Limits",
+      "quote": "You can apply these settings by passing the `usage_limits` argument to the `run{_sync,_stream}` functions.",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-003",
+      "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+      "source_id": "docs-agent",
+      "heading": "Usage Limits",
+      "quote": "A run that hits a limit raises [`UsageLimitExceeded`][pydantic_ai.exceptions.UsageLimitExceeded] instead of returning a result.",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-004",
+      "text": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.",
+      "source_id": "docs-agent",
+      "heading": "Wrapping up before the request limit {#wrapping-up-before-the-request-limit}",
+      "quote": "With no `usage_limits`, a run gets the default [`UsageLimits`][pydantic_ai.usage.UsageLimits], whose `request_limit` is 50.",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-005",
+      "text": "Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling.",
+      "source_id": "docs-agent",
+      "heading": "Usage Limits",
+      "quote": "Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling.",
+      "critical": false
+    },
+    {
+      "id": "usage-limits-006",
+      "text": "`request_limit` bounds the number of model turns.",
+      "source_id": "docs-agent",
+      "heading": "Capping tool calls",
+      "quote": "Use `request_limit` to bound the number of model turns",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-007",
+      "text": "`tool_calls_limit` limits the number of successful tool invocations within a single run.",
+      "source_id": "docs-agent",
+      "heading": "Capping tool calls",
+      "quote": "If you need a limit on the number of successful tool invocations within a single run, use `tool_calls_limit`:",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-008",
+      "text": "A run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+      "source_id": "docs-agent",
+      "heading": "Wrapping up before the request limit {#wrapping-up-before-the-request-limit}",
+      "quote": "A run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-009",
+      "text": "The `tool_calls_limit` is checked before executing tool calls.",
+      "source_id": "docs-agent",
+      "heading": "Capping tool calls",
+      "quote": "The `tool_calls_limit` is checked before executing tool calls.",
+      "critical": true
+    },
+    {
+      "id": "usage-limits-010",
+      "text": "If the model returns parallel tool calls that would exceed the `tool_calls_limit`, no tools will be executed.",
+      "source_id": "docs-agent",
+      "heading": "Capping tool calls",
+      "quote": "The `tool_calls_limit` is checked before executing tool calls. If the model returns parallel tool calls that would exceed the limit, no tools will be executed.",
+      "critical": true
+    }
+  ]
+}

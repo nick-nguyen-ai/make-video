@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 7 qualifier: drops \"can\" from usage-limits-005 (\"Restricting the number of requests can be useful in preventing infinite loops or excessive\") in \"Restricting requests prevents infinite loops and excessive tool callin\""
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

@@ -1,0 +1,22 @@
+{
+  "form": "visual",
+  "version": 2,
+  "target": "01-running-an-agent",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
+    "cited statements": "703eb065a2f5377206091d5edb28fc9ebbad7c7b60fb68f6eb2ce7e1e346f00e",
+    "look.json": "1b9db5bfce48b07b2c9f14f041b13e6b3af13552c00912e919ef5df90b2fb763"
+  },
+  "units": 33,
+  "extra": {},
+  "skeleton_sha256": "2b3653cbf669ec259fa575b7cd2d701f4d53817cbcd5fb18637324eb90115cb9",
+  "round": 1,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

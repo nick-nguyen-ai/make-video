@@ -1,0 +1,22 @@
+{
+  "form": "visual",
+  "version": 3,
+  "target": "03-memory-and-context",
+  "checked": "2026-12-02",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "script.json": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
+    "cited statements": "7f1134d54e5004ec0a51444008328b8bd772479b99d872a6647386db23d70673",
+    "pictures": "491d8f2f72cedbaa878dff0076e1c5407ef91d409f46c40b91253f3ad4b3f80a"
+  },
+  "round": 0,
+  "units": 29,
+  "closed": 29,
+  "sent": 0,
+  "answers_sha256": {},
+  "wrote": {}
+}

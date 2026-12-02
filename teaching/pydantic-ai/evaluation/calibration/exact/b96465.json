@@ -1,0 +1,8 @@
+{
+  "problems": [
+    "grounding: step 7 uses the name `UsageLimitExceeded`, not found as code in its cited statements",
+    "grounding: step 7 cites structured-output-004, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

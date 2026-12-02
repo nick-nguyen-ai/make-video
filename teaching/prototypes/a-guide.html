@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype A - Guide</title>
+<style>
+  :root { --yellow: #ffcc00; --ink: #111111; --ink-2: #3a3a3a; --muted: #6d6d6d; --line: #dedede; --soft: #f4f4f2; --paper: #ffffff; --blue: #dbe9ff; --green: #dcf3df; --sand: #fff3c4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--paper); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  .bar { height: 52px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 13.5px; }
+  .mark { width: 18px; height: 18px; background: var(--yellow); }
+  .bar b { font-weight: 600; }
+  .bar .crumb { color: #bdbdbd; }
+  .bar .stamp { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #d6d6d6; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd08a; }
+  .page { display: grid; grid-template-columns: minmax(380px, 5fr) 7fr 76px; height: calc(100% - 52px); }
+  /* reading column */
+  .read { padding: 40px 44px 28px 56px; border-right: 1px solid var(--line); display: flex; flex-direction: column; overflow: auto; }
+  .eyebrow { font-size: 12.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .eyebrow span { background: var(--yellow); color: var(--ink); padding: 2px 8px; margin-right: 10px; letter-spacing: 0.05em; }
+  h1 { font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; margin: 16px 0 6px; font-weight: 700; }
+  .lesson { color: var(--muted); font-size: 15px; margin: 0 0 26px; }
+  .read p.body { font-size: 18px; line-height: 1.6; margin: 0 0 16px; color: var(--ink-2); max-width: 34em; }
+  code { font: 0.88em/1 Consolas, "Cascadia Mono", monospace; background: var(--soft); border: 1px solid var(--line); padding: 2px 6px; border-radius: 3px; }
+  .key { margin: 10px 0 22px; padding: 14px 18px; border-left: 6px solid var(--yellow); background: var(--soft); }
+  .key small { display: block; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+  .key p { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+  pre { margin: 0 0 22px; padding: 14px 16px; background: var(--ink); color: #f1f1f1; font: 14px/1.7 Consolas, "Cascadia Mono", monospace; border-radius: 4px; }
+  pre .hl { display: block; margin: 0 -16px; padding: 0 16px; background: rgba(255, 204, 0, 0.2); box-shadow: inset 4px 0 0 var(--yellow); }
+  pre i { color: #8c8c8c; font-style: normal; margin-right: 14px; }
+  .nav { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .btn { height: 46px; padding: 0 20px; border: 2px solid var(--ink); background: #fff; font: inherit; font-weight: 600; font-size: 15px; border-radius: 2px; }
+  .btn.next { background: var(--ink); color: #fff; flex: 1; display: flex; align-items: center; justify-content: space-between; }
+  .play { margin-left: 4px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  /* diagram column */
+  .view { background: var(--soft); padding: 28px 30px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .panel { background: #fff; border: 1px solid var(--line); }
+  .panel h3 { margin: 0; padding: 12px 18px; font-size: 12.5px; letter-spacing: 0.09em; text-transform: uppercase; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .panel h3 span { color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .diagram { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .diagram svg { flex: 1; width: 100%; min-height: 0; }
+  .legend { display: flex; gap: 22px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--ink); vertical-align: middle; margin-right: 8px; }
+  .legend i.now { border-color: var(--yellow); }
+  .legend i.dash { border-top-style: dashed; border-color: #9a9a9a; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  td { padding: 9px 18px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--muted); width: 38%; }
+  td b { font-weight: 600; }
+  tr.new td { background: #fff8d6; }
+  td .none { color: #b5b5b5; }
+  /* step rail */
+  .rail { border-left: 1px solid var(--line); padding: 28px 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .rail a { width: 34px; height: 34px; border: 2px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; color: var(--muted); background: #fff; }
+  .rail a.done { border-color: var(--ink); color: var(--ink); }
+  .rail a.now { background: var(--yellow); border-color: var(--ink); color: var(--ink); width: 42px; height: 42px; font-size: 16px; }
+  .rail s { width: 2px; height: 22px; background: var(--line); }
+  .rail s.done { background: var(--ink); }
+  svg text { font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+  .scene3d { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="mark"></span><b>Learning</b><span class="crumb">Pydantic AI &nbsp;/&nbsp; How agents work &nbsp;/&nbsp; How an agent uses a tool</span>
+  <span class="stamp"><span class="dot"></span>Current &nbsp;·&nbsp; Source: Pydantic AI documentation v2.77.0 &nbsp;·&nbsp; Sources and quiz</span>
+</div>
+<div class="page">
+  <section class="read">
+    <div class="eyebrow"><span>How it works</span>Step 4 of 8</div>
+    <h1>The model asks</h1>
+    <p class="lesson">How an agent uses a tool</p>
+    <p class="body">The run starts as before: the agent sends the prompts to the LLM, including the user's message.</p>
+    <p class="body">This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call <code>roll_dice()</code>.</p>
+    <div class="key"><small>Key idea</small><p>The model decides. The agent does the work.</p></div>
+    <pre><i>1</i>@agent.tool_plain
+<i>2</i>def roll_dice():
+<span class="hl"><i>3</i>    """Roll a die and return the result."""</span><i>4</i>    ...</pre>
+    <div class="nav">
+      <button class="btn">Back</button>
+      <button class="btn next"><span>Next: Agent rolls</span><span>&rarr;</span></button>
+      <span class="play">&#9654; Play all</span>
+    </div>
+  </section>
+
+  <section class="view">
+    <div class="panel diagram">
+      <h3>What is happening <span>Replay &nbsp;·&nbsp; Pause</span></h3>
+      <iframe class="scene3d" src="scene/scene.html?step=4&amp;skin=light" title="3D diagram of this step"></iframe>
+      <div class="legend"><span><i></i>request</span><span><i class="now"></i>happening now</span><span><i class="dash"></i>outside our code</span></div>
+    </div>
+    <div class="panel">
+      <h3>Facts so far</h3>
+      <table>
+        <tr><td>Tool</td><td><b>a function the LLM may call</b></td></tr>
+        <tr><td>Registered with</td><td><b><code>@agent.tool_plain</code></b></td></tr>
+        <tr class="new"><td>Model</td><td><b>decides to use a tool</b></td></tr>
+        <tr><td>Agent</td><td><span class="none">not yet covered</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <nav class="rail" aria-label="Steps">
+    <a class="done">1</a><s class="done"></s><a class="done">2</a><s class="done"></s><a class="done">3</a><s class="done"></s>
+    <a class="now">4</a><s></s><a>5</a><s></s><a>6</a><s></s><a>7</a><s></s><a>8</a>
+  </nav>
+</div>
+</body>
+</html>

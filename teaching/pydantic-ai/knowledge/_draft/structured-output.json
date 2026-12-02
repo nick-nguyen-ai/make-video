@@ -1,0 +1,74 @@
+{
+  "id": "structured-output",
+  "title": "Structured output",
+  "description": "Making the agent return data of a declared type, set with output_type, instead of free text.",
+  "understand_before": [
+    "output-validation"
+  ],
+  "statements": [
+    {
+      "id": "structured-output-001",
+      "text": "The `Agent` class constructor takes an `output_type` argument that takes one or more types or output functions.",
+      "source_id": "docs-output",
+      "heading": "Structured output data {#structured-output}",
+      "quote": "The [`Agent`][pydantic_ai.Agent] class constructor takes an `output_type` argument that takes one or more types or [output functions](#output-functions).",
+      "critical": true
+    },
+    {
+      "id": "structured-output-002",
+      "text": "`output_type` supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions.",
+      "source_id": "docs-output",
+      "heading": "Structured output data {#structured-output}",
+      "quote": "The [`Agent`][pydantic_ai.Agent] class constructor takes an `output_type` argument that takes one or more types or [output functions](#output-functions). It supports simple scalar types, list and dict types (including `TypedDict`s and [`StructuredDict`s](#structured-dict)), dataclasses and Pydantic models, as well as type unions",
+      "critical": true
+    },
+    {
+      "id": "structured-output-003",
+      "text": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data.",
+      "source_id": "docs-output",
+      "heading": "Structured output data {#structured-output}",
+      "quote": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data.",
+      "critical": true
+    },
+    {
+      "id": "structured-output-004",
+      "text": "If `str` is not among the output types, the model is forced to return structured data or call an output function.",
+      "source_id": "docs-output",
+      "heading": "Structured output data {#structured-output}",
+      "quote": "If `str` is not among the output types, the model is forced to return structured data or call an output function.",
+      "critical": true
+    },
+    {
+      "id": "structured-output-005",
+      "text": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data.",
+      "source_id": "docs-output",
+      "heading": "Structured output data {#structured-output}",
+      "quote": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data.",
+      "critical": true
+    },
+    {
+      "id": "structured-output-006",
+      "text": "Pydantic AI implements three different methods to get a model to output structured data.",
+      "source_id": "docs-output",
+      "heading": "Output modes",
+      "quote": "Pydantic AI implements three different methods to get a model to output structured data:",
+      "critical": true
+    },
+    {
+      "id": "structured-output-007",
+      "text": "In the default Tool Output mode, the output JSON schema of each output type (or function) is provided to the model as the parameters schema of a special output tool.",
+      "source_id": "docs-output",
+      "heading": "Tool Output",
+      "quote": "In the default Tool Output mode, the output JSON schema of each output type (or function) is provided to the model as the parameters schema of a special output tool.",
+      "critical": true
+    },
+    {
+      "id": "structured-output-008",
+      "text": "Structured outputs, like tools, use Pydantic to build the JSON schema used for the tool, and to validate the data returned by the model.",
+      "source_id": "docs-output",
+      "heading": "Structured output data {#structured-output}",
+      "quote": "Structured outputs (like tools) use Pydantic to build the JSON schema used for the tool, and to validate the data returned by the model.",
+      "critical": false
+    }
+  ]
+}

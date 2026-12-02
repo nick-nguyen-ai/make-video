@@ -1,0 +1,109 @@
+{
+  "id": "agent-loop",
+  "title": "The agent loop",
+  "description": "Prompt, evaluate, call tools, feed results back, repeat until no tool calls remain.",
+  "understand_before": [
+    "run-limits",
+    "tool-calling",
+    "context-window",
+    "hooks"
+  ],
+  "statements": [
+    {
+      "id": "agent-loop-001",
+      "text": "In the SDK's execution loop, Claude evaluates the prompt, calls tools to take action, receives the results, and repeats until the task is complete.",
+      "source_id": "docs-agent-loop",
+      "heading": "How the agent loop works",
+      "quote": "Claude evaluates your prompt, calls tools to take action, receives the results, and repeats until the task is complete.",
+      "critical": false
+    },
+    {
+      "id": "agent-loop-002",
+      "text": "The Agent SDK lets you embed Claude Code's autonomous agent loop in your own applications.",
+      "source_id": "docs-agent-loop",
+      "heading": "How the agent loop works",
+      "quote": "The Agent SDK lets you embed Claude Code's autonomous agent loop in your own applications.",
+      "critical": false
+    },
+    {
+      "id": "agent-loop-003",
+      "text": "At the start of the loop, Claude receives the prompt along with the system prompt, tool definitions, and conversation history.",
+      "source_id": "docs-agent-loop",
+      "heading": "The loop at a glance",
+      "quote": "Claude receives your prompt, along with the system prompt, tool definitions, and conversation history.",
+      "critical": false
+    },
+    {
+      "id": "agent-loop-004",
+      "text": "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+      "source_id": "docs-agent-loop",
+      "heading": "The loop at a glance",
+      "quote": "Claude evaluates the current state and determines how to proceed. It may respond with text, request one or more tool calls, or both.",
+      "critical": true
+    },
+    {
+      "id": "agent-loop-005",
+      "text": "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+      "source_id": "docs-agent-loop",
+      "heading": "The loop at a glance",
+      "quote": "The SDK runs each requested tool and collects the results. Each set of tool results feeds back to Claude for the next decision.",
+      "critical": false
+    },
+    {
+      "id": "agent-loop-006",
+      "text": "Claude continues calling tools and processing results until it produces a response with no tool calls.",
+      "source_id": "docs-agent-loop",
+      "heading": "The loop at a glance",
+      "quote": "Claude continues calling tools and processing results until it produces a response with no tool calls.",
+      "critical": false
+    },
+    {
+      "id": "agent-loop-007",
+      "text": "A turn is one pass through the loop: Claude produces output, and if it includes tool calls, the SDK executes them and the results feed back to Claude automatically.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "A turn is one pass through the loop: Claude produces output, and if it includes tool calls, the SDK executes them and the results feed back to Claude automatically.",
+      "critical": true
+    },
+    {
+      "id": "agent-loop-008",
+      "text": "Turns happen without yielding control back to your code, and they continue until Claude produces output with no tool calls, at which point the loop ends and the final result is delivered.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "This happens without yielding control back to your code. Turns continue until Claude produces output with no tool calls, at which point the loop ends and the final result is delivered.",
+      "critical": false
+    },
+    {
+      "id": "agent-loop-009",
+      "text": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "Turn 1:** Claude calls `Bash` to run `npm test`. The SDK yields an",
+      "critical": true
+    },
+    {
+      "id": "agent-loop-010",
+      "text": "In the example, the final turn is a text-only response from Claude with no tool calls.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "Claude produces a text-only response with no tool calls",
+      "critical": true
+    },
+    {
+      "id": "agent-loop-011",
+      "text": "In the example, the session took four turns: three with tool calls and one final text-only response.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "That was four turns: three with tool calls, one final text-only response.",
+      "critical": true
+    },
+    {
+      "id": "agent-loop-012",
+      "text": "In the Return result step of the loop, the SDK yields a final `AssistantMessage` with the text response (no tool calls), followed by a `ResultMessage` with the final text, token usage, cost, and session ID.",
+      "source_id": "docs-agent-loop",
+      "heading": "The loop at a glance",
+      "quote": "**Return result.** The SDK yields a final [`AssistantMessage`](#message-types) with the text response (no tool calls), followed by a [`ResultMessage`](#message-types) with the final text, token usage, cost, and session ID.",
+      "critical": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "forms": {
+    "grounding": {
+      "rounds": [
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "first",
+          "units": 39,
+          "sent": 35,
+          "closed": {
+            "script: settled": 4
+          },
+          "runs": {
+            "run-1": {
+              "units": 35,
+              "tokens": 91380
+            }
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "dispute",
+          "units": 1,
+          "sent": 1,
+          "runs": {
+            "run-2": {
+              "units": 1,
+              "tokens": 76399
+            },
+            "run-3": {
+              "units": 1,
+              "tokens": 76134
+            }
+          }
+        }
+      ],
+      "totals": {
+        "rounds": 1,
+        "checker_runs": 3,
+        "units_sent": 37,
+        "closed_by_script_or_kept": 4,
+        "repairs": 0,
+        "tokens": 243913,
+        "tokens_known_for": "3 of 3 runs"
+      }
+    }
+  }
+}

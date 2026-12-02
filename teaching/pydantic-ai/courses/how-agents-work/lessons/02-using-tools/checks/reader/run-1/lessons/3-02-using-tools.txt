@@ -1,0 +1,45 @@
+LESSON: How an agent uses a tool
+
+Before you start: Lesson 1 of this course.
+
+Opening question: How does an agent get something done that a model cannot do by itself?
+
+Step 1. The model has no dice
+The dice game from the last lesson has a problem. The player guessed a number, and now a die must be rolled.
+[General background, not from the documentation] A language model produces text. It cannot run your code or look anything up unless something does that for it.
+
+Step 2. A tool is a function
+Function tools are the answer. They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.
+They are functions that the LLM may call. For the dice game, a small Python function rolls the die.
+
+Step 3. Register the tool
+The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.
+The docstring of a tool is passed to the LLM as the description of the tool. So the model gets the dice function's docstring as the tool's description.
+[General background, not from the documentation] A docstring is the short description written as text at the top of a Python function. In programming, a context is information about the current situation that a piece of code can be given.
+
+Step 4. The model asks
+At the start of the dice game run, the agent sends the prompts to the LLM, including the user's message.
+This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call `roll_dice()`.
+Key idea: The LLM decides to use a tool and asks the agent to call it.
+
+Step 5. The agent rolls
+The agent runs the tool. The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.
+In the dice game the tool return is "4".
+
+Step 6. Round again
+After receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for another tool the game has, `get_player_name()`.
+The agent runs that tool as well and returns its result. The same loop turns again: the model asks, the agent runs, the result goes back.
+
+Step 7. The final response
+In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.
+Output is the final value returned from running an agent. The player sees a reply built on a real roll.
+
+Step 8. When a dice call goes wrong
+Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1, but it can be changed for the whole agent or for a specific tool.
+The model's decisions are stochastic, which compounds through the loop.
+[General background, not from the documentation] To validate data is to check that it has the expected form before it is used. Stochastic means involving chance.
+
+Check questions:
+- Which decorator registers a tool that does not need access to the agent context?
+- Who runs a tool: the model or the agent?
+- What is the default retry count?

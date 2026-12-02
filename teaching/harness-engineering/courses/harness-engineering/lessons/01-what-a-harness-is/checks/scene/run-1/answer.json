@@ -1,0 +1,115 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "01-what-a-harness-is",
+  "run": 1,
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "point": "Your project has failing tests, and a model alone can only respond with text.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "point": "Tools let Claude read files and run commands.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "point": "In an agent, the LLM directs its own tool usage.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "point": "The agent harness is the system around the model that orchestrates the tool calls.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "point": "Claude Code is a flexible agent harness.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "point": "The loop: Claude calls tools, the SDK runs them, and the results feed back to Claude.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "point": "A turn is a single pass through the loop; in turn 1 Claude calls Bash to run npm test.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "point": "The loop ends when Claude responds with no tool calls.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "S4": "yes"
+      },
+      "quotes": {
+        "S4": "MCP top three: command-line, step, tool. command-line is 'a text window where a person types commands', step is one command in a pipeline job; the lesson shows functions the agent calls, which is tool."
+      },
+      "problems": []
+    }
+  ]
+}

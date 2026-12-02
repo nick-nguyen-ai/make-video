@@ -1,0 +1,48 @@
+{
+  "id": "run-limits",
+  "title": "Turn and budget limits",
+  "description": "How max turns and max budget cap the loop and what happens when they hit.",
+  "understand_before": [],
+  "statements": [
+    {
+      "id": "run-limits-001",
+      "text": "You can cap the loop with `max_turns` / `maxTurns`, and the count includes each turn with tool calls plus one for the final text-only response.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "You can cap the loop with `max_turns` / `maxTurns`. Count each turn with tool calls, plus one for the final text-only response.",
+      "critical": true
+    },
+    {
+      "id": "run-limits-002",
+      "text": "Without the extra turn for the final text-only response, the run ends with a `ResultMessage` of subtype `error_max_turns` and no final response.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "Without that extra turn, the run ends with a `ResultMessage` of subtype `error_max_turns` and no final response.",
+      "critical": true
+    },
+    {
+      "id": "run-limits-003",
+      "text": "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold.",
+      "critical": true
+    },
+    {
+      "id": "run-limits-004",
+      "text": "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts",
+      "critical": true
+    },
+    {
+      "id": "run-limits-005",
+      "text": "Setting a budget is a good default for production agents.",
+      "source_id": "docs-agent-loop",
+      "heading": "Turns and messages",
+      "quote": "Setting a budget is a good default for production agents.",
+      "critical": true
+    }
+  ]
+}

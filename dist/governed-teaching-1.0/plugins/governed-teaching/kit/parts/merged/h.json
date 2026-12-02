@@ -1,0 +1,1959 @@
+[
+  {
+    "id": "rate-limiter",
+    "name": "Rate limiter",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "gate",
+    "glyph": "meter",
+    "summary": "A gate that allows only a set number of requests per time window.",
+    "description": "A counter on the way into a service. It counts requests from each caller over a short time window and refuses the ones above the allowed number, so one busy caller cannot use up the capacity that everyone shares. Refused callers are told to slow down and try later. Picture a gate with a gauge on it that turns requests back once the needle reaches the limit.",
+    "represents": [
+      "rate limiter",
+      "rate limit",
+      "throttle",
+      "request throttle",
+      "traffic limiter",
+      "requests-per-second limit"
+    ],
+    "aliases": [
+      "throttling",
+      "request cap",
+      "token bucket",
+      "leaky bucket",
+      "usage limit",
+      "too-many-requests response",
+      "call quota"
+    ],
+    "suits": [
+      "protecting a service from too many requests",
+      "sharing capacity fairly between callers",
+      "slowing down one noisy caller",
+      "refusing requests above a limit",
+      "smoothing a burst of traffic"
+    ],
+    "not_for": [
+      "stopping calls because the dependency keeps failing (use circuit-breaker)",
+      "a total amount of model usage that runs out (use token-budget)",
+      "keeping separate pools so one failure cannot use everything (use bulkhead)",
+      "blocking requests that look like attacks (use web-application-firewall)",
+      "spreading requests across copies of a service (use load-balancer)"
+    ],
+    "confused_with": [
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "requests are refused because there are too many of them, not because the far side is failing"
+      },
+      {
+        "id": "token-budget",
+        "choose_this_when": "the limit is a rate that refills every time window, not a total that is spent once"
+      },
+      {
+        "id": "bulkhead",
+        "choose_this_when": "the limit is on requests per unit of time, not on a fixed pool of resources set aside for one use"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the lesson is about the limit itself, not about the single entry point that may apply it"
+      },
+      {
+        "id": "web-application-firewall",
+        "choose_this_when": "requests are refused for their number, not for what they contain"
+      },
+      {
+        "id": "queue",
+        "choose_this_when": "extra requests are refused at once instead of being kept to wait their turn"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "api-gateway",
+        "service",
+        "load-balancer",
+        "external-system",
+        "retry",
+        "user",
+        "crowd",
+        "metric"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "service"
+        ],
+        [
+          "api-gateway",
+          "service"
+        ],
+        [
+          "service",
+          "external-system"
+        ],
+        [
+          "crowd",
+          "api-gateway"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "api-gateway"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "counting requests in the current time window",
+      "dim": "present but not part of this step",
+      "ok": "request is within the limit and passes through",
+      "error": "limit reached: requests are refused until the window resets"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Knowing api-gateway helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The crowd sends many requests at once. The rate limiter lets the first ones through to the service, then shows error and turns the rest back as failures until the next time window begins.",
+    "alt_text": "Rate limiter: a gate with a mark of a half circle gauge with a needle",
+    "tags": [
+      "reliability",
+      "safety",
+      "routing",
+      "cost"
+    ]
+  },
+  {
+    "id": "timeout",
+    "name": "Timeout",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "cube",
+    "glyph": "hourglass",
+    "summary": "The longest time a caller waits for an answer before giving up.",
+    "description": "A single time limit attached to a call. The caller starts counting when the request leaves, and if no response has arrived when the limit is reached it stops waiting and treats the call as failed. This frees the caller instead of leaving it stuck behind a slow dependency. Picture one small cube with an hourglass on it, sitting beside the caller.",
+    "represents": [
+      "timeout",
+      "time limit",
+      "deadline",
+      "request deadline",
+      "wait limit",
+      "call time limit"
+    ],
+    "aliases": [
+      "time-out",
+      "max wait",
+      "response deadline",
+      "timed-out call",
+      "expiry timer",
+      "timer",
+      "connection timeout"
+    ],
+    "suits": [
+      "giving up on a slow call",
+      "freeing a caller that is stuck waiting",
+      "setting how long a call may take",
+      "turning a missing answer into a failure",
+      "passing a time limit down a chain of calls"
+    ],
+    "not_for": [
+      "trying the failed call again (use retry)",
+      "refusing later calls without trying them (use circuit-breaker)",
+      "starting work at a set time (use scheduler)",
+      "allowing only so many requests per second (use rate-limiter)",
+      "a limit on how much model text may be used (use token-budget)"
+    ],
+    "confused_with": [
+      {
+        "id": "retry",
+        "choose_this_when": "the point is when the caller stops waiting, not what it does after the call has failed"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "each call is still tried and only this one call is given up, with no memory of earlier failures"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "the clock ends a wait for an answer, it does not start a piece of work"
+      },
+      {
+        "id": "rate-limiter",
+        "choose_this_when": "the limit is on how long one call may take, not on how many calls are allowed"
+      },
+      {
+        "id": "fallback",
+        "choose_this_when": "you mean the time limit that declares the failure, not the substitute answer used afterwards"
+      },
+      {
+        "id": "token-budget",
+        "choose_this_when": "the limit is measured in time, not in units that are spent"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "external-system",
+        "retry",
+        "circuit-breaker",
+        "fallback",
+        "api-endpoint",
+        "tool-call",
+        "language-model"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "configuration",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "counting down while the caller waits for an answer",
+      "dim": "present but not part of this step",
+      "ok": "the answer arrived before the limit",
+      "error": "the limit passed with no answer and the call is given up"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and external-system.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request to the external system and the timeout becomes active. No response comes back, so the timeout shows error and a failure returns to the service.",
+    "alt_text": "Timeout: one small cube with an hourglass mark on top",
+    "tags": [
+      "reliability"
+    ]
+  },
+  {
+    "id": "retry",
+    "name": "Retry",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "cube",
+    "glyph": "redo",
+    "summary": "One more attempt at a call that has just failed.",
+    "description": "A rule in ordinary code that sends the same call again after a failure that may be temporary, such as a dropped connection. It usually waits a little longer before each new attempt and stops after a fixed number of tries, so a struggling dependency is not flooded. It is only safe when repeating the call cannot do the work twice. Picture one small cube with a forward curving arrow on it, sitting beside the caller.",
+    "represents": [
+      "retry",
+      "retry attempt",
+      "repeat attempt",
+      "retry policy",
+      "retry with backoff",
+      "automatic retry"
+    ],
+    "aliases": [
+      "backoff",
+      "exponential backoff",
+      "re-attempt",
+      "resend",
+      "try again",
+      "retry count",
+      "jitter",
+      "redelivery"
+    ],
+    "suits": [
+      "recovering from a temporary failure",
+      "sending the same call again",
+      "waiting longer between attempts",
+      "giving up after a fixed number of tries",
+      "hiding a brief network fault from the user"
+    ],
+    "not_for": [
+      "an agent producing a new answer after a failed check (use retry-loop)",
+      "undoing a change and going back to the earlier version (use rollback)",
+      "returning a substitute answer instead of trying again (use fallback)",
+      "stopping all calls to a failing dependency for a while (use circuit-breaker)",
+      "keeping a message that failed every attempt (use dead-letter-queue)"
+    ],
+    "confused_with": [
+      {
+        "id": "retry-loop",
+        "choose_this_when": "ordinary code repeats the identical call after a failure, with no model revising its own output"
+      },
+      {
+        "id": "rollback",
+        "choose_this_when": "the same action is attempted again, not undone"
+      },
+      {
+        "id": "timeout",
+        "choose_this_when": "the point is the next attempt after a failure, not the time limit that declared the failure"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "the caller keeps trying a few more times instead of stopping all calls for a while"
+      },
+      {
+        "id": "fallback",
+        "choose_this_when": "the caller still wants the real answer and asks again, instead of accepting a substitute"
+      },
+      {
+        "id": "idempotency-key",
+        "choose_this_when": "you mean the repeated attempt itself, not the value that makes repeating it safe"
+      },
+      {
+        "id": "dead-letter-queue",
+        "choose_this_when": "attempts are still being made, not finally set aside"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "timeout",
+        "idempotency-key",
+        "circuit-breaker",
+        "fallback",
+        "service",
+        "external-system",
+        "queue",
+        "dead-letter-queue",
+        "background-worker"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "background-worker",
+        "configuration",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "waiting, then sending the same call again",
+      "dim": "present but not part of this step",
+      "ok": "a later attempt succeeded",
+      "error": "every allowed attempt failed and the call is given up"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and external-system. Introduce timeout first.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A failure returns from the external system to the service. The retry becomes active and the service sends the same request again, this time a response comes back and the retry shows ok.",
+    "alt_text": "Retry: one small cube with a mark of an arrow curving forward to the right on top",
+    "tags": [
+      "reliability",
+      "automation"
+    ]
+  },
+  {
+    "id": "fallback",
+    "name": "Fallback",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "block",
+    "glyph": "detour",
+    "summary": "A substitute answer or path used when the normal one fails.",
+    "description": "A second way to finish a request when the usual dependency fails or is too slow. It returns something less complete but still useful, such as a stored earlier answer, a fixed default or a simpler source. The user gets a reduced result instead of an error. Picture a wide low box marked with a blocked straight path and a second path curving around the block.",
+    "represents": [
+      "fallback",
+      "fallback path",
+      "fallback response",
+      "default response",
+      "graceful degradation",
+      "alternative path",
+      "degraded mode"
+    ],
+    "aliases": [
+      "plan B",
+      "safe default",
+      "stale answer",
+      "backup path",
+      "failover",
+      "secondary path",
+      "reduced service",
+      "stand-in answer"
+    ],
+    "suits": [
+      "answering when a dependency is down",
+      "serving a reduced result instead of an error",
+      "returning a stored earlier answer",
+      "switching to a simpler source",
+      "keeping the main flow alive during a failure"
+    ],
+    "not_for": [
+      "undoing a release and returning to the previous version (use rollback)",
+      "a second copy of a database kept in step with the first (use replica)",
+      "a saved copy of data kept for recovery (use backup)",
+      "sending the same call again (use retry)",
+      "refusing calls to a failing dependency (use circuit-breaker)"
+    ],
+    "confused_with": [
+      {
+        "id": "rollback",
+        "choose_this_when": "one request takes another path now, and nothing that was released is undone"
+      },
+      {
+        "id": "replica",
+        "choose_this_when": "the substitute is a different and usually lesser answer, not an identical copy of the same data"
+      },
+      {
+        "id": "backup",
+        "choose_this_when": "it answers a live request at once, it is not a stored copy used to restore lost data"
+      },
+      {
+        "id": "retry",
+        "choose_this_when": "the caller stops asking the failed dependency and accepts a substitute"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "you mean what is served instead, not the switch that decides to stop calling"
+      },
+      {
+        "id": "key-value-cache",
+        "choose_this_when": "the stored answer is used only because the real source failed, not to save time on every request"
+      },
+      {
+        "id": "router",
+        "choose_this_when": "the second path is taken only after the first one fails, not chosen up front by the kind of request"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "circuit-breaker",
+        "timeout",
+        "retry",
+        "service",
+        "external-system",
+        "key-value-cache",
+        "replica",
+        "language-model"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "failure"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "answering in place of the failed dependency",
+      "dim": "present but not part of this step",
+      "ok": "a substitute answer was returned to the caller",
+      "error": "the substitute also failed, so nothing can be returned"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service, external-system and timeout. Knowing circuit-breaker helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The circuit breaker shows error and turns the request back to the service. The service sends the request to the fallback, which returns a response built from the key-value cache, and the user still gets an answer.",
+    "alt_text": "Fallback: a wide low box with a mark of a blocked straight path and a second path curving around it",
+    "tags": [
+      "reliability",
+      "routing"
+    ]
+  },
+  {
+    "id": "bulkhead",
+    "name": "Bulkhead",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "boundary-area",
+    "glyph": "compartments",
+    "summary": "A walled-off share of resources so one failure cannot drain the rest.",
+    "description": "A region that gives one kind of work its own fixed pool of resources, such as connections or worker slots. When the work inside it slows down or fails, it can only use up its own pool, and work in other regions carries on. Picture a flat dashed region on the ground, marked with a rectangle split into three compartments, with a few components standing inside it.",
+    "represents": [
+      "bulkhead",
+      "resource partition",
+      "isolated pool",
+      "isolation compartment",
+      "dedicated connection pool",
+      "failure compartment"
+    ],
+    "aliases": [
+      "compartment",
+      "resource isolation",
+      "thread pool isolation",
+      "concurrency limit",
+      "blast radius limit",
+      "partition",
+      "worker pool",
+      "separate pool"
+    ],
+    "suits": [
+      "keeping one slow dependency from using every connection",
+      "giving critical work its own resources",
+      "limiting how far a failure spreads",
+      "capping how many calls run at once",
+      "separating tenants that share one service"
+    ],
+    "not_for": [
+      "a general labelled group with no resource limit (use boundary-area)",
+      "a named division of a cluster for organising workloads (use namespace)",
+      "allowing only so many requests per second (use rate-limiter)",
+      "stopping calls to a dependency that keeps failing (use circuit-breaker)",
+      "workers sharing one stream of messages (use consumer-group)"
+    ],
+    "confused_with": [
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the region exists to cap resources and contain a failure, not only to show that things belong together"
+      },
+      {
+        "id": "namespace",
+        "choose_this_when": "the region sets aside capacity so failures stay inside, not names and access rules inside a cluster"
+      },
+      {
+        "id": "rate-limiter",
+        "choose_this_when": "the limit is a fixed pool held at one time, not a number of requests per time window"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "work is walled off before anything fails, instead of calls being stopped after failures"
+      },
+      {
+        "id": "consumer-group",
+        "choose_this_when": "the members are grouped to isolate their resources, not to share one subscription"
+      },
+      {
+        "id": "autoscaling-group",
+        "choose_this_when": "the pool has a fixed size on purpose and does not grow with load"
+      },
+      {
+        "id": "subnet",
+        "choose_this_when": "the wall is around resources inside the software, not around network addresses"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "external-system",
+        "circuit-breaker",
+        "timeout",
+        "rate-limiter",
+        "queue",
+        "relational-database"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "service",
+        "background-worker",
+        "function",
+        "api-endpoint",
+        "container",
+        "queue",
+        "tool"
+      ],
+      "contained_by": [
+        "boundary-area",
+        "service",
+        "cluster"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": [
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "work inside is using its own pool",
+      "dim": "present but not part of this step",
+      "ok": "the pool has room and other regions are unaffected",
+      "error": "this pool is used up: new work here is refused, other regions carry on"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and external-system. Knowing timeout and circuit-breaker helps.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "Two bulkheads sit side by side, each holding one background worker. The external system behind the first goes slow and that bulkhead shows error, while requests through the second bulkhead still return responses.",
+    "alt_text": "Bulkhead: a flat dashed region on the ground with a mark of a rectangle divided into three compartments",
+    "tags": [
+      "reliability",
+      "safety",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "idempotency-key",
+    "name": "Idempotency key",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "cube",
+    "glyph": "dedupe",
+    "summary": "A unique value sent with a request so repeats are done only once.",
+    "description": "A unique value the caller creates and attaches to a request that changes something. The receiver remembers the values it has already handled, so when the same request arrives again it returns the earlier result instead of doing the work a second time. This makes it safe to send a request again after a lost answer. Picture one small cube marked with two overlapping circles that become a single circle.",
+    "represents": [
+      "idempotency key",
+      "deduplication key",
+      "unique request id",
+      "duplicate guard",
+      "once-only key",
+      "request fingerprint"
+    ],
+    "aliases": [
+      "idempotency token",
+      "dedupe id",
+      "request id",
+      "replay guard",
+      "exactly-once key",
+      "client-generated id",
+      "operation id"
+    ],
+    "suits": [
+      "making a repeated request safe",
+      "preventing a double payment",
+      "recognising a duplicate message",
+      "returning the earlier result for a repeated call",
+      "sending again after a lost answer"
+    ],
+    "not_for": [
+      "a cryptographic value that locks or signs data (use key)",
+      "proof of identity carried with a request (use token)",
+      "a password or other confidential value (use secret)",
+      "the repeated attempt itself (use retry)",
+      "an identifier that follows one request across services for viewing (use trace)"
+    ],
+    "confused_with": [
+      {
+        "id": "key",
+        "choose_this_when": "the value only marks a request as already seen, and it locks, signs or opens nothing"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "the value says which request this is, not who is asking or what they may do"
+      },
+      {
+        "id": "secret",
+        "choose_this_when": "the value is not confidential and grants no access"
+      },
+      {
+        "id": "retry",
+        "choose_this_when": "you mean the value that makes repeating safe, not the repeated attempt"
+      },
+      {
+        "id": "trace",
+        "choose_this_when": "the value is used to refuse duplicate work, not to follow a request for viewing"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "the value identifies one request, not which edition of a piece of content this is"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "retry",
+        "service",
+        "api-endpoint",
+        "relational-database",
+        "key-value-cache",
+        "queue",
+        "webhook",
+        "background-worker"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being compared with values already handled",
+      "dim": "present but not part of this step",
+      "ok": "new value: the work is done once and the result is stored",
+      "error": "same value reused for a different request, so it is refused"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and retry. Knowing relational-database helps.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request with an idempotency key, but the response is lost and the retry sends it again. The API endpoint finds the same key, skips the work and returns the stored response.",
+    "alt_text": "Idempotency key: one small cube with a mark of two overlapping circles with an arrow to a single circle on top",
+    "tags": [
+      "reliability",
+      "validation",
+      "safety"
+    ]
+  },
+  {
+    "id": "health-probe",
+    "name": "Health probe",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "reliability",
+    "base": "block",
+    "glyph": "radar",
+    "summary": "A caller that regularly asks a service whether it is working.",
+    "description": "A small piece of software that sends a simple request to a service every few seconds and reads the reply. When replies stop or report a problem several times in a row, it tells the part that routes traffic or restarts things, so the unhealthy copy is taken out of use. Picture a wide low box marked with a radar sweep, sending a steady series of requests to another component.",
+    "represents": [
+      "health probe",
+      "liveness probe",
+      "readiness probe",
+      "health poller",
+      "uptime checker",
+      "availability checker",
+      "heartbeat checker"
+    ],
+    "aliases": [
+      "prober",
+      "pinger",
+      "heartbeat",
+      "uptime monitor",
+      "status poll",
+      "health check",
+      "synthetic check",
+      "startup probe"
+    ],
+    "suits": [
+      "checking that a service is still alive",
+      "taking an unhealthy copy out of rotation",
+      "waiting until a new copy is ready for traffic",
+      "detecting a failure before users do",
+      "deciding when to restart something"
+    ],
+    "not_for": [
+      "the status answer a service exposes about itself (use health-check)",
+      "a message telling a person that something needs attention (use alert)",
+      "a number measured over time (use metric)",
+      "stopping calls after real requests have failed (use circuit-breaker)",
+      "a screen that shows system status to people (use dashboard)"
+    ],
+    "confused_with": [
+      {
+        "id": "health-check",
+        "choose_this_when": "you mean the caller that asks on a schedule, not the status the service gives in reply"
+      },
+      {
+        "id": "alert",
+        "choose_this_when": "it only asks and reports the result to software, and does not notify a person"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "it sends its own test requests on a schedule instead of judging real calls as they fail"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "the result is a healthy or unhealthy verdict used at once, not a number kept over time"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "the repeated action is always the same health question, not arbitrary work"
+      },
+      {
+        "id": "load-balancer",
+        "choose_this_when": "you mean the part that asks, not the part that stops sending traffic afterwards"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "health-check",
+        "service",
+        "load-balancer",
+        "container",
+        "pod",
+        "alert",
+        "circuit-breaker",
+        "autoscaling-group",
+        "dashboard"
+      ],
+      "sits_between": [
+        [
+          "load-balancer",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "cluster",
+        "load-balancer"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "event"
+      ]
+    },
+    "states": {
+      "active": "sending a health request and waiting for the reply",
+      "dim": "present but not part of this step",
+      "ok": "the service replied healthy in time",
+      "error": "replies are missing or unhealthy several times in a row"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and load-balancer. Introduce health-check in the same lesson.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The health probe sends a request to the second service and a failure comes back three times. The health probe shows error and emits an event to the load balancer, which stops sending requests to that service.",
+    "alt_text": "Health probe: a wide low box with a mark of a radar sweep, a quarter of rings with a line and a dot",
+    "tags": [
+      "reliability",
+      "monitoring",
+      "automation"
+    ]
+  },
+  {
+    "id": "version-stamp",
+    "name": "Version stamp",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "governance",
+    "base": "cube",
+    "glyph": "stamp",
+    "summary": "A single value that says exactly which edition of something this is.",
+    "description": "A number or label fixed to a piece of content when it is issued, and never reused for different content. It lets anyone say exactly which edition they read, compare two editions and tell which is newer. Picture one small cube with a rubber stamp on it, sitting beside the document it marks.",
+    "represents": [
+      "version stamp",
+      "version number",
+      "version label",
+      "version identifier",
+      "revision number",
+      "edition mark"
+    ],
+    "aliases": [
+      "semantic version",
+      "version tag",
+      "build number",
+      "revision",
+      "version id",
+      "edition",
+      "issue number",
+      "effective date"
+    ],
+    "suits": [
+      "saying exactly which edition was used",
+      "telling the newer of two documents",
+      "pinning a lesson to one edition of its source",
+      "noticing that a source has changed",
+      "labelling content at release"
+    ],
+    "not_for": [
+      "a saved edition of a prompt with its text (use prompt-version)",
+      "the software package put into use (use release)",
+      "one recorded change in a code repository (use commit)",
+      "whether content is current or outdated (use freshness-state)",
+      "a description of what changed and why (use change-record)"
+    ],
+    "confused_with": [
+      {
+        "id": "prompt-version",
+        "choose_this_when": "you mean only the identifying value, for any kind of content, not a stored prompt text"
+      },
+      {
+        "id": "release",
+        "choose_this_when": "you mean the label, not the set of software that was shipped under it"
+      },
+      {
+        "id": "commit",
+        "choose_this_when": "the value names an issued edition for readers, not one step in a code history"
+      },
+      {
+        "id": "freshness-state",
+        "choose_this_when": "the value says which edition this is, not whether it may still be relied on"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "the value only identifies the edition and says nothing about what changed"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "the value names the edition, it does not show that anyone agreed to it"
+      },
+      {
+        "id": "idempotency-key",
+        "choose_this_when": "the value identifies an edition of content, not one request"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "source-of-truth",
+        "change-record",
+        "freshness-state",
+        "approval",
+        "prompt-version",
+        "release",
+        "configuration",
+        "schema",
+        "knowledge-base",
+        "citation",
+        "model-registry"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "source-of-truth",
+        "boundary-area",
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being read to find out which edition this is",
+      "dim": "present but not part of this step",
+      "ok": "matches the edition that was expected",
+      "error": "does not match the expected edition, or is missing"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know source-of-truth or file, so there is something to stamp.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The source of truth is updated and its version stamp changes from 3 to 4. The citation in an older answer still points at 3, so its version stamp shows error.",
+    "alt_text": "Version stamp: one small cube with a mark of a rubber stamp with a handle on top",
+    "tags": [
+      "governance",
+      "validation"
+    ]
+  },
+  {
+    "id": "approval",
+    "name": "Approval",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "governance",
+    "base": "cube",
+    "glyph": "signature",
+    "summary": "The recorded decision that a named person agreed to a specific thing.",
+    "description": "A small record that says who agreed, to exactly which edition of what, and when. Later steps look for it before going ahead, and auditors read it afterwards to see that the rule was followed. It covers one specific thing and does not carry over when that thing changes. Picture one small cube marked with a handwritten squiggle above a line, sitting beside the thing that was approved.",
+    "represents": [
+      "approval",
+      "sign-off",
+      "recorded decision",
+      "approval record",
+      "authorisation record",
+      "signed consent"
+    ],
+    "aliases": [
+      "go-ahead",
+      "green light",
+      "endorsement",
+      "authorisation",
+      "approved mark",
+      "signature",
+      "rejection",
+      "review outcome"
+    ],
+    "suits": [
+      "showing that a change was agreed",
+      "proving who agreed and when",
+      "unlocking the next step of a release",
+      "recording a rejection",
+      "marking content as fit to publish"
+    ],
+    "not_for": [
+      "the person who decides (use approver)",
+      "the pause in an agent flow while a person is asked (use human-approval-step)",
+      "a standing rule about what an identity may do (use permission)",
+      "the running list of every action taken (use audit-log)",
+      "a person reading work and leaving comments (use reviewer)"
+    ],
+    "confused_with": [
+      {
+        "id": "approver",
+        "choose_this_when": "you mean the decision that was recorded, not the person who made it"
+      },
+      {
+        "id": "human-approval-step",
+        "choose_this_when": "the decision already exists as a record, and the lesson is not about the flow pausing to ask"
+      },
+      {
+        "id": "permission",
+        "choose_this_when": "it is one decision about one specific thing, not a standing right to act"
+      },
+      {
+        "id": "audit-log",
+        "choose_this_when": "you mean a single decision, not the full ordered list of everything that happened"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "the record says someone agreed, not what was changed"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "the value shows agreement, not which edition this is"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "it is the decision made in one case, not the rule that says a decision is needed"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "approver",
+        "change-record",
+        "version-stamp",
+        "source-of-truth",
+        "human-approval-step",
+        "pull-request",
+        "release",
+        "deployment",
+        "audit-log",
+        "policy",
+        "prompt-version",
+        "freshness-state"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "change-record",
+        "audit-log",
+        "pull-request",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "being requested or checked before the next step",
+      "dim": "present but not part of this step",
+      "ok": "granted by a named person for this exact edition",
+      "error": "refused, missing or given for an earlier edition"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know approver. Knowing change-record and version-stamp helps.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The approver reads the change record and the approval shows ok. An event goes to the workflow, which then lets the release continue.",
+    "alt_text": "Approval: one small cube with a mark of a handwritten squiggle above a line on top",
+    "tags": [
+      "governance",
+      "people",
+      "safety"
+    ]
+  },
+  {
+    "id": "change-record",
+    "name": "Change record",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "governance",
+    "base": "document",
+    "glyph": "delta-lines",
+    "summary": "A written note of what changed, why, who made it and when.",
+    "description": "A short document written for each change to something that is governed, such as a policy text, a lesson or a production system. It states what was changed, the reason, who did it, when, and which approval covers it. People read it later to understand why things are the way they are. Picture a flat stack of sheets marked with a small triangle followed by three text lines.",
+    "represents": [
+      "change record",
+      "change note",
+      "change request",
+      "change ticket",
+      "change log entry",
+      "amendment record"
+    ],
+    "aliases": [
+      "changelog",
+      "change history",
+      "release note",
+      "revision note",
+      "what-changed note",
+      "change description",
+      "diff summary",
+      "change log"
+    ],
+    "suits": [
+      "explaining why something was changed",
+      "linking a change to its approval",
+      "telling readers what is new in an edition",
+      "reviewing changes before a release",
+      "tracing a problem back to a change"
+    ],
+    "not_for": [
+      "an automatic list of every action and who did it (use audit-log)",
+      "one recorded change in a code repository (use commit)",
+      "a script that changes a database structure (use migration)",
+      "a proposed code change waiting for review (use pull-request)",
+      "the decision that the change may go ahead (use approval)"
+    ],
+    "confused_with": [
+      {
+        "id": "audit-log",
+        "choose_this_when": "a person writes it for one change with its reason, instead of the system listing every action"
+      },
+      {
+        "id": "commit",
+        "choose_this_when": "it explains a change to readers in plain words, and is not the stored code change itself"
+      },
+      {
+        "id": "migration",
+        "choose_this_when": "it describes a change, it does not carry it out"
+      },
+      {
+        "id": "pull-request",
+        "choose_this_when": "it is the lasting note about a change, not the place where code is proposed and discussed"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "it says what changed and why, not that someone agreed"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "it describes the difference between editions, not just which edition this is"
+      },
+      {
+        "id": "log",
+        "choose_this_when": "it is written once per change by a person, not produced continuously by running software"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "approval",
+        "version-stamp",
+        "source-of-truth",
+        "approver",
+        "reviewer",
+        "audit-log",
+        "release",
+        "deployment",
+        "freshness-state",
+        "rollback",
+        "prompt-version"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "approval",
+        "version-stamp"
+      ],
+      "contained_by": [
+        "repository",
+        "audit-log",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being written or read for this change",
+      "dim": "present but not part of this step",
+      "ok": "complete: what, why, who, when and the approval are all filled in",
+      "error": "missing, incomplete or not linked to an approval"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know source-of-truth or configuration. Knowing approval helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The developer edits the source of truth and adds a change record beside it. The approver reads the change record, the approval shows ok and the version stamp moves to the next number.",
+    "alt_text": "Change record: a flat stack of sheets with a mark of a small triangle followed by three text lines",
+    "tags": [
+      "governance"
+    ]
+  },
+  {
+    "id": "quarantine",
+    "name": "Quarantine",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "governance",
+    "base": "boundary-area",
+    "glyph": "barrier",
+    "summary": "A fenced region holding content that must not be used until reviewed.",
+    "description": "A region where content or data is placed when its correctness or origin is in doubt. Nothing inside it may be read by lessons, searches or models until a person has reviewed it and either released or removed it. This keeps doubtful material out of answers without deleting it. Picture a flat dashed region on the ground, marked with a circle crossed by a diagonal bar, with the held items standing inside it.",
+    "represents": [
+      "quarantine",
+      "quarantine area",
+      "holding area",
+      "hold zone",
+      "review hold",
+      "isolation area"
+    ],
+    "aliases": [
+      "on hold",
+      "held content",
+      "embargo",
+      "pending review area",
+      "blocked content",
+      "suspect data",
+      "withheld material",
+      "review queue"
+    ],
+    "suits": [
+      "holding content until a person reviews it",
+      "keeping doubtful data out of answers",
+      "isolating a source that failed a check",
+      "withdrawing material without deleting it",
+      "releasing content after review"
+    ],
+    "not_for": [
+      "messages that failed processing after every attempt (use dead-letter-queue)",
+      "the check that decides whether content may pass (use guardrail)",
+      "a general labelled group of components (use boundary-area)",
+      "a walled-off pool of resources (use bulkhead)",
+      "a single value saying content is withdrawn or under review (use freshness-state)"
+    ],
+    "confused_with": [
+      {
+        "id": "dead-letter-queue",
+        "choose_this_when": "items are held because their content is in doubt and awaits review, not because processing them failed"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "you mean the place where held items wait, not the check that sent them there"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "everything inside is barred from use until reviewed"
+      },
+      {
+        "id": "bulkhead",
+        "choose_this_when": "the wall keeps doubtful content away from readers, not resource use away from other work"
+      },
+      {
+        "id": "freshness-state",
+        "choose_this_when": "you show the held items together in one place, not a status value on a single document"
+      },
+      {
+        "id": "backup",
+        "choose_this_when": "the items are kept apart so they are not used, not kept safe so they can be restored"
+      },
+      {
+        "id": "firewall",
+        "choose_this_when": "it holds content already inside the system, it does not block network traffic"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "reviewer",
+        "approver",
+        "approval",
+        "guardrail",
+        "source-of-truth",
+        "freshness-state",
+        "knowledge-base",
+        "loader",
+        "evaluator",
+        "vulnerability-scan",
+        "change-record"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "document-source",
+        "file",
+        "dataset",
+        "prompt-version",
+        "source-of-truth",
+        "citation",
+        "build-artifact",
+        "image"
+      ],
+      "contained_by": [
+        "boundary-area",
+        "knowledge-base",
+        "object-storage"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "an item is being placed in or reviewed",
+      "dim": "present but not part of this step",
+      "ok": "reviewed: the item is released for use or removed",
+      "error": "held items are waiting unreviewed, or something tried to use one"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know document-source or dataset, and reviewer. Knowing guardrail helps.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "red",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "The evaluator flags a document source and it moves into the quarantine. The retriever asks for it and gets a failure, until the reviewer releases it and the quarantine shows ok.",
+    "alt_text": "Quarantine: a flat dashed region on the ground with a mark of a circle with a diagonal bar through it",
+    "tags": [
+      "governance",
+      "safety",
+      "validation"
+    ]
+  },
+  {
+    "id": "freshness-state",
+    "name": "Freshness state",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "governance",
+    "base": "cube",
+    "glyph": "clock-check",
+    "summary": "One value saying whether content is current, under review, outdated or withdrawn.",
+    "description": "A single status attached to a piece of content. It takes one of a few fixed values: current, under review, partly outdated or withdrawn. Readers and software look at it before relying on the content, and it changes when the content is reviewed or when its source changes. Picture one small cube marked with a clock face and a tick, sitting beside the document it describes.",
+    "represents": [
+      "freshness state",
+      "freshness status",
+      "content status",
+      "currency status",
+      "staleness marker",
+      "review status"
+    ],
+    "aliases": [
+      "up to date",
+      "stale",
+      "outdated",
+      "withdrawn",
+      "under review",
+      "last reviewed date",
+      "expiry status",
+      "lifecycle status"
+    ],
+    "suits": [
+      "showing whether content may still be relied on",
+      "warning that a source has gone out of date",
+      "marking a lesson as under review",
+      "withdrawing content without deleting it",
+      "deciding what needs review next"
+    ],
+    "not_for": [
+      "which edition of the content this is (use version-stamp)",
+      "whether a running service is working (use health-check)",
+      "a switch that turns behaviour on or off (use feature-flag)",
+      "a region holding content barred from use (use quarantine)",
+      "the decision that content was agreed (use approval)"
+    ],
+    "confused_with": [
+      {
+        "id": "version-stamp",
+        "choose_this_when": "the value says whether the content is still valid, not which edition it is"
+      },
+      {
+        "id": "health-check",
+        "choose_this_when": "the status is about written content being current, not about a running service being up"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "the value reports the condition of content, it does not switch software behaviour"
+      },
+      {
+        "id": "quarantine",
+        "choose_this_when": "you mark one item with a status, instead of moving items into a held region"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "the value tracks validity over time, not a decision made at one moment"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "the value is one of a few named states, not a number measured over time"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "you mean the status value, not the document it is attached to"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "source-of-truth",
+        "version-stamp",
+        "change-record",
+        "approval",
+        "knowledge-base",
+        "document-source",
+        "citation",
+        "reviewer",
+        "quarantine",
+        "retriever",
+        "scheduler"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "source-of-truth",
+        "knowledge-base",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "being checked or set after a review",
+      "dim": "present but not part of this step",
+      "ok": "current: the content may be relied on",
+      "error": "partly outdated or withdrawn: do not rely on the content"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know source-of-truth or document-source. Knowing version-stamp helps.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The version stamp on the source of truth changes, so the freshness state of the lesson built from it turns from ok to error. The reviewer updates the lesson and the freshness state shows ok again.",
+    "alt_text": "Freshness state: one small cube with a mark of a clock face with a tick beside it on top",
+    "tags": [
+      "governance",
+      "validation",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "boundary-area",
+    "name": "Boundary area",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "backend",
+    "base": "boundary-area",
+    "glyph": "dashed-box",
+    "summary": "A labelled dashed region that groups related components.",
+    "description": "A general region drawn on the ground around components that belong together, for example everything one team owns or everything inside one system. It does no work and has no rules of its own, it only shows what is inside and what is outside. Use it when no more specific region fits. Picture a flat dashed rectangle on the ground with a name tag and several components standing inside it.",
+    "represents": [
+      "boundary area",
+      "boundary",
+      "group",
+      "grouping",
+      "logical group",
+      "labelled region",
+      "system boundary",
+      "ownership boundary"
+    ],
+    "aliases": [
+      "zone",
+      "area",
+      "dashed box",
+      "enclosure",
+      "scope",
+      "trust boundary",
+      "domain",
+      "tier"
+    ],
+    "suits": [
+      "grouping related components",
+      "showing what one team owns",
+      "marking inside and outside of a system",
+      "separating two systems in one scene",
+      "labelling a tier or stage",
+      "showing a trust boundary"
+    ],
+    "not_for": [
+      "machines managed together as one system (use cluster)",
+      "a range of network addresses (use subnet or virtual-network)",
+      "a group of containers scheduled as one unit (use pod)",
+      "a named division inside a cluster (use namespace)",
+      "a geographic location of data centres (use region or availability-zone)",
+      "a separate copy of the system such as test or production (use environment)",
+      "a walled-off pool of resources (use bulkhead)",
+      "content barred from use until reviewed (use quarantine)",
+      "workers sharing one stream of messages (use consumer-group)",
+      "machines added and removed to follow load (use autoscaling-group)"
+    ],
+    "confused_with": [
+      {
+        "id": "cluster",
+        "choose_this_when": "the grouping is only by meaning or ownership, not machines managed together as one system"
+      },
+      {
+        "id": "subnet",
+        "choose_this_when": "the line is drawn around what belongs together, not around a range of network addresses"
+      },
+      {
+        "id": "virtual-network",
+        "choose_this_when": "no private network is implied by the outline"
+      },
+      {
+        "id": "pod",
+        "choose_this_when": "the members are not containers scheduled together as one unit"
+      },
+      {
+        "id": "namespace",
+        "choose_this_when": "the group is a drawing aid, not a named division that a cluster enforces"
+      },
+      {
+        "id": "region",
+        "choose_this_when": "the group is not a geographic location"
+      },
+      {
+        "id": "availability-zone",
+        "choose_this_when": "the group is not a separate data centre location inside a region"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "the group is not a full separate copy of the system such as test or production"
+      },
+      {
+        "id": "bulkhead",
+        "choose_this_when": "the outline only groups, and sets aside no resources"
+      },
+      {
+        "id": "quarantine",
+        "choose_this_when": "the things inside may be used normally"
+      },
+      {
+        "id": "consumer-group",
+        "choose_this_when": "the members do not share one subscription"
+      },
+      {
+        "id": "autoscaling-group",
+        "choose_this_when": "the number of members does not change with load"
+      },
+      {
+        "id": "team",
+        "choose_this_when": "you group components, not people"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "team",
+        "service",
+        "external-system",
+        "api-gateway",
+        "firewall"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "service",
+        "api-endpoint",
+        "function",
+        "background-worker",
+        "relational-database",
+        "key-value-cache",
+        "queue",
+        "api-gateway",
+        "load-balancer",
+        "web-app",
+        "agent",
+        "tool",
+        "language-model",
+        "knowledge-base",
+        "container",
+        "bulkhead",
+        "quarantine",
+        "source-of-truth"
+      ],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "the components inside are the subject of this step",
+      "dim": "present but not part of this step",
+      "ok": "everything inside is working",
+      "error": "something inside has failed"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "Needs nothing first. Introduce it after the reader has seen two or more components such as service.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A boundary area labelled Payments holds a service and a relational database. A request from the browser crosses the dashed edge, reaches the service, and a response comes back out.",
+    "alt_text": "Boundary area: a flat dashed region on the ground with a dashed rectangle mark",
+    "tags": [
+      "infrastructure",
+      "governance"
+    ]
+  }
+]

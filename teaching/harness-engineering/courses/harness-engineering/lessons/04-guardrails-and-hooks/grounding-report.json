@@ -1,0 +1,104 @@
+{
+  "lesson": "04-guardrails-and-hooks",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "\"Bash(npm *)\"",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "npm test",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "disallowedTools",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "disallowed_tools",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "plan",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "PreToolUse",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "PreToolUse",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "what-is-an-agent-018": 1,
+        "tool-calling-014": 1,
+        "permission-system-007": 1,
+        "permission-system-008": 1,
+        "permission-system-010": 1,
+        "tool-calling-017": 1,
+        "agent-loop-009": 1,
+        "permission-system-003": 1,
+        "permission-modes-016": 1,
+        "permission-modes-020": 1,
+        "hooks-010": 1,
+        "hooks-017": 1,
+        "claude-md-memory-011": 1,
+        "hooks-042": 1
+      },
+      "source_versions": [
+        "2026-12-01"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "681b4af59e6d64ac45048fa2cd887e2f16df890d8e75a1d8785b06a5ba339508",
+    "statements": "42f83c7409efe500cede527c4b9f50939c7037e8315ecf5f75e933eeb914ee48",
+    "common words": "000e64887e507ef40d381d23481de8176eba8dafe0455a6553ba4a339210eeda",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "eb8d62ada17feed703737d0704715f8a28c88e66c75f61eece1bb37ab7bfa8e2",
+    "qualifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "check code": "c2f62b7bd22b80eb9c35467d1aec2af4e35bb774e05132d616d8654a08e4b0bb"
+  },
+  "sentences": {
+    "settled": 12,
+    "course-meta": 0,
+    "judge": 17
+  },
+  "scene_plan_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "kit_entries": 170
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "74a8d35ee6196d4985aa1a39ed75bfd50d3982b34f875a40f8646e5906e9c94b",
+      "support": "527d7f52ce22ff75a1a3b52676a1958bbfa00fb48bc0c969909e95e8d08972cb",
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "script": {
+    "passed": true,
+    "exact_checks": "passed",
+    "grounding_judgement": "0 blocking, 0 advisory; 4 sentences traced",
+    "blocking_problems": [],
+    "advisory_problems": [],
+    "first_time_reader": "answered opening question: True; blocking items: 0",
+    "reader_blocking_items": [],
+    "reader_items_declared_assumed": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-12-01"
+  },
+  "scene": {
+    "passed": true,
+    "scene_plan": "passed",
+    "scene_plan_problems": [],
+    "result": "every number and API name on screen is supported",
+    "date": "2026-12-01"
+  },
+  "build": {
+    "passed": true,
+    "result": "lesson OK: 5 nodes, 5 steps, no overlaps",
+    "page_text_matches_script": true,
+    "text_mismatches": [],
+    "pictures_reviewed": 20,
+    "could_not_do": [
+      "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
+      "Checkers shared one browser pane; some redid V7 in their own tab",
+      "Sound was measured, not heard: nobody has listened to check pronunciation (note 32); the video is held until a person listens once",
+      "Every scene is 28 to 45 words; make_voice.py warns above 26. Kept, because the narration may not be changed",
+      "The video template shows the step title and the diagram, not the step body text",
+      "HyperFrames 'check' (lint, motion, contrast) was not run"
+    ],
+    "date": "2026-12-01"
+  }
+}

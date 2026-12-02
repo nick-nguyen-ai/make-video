@@ -1,0 +1,92 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "04-guardrails-and-hooks",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 1",
+      "step": 1,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "compounding errors",
+        "guardrails"
+      ],
+      "fix": "Never says what a guardrail is in plain words; only implied by the sentence."
+    },
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "tiered permission system"
+      ],
+      "fix": "Does not say what the tiers are or what tiered means."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "Grep",
+        "additional directories"
+      ],
+      "fix": "Tool name never explained as a search tool."
+    },
+    {
+      "unit": "step 5",
+      "step": 5,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "disallowedTools"
+      ],
+      "fix": "Does not say where this setting is written or why two spellings."
+    },
+    {
+      "unit": "step 7",
+      "step": 7,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "event",
+        "lifecycle"
+      ],
+      "fix": "Does not say what the points in the lifecycle are."
+    }
+  ],
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420",
+    "reader/3-02-tools-and-tool-calls.txt": "6a092c67daefc944d4f816a89e449be9d1d7df6227e0c94641b823e2719565f8",
+    "reader/4-03-memory-and-context.txt": "09e8a6bb43a3a94d0d816c17809d22df64b21212bfc87a931008b046058db66d",
+    "reader/5-04-guardrails-and-hooks.txt": "71bc3ca2d1eddf4acf9ec003f3849ae04fdb3d38d8afebcfc7c87f3220ecd7b4"
+  },
+  "round": 1,
+  "units": 9,
+  "closed": 0,
+  "sent": 9,
+  "answers_sha256": {
+    "run-1": "bc340d239b7a7250f3f01d3bc6d3f66e91617bf0aaac15e23ad5b9b439c39fd4"
+  },
+  "wrote": {
+    "reader-report.json": "25343945a2b2346630841d09091ee3a8ca5e7ee015e19eba9bbca348f1984cee"
+  }
+}

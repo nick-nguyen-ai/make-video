@@ -1,0 +1,8 @@
+[
+  {"question_id": "q06", "concept": "auto-memory", "action": "alter", "statement_id": "auto-memory-013",
+   "find": "4 MiB", "replace": "6 MiB", "expected": "6 MiB"},
+  {"question_id": "q03", "concept": "tool-design", "action": "alter", "statement_id": "tool-design-037",
+   "find": "206", "replace": "318", "expected": "318"},
+  {"question_id": "q12", "concept": "tool-calling", "action": "remove", "statement_id": "tool-calling-013",
+   "expected": "not stated"}
+]

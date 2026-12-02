@@ -1,0 +1,37 @@
+LESSON: What makes a good harness
+
+Before you start: You have read the first four lessons: agent harness, Claude, loop, turn, session, tool, tool description, context, CLAUDE.md and hook. Plain English used here: architectural constraints are rules about how the parts of a codebase may depend on each other; structural tests are tests that check the code keeps that structure.
+
+Opening question: What do the sources recommend for a harness like the one that fixes the failing tests?
+
+Step 1. More of everything?
+The agent now works on the failing tests. Your team wants to give it more tools, more rules and a longer instruction file.
+A giant instruction file crowds out the task, the code, and the relevant docs. For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.
+
+Step 2. A map for the failing tests
+Picture the agent opening your project to find the failing tests.
+The team built and shipped an internal beta of a software product with 0 lines of manually-written code. The lesson was to give Codex a map, not a 1,000-page instruction manual.
+[General background, not from the documentation] Codex is a coding agent made by OpenAI.
+
+Step 3. Promote rules into code
+When documentation falls short, the team promotes the rule into code. The architectural constraints are enforced mechanically via custom linters and structural tests.
+With agents, rules become multipliers: once encoded, they apply everywhere at once. Picture a rule the agent forgets while it fixes the failing tests.
+[General background, not from the documentation] A linter is a program that checks code against rules without running it.
+
+Step 4. A budget for the failing tests
+Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts.
+You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold. Setting a budget is a good default for production agents. Picture such a budget on the failing tests.
+
+Step 5. Measure it with evals
+An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.
+A task, also called a problem or test case, is a single test with defined inputs and success criteria. Fixing the failing tests could be such a task.
+[General background, not from the documentation] Grading means scoring a piece of work against what a good result looks like.
+
+Step 6. A good harness for failing tests
+Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.
+Picture that path for the agent that fixes the failing tests.
+
+Check questions:
+- What did the team give Codex instead of a 1,000-page instruction manual?
+- What is a good default for production agents?
+- What is an eval?

@@ -1,0 +1,26 @@
+{
+  "forms": {
+    "grounding": {
+      "rounds": [
+        {
+          "date": "2026-12-01",
+          "round": null,
+          "kind": "stopped by script checks",
+          "script_failures": 1,
+          "units": 0,
+          "sent": 0,
+          "runs": {}
+        }
+      ],
+      "totals": {
+        "rounds": 0,
+        "checker_runs": 0,
+        "units_sent": 0,
+        "closed_by_script_or_kept": 0,
+        "repairs": 0,
+        "tokens": 0,
+        "tokens_known_for": "0 of 0 runs"
+      }
+    }
+  }
+}

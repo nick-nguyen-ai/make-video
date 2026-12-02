@@ -1,0 +1,78 @@
+{
+  "lesson": "02-using-tools",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "@agent.tool_plain",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "roll_dice()",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "number",
+        "value": "4",
+        "sentence": "In the dice game the tool return is \"4\".",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "get_player_name()",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "number",
+        "value": "1",
+        "sentence": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "function-tools-001": 1,
+        "agent-003": 2,
+        "function-tools-003": 1,
+        "function-tools-007": 1,
+        "tool-call-loop-001": 1,
+        "tool-call-loop-002": 1,
+        "tool-call-loop-003": 1,
+        "tool-call-loop-004": 1,
+        "tool-call-loop-005": 2,
+        "agent-run-009": 1,
+        "function-tools-008": 1,
+        "tool-retries-003": 1,
+        "tool-retries-004": 1,
+        "tool-call-loop-008": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "45b409b322b83ab44a3b3cf9c8421089dc0b9eadcd3e998465499602a1800aa5",
+    "statements": "4d3890b3039df53700f0b999e714af0ec4924c741f18131807523b374f42cb40",
+    "common words": "8cc098c7f7d41def84c109c83635f89f46681149254ccc467e52e07594062719",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "9970ebb54c99bdedffa043296c8e506f10164920073ee3de64f6f30bee4455b3",
+    "qualifiers": "faea9d0f5f546e249b898cda57c1406f8d9a4e95244022cde1a8e3504bbb07f7",
+    "check code": "bf5acf5c7e55e9c170e752824c6ff447a1148a41537c7590cbe4e53551ab0e17"
+  },
+  "sentences": {
+    "settled": 4,
+    "course-meta": 0,
+    "judge": 31
+  }
+}

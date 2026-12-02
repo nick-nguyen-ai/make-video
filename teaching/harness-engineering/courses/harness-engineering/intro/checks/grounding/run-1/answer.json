@@ -1,0 +1,23 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "intro",
+  "run": 1,
+  "units": [
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G11": "yes"
+      },
+      "quotes": {
+        "G8": "This course teaches what a model needs around it to work as an agent.",
+        "G9": "It answers its question in the first two steps.",
+        "G11": "Your program has a question for a language model."
+      },
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 4,
+        "dimension": "CONDITIONS",
+        "sentence": "Every model and provider can be used, and they are swappable with a string.",
+        "problem": "The qualifier 'Virtually' is dropped. Both the cited statement agent-006 and the source line (docs-index, 'Why Pydantic AI') say 'Virtually every model and provider', so the lesson widens the claim to literally every model and provider.",
+        "fix": "Virtually every model and provider can be used, and they are swappable with a string."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions straight away, without first showing the gap in the dice game.",
+        "fix": "Open the step with example glue before this sentence: \"So far nothing tells the model how the dice game judges a guess.\" Then keep: \"Instructions are a set of instructions for the LLM, written by the developer.\""
+      },
+      {
+        "step": 4,
+        "dimension": "STORY",
+        "sentence": "An agent can have an optional default LLM model.",
+        "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 4 introduces the model without first showing the gap in the dice game.",
+        "fix": "Open the step with example glue before this sentence: \"The dice game's agent has rules, but no model to send the question to yet.\" Then keep: \"An agent can have an optional default LLM model.\""
+      }
+    ],
+    "notes": "Checked steps 1-8 against the cited statements and the source paragraphs in docs-agent, docs-index, docs-output and docs-tools. Every other factual sentence matches its cited statement, keeps its conditions and does not widen scope. Background passages (LLM, SDK, provider, synchronous function) are general, carry no numbers or API names and contradict nothing. Narration is null on every step, so dimension 5 could not be checked. The rule 'the picture changes first, and the text says why' cannot be checked from the pack. The dice game appears in every step, and step 1 opens on a situation rather than a definition. Steps 5-7 were not flagged under the 'show what goes wrong without it' rule: step 5 is the run that steps 1-4 set up, and steps 6-7 explain how that run ends and what it returns rather than adding a feature to the agent (the dice game uses no output type). Step 8, 'A separate guard does exist by default: a limit on requests to the model.' matches agent-run-006, usage-limits-004 and usage-limits-006 and says the default limit exists, so it was not flagged. The word 'separate' is a mild characterisation, and a future edit could say that the request limit bounds the number of model turns. Step 8 answers the opening question only briefly ('a conversation the agent held for it, from message to output') and names a limit, which meets the rule. Possible omission, not counted as a problem: step 5 calls a run a 'conversation' with the LLM, but in the source (docs-index annotation 14 and the docs-tools dice diagram) the multi-message exchange comes from tool calls, and the lesson never mentions them. A beginner may not yet see why a run is a conversation. Fixes add no numbers or API names and keep steps 3 and 4 under the 60-word cap."
+  }
+}

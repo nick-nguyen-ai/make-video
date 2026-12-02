@@ -1,0 +1,25 @@
+{
+  "form": "statements",
+  "version": 2,
+  "target": "harness-engineering",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "statement agent-loop-012": "86a55d748373b78468cb438fb463a0c4f43419a04915346dd789930e134003ab",
+    "statement context-engineering-040": "a8fd63bdd334fea599375d0019798b9e2d2738d6dc5ba4608fd74b4d84861972"
+  },
+  "round": 1,
+  "units": 2,
+  "closed": 0,
+  "sent": 2,
+  "answers_sha256": {
+    "run-1": "f0c51ce813efef5187669a14811cdedcb4a877a81ea498bc7d7f9350d95ea992"
+  },
+  "wrote": {
+    "verdicts.json": "85eac0d47ff2250d5e4f5dc531fa798fc369f9d18ca9455d573ad2d791f00f8b"
+  }
+}

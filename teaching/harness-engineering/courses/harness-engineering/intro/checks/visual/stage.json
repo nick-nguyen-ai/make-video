@@ -1,0 +1,43 @@
+{
+  "form": "visual",
+  "version": 3,
+  "target": "intro",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-02",
+  "inputs": {
+    "script.json": "462a346b42338ab978daf51efdd1762540da3d01a8710cb08f3e7e1b75662fb6",
+    "cited statements": "dd2e21fb050c1d525825ee0d77953a393ce51456527c6d373d5f3324e544572e",
+    "pictures": "89bf2fd2fe9319e9fb68efd8a685f1c80fbc5a9def5362586cc0517946c304a9"
+  },
+  "units": 21,
+  "extra": {},
+  "skeleton_sha256": "44ecd55a78bbe26d7e809dadd09a4287aa847a3e440fb907a2435bef5ce6c28e",
+  "round": 0,
+  "staged_runs": [],
+  "dispute": null,
+  "unit_prints": {
+    "pictures/1440x900-light/step-01.png": "72840f9d9150d844c63138df62f52fee53ced70f3fe6d501d3adf5d41c697ca5",
+    "pictures/1440x900-light/step-02.png": "4a193394a6a6edfb15ff701d6b5f94a51bf1842613dfa30a6cc08dfb150f36eb",
+    "pictures/1440x900-light/step-03.png": "24a885d878baec70ef783a26dcf8beace3bd58d10d77caf9a0f42dd8a76956ab",
+    "pictures/1440x900-light/step-04.png": "37e147163ad60725c82e27446139d93be1252d4da15c68fc19f6da3bbd64dfef",
+    "pictures/1440x900-light/step-05.png": "f1c4e33b441310d66dcda6c0b8e58faac410463e115449c02a8c0203de5c2936",
+    "pictures/1440x900-dark/step-01-dark.png": "f12aae51a547c8badd26d1b49fa9c59e5a7ae7108104197288f61d35f23596fa",
+    "pictures/1440x900-dark/step-02-dark.png": "e53a3aa029f965983e117068d6f4026437ce7f269a7a916c51fc02be5e810953",
+    "pictures/1440x900-dark/step-03-dark.png": "b72d9255fa0bd15c50d580bce1e23db69a73a696930492b7f70e6b4713ae83fb",
+    "pictures/1440x900-dark/step-04-dark.png": "7d8d7b049778b0a9cc29b0fd5cfab95df21c7896af51d524fcd4437e6b5cdad9",
+    "pictures/1440x900-dark/step-05-dark.png": "cecc55ecb640ec01c252771c4302829d718bf923bed4e426a7456e1e507d74de",
+    "pictures/1280x720-light/step-01.png": "11afdf817eff49bad0ef7448cb5eb6f2300133b8f4860106a70ef7137605bf93",
+    "pictures/1280x720-light/step-02.png": "81d57d5df6e9297eee6a54d95a81950d1cb42d94cd2a1d0b32468e7c9d34ce6a",
+    "pictures/1280x720-light/step-03.png": "14fd595ea1b46a51126e163f96dbc898f5eafb9cbd07a01bc70009f5422782bb",
+    "pictures/1280x720-light/step-04.png": "40a3954e2fce8e88326f2453054d4ba1d644d5f6b5de73b8d1eeae06d193e0a6",
+    "pictures/1280x720-light/step-05.png": "e505c8a3a9ee9532bf8312d0d4772fafad7e7c64e58a52c1f4b5e6a3af219379",
+    "pictures/1280x720-dark/step-01-dark.png": "c5e3421c477977f3b526b1380a75c84a09aec6d982a6c3fd125e394077cf6d83",
+    "pictures/1280x720-dark/step-02-dark.png": "209d8f678d374e6dec517ce006247e6d013cb7fb07bf43dd3845fd9e61f40f1e",
+    "pictures/1280x720-dark/step-03-dark.png": "5ba0ca4aa63a5545845cf229feee0e545d60207c4392de0f69c44d436f1e69fd",
+    "pictures/1280x720-dark/step-04-dark.png": "11f52a09361c8e7c1389f543d9bd489a89dadf3939331be7e4e998d753f4dc32",
+    "pictures/1280x720-dark/step-05-dark.png": "e7983355dffeb2ac7e14d2ba96b5c165c8610ace353608c0dcb9a9cefe7d044f",
+    "lesson": "e34e2ad7b3cbe3016238e97468e496eec34068cf0517a49e743fbbeb0d29d097"
+  },
+  "run_files": {}
+}

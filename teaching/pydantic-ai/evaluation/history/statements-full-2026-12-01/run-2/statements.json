@@ -1,0 +1,706 @@
+[
+  {
+    "id": "agent-001",
+    "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "Agents are Pydantic AI's primary interface for interacting with LLMs."
+  },
+  {
+    "id": "agent-002",
+    "text": "Conceptually, you can think of an agent, the `Agent` class, as a container for a set of components.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "The [`Agent`][pydantic_ai.Agent] class has full API documentation, but conceptually you can think of an agent as a container for:"
+  },
+  {
+    "id": "agent-003",
+    "text": "A component of an agent is its function tools: functions that the LLM may call to get information while generating a response.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "Functions that the LLM may call to get information while generating a response."
+  },
+  {
+    "id": "agent-004",
+    "text": "A component of an agent is its structured output type: the structured datatype the LLM must return at the end of a run, if specified.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "The structured datatype the LLM must return at the end of a run, if specified."
+  },
+  {
+    "id": "agent-005",
+    "text": "An agent can have an optional default LLM model, and the model can also be specified when running the agent.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "Optional default LLM model associated with the agent. Can also be specified when running the agent."
+  },
+  {
+    "id": "agent-006",
+    "text": "Virtually every model and provider can be used, and they are swappable with a string.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Why Pydantic AI",
+    "quote": "[Virtually every model and provider](models/overview.md) (OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama, and dozens more), swappable with a string"
+  },
+  {
+    "id": "agent-007",
+    "text": "The built-in `'test'` model, used as `Agent('test')`, runs entirely offline without calling an LLM.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "What are you building?",
+    "quote": "Pass the built-in [`'test'` model](testing.md#unit-testing-with-testmodel) (`Agent('test')`), which runs entirely offline without calling an LLM"
+  },
+  {
+    "id": "agent-008",
+    "text": "Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "**Pydantic AI** is the Python AI SDK: a typed, [extensible](extensibility.md) agent loop with [every model](models/overview.md) a string swap away"
+  },
+  {
+    "id": "agent-run-001",
+    "text": "There are five ways to run an agent.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Running Agents",
+    "quote": "There are five ways to run an agent:\n\n1. [`agent.run()`][pydantic_ai.agent.AbstractAgent.run]"
+  },
+  {
+    "id": "agent-run-002",
+    "text": "`agent.run()` is an async function which returns a `RunResult` containing a completed response.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Running Agents",
+    "quote": "[`agent.run()`][pydantic_ai.agent.AbstractAgent.run] — an async function which returns a [`RunResult`][pydantic_ai.agent.AgentRunResult] containing a completed response."
+  },
+  {
+    "id": "agent-run-003",
+    "text": "`agent.run_sync()` is a plain, synchronous function which returns a `RunResult` containing a completed response.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Running Agents",
+    "quote": "[`agent.run_sync()`][pydantic_ai.agent.AbstractAgent.run_sync] — a plain, synchronous function which returns a [`RunResult`][pydantic_ai.agent.AgentRunResult] containing a completed response"
+  },
+  {
+    "id": "agent-run-004",
+    "text": "The final answer of a run is read from the result's `output` attribute, for example `result_sync.output`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Running Agents",
+    "quote": "result_sync = agent.run_sync('What is the capital of Italy?')\nprint(result_sync.output)\n#> The capital of Italy is Rome."
+  },
+  {
+    "id": "agent-run-005",
+    "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Putting it together: a bank support agent",
+    "quote": "[Run the agent](agent.md#running-agents) asynchronously, conducting a conversation with the LLM until a final response is reached."
+  },
+  {
+    "id": "agent-run-006",
+    "text": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Runs vs. Conversations",
+    "quote": "there's no limit to how many messages can be exchanged in a single run."
+  },
+  {
+    "id": "agent-run-007",
+    "text": "A conversation might also be composed of multiple runs, especially if you need to maintain state between separate interactions or API calls.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Runs vs. Conversations",
+    "quote": "a **conversation** might also be composed of multiple runs, especially if you need to maintain state between separate interactions or API calls."
+  },
+  {
+    "id": "agent-run-008",
+    "text": "In the example, a second run continues the first run's conversation by passing `conversation=result1.conversation`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Runs vs. Conversations",
+    "quote": "result2 = agent.run_sync(\n    'What was his most famous equation?',\n    conversation=result1.conversation,  # (1)!"
+  },
+  {
+    "id": "agent-run-009",
+    "text": "\"Output\" refers to the final value returned from running an agent.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "\"Output\" refers to the final value returned from [running an agent](agent.md#running-agents)."
+  },
+  {
+    "id": "agent-run-010",
+    "text": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received."
+  },
+  {
+    "id": "agent-run-011",
+    "text": "The output is wrapped in `AgentRunResult` or `StreamedRunResult` so that you can access other data, like the usage of the run.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "(page introduction)",
+    "quote": "The output is wrapped in [`AgentRunResult`][pydantic_ai.agent.AgentRunResult] or [`StreamedRunResult`][pydantic_ai.result.StreamedRunResult] so that you can access other data, like [usage][pydantic_ai.usage.RunUsage] of the run"
+  },
+  {
+    "id": "agent-run-012",
+    "text": "`run_sync` is just a wrapper around `run`, and agents are always run in an async context.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Asynchronous vs. Synchronous dependencies",
+    "quote": "`run_sync` is just a wrapper around `run` and agents are always run in an async context."
+  },
+  {
+    "id": "dependencies-001",
+    "text": "Pydantic AI uses a dependency injection system to provide data and services to your agent's instructions, tools and output validators.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Dependencies",
+    "quote": "Pydantic AI uses a dependency injection system to provide data and services to your agent's [instructions](agent.md#instructions), [tools](tools.md) and [output validators](output.md#output-validator-functions)."
+  },
+  {
+    "id": "dependencies-002",
+    "text": "Dependencies can be any python type.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Defining Dependencies",
+    "quote": "Dependencies can be any python type. While in simple cases you might be able to pass a single object as a dependency"
+  },
+  {
+    "id": "dependencies-003",
+    "text": "You pass the dependency type, not an instance, to the `deps_type` argument of the `Agent` constructor.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Defining Dependencies",
+    "quote": "Pass the dataclass type to the `deps_type` argument of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]. **Note**: we're passing the type here, NOT an instance"
+  },
+  {
+    "id": "dependencies-004",
+    "text": "When running the agent, you pass an instance of the dependencies to the `deps` parameter.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Defining Dependencies",
+    "quote": "When running the agent, pass an instance of the dataclass to the `deps` parameter."
+  },
+  {
+    "id": "dependencies-005",
+    "text": "Dependencies are accessed through the `RunContext` type, which should be the first parameter of instructions functions etc.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Accessing Dependencies",
+    "quote": "Dependencies are accessed through the [`RunContext`][pydantic_ai.tools.RunContext] type, this should be the first parameter of instructions functions etc."
+  },
+  {
+    "id": "dependencies-006",
+    "text": "Inside a function, the dependencies are read through the `.deps` attribute of `RunContext`.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Accessing Dependencies",
+    "quote": "Access the HTTP client through the [`.deps`][pydantic_ai.tools.RunContext.deps] attribute."
+  },
+  {
+    "id": "dependencies-007",
+    "text": "To pass `RunContext` to a tool, use the `tool` decorator.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Full Example",
+    "quote": "To pass `RunContext` to a tool, use the [`tool`][pydantic_ai.agent.Agent.tool] decorator."
+  },
+  {
+    "id": "dependencies-008",
+    "text": "The `deps_type` parameter is not actually used at runtime; it is there so you can get full type checking of the agent.",
+    "source_id": "docs-dependencies",
+    "source_version": "v2.77.0",
+    "heading": "Defining Dependencies",
+    "quote": "Pass the dataclass type to the `deps_type` argument of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]. **Note**: we're passing the type here, NOT an instance, this parameter is not actually used at runtime, it's here so we can get full type checking of the agent."
+  },
+  {
+    "id": "function-tools-001",
+    "text": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Function Tools",
+    "quote": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response."
+  },
+  {
+    "id": "function-tools-002",
+    "text": "The `@agent.tool` decorator registers tools that need access to the agent context.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Function Tools",
+    "quote": "via the [`@agent.tool`][pydantic_ai.agent.Agent.tool] decorator — for tools that need access to the agent [context][pydantic_ai.tools.RunContext]"
+  },
+  {
+    "id": "function-tools-003",
+    "text": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Function Tools",
+    "quote": "via the [`@agent.tool_plain`][pydantic_ai.agent.Agent.tool_plain] decorator — for tools that do not need access to the agent [context][pydantic_ai.tools.RunContext]"
+  },
+  {
+    "id": "function-tools-004",
+    "text": "Tools can also be registered via the `tools` keyword argument to `Agent`, which can take either plain functions or instances of `Tool`.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Function Tools",
+    "quote": "via the [`tools`][pydantic_ai.agent.Agent.__init__] keyword argument to `Agent` which can take either plain functions, or instances of [`Tool`][pydantic_ai.tools.Tool]"
+  },
+  {
+    "id": "function-tools-005",
+    "text": "Tools can return anything that Pydantic can serialize to JSON.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Tool Output {#function-tool-output}",
+    "quote": "Tools can return anything that Pydantic can serialize to JSON."
+  },
+  {
+    "id": "function-tools-006",
+    "text": "Function parameters are extracted from the function signature, and all parameters except `RunContext` are used to build the schema for that tool call.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Tool Schema {#function-tools-and-schema}",
+    "quote": "Function parameters are extracted from the function signature, and all parameters except `RunContext` are used to build the schema for that tool call."
+  },
+  {
+    "id": "function-tools-007",
+    "text": "The docstring of a tool is passed to the LLM as the description of the tool.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Putting it together: a bank support agent",
+    "quote": "The docstring of a tool is also passed to the LLM as the description of the tool."
+  },
+  {
+    "id": "function-tools-008",
+    "text": "Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Putting it together: a bank support agent",
+    "quote": "Pydantic is used to validate these arguments, and errors are passed back to the LLM so it can retry."
+  },
+  {
+    "id": "function-tools-009",
+    "text": "Griffe supports extracting tool parameter descriptions from `google`, `numpy`, and `sphinx` style docstrings.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Tool Schema {#function-tools-and-schema}",
+    "quote": "extracting parameter descriptions from `google`, `numpy`, and `sphinx` style docstrings."
+  },
+  {
+    "id": "function-tools-010",
+    "text": "`@agent.tool` is considered the default decorator, since in the majority of cases tools will need access to the agent context.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "`@agent.tool` is considered the default decorator since in the majority of cases tools will need access to the agent [context][pydantic_ai.tools.RunContext]."
+  },
+  {
+    "id": "instructions-001",
+    "text": "Instructions are a set of instructions for the LLM written by the developer.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Introduction",
+    "quote": "A set of instructions for the LLM written by the developer."
+  },
+  {
+    "id": "instructions-002",
+    "text": "Static instructions are known when writing the code and can be defined via the `instructions` parameter of the `Agent` constructor.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "These are known when writing the code and can be defined via the `instructions` parameter of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]."
+  },
+  {
+    "id": "instructions-003",
+    "text": "Dynamic instructions rely on context that is only available at runtime and should be defined using functions decorated with `@agent.instructions`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "These rely on context that is only available at runtime and should be defined using functions decorated with [`@agent.instructions`][pydantic_ai.agent.Agent.instructions]."
+  },
+  {
+    "id": "instructions-004",
+    "text": "Runtime instructions are additional instructions for a specific run, passed to one of the run methods using the `instructions` argument.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "These are additional instructions for a specific run that can be passed to one of the [run methods](#running-agents) using the `instructions` argument."
+  },
+  {
+    "id": "instructions-005",
+    "text": "In general, the documentation recommends using `instructions` instead of `system_prompt` unless you have a specific reason to use `system_prompt`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "In general, we recommend using `instructions` instead of `system_prompt` unless you have a specific reason to use `system_prompt`."
+  },
+  {
+    "id": "instructions-006",
+    "text": "In the example, the dynamic instructions function is called just after `run_sync`, not when the agent is created, so it can benefit from runtime information like the dependencies used on that run.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "Dynamic instructions defined via a decorator with [`RunContext`][pydantic_ai.tools.RunContext], this is called just after `run_sync`, not when the agent is created"
+  },
+  {
+    "id": "instructions-007",
+    "text": "Instructions are re-evaluated before every request, and only the current agent's instructions are sent.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Appending system prompt changes {#appending-system-prompt-changes}",
+    "quote": "Instructions are re-evaluated before every request, and only the current agent's are sent."
+  },
+  {
+    "id": "instructions-008",
+    "text": "All three types of instructions (static, dynamic and runtime) can be added to a single agent, and they are appended in the order they are defined at runtime.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "All three types of instructions can be added to a single agent, and they are appended in the order they are defined at runtime."
+  },
+  {
+    "id": "instructions-009",
+    "text": "When an explicit `message_history` is provided in a call to `Agent.run` and similar methods, instructions from any existing messages in the history are not included in the request to the model; only the instructions of the current agent are included.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "when an explicit `message_history` is provided\nin a call to `Agent.run` and similar methods, _instructions_ from any existing messages in the history are not included\nin the request to the model — only the instructions of the _current_ agent are included."
+  },
+  {
+    "id": "output-validation-001",
+    "text": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`, the agent's output type.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Putting it together: a bank support agent",
+    "quote": "The response from the agent will be guaranteed to be a `SupportOutput`."
+  },
+  {
+    "id": "output-validation-002",
+    "text": "If validation of the output fails, the agent is prompted to try again.",
+    "source_id": "docs-index",
+    "source_version": "v2.77.0",
+    "heading": "Putting it together: a bank support agent",
+    "quote": "If validation fails, the agent is [prompted to try again](agent.md#reflection-and-self-correction)."
+  },
+  {
+    "id": "output-validation-003",
+    "text": "Validation functions can be added with the `agent.output_validator` decorator.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Output validators {#output-validator-functions}",
+    "quote": "Pydantic AI provides a way to add validation functions via the [`agent.output_validator`][pydantic_ai.agent.Agent.output_validator] decorator."
+  },
+  {
+    "id": "output-validation-004",
+    "text": "Output validators are for validation that is inconvenient or impossible to do in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Output validators {#output-validator-functions}",
+    "quote": "Some validation is inconvenient or impossible to do in Pydantic validators, in particular when the validation requires IO and is asynchronous."
+  },
+  {
+    "id": "output-validation-005",
+    "text": "Each `ModelRetry` raised in an output validator consumes one unit of the run's output retry budget.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Output validators {#output-validator-functions}",
+    "quote": "Each [`ModelRetry`][pydantic_ai.exceptions.ModelRetry] raised here consumes one unit of the run's output retry budget."
+  },
+  {
+    "id": "output-validation-006",
+    "text": "The output retry budget defaults to `1` and can be set on the agent via `Agent(retries={'output': N})`.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Output validators {#output-validator-functions}",
+    "quote": "The budget defaults to `1` and can be set on the agent with [`AgentRetries`][pydantic_ai.agent.AgentRetries] via `Agent(retries={'output': N})`"
+  },
+  {
+    "id": "output-validation-007",
+    "text": "On the text output path, when the output retry budget is exhausted the run raises `UnexpectedModelBehavior` with the message 'Exceeded maximum output retries (N)'.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "How output retries are enforced",
+    "quote": "when it's exhausted, the run raises [`UnexpectedModelBehavior`][pydantic_ai.exceptions.UnexpectedModelBehavior] with message `'Exceeded maximum output retries (N)'`."
+  },
+  {
+    "id": "output-validation-008",
+    "text": "On the tool output path, used for structured outputs, the output retry budget is the default per-tool limit.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "How output retries are enforced",
+    "quote": "structured outputs): the output retry budget is the *default per-tool limit*."
+  },
+  {
+    "id": "structured-output-001",
+    "text": "The `Agent` class constructor takes an `output_type` argument that takes one or more types or output functions.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "The [`Agent`][pydantic_ai.Agent] class constructor takes an `output_type` argument that takes one or more types or [output functions](#output-functions)."
+  },
+  {
+    "id": "structured-output-002",
+    "text": "`output_type` supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "The [`Agent`][pydantic_ai.Agent] class constructor takes an `output_type` argument that takes one or more types or [output functions](#output-functions). It supports simple scalar types, list and dict types (including `TypedDict`s and [`StructuredDict`s](#structured-dict)), dataclasses and Pydantic models, as well as type unions"
+  },
+  {
+    "id": "structured-output-003",
+    "text": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data."
+  },
+  {
+    "id": "structured-output-004",
+    "text": "If `str` is not among the output types, the model is forced to return structured data or call an output function.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "If `str` is not among the output types, the model is forced to return structured data or call an output function."
+  },
+  {
+    "id": "structured-output-005",
+    "text": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data."
+  },
+  {
+    "id": "structured-output-006",
+    "text": "Pydantic AI implements three different methods to get a model to output structured data.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Output modes",
+    "quote": "Pydantic AI implements three different methods to get a model to output structured data:"
+  },
+  {
+    "id": "structured-output-007",
+    "text": "In the default Tool Output mode, the output JSON schema of each output type (or function) is provided to the model as the parameters schema of a special output tool.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Tool Output",
+    "quote": "In the default Tool Output mode, the output JSON schema of each output type (or function) is provided to the model as the parameters schema of a special output tool."
+  },
+  {
+    "id": "structured-output-008",
+    "text": "Structured outputs, like tools, use Pydantic to build the JSON schema used for the tool, and to validate the data returned by the model.",
+    "source_id": "docs-output",
+    "source_version": "v2.77.0",
+    "heading": "Structured output data {#structured-output}",
+    "quote": "Structured outputs (like tools) use Pydantic to build the JSON schema used for the tool, and to validate the data returned by the model."
+  },
+  {
+    "id": "tool-call-loop-001",
+    "text": "At the start of the dice game run, the agent sends the prompts to the LLM: the system text and the user's message.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "Note over Agent: Send prompts\n    Agent ->> LLM: System: \"You're a dice game...\"<br>User: \"My guess is 4\""
+  },
+  {
+    "id": "tool-call-loop-002",
+    "text": "The LLM decides to use a tool and asks the agent to call it, in the example `roll_dice()`.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "Note over LLM: LLM decides to use<br>a tool\n\n    LLM ->> Agent: Call tool<br>roll_dice()"
+  },
+  {
+    "id": "tool-call-loop-003",
+    "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "Note over Agent: Rolls a six-sided die\n\n    Agent -->> LLM: ToolReturn<br>\"4\""
+  },
+  {
+    "id": "tool-call-loop-004",
+    "text": "After receiving a tool result, the LLM may decide to use another tool, in the example `get_player_name()`.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "Note over LLM: LLM decides to use<br>another tool\n\n    LLM ->> Agent: Call tool<br>get_player_name()"
+  },
+  {
+    "id": "tool-call-loop-005",
+    "text": "In the dice game example, after the tool results are returned, the LLM constructs the final response and sends it to the agent as a `ModelResponse`.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "Note over LLM: LLM constructs final response\n\n    LLM ->> Agent: ModelResponse<br>\"Congratulations Anne, ...\""
+  },
+  {
+    "id": "tool-call-loop-006",
+    "text": "In the message history, a tool call appears as a `ToolCallPart` inside a `ModelResponse`.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "ModelResponse(\n        parts=[\n            ToolCallPart(\n                tool_name='roll_dice', args={}, tool_call_id='pyd_ai_tool_call_id'\n            )"
+  },
+  {
+    "id": "tool-call-loop-007",
+    "text": "In the message history, a tool result appears as a `ToolReturnPart` inside a `ModelRequest`.",
+    "source_id": "docs-tools",
+    "source_version": "v2.77.0",
+    "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+    "quote": "ModelRequest(\n        parts=[\n            ToolReturnPart(\n                tool_name='roll_dice',\n                content='4',"
+  },
+  {
+    "id": "tool-call-loop-008",
+    "text": "The model's decisions are stochastic, and that compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Debugging and Monitoring",
+    "quote": "that stochasticity compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again."
+  },
+  {
+    "id": "tool-retries-001",
+    "text": "Validation errors from function tool parameter validation and from structured output validation can be passed back to the model with a request to retry.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Reflection and self-correction",
+    "quote": "Validation errors from both function tool parameter validation and [structured output validation](output.md#structured-output) can be passed back to the model with a request to retry."
+  },
+  {
+    "id": "tool-retries-002",
+    "text": "You can raise `ModelRetry` from within a tool or output function to tell the model it should retry generating a response.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Reflection and self-correction",
+    "quote": "You can also raise [`ModelRetry`][pydantic_ai.exceptions.ModelRetry] from within a [tool](tools.md) or [output function](output.md#output-functions) to tell the model it should retry generating a response."
+  },
+  {
+    "id": "tool-retries-003",
+    "text": "The default retry count is 1.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Reflection and self-correction",
+    "quote": "The default retry count is **1** but can be altered for the [entire agent]"
+  },
+  {
+    "id": "tool-retries-004",
+    "text": "The retry count can be altered for the entire agent with `retries` or `AgentRetries`, for a specific tool, or for outputs.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Reflection and self-correction",
+    "quote": "can be altered for the [entire agent][pydantic_ai.agent.Agent.__init__] with `retries` or [`AgentRetries`][pydantic_ai.agent.AgentRetries], a [specific tool][pydantic_ai.agent.Agent.tool], or [outputs][pydantic_ai.agent.Agent.__init__]."
+  },
+  {
+    "id": "tool-retries-005",
+    "text": "In the example, a single tool is given its own retry count with `@agent.tool(retries=2)`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "How output retries are enforced",
+    "quote": "@agent.tool(retries=2)\ndef get_user_by_name(ctx: RunContext[DatabaseConn], name: str) -> int:"
+  },
+  {
+    "id": "tool-retries-006",
+    "text": "Tool retries are tracked per tool.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "How output retries are enforced",
+    "quote": "Tool retries are tracked per tool — see [Tool Execution, Retries, and Failures](tools-advanced.md#tool-retries)"
+  },
+  {
+    "id": "tool-retries-007",
+    "text": "You can access the current retry count from within a tool, output validator, or output function via `ctx.retry`.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Reflection and self-correction",
+    "quote": "You can access the current retry count from within a tool, output validator, or output function via [`ctx.retry`][pydantic_ai.tools.RunContext.retry]."
+  },
+  {
+    "id": "usage-limits-001",
+    "text": "Pydantic AI offers a `UsageLimits` structure to help you limit your usage (tokens, requests, tool calls, and cost) on model runs.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Usage Limits",
+    "quote": "Pydantic AI offers a [`UsageLimits`][pydantic_ai.usage.UsageLimits] structure to help you limit your\nusage (tokens, requests, tool calls, and cost) on model runs."
+  },
+  {
+    "id": "usage-limits-002",
+    "text": "You apply usage limits by passing the `usage_limits` argument to the `run{_sync,_stream}` functions.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Usage Limits",
+    "quote": "You can apply these settings by passing the `usage_limits` argument to the `run{_sync,_stream}` functions."
+  },
+  {
+    "id": "usage-limits-003",
+    "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Usage Limits",
+    "quote": "A run that hits a limit raises [`UsageLimitExceeded`][pydantic_ai.exceptions.UsageLimitExceeded] instead of returning a result."
+  },
+  {
+    "id": "usage-limits-004",
+    "text": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Wrapping up before the request limit {#wrapping-up-before-the-request-limit}",
+    "quote": "With no `usage_limits`, a run gets the default [`UsageLimits`][pydantic_ai.usage.UsageLimits], whose `request_limit` is 50."
+  },
+  {
+    "id": "usage-limits-005",
+    "text": "Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Usage Limits",
+    "quote": "Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling."
+  },
+  {
+    "id": "usage-limits-006",
+    "text": "`request_limit` bounds the number of model turns.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Capping tool calls",
+    "quote": "Use `request_limit` to bound the number of model turns"
+  },
+  {
+    "id": "usage-limits-007",
+    "text": "`tool_calls_limit` limits the number of successful tool invocations within a single run.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Capping tool calls",
+    "quote": "If you need a limit on the number of successful tool invocations within a single run, use `tool_calls_limit`:"
+  },
+  {
+    "id": "usage-limits-008",
+    "text": "A run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Wrapping up before the request limit {#wrapping-up-before-the-request-limit}",
+    "quote": "A run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs."
+  },
+  {
+    "id": "usage-limits-009",
+    "text": "The `tool_calls_limit` is checked before executing tool calls.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Capping tool calls",
+    "quote": "The `tool_calls_limit` is checked before executing tool calls."
+  },
+  {
+    "id": "usage-limits-010",
+    "text": "If the model returns parallel tool calls that would exceed the `tool_calls_limit`, no tools will be executed.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Capping tool calls",
+    "quote": "The `tool_calls_limit` is checked before executing tool calls. If the model returns parallel tool calls that would exceed the limit, no tools will be executed."
+  }
+]

@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "agent-001",
+    "scope": "item",
+    "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-002",
+    "scope": "item",
+    "text": "Conceptually, you can think of an agent, the `Agent` class, as a container for a set of components.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-003",
+    "scope": "item",
+    "text": "A component of an agent is its function tools: functions that the LLM may call to get information while generating a response.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-004",
+    "scope": "item",
+    "text": "A component of an agent is its structured output type: the structured datatype the LLM must return at the end of a run, if specified.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-005",
+    "scope": "item",
+    "text": "An agent can have an optional default LLM model, and the model can also be specified when running the agent.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-006",
+    "scope": "item",
+    "text": "Virtually every model and provider can be used, and they are swappable with a string.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-007",
+    "scope": "item",
+    "text": "The built-in `'test'` model, used as `Agent('test')`, runs entirely offline without calling an LLM.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-008",
+    "scope": "item",
+    "text": "Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-001",
+    "scope": "item",
+    "text": "There are five ways to run an agent.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-002",
+    "scope": "item",
+    "text": "`agent.run()` is an async function which returns a `RunResult` containing a completed response.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-003",
+    "scope": "item",
+    "text": "`agent.run_sync()` is a plain, synchronous function which returns a `RunResult` containing a completed response.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-004",
+    "scope": "item",
+    "text": "The final answer of a run is read from the result's `output` attribute, for example `result_sync.output`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-005",
+    "scope": "item",
+    "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-006",
+    "scope": "item",
+    "text": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-007",
+    "scope": "item",
+    "text": "A conversation might also be composed of multiple runs, especially if you need to maintain state between separate interactions or API calls.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-008",
+    "scope": "item",
+    "text": "In the example, a second run continues the first run's conversation by passing `conversation=result1.conversation`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-009",
+    "scope": "item",
+    "text": "\"Output\" refers to the final value returned from running an agent.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-010",
+    "scope": "item",
+    "text": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-011",
+    "scope": "item",
+    "text": "The output is wrapped in `AgentRunResult` or `StreamedRunResult` so that you can access other data, like the usage of the run.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "agent-run-012",
+    "scope": "item",
+    "text": "`run_sync` is just a wrapper around `run`, and agents are always run in an async context.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-001",
+    "scope": "item",
+    "text": "Pydantic AI uses a dependency injection system to provide data and services to your agent's instructions, tools and output validators.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-002",
+    "scope": "item",
+    "text": "Dependencies can be any python type.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-003",
+    "scope": "item",
+    "text": "You pass the dependency type, not an instance, to the `deps_type` argument of the `Agent` constructor.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-004",
+    "scope": "item",
+    "text": "When running the agent, you pass an instance of the dependencies to the `deps` parameter.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-005",
+    "scope": "item",
+    "text": "Dependencies are accessed through the `RunContext` type, which should be the first parameter of instructions functions etc.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-006",
+    "scope": "item",
+    "text": "Inside a function, the dependencies are read through the `.deps` attribute of `RunContext`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-007",
+    "scope": "item",
+    "text": "To pass `RunContext` to a tool, use the `tool` decorator.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "dependencies-008",
+    "scope": "item",
+    "text": "The `deps_type` parameter is not actually used at runtime; it is there so you can get full type checking of the agent.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-001",
+    "scope": "item",
+    "text": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-002",
+    "scope": "item",
+    "text": "The `@agent.tool` decorator registers tools that need access to the agent context.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-003",
+    "scope": "item",
+    "text": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-004",
+    "scope": "item",
+    "text": "Tools can also be registered via the `tools` keyword argument to `Agent`, which can take either plain functions or instances of `Tool`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-005",
+    "scope": "item",
+    "text": "Tools can return anything that Pydantic can serialize to JSON.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-006",
+    "scope": "item",
+    "text": "Function parameters are extracted from the function signature, and all parameters except `RunContext` are used to build the schema for that tool call.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-007",
+    "scope": "item",
+    "text": "The docstring of a tool is passed to the LLM as the description of the tool.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-008",
+    "scope": "item",
+    "text": "Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-009",
+    "scope": "item",
+    "text": "Griffe supports extracting tool parameter descriptions from `google`, `numpy`, and `sphinx` style docstrings.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "function-tools-010",
+    "scope": "item",
+    "text": "`@agent.tool` is considered the default decorator, since in the majority of cases tools will need access to the agent context.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-001",
+    "scope": "item",
+    "text": "Instructions are a set of instructions for the LLM written by the developer.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-002",
+    "scope": "item",
+    "text": "Static instructions are known when writing the code and can be defined via the `instructions` parameter of the `Agent` constructor.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-003",
+    "scope": "item",
+    "text": "Dynamic instructions rely on context that is only available at runtime and should be defined using functions decorated with `@agent.instructions`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-004",
+    "scope": "item",
+    "text": "Runtime instructions are additional instructions for a specific run, passed to one of the run methods using the `instructions` argument.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-005",
+    "scope": "item",
+    "text": "In general, the documentation recommends using `instructions` instead of `system_prompt` unless you have a specific reason to use `system_prompt`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-006",
+    "scope": "item",
+    "text": "In the example, the dynamic instructions function is called just after `run_sync`, not when the agent is created, so it can benefit from runtime information like the dependencies used on that run.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-007",
+    "scope": "item",
+    "text": "Instructions are re-evaluated before every request, and only the current agent's instructions are sent.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-008",
+    "scope": "item",
+    "text": "All three types of instructions (static, dynamic and runtime) can be added to a single agent, and they are appended in the order they are defined at runtime.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "instructions-009",
+    "scope": "item",
+    "text": "When an explicit `message_history` is provided in a call to `Agent.run` and similar methods, instructions from any existing messages in the history are not included in the request to the model; only the instructions of the current agent are included.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-001",
+    "scope": "item",
+    "text": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`, the agent's output type.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-002",
+    "scope": "item",
+    "text": "If validation of the output fails, the agent is prompted to try again.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-003",
+    "scope": "item",
+    "text": "Validation functions can be added with the `agent.output_validator` decorator.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-004",
+    "scope": "item",
+    "text": "Output validators are for validation that is inconvenient or impossible to do in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-005",
+    "scope": "item",
+    "text": "Each `ModelRetry` raised in an output validator consumes one unit of the run's output retry budget.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-006",
+    "scope": "item",
+    "text": "The output retry budget defaults to `1` and can be set on the agent via `Agent(retries={'output': N})`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-007",
+    "scope": "item",
+    "text": "On the text output path, when the output retry budget is exhausted the run raises `UnexpectedModelBehavior` with the message 'Exceeded maximum output retries (N)'.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "output-validation-008",
+    "scope": "item",
+    "text": "On the tool output path, used for structured outputs, the output retry budget is the default per-tool limit.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-001",
+    "scope": "item",
+    "text": "The `Agent` class constructor takes an `output_type` argument that takes one or more types or output functions.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-002",
+    "scope": "item",
+    "text": "`output_type` supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-003",
+    "scope": "item",
+    "text": "When no output type is specified, or when `str` is among the output types, any plain text response from the model will be used as the output data.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-004",
+    "scope": "item",
+    "text": "If `str` is not among the output types, the model is forced to return structured data or call an output function.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-005",
+    "scope": "item",
+    "text": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-006",
+    "scope": "item",
+    "text": "Pydantic AI implements three different methods to get a model to output structured data.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-007",
+    "scope": "item",
+    "text": "In the default Tool Output mode, the output JSON schema of each output type (or function) is provided to the model as the parameters schema of a special output tool.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "structured-output-008",
+    "scope": "item",
+    "text": "Structured outputs, like tools, use Pydantic to build the JSON schema used for the tool, and to validate the data returned by the model.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-001",
+    "scope": "item",
+    "text": "At the start of the dice game run, the agent sends the prompts to the LLM: the system text and the user's message.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-002",
+    "scope": "item",
+    "text": "The LLM decides to use a tool and asks the agent to call it, in the example `roll_dice()`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-003",
+    "scope": "item",
+    "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-004",
+    "scope": "item",
+    "text": "After receiving a tool result, the LLM may decide to use another tool, in the example `get_player_name()`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-005",
+    "scope": "item",
+    "text": "In the dice game example, after the tool results are returned, the LLM constructs the final response and sends it to the agent as a `ModelResponse`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-006",
+    "scope": "item",
+    "text": "In the message history, a tool call appears as a `ToolCallPart` inside a `ModelResponse`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-007",
+    "scope": "item",
+    "text": "In the message history, a tool result appears as a `ToolReturnPart` inside a `ModelRequest`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-call-loop-008",
+    "scope": "item",
+    "text": "The model's decisions are stochastic, and that compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-001",
+    "scope": "item",
+    "text": "Validation errors from function tool parameter validation and from structured output validation can be passed back to the model with a request to retry.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-002",
+    "scope": "item",
+    "text": "You can raise `ModelRetry` from within a tool or output function to tell the model it should retry generating a response.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-003",
+    "scope": "item",
+    "text": "The default retry count is 1.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-004",
+    "scope": "item",
+    "text": "The retry count can be altered for the entire agent with `retries` or `AgentRetries`, for a specific tool, or for outputs.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-005",
+    "scope": "item",
+    "text": "In the example, a single tool is given its own retry count with `@agent.tool(retries=2)`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-006",
+    "scope": "item",
+    "text": "Tool retries are tracked per tool.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "tool-retries-007",
+    "scope": "item",
+    "text": "You can access the current retry count from within a tool, output validator, or output function via `ctx.retry`.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-001",
+    "scope": "item",
+    "text": "Pydantic AI offers a `UsageLimits` structure to help you limit your usage (tokens, requests, tool calls, and cost) on model runs.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-002",
+    "scope": "item",
+    "text": "You apply usage limits by passing the `usage_limits` argument to the `run{_sync,_stream}` functions.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-003",
+    "scope": "item",
+    "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-004",
+    "scope": "item",
+    "text": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-005",
+    "scope": "item",
+    "text": "Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-006",
+    "scope": "item",
+    "text": "`request_limit` bounds the number of model turns.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-007",
+    "scope": "item",
+    "text": "`tool_calls_limit` limits the number of successful tool invocations within a single run.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-008",
+    "scope": "item",
+    "text": "A run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-009",
+    "scope": "item",
+    "text": "The `tool_calls_limit` is checked before executing tool calls.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "usage-limits-010",
+    "scope": "item",
+    "text": "If the model returns parallel tool calls that would exceed the `tool_calls_limit`, no tools will be executed.",
+    "answers": {
+      "K1": "",
+      "K2": "",
+      "K3": "",
+      "K4": ""
+    },
+    "problems": []
+  }
+]

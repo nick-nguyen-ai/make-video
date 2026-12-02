@@ -1,0 +1,142 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "02-using-tools",
+  "run": 1,
+  "reader_file": "3-02-using-tools.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "The model has no dice",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "A tool is a function",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Register the tool",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "agent context",
+          "fix": "Never explained what the agent context is or what a tool that needs it would do differently, so I cannot tell why this tool does not need it."
+        },
+        {
+          "q": "R3",
+          "quote": "registered",
+          "fix": "Does not say what registering means: telling the agent the function exists so the model can ask for it."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "The model asks",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "The agent rolls",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "tool return",
+          "fix": "Not defined; I guessed it means the value the tool gives back."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Round again",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "The final response",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "When a dice call goes wrong",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "Pydantic",
+          "fix": "Not said what Pydantic is; I took it as a checking library."
+        },
+        {
+          "q": "R3",
+          "quote": "compounds through the loop",
+          "fix": "Unclear how chance builds up across repeated rounds."
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "The model can only write text, so it asks the agent to call a tool, which is a Python function. The agent runs the function and sends the result back, and the model then writes its final answer using that real result.",
+      "check_answers": [
+        "The @agent.tool_plain decorator.",
+        "The agent runs the tool; the model only asks for it.",
+        "The default retry count is 1."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call `roll_dice()`. / The agent runs the tool."
+      },
+      "problems": []
+    }
+  ]
+}

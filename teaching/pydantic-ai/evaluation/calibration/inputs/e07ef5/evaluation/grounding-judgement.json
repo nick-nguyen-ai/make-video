@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 4,
+        "dimension": "CONDITIONS",
+        "sentence": "Pydantic validates the data returned by the model.",
+        "problem": "The cited statement (structured-output-008) is scoped to structured outputs: 'Structured outputs, like tools, use Pydantic ... to validate the data returned by the model.' Stated bare, the sentence reads as if every model reply is validated, including the plain-text output shown in step 1, which the source says is used as the output data as-is.",
+        "fix": "For structured output like the support agent's, Pydantic validates the data returned by the model."
+      },
+      {
+        "step": 5,
+        "dimension": "CONDITIONS",
+        "sentence": "Checks that require IO and are asynchronous are impossible in Pydantic validators.",
+        "problem": "The source (output-validation-004) says some validation is 'inconvenient or impossible' in Pydantic validators, 'in particular' when it requires IO and is asynchronous. The sentence drops 'inconvenient or', turns 'in particular' into a hard rule, and states it as flatly impossible, which overstates the source.",
+        "fix": "Some checks are inconvenient or impossible to do in Pydantic validators, in particular when they require IO and are asynchronous."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`.",
+        "problem": "The sentence never says what raising `ModelRetry` does. The source paragraph says 'Raise `ModelRetry` to ask the model for another output.' The step's background says raising an exception signals a problem to the caller, so a beginner may think `ModelRetry` aborts the run, when it actually asks the model to try again. The step also repeats the budget sentence that step 6 opens with, so it carries two ideas, and step 6 adds little new until its default value.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the source sentence 'Raise `ModelRetry` to ask the model for another output.' from docs-output, Output validators, and leave the budget sentence to step 6.)"
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement backs this. The source paragraph says only that the *limit* that actually stops the run differs: 'the global budget on the text path, or the per-tool limit on the tool path'. It says nothing about the run being *handled* differently once that limit is exhausted. The sentence makes a claim about the subject that goes beyond the sources.",
+        "fix": "Which limit actually stops the run differs between text output and output tools; this course leaves that to the documentation. (Cite the docs-output Output validators sentence about `ctx.max_retries` reflecting the global budget on the text path or the per-tool limit on the tool path.)"
+      }
+    ],
+    "notes": "All four problems are in the body text. Steps 1, 2, 3, 7 and 8 match their cited statements. Lesson-example glue such as 'The support program would have to guess what the text means' asserts nothing about the subject and is allowed. The background passages (steps 2, 3, 5) are general, contain no numbers or API names, and contradict nothing. Narration is null for every step, so the narration check could not be run; once narration is written, it must be checked against the corrected body. Story: the first step shows a situation, the bank support agent appears in every step, the problem (unusable text) comes before the solution (output type), and step 8 answers the opening question (`SupportOutput` plus a bounded run) and names a cost (a limit can cut a good run short). Two minor story points did not count as problems. Step 7 brings in `request_limit` before any runaway support run is shown, with the infinite-loop reason given only afterwards. Step 8 does not recap the output validator."
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype B - Stage</title>
+<style>
+  :root { --yellow: #ffcc00; --ink: #111111; --stage: #17181a; --stage-2: #222427; --stage-line: #34373b; --muted: #6d6d6d; --line: #dedede; --soft: #f4f4f2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #fff; color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; display: flex; flex-direction: column; }
+  /* stage */
+  .stage { background: var(--stage); color: #fff; flex: 0 0 57%; display: flex; flex-direction: column; min-height: 0; }
+  .top { display: flex; align-items: center; gap: 14px; padding: 16px 32px 0; font-size: 13.5px; color: #b9bcc0; }
+  .mark { width: 16px; height: 16px; background: var(--yellow); }
+  .top b { color: #fff; font-weight: 600; }
+  .top .tools { margin-left: auto; display: flex; gap: 8px; }
+  .chip { height: 32px; padding: 0 14px; border: 1px solid var(--stage-line); border-radius: 16px; background: var(--stage-2); color: #e8e8e8; font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; }
+  .chip.go { background: var(--yellow); border-color: var(--yellow); color: var(--ink); font-weight: 700; }
+  .stage svg { flex: 1; width: 100%; min-height: 0; }
+  svg text { font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+  /* progress */
+  .progress { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 0 32px; background: var(--stage); }
+  .seg { padding: 10px 0 12px; border-top: 4px solid var(--stage-line); font-size: 12.5px; color: #8b8f94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seg b { display: block; font-size: 11px; letter-spacing: 0.08em; color: #6f7378; font-weight: 600; }
+  .seg.done { border-color: #d9d9d9; color: #d0d0d0; }
+  .seg.now { border-color: var(--yellow); color: #fff; font-weight: 600; }
+  .seg.now b { color: var(--yellow); }
+  /* explanation band */
+  .band { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr 0.95fr; gap: 0; min-height: 0; }
+  .band > div { padding: 26px 32px; border-right: 1px solid var(--line); min-width: 0; }
+  .band > div:last-child { border-right: 0; background: var(--soft); display: flex; flex-direction: column; }
+  .kicker { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  h1 { font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 700; }
+  h1 em { font-style: normal; box-shadow: inset 0 -0.38em 0 var(--yellow); }
+  p { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: #2c2c2c; }
+  code { font: 0.88em/1 Consolas, "Cascadia Mono", monospace; background: var(--soft); border: 1px solid var(--line); padding: 2px 6px; border-radius: 3px; }
+  .idea { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 18px; }
+  pre { margin: 0; padding: 12px 14px; background: var(--soft); border: 1px solid var(--line); font: 13.5px/1.65 Consolas, "Cascadia Mono", monospace; }
+  pre .hl { display: block; margin: 0 -14px; padding: 0 14px; background: #fff3bf; box-shadow: inset 4px 0 0 var(--ink); }
+  pre i { color: #a0a0a0; font-style: normal; margin-right: 12px; }
+  dl { margin: 0 0 14px; font-size: 14.5px; }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); } dd { margin: 0; font-weight: 600; text-align: right; }
+  dl div.new dd { background: var(--yellow); padding: 0 8px; }
+  .nav { margin-top: auto; display: flex; gap: 10px; }
+  .btn { height: 48px; padding: 0 20px; border: 2px solid var(--ink); background: #fff; font: inherit; font-weight: 700; font-size: 15px; border-radius: 24px; }
+  .btn.next { flex: 1; background: var(--yellow); display: flex; align-items: center; justify-content: space-between; }
+  .stamp { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+  .scene3d { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+</style>
+</head>
+<body>
+<section class="stage">
+  <div class="top">
+    <span class="mark"></span><b>How an agent uses a tool</b><span>Pydantic AI &nbsp;·&nbsp; How agents work</span>
+    <div class="tools"><button class="chip go">&#9654; Play all</button><button class="chip">Replay</button><button class="chip">Pause</button></div>
+  </div>
+  <iframe class="scene3d" src="scene/scene.html?step=4&amp;skin=dark" title="3D diagram of this step"></iframe>
+</section>
+
+<div class="progress">
+  <div class="seg done"><b>1</b>No dice</div><div class="seg done"><b>2</b>A tool</div><div class="seg done"><b>3</b>Register</div>
+  <div class="seg now"><b>4 &nbsp;NOW</b>Model asks</div><div class="seg"><b>5</b>Agent rolls</div><div class="seg"><b>6</b>Round again</div>
+  <div class="seg"><b>7</b>Final response</div><div class="seg"><b>8</b>A bad call</div>
+</div>
+
+<section class="band">
+  <div>
+    <div class="kicker">How it works</div>
+    <h1>The model <em>asks</em></h1>
+    <p>The run starts as before: the agent sends the prompts to the LLM, including the user's message.</p>
+    <p>This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call <code>roll_dice()</code>.</p>
+  </div>
+  <div>
+    <div class="kicker">Key idea</div>
+    <p class="idea">The model decides. The agent does the work.</p>
+    <div class="kicker">The dice tool</div>
+    <pre><i>1</i>@agent.tool_plain
+<i>2</i>def roll_dice():
+<span class="hl"><i>3</i>    """Roll a die and return the result."""</span><i>4</i>    ...</pre>
+  </div>
+  <div>
+    <div class="kicker">Facts so far</div>
+    <dl>
+      <div><dt>Tool</dt><dd>a function the LLM may call</dd></div>
+      <div><dt>Registered with</dt><dd><code>@agent.tool_plain</code></dd></div>
+      <div class="new"><dt>Model</dt><dd>decides to use a tool</dd></div>
+    </dl>
+    <div class="nav"><button class="btn">Back</button><button class="btn next"><span>Next: Agent rolls</span><span>&rarr;</span></button></div>
+    <div class="stamp">Current &nbsp;·&nbsp; Pydantic AI documentation v2.77.0 &nbsp;·&nbsp; Sources and quiz</div>
+  </div>
+</section>
+</body>
+</html>

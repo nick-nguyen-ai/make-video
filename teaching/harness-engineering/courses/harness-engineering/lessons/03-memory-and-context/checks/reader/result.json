@@ -1,0 +1,64 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-memory-and-context",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "tool definitions"
+      ],
+      "fix": "Not named in the lessons; a short note that it means the written descriptions of each tool would help."
+    },
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "reinitiating"
+      ],
+      "fix": "Rare word; plain 'starting again' would do."
+    },
+    {
+      "unit": "step 5",
+      "step": 5,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "persistent context"
+      ],
+      "fix": "Does not say persistent means it stays from one session to the next."
+    }
+  ],
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420",
+    "reader/3-02-tools-and-tool-calls.txt": "6a092c67daefc944d4f816a89e449be9d1d7df6227e0c94641b823e2719565f8",
+    "reader/4-03-memory-and-context.txt": "09e8a6bb43a3a94d0d816c17809d22df64b21212bfc87a931008b046058db66d"
+  },
+  "round": 1,
+  "units": 8,
+  "closed": 0,
+  "sent": 8,
+  "answers_sha256": {
+    "run-1": "af02de05e70f55df178660705fc5d2fdb941faa72bbd22af5e1b041d77e3da88"
+  },
+  "wrote": {
+    "reader-report.json": "42ee4db0107cc83bcdf6fe069ebb9b120e42d6cc1f5622966d1262dee91b65af"
+  }
+}

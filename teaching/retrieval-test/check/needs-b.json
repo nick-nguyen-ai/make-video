@@ -1,0 +1,187 @@
+[
+ {
+  "id": "b14",
+  "kind": "component",
+  "need": "The S3 bucket where uploaded PDFs get dropped."
+ },
+ {
+  "id": "b15",
+  "kind": "component",
+  "need": "The Kafka topic, an ordered log of every order event."
+ },
+ {
+  "id": "b16",
+  "kind": "component",
+  "need": "The worker that pulls jobs off the queue one at a time."
+ },
+ {
+  "id": "b17",
+  "kind": "component",
+  "need": "The dead letter queue, where messages end up after failing too many times."
+ },
+ {
+  "id": "b18",
+  "kind": "component",
+  "need": "The browser, running the React app the customer actually sees."
+ },
+ {
+  "id": "b19",
+  "kind": "component",
+  "need": "The CDN edge that serves images from somewhere close to the user."
+ },
+ {
+  "id": "b20",
+  "kind": "component",
+  "need": "The load balancer that spreads traffic across three copies of the API."
+ },
+ {
+  "id": "b21",
+  "kind": "component",
+  "need": "A Kubernetes pod running two containers side by side."
+ },
+ {
+  "id": "b22",
+  "kind": "component",
+  "need": "One trace, the whole path of a single request through every service, stitched together from spans."
+ },
+ {
+  "id": "b23",
+  "kind": "component",
+  "need": "The image registry, where each built version of the container is kept."
+ },
+ {
+  "id": "b24",
+  "kind": "component",
+  "need": "The GitHub Actions runner, the machine that actually runs the workflow steps."
+ },
+ {
+  "id": "b25",
+  "kind": "component",
+  "need": "Where the deploy sits and waits until a person says yes."
+ },
+ {
+  "id": "b26",
+  "kind": "component",
+  "need": "The secrets vault, it holds the API keys so they never sit in the code."
+ },
+ {
+  "id": "b27",
+  "kind": "component",
+  "need": "The access token, a short-lived pass the service shows on every call."
+ },
+ {
+  "id": "b28",
+  "kind": "component",
+  "need": "The identity provider that checks who you are and hands out the login."
+ },
+ {
+  "id": "b29",
+  "kind": "component",
+  "need": "The customer's account record, just a row with their email and plan."
+ },
+ {
+  "id": "b30",
+  "kind": "component",
+  "need": "The dashboard with the request rate and error rate graphs."
+ },
+ {
+  "id": "b31",
+  "kind": "component",
+  "need": "The alert that fires when errors go over five percent and pages someone."
+ },
+ {
+  "id": "b32",
+  "kind": "component",
+  "need": "The on-call engineer who gets woken up at 3am."
+ },
+ {
+  "id": "b33",
+  "kind": "component",
+  "need": "The circuit breaker, it stops calling the payment service after enough failures in a row."
+ },
+ {
+  "id": "b34",
+  "kind": "component",
+  "need": "The nightly backup, a copy of the database kept somewhere else in case things go wrong."
+ },
+ {
+  "id": "b35",
+  "kind": "component",
+  "need": "The audit log, an append-only record of who changed what and when."
+ },
+ {
+  "id": "b36",
+  "kind": "connection",
+  "need": "The backend calls the model and waits for the full answer before doing anything else."
+ },
+ {
+  "id": "b37",
+  "kind": "connection",
+  "need": "The order service drops an event on the topic and moves on without waiting."
+ },
+ {
+  "id": "b38",
+  "kind": "connection",
+  "need": "Tokens flow back from the model to the browser as they are written."
+ },
+ {
+  "id": "b39",
+  "kind": "connection",
+  "need": "Our agent calls the weather API, which someone else runs outside our network."
+ },
+ {
+  "id": "b40",
+  "kind": "connection",
+  "need": "The API cannot start unless the database is up, it depends on it."
+ },
+ {
+  "id": "b41",
+  "kind": "connection",
+  "need": "Every night the warehouse gets a copy of the production tables."
+ },
+ {
+  "id": "b42",
+  "kind": "connection",
+  "need": "The node pulls the new image from the registry when the pod is scheduled."
+ },
+ {
+  "id": "b43",
+  "kind": "connection",
+  "need": "Logs from every pod get shipped off to the log store."
+ },
+ {
+  "id": "b44",
+  "kind": "connection",
+  "need": "The primary database keeps the read replica in the other region up to date, change by change."
+ },
+ {
+  "id": "b45",
+  "kind": "connection",
+  "need": "GitHub pings our deploy service with a webhook whenever a commit lands on main."
+ },
+ {
+  "id": "b46",
+  "kind": "packet",
+  "need": "The user's question, travelling from the browser to the API."
+ },
+ {
+  "id": "b47",
+  "kind": "packet",
+  "need": "The answer coming back, with the sources it cited."
+ },
+ {
+  "id": "b48",
+  "kind": "packet",
+  "need": "An order-placed event."
+ },
+ {
+  "id": "b49",
+  "kind": "packet",
+  "need": "A 500 error coming back from the payment service."
+ },
+ {
+  "id": "b50",
+  "kind": "packet",
+  "need": "The same request sent a second time because the first one timed out."
+ }
+]

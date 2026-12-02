@@ -1,0 +1,106 @@
+[
+  {
+    "id": "repo-knowledge-008",
+    "text": "A giant instruction file crowds out the task, the code, and the relevant docs.",
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "heading": "We made repository knowledge the system of record",
+    "quote": "A giant instruction file crowds out the task, the code, and the relevant docs"
+  },
+  {
+    "id": "what-is-an-agent-004",
+    "text": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+    "source_id": "docs-building-effective-agents",
+    "source_version": "2026-12-01",
+    "heading": "When (and when not) to use agents",
+    "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed."
+  },
+  {
+    "id": "repo-knowledge-001",
+    "text": "The team built and shipped an internal beta of a software product with 0 lines of manually-written code.",
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "heading": "Harness engineering: leveraging Codex in an agent-first world",
+    "quote": "building and shipping an internal beta of a software product with 0 lines of manually-written code."
+  },
+  {
+    "id": "repo-knowledge-007",
+    "text": "The lesson was to give Codex a map, not a 1,000-page instruction manual.",
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "heading": "We made repository knowledge the system of record",
+    "quote": "give Codex a map, not a 1,000-page instruction manual."
+  },
+  {
+    "id": "architecture-enforcement-011",
+    "text": "When documentation falls short, the team promotes the rule into code.",
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "heading": "Enforcing architecture and taste",
+    "quote": "When documentation falls short, we promote the rule into code"
+  },
+  {
+    "id": "architecture-enforcement-003",
+    "text": "The architectural constraints are enforced mechanically via custom linters and structural tests.",
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "heading": "Enforcing architecture and taste",
+    "quote": "These constraints are enforced mechanically via custom linters (Codex-generated, of course!) and structural tests."
+  },
+  {
+    "id": "architecture-enforcement-008",
+    "text": "With agents, rules become multipliers: once encoded, they apply everywhere at once.",
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "heading": "Enforcing architecture and taste",
+    "quote": "With agents, they become multipliers: once encoded, they apply everywhere at once."
+  },
+  {
+    "id": "run-limits-004",
+    "text": "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Turns and messages",
+    "quote": "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts"
+  },
+  {
+    "id": "run-limits-003",
+    "text": "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Turns and messages",
+    "quote": "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold."
+  },
+  {
+    "id": "run-limits-005",
+    "text": "Setting a budget is a good default for production agents.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Turns and messages",
+    "quote": "Setting a budget is a good default for production agents."
+  },
+  {
+    "id": "evals-and-harness-008",
+    "text": "An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.",
+    "source_id": "docs-demystifying-evals",
+    "source_version": "2026-12-01",
+    "heading": "The structure of an evaluation",
+    "quote": "An evaluation (“eval”) is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success."
+  },
+  {
+    "id": "evals-and-harness-010",
+    "text": "A task, also called a problem or test case, is a single test with defined inputs and success criteria.",
+    "source_id": "docs-demystifying-evals",
+    "source_version": "2026-12-01",
+    "heading": "The structure of an evaluation",
+    "quote": "A task (a.k.a problem or test case) is a single test with defined inputs and success criteria."
+  },
+  {
+    "id": "what-is-an-agent-019",
+    "text": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+    "source_id": "docs-building-effective-agents",
+    "source_version": "2026-12-01",
+    "heading": "Summary",
+    "quote": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short."
+  }
+]

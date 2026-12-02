@@ -1,0 +1,73 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "point": "You ask an agent to fix the failing tests, and without tools Claude can only respond with text.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "point": "The agent harness is the system that enables a model to act as an agent.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "point": "With tools, Claude can read files and run commands; the lessons cover tools, memory and guardrails.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "point": "The source recommends the simplest solution possible.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "point": "Every fact in the course is tied to a source passage.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "S4": ""
+    },
+    "quotes": {
+      "S4": ""
+    },
+    "problems": []
+  }
+]

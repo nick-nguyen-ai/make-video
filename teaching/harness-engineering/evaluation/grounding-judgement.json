@@ -1,0 +1,530 @@
+{
+  "01-what-a-harness-is": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+        "statement": "tool-calling-001"
+      },
+      {
+        "step": 2,
+        "sentence": "The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory.",
+        "statement": "what-is-an-agent-008"
+      },
+      {
+        "step": 2,
+        "sentence": "With tools, Claude can read files, run commands, search code, and interact with external services.",
+        "statement": "tool-calling-002"
+      },
+      {
+        "step": 3,
+        "sentence": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths.",
+        "statement": "what-is-an-agent-001"
+      },
+      {
+        "step": 3,
+        "sentence": "Agents are systems where LLMs dynamically direct their own processes and tool usage, and keep control over how they accomplish tasks.",
+        "statement": "what-is-an-agent-002"
+      },
+      {
+        "step": 4,
+        "sentence": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.",
+        "statement": "evals-and-harness-004"
+      },
+      {
+        "step": 4,
+        "sentence": "When an agent is evaluated, the harness and the model are evaluated working together.",
+        "statement": "evals-and-harness-005"
+      },
+      {
+        "step": 4,
+        "sentence": "An agent harness is the system that enables a model to act as an agent.",
+        "statement": "evals-and-harness-004"
+      },
+      {
+        "step": 5,
+        "sentence": "Claude Code is a harness",
+        "statement": "evals-and-harness-006"
+      },
+      {
+        "step": 5,
+        "sentence": "Claude Code is a flexible agent harness.",
+        "statement": "evals-and-harness-006"
+      },
+      {
+        "step": 5,
+        "sentence": "The Agent SDK lets you embed Claude Code's autonomous agent loop in your own applications.",
+        "statement": "agent-loop-002"
+      },
+      {
+        "step": 6,
+        "sentence": "In the SDK's execution loop, Claude evaluates the prompt, calls tools to take action, receives the results, and repeats until the task is complete.",
+        "statement": "agent-loop-001"
+      },
+      {
+        "step": 6,
+        "sentence": "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+        "statement": "agent-loop-005"
+      },
+      {
+        "step": 7,
+        "sentence": "A turn is one pass through the loop: Claude produces output, and if it includes tool calls, the SDK executes them and the results feed back to Claude automatically.",
+        "statement": "agent-loop-007"
+      },
+      {
+        "step": 7,
+        "sentence": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+        "statement": "agent-loop-009"
+      },
+      {
+        "step": 7,
+        "sentence": "In the example, the session took four turns: three with tool calls and one final text-only response.",
+        "statement": "agent-loop-011"
+      },
+      {
+        "step": 8,
+        "sentence": "Claude continues calling tools and processing results until it produces a response with no tool calls.",
+        "statement": "agent-loop-006"
+      },
+      {
+        "step": 8,
+        "sentence": "In the example, the final turn is a text-only response from Claude with no tool calls.",
+        "statement": "agent-loop-010"
+      },
+      {
+        "step": 8,
+        "sentence": "An agent harness orchestrates those tool calls.",
+        "statement": "evals-and-harness-004"
+      }
+    ],
+    "problems": [],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 37 units settled by script or kept; written by forms.py"
+  },
+  "02-tools-and-tool-calls": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "Text is not enough",
+        "statement": "tool-calling-001"
+      },
+      {
+        "step": 1,
+        "sentence": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+        "statement": "tool-calling-001"
+      },
+      {
+        "step": 2,
+        "sentence": "The SDK includes the same built-in tools that power Claude Code.",
+        "statement": "tool-calling-003"
+      },
+      {
+        "step": 2,
+        "sentence": "The file operation tools `Read`, `Edit`, and `Write` read, modify, and create files.",
+        "statement": "tool-calling-004"
+      },
+      {
+        "step": 2,
+        "sentence": "The execution tool `Bash` runs shell commands, scripts, and git operations.",
+        "statement": "tool-calling-006"
+      },
+      {
+        "step": 2,
+        "sentence": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+        "statement": "agent-loop-009"
+      },
+      {
+        "step": 3,
+        "sentence": "Claude asks, the SDK runs",
+        "statement": "agent-loop-004"
+      },
+      {
+        "step": 3,
+        "sentence": "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+        "statement": "agent-loop-004"
+      },
+      {
+        "step": 3,
+        "sentence": "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+        "statement": "agent-loop-005"
+      },
+      {
+        "step": 4,
+        "sentence": "Descriptions steer the calls",
+        "statement": "tool-design-048"
+      },
+      {
+        "step": 4,
+        "sentence": "Tool descriptions and specs are loaded into the agent's context, so they can collectively steer agents toward effective tool-calling behaviors.",
+        "statement": "tool-design-048"
+      },
+      {
+        "step": 4,
+        "sentence": "Avoid ambiguity by clearly describing expected inputs and outputs.",
+        "statement": "tool-design-050"
+      },
+      {
+        "step": 5,
+        "sentence": "Clear, distinct tools",
+        "statement": "tool-design-026"
+      },
+      {
+        "step": 5,
+        "sentence": "More tools do not always lead to better outcomes.",
+        "statement": "tool-design-017"
+      },
+      {
+        "step": 5,
+        "sentence": "Each tool you build should have a clear, distinct purpose.",
+        "statement": "tool-design-026"
+      },
+      {
+        "step": 5,
+        "sentence": "Too many tools or overlapping tools can distract agents from pursuing efficient strategies.",
+        "statement": "tool-design-027"
+      },
+      {
+        "step": 6,
+        "sentence": "Return what matters",
+        "statement": "tool-design-033"
+      },
+      {
+        "step": 6,
+        "sentence": "Tool implementations should return only high signal information back to agents and prioritize contextual relevance over flexibility.",
+        "statement": "tool-design-033"
+      },
+      {
+        "step": 6,
+        "sentence": "In the example, instead of a `read_logs` tool, the source suggests a `search_logs` tool which only returns relevant log lines and some surrounding context.",
+        "statement": "tool-design-024"
+      },
+      {
+        "step": 7,
+        "sentence": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+        "statement": "agent-loop-005"
+      },
+      {
+        "step": 7,
+        "sentence": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+        "statement": "tool-calling-014"
+      }
+    ],
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Claude asks, the SDK runs",
+        "problem": "G12 no, 1 of 1 runs: Claude asks, the SDK runs",
+        "fix": ""
+      },
+      {
+        "step": 7,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+        "problem": "G12 no, 1 of 1 runs: The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+        "fix": ""
+      }
+    ],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 32 units settled by script or kept; written by forms.py"
+  },
+  "intro": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+        "statement": "tool-calling-001"
+      },
+      {
+        "step": 2,
+        "sentence": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.",
+        "statement": "evals-and-harness-004"
+      },
+      {
+        "step": 3,
+        "sentence": "With tools, Claude can read files, run commands, search code, and interact with external services.",
+        "statement": "tool-calling-002"
+      },
+      {
+        "step": 4,
+        "sentence": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+        "statement": "what-is-an-agent-004"
+      }
+    ],
+    "problems": [],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 24 units settled by script or kept; written by forms.py"
+  },
+  "03-memory-and-context": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session.",
+        "statement": "context-window-001"
+      },
+      {
+        "step": 2,
+        "sentence": "Everything accumulates in the context window: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.",
+        "statement": "context-window-002"
+      },
+      {
+        "step": 2,
+        "sentence": "Large tool outputs consume significant context, and reading a big file or running a command with verbose output can use thousands of tokens in a single turn.",
+        "statement": "context-window-009"
+      },
+      {
+        "step": 3,
+        "sentence": "Context engineering is the art and science of curating what will go into the limited context window from a constantly evolving universe of possible information.",
+        "statement": "context-engineering-004"
+      },
+      {
+        "step": 3,
+        "sentence": "Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome.",
+        "statement": "context-engineering-011"
+      },
+      {
+        "step": 4,
+        "sentence": "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.",
+        "statement": "context-engineering-030"
+      },
+      {
+        "step": 4,
+        "sentence": "Overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later.",
+        "statement": "context-engineering-034"
+      },
+      {
+        "step": 5,
+        "sentence": "Each Claude Code session begins with a fresh context window, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "statement": "claude-md-memory-001"
+      },
+      {
+        "step": 5,
+        "sentence": "CLAUDE.md files are instructions you write to give Claude persistent context.",
+        "statement": "claude-md-memory-002"
+      },
+      {
+        "step": 6,
+        "sentence": "Auto memory is notes Claude writes itself based on your corrections and preferences.",
+        "statement": "claude-md-memory-003"
+      },
+      {
+        "step": 6,
+        "sentence": "Claude does not save something every session, and it decides what is worth remembering based on whether the information would be useful in a future conversation.",
+        "statement": "auto-memory-008"
+      },
+      {
+        "step": 7,
+        "sentence": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "statement": "context-window-001"
+      },
+      {
+        "step": 7,
+        "sentence": "Claude treats CLAUDE.md files and auto memory as context, and they are not enforced configuration.",
+        "statement": "claude-md-memory-010"
+      }
+    ],
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "problem": "G12 no, 1 of 1 runs: For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "fix": ""
+      }
+    ],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 29 units settled by script or kept; written by forms.py"
+  },
+  "04-guardrails-and-hooks": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails.",
+        "statement": "what-is-an-agent-018"
+      },
+      {
+        "step": 2,
+        "sentence": "You decide what may run",
+        "statement": "tool-calling-014"
+      },
+      {
+        "step": 2,
+        "sentence": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+        "statement": "tool-calling-014"
+      },
+      {
+        "step": 2,
+        "sentence": "Claude Code uses a tiered permission system to balance power and safety.",
+        "statement": "permission-system-007"
+      },
+      {
+        "step": 3,
+        "sentence": "Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.",
+        "statement": "permission-system-008"
+      },
+      {
+        "step": 3,
+        "sentence": "File modification needs approval except files such as Claude Code's own plan and auto memory files.",
+        "statement": "permission-system-010"
+      },
+      {
+        "step": 3,
+        "sentence": "Reading the failing tests and changing the code fall in different tiers.",
+        "statement": "permission-system-008"
+      },
+      {
+        "step": 4,
+        "sentence": "You can scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+        "statement": "tool-calling-017"
+      },
+      {
+        "step": 4,
+        "sentence": "Such a rule lets the agent run `npm test` for the failing tests without asking.",
+        "statement": "tool-calling-017"
+      },
+      {
+        "step": 5,
+        "sentence": "`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.",
+        "statement": "permission-system-003"
+      },
+      {
+        "step": 6,
+        "sentence": "Claude Code supports several permission modes that control how it approves tool calls.",
+        "statement": "permission-modes-016"
+      },
+      {
+        "step": 6,
+        "sentence": "In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files.",
+        "statement": "permission-modes-020"
+      },
+      {
+        "step": 7,
+        "sentence": "Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.",
+        "statement": "hooks-010"
+      },
+      {
+        "step": 7,
+        "sentence": "The `PreToolUse` event fires before a tool call executes and can block it.",
+        "statement": "hooks-017"
+      },
+      {
+        "step": 8,
+        "sentence": "PreToolUse hooks fire in every mode",
+        "statement": "hooks-042"
+      },
+      {
+        "step": 8,
+        "sentence": "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.",
+        "statement": "claude-md-memory-011"
+      },
+      {
+        "step": 8,
+        "sentence": "`PreToolUse` hooks fire before any permission-mode check, in every permission mode.",
+        "statement": "hooks-042"
+      }
+    ],
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Reading the failing tests and changing the code fall in different tiers.",
+        "problem": "G12 no, 1 of 1 runs: Reading the failing tests and changing the code fall in different tiers.",
+        "fix": ""
+      },
+      {
+        "step": 4,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Such a rule lets the agent run `npm test` for the failing tests without asking.",
+        "problem": "G12 no, 1 of 1 runs: Such a rule lets the agent run `npm test` for the failing tests without asking.",
+        "fix": ""
+      },
+      {
+        "step": "lesson",
+        "dimension": "STORY STYLE",
+        "severity": "advisory",
+        "sentence": "The last step answers the opening question and names a limit or cost.",
+        "problem": "G9 no, 1 of 1 runs: The last step answers the opening question and names a limit or cost.",
+        "fix": "Add a closing sentence to step 8 that names a limit of hooks, for example that a hook only blocks the tool calls it is set up to match."
+      }
+    ],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 31 units settled by script or kept; written by forms.py"
+  },
+  "05-a-good-harness": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "A giant instruction file crowds out the task, the code, and the relevant docs.",
+        "statement": "repo-knowledge-008"
+      },
+      {
+        "step": 1,
+        "sentence": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+        "statement": "what-is-an-agent-004"
+      },
+      {
+        "step": 2,
+        "sentence": "The team built and shipped an internal beta of a software product with 0 lines of manually-written code.",
+        "statement": "repo-knowledge-001"
+      },
+      {
+        "step": 2,
+        "sentence": "The lesson was to give Codex a map, not a 1,000-page instruction manual.",
+        "statement": "repo-knowledge-007"
+      },
+      {
+        "step": 3,
+        "sentence": "When documentation falls short, the team promotes the rule into code.",
+        "statement": "architecture-enforcement-011"
+      },
+      {
+        "step": 3,
+        "sentence": "The architectural constraints are enforced mechanically via custom linters and structural tests.",
+        "statement": "architecture-enforcement-003"
+      },
+      {
+        "step": 3,
+        "sentence": "With agents, rules become multipliers: once encoded, they apply everywhere at once.",
+        "statement": "architecture-enforcement-008"
+      },
+      {
+        "step": 4,
+        "sentence": "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts.",
+        "statement": "run-limits-004"
+      },
+      {
+        "step": 4,
+        "sentence": "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold.",
+        "statement": "run-limits-003"
+      },
+      {
+        "step": 4,
+        "sentence": "Setting a budget is a good default for production agents.",
+        "statement": "run-limits-005"
+      },
+      {
+        "step": 5,
+        "sentence": "An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.",
+        "statement": "evals-and-harness-008"
+      },
+      {
+        "step": 5,
+        "sentence": "A task, also called a problem or test case, is a single test with defined inputs and success criteria.",
+        "statement": "evals-and-harness-010"
+      },
+      {
+        "step": 6,
+        "sentence": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+        "statement": "what-is-an-agent-019"
+      }
+    ],
+    "problems": [],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 30 units settled by script or kept; written by forms.py"
+  }
+}

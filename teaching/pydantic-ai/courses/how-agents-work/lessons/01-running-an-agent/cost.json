@@ -1,0 +1,147 @@
+{
+  "forms": {
+    "grounding": {
+      "rounds": [
+        {
+          "date": "2026-12-01",
+          "round": 0,
+          "kind": "first",
+          "units": 44,
+          "sent": 0,
+          "closed": {
+            "kept": 37,
+            "script: settled": 6,
+            "script: course-meta": 1
+          },
+          "runs": {}
+        },
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "first",
+          "units": 44,
+          "sent": 1,
+          "closed": {
+            "kept": 36,
+            "script: settled": 6,
+            "script: course-meta": 1
+          },
+          "runs": {
+            "run-1": {
+              "units": 1,
+              "tokens": 83639
+            }
+          }
+        }
+      ],
+      "totals": {
+        "rounds": 1,
+        "checker_runs": 1,
+        "units_sent": 1,
+        "closed_by_script_or_kept": 87,
+        "repairs": 0,
+        "tokens": 83639,
+        "tokens_known_for": "1 of 1 runs"
+      }
+    },
+    "scene": {
+      "rounds": [
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "first",
+          "units": 9,
+          "sent": 9,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 9,
+              "tokens": 82276
+            }
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "round": 2,
+          "kind": "first",
+          "units": 9,
+          "sent": 9,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 9,
+              "tokens": 82678
+            }
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "first",
+          "units": 9,
+          "sent": 9,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 9,
+              "tokens": 76000
+            }
+          }
+        }
+      ],
+      "totals": {
+        "rounds": 2,
+        "checker_runs": 3,
+        "units_sent": 27,
+        "closed_by_script_or_kept": 0,
+        "repairs": 0,
+        "tokens": 240954,
+        "tokens_known_for": "3 of 3 runs"
+      }
+    },
+    "visual": {
+      "rounds": [
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "first",
+          "units": 33,
+          "sent": 33,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 33,
+              "tokens": 164217,
+              "repairs": [
+                1902
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "round": 1,
+          "kind": "first",
+          "units": 33,
+          "sent": 33,
+          "closed": {},
+          "runs": {
+            "run-1": {
+              "units": 33,
+              "tokens": 148760
+            }
+          }
+        }
+      ],
+      "totals": {
+        "rounds": 1,
+        "checker_runs": 2,
+        "units_sent": 66,
+        "closed_by_script_or_kept": 0,
+        "repairs": 1,
+        "tokens": 314879,
+        "tokens_known_for": "2 of 2 runs"
+      }
+    }
+  }
+}

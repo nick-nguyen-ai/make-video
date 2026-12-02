@@ -1,0 +1,8 @@
+{
+  "problems": [
+    "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\"",
+    "grounding: step 4 qualifier: drops \"virtually\" from agent-006 (\"Virtually every model and provider can be used, and they are swappable with a string.\") in \"Every model and provider can be used, and they are swappable with a st\""
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

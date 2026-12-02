@@ -1,0 +1,425 @@
+[
+  {
+    "id": "1.1",
+    "scope": "sentence",
+    "step": 1,
+    "text": "A question for a model",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.2",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Your program has a question for a language model.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.3",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Something has to carry it there and bring an answer back.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.4",
+    "scope": "sentence",
+    "step": 1,
+    "text": "This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "answers": {
+      "G7": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.1",
+    "scope": "sentence",
+    "step": 2,
+    "text": "The agent holds the conversation",
+    "cites": [
+      "agent-001",
+      "agent-run-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.2",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+    "cites": [
+      "agent-001",
+      "agent-run-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.3",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+    "cites": [
+      "agent-001",
+      "agent-run-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "answers": {
+      "G7": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.1",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Tools let the model act",
+    "cites": [
+      "function-tools-001",
+      "tool-call-loop-002",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.2",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Function tools provide a mechanism for models to perform actions and retrieve extra information.",
+    "cites": [
+      "function-tools-001",
+      "tool-call-loop-002",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.3",
+    "scope": "sentence",
+    "step": 3,
+    "text": "The LLM decides to use a tool and asks the agent to call it.",
+    "cites": [
+      "function-tools-001",
+      "tool-call-loop-002",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.4",
+    "scope": "sentence",
+    "step": 3,
+    "text": "The agent runs the tool and sends the result back.",
+    "cites": [
+      "function-tools-001",
+      "tool-call-loop-002",
+      "tool-call-loop-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "answers": {
+      "G7": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.1",
+    "scope": "sentence",
+    "step": 4,
+    "text": "An answer you can rely on",
+    "cites": [
+      "structured-output-001",
+      "output-validation-002",
+      "usage-limits-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.2",
+    "scope": "sentence",
+    "step": 4,
+    "text": "The `Agent` class constructor takes an `output_type` argument.",
+    "cites": [
+      "structured-output-001",
+      "output-validation-002",
+      "usage-limits-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.3",
+    "scope": "sentence",
+    "step": 4,
+    "text": "If validation of the output fails, the agent is prompted to try again.",
+    "cites": [
+      "structured-output-001",
+      "output-validation-002",
+      "usage-limits-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.4",
+    "scope": "sentence",
+    "step": 4,
+    "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+    "cites": [
+      "structured-output-001",
+      "output-validation-002",
+      "usage-limits-003"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "answers": {
+      "G6": "",
+      "G7": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.1",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Built from the documentation",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.2",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Every fact in this course is tied to an exact passage of the Pydantic AI documentation.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.3",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Each lesson shows the version it was built from, and lists its sources.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.4",
+    "scope": "sentence",
+    "step": 5,
+    "text": "This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on.",
+    "cites": [],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "answers": {
+      "G7": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "G8": "",
+      "G9": ""
+    },
+    "quotes": {
+      "G8": "",
+      "G9": ""
+    },
+    "problems": []
+  }
+]

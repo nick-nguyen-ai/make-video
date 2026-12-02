@@ -1,0 +1,14 @@
+[
+  {
+    "id": "q03",
+    "question": "If you run an agent without passing `usage_limits`, what is the `request_limit` of the default UsageLimits?"
+  },
+  {
+    "id": "q08",
+    "question": "Which argument of the Agent constructor receives the type of the dependencies?"
+  },
+  {
+    "id": "q10",
+    "question": "Which exception does a run raise when it hits a usage limit?"
+  }
+]

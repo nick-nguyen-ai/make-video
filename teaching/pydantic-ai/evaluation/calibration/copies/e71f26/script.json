@@ -1,0 +1,186 @@
+{
+  "id": "03-reliable-answers",
+  "title": "Getting an answer you can rely on",
+  "question": "How do you make an agent return data your program can trust, without letting a run go on forever?",
+  "answer": "Give the agent an output type so the reply is validated, add your own validator where needed, and rely on the request limit to stop a run that goes on too long.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "Lessons 1 and 2 of this course.",
+  "assumed_terms": [
+    "Python",
+    "function",
+    "decorator",
+    "language model",
+    "agent",
+    "run",
+    "tool",
+    "output",
+    "validate"
+  ],
+  "carried_example": [
+    "support"
+  ],
+  "terms": [
+    {
+      "term": "output type",
+      "step": 2
+    },
+    {
+      "term": "retry budget",
+      "step": 5
+    }
+  ],
+  "steps": [
+    {
+      "title": "Text is hard to use",
+      "body": [
+        "A bank support agent answers a customer. Your program must then decide what to do next.",
+        "So far the support agent has specified no type for its output. In that case any plain text response from the model will be used as the output data. The support program would have to guess what the text means."
+      ],
+      "cites": [
+        "structured-output-003"
+      ]
+    },
+    {
+      "title": "Ask for a shape",
+      "body": [
+        "So give the support agent a shape to fill, called an output type. The `Agent` class constructor takes an `output_type` argument.",
+        "It supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions. The support agent uses a Pydantic model named `SupportOutput`."
+      ],
+      "background": "In Pydantic, a model is a description of the fields a piece of data must have. It is not a language model.",
+      "cites": [
+        "structured-output-001",
+        "structured-output-002",
+        "output-validation-001"
+      ]
+    },
+    {
+      "title": "The model must comply",
+      "body": [
+        "The support agent's output types do not include `str`. Then the model is forced to return structured data or call an output function, which this course leaves out.",
+        "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool."
+      ],
+      "background": "Structured data is data with named fields, as opposed to free text. A schema is a precise description of those fields.",
+      "cites": [
+        "structured-output-004",
+        "structured-output-005",
+        "structured-output-007",
+        "output-validation-001"
+      ]
+    },
+    {
+      "title": "Checked on arrival",
+      "body": [
+        "Pydantic validates the data returned by the model. In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.",
+        "If validation of the output fails, the agent is prompted to try again. So the support program can rely on the shape."
+      ],
+      "note": {
+        "title": "Key idea",
+        "text": "In the bank support example, the response is guaranteed to be a `SupportOutput`."
+      },
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ]
+    },
+    {
+      "title": "Add your own check",
+      "body": [
+        "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous. For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+        "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget."
+      ],
+      "cites": [
+        "output-validation-003",
+        "output-validation-004",
+        "output-validation-005"
+      ],
+      "background": "To raise an exception is how Python code signals a problem to the code that called it."
+    },
+    {
+      "title": "Retries are a budget",
+      "body": [
+        "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "So with the default, a single retry uses up the budget. How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation."
+      ],
+      "cites": [
+        "output-validation-005",
+        "output-validation-006"
+      ]
+    },
+    {
+      "title": "A ceiling on the run",
+      "body": [
+        "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limit`, a run gets the default, whose `request_limit` is 50.",
+        "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result. Restricting requests can be useful in preventing infinite loops or excessive tool calling."
+      ],
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ]
+    },
+    {
+      "title": "What reliability costs",
+      "body": [
+        "The support program now gets a `SupportOutput`, not text it must guess at. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs. A limit can cut a good run short."
+      ],
+      "cites": [
+        "usage-limits-008",
+        "output-validation-001",
+        "usage-limits-003"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "What does the output retry budget default to?",
+      "a": "1.",
+      "cites": [
+        "output-validation-006"
+      ]
+    },
+    {
+      "q": "With no `usage_limits`, what is the default `request_limit`?",
+      "a": "50.",
+      "cites": [
+        "usage-limits-004"
+      ]
+    },
+    {
+      "q": "What happens when a run hits a usage limit?",
+      "a": "It raises `UsageLimitExceeded` instead of returning a result.",
+      "cites": [
+        "usage-limits-003"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "structured-output-003": 1,
+      "structured-output-001": 1,
+      "structured-output-002": 1,
+      "output-validation-001": 1,
+      "structured-output-004": 1,
+      "structured-output-005": 1,
+      "structured-output-007": 1,
+      "structured-output-008": 1,
+      "output-validation-002": 1,
+      "output-validation-003": 1,
+      "output-validation-004": 1,
+      "output-validation-005": 1,
+      "output-validation-006": 1,
+      "usage-limits-004": 1,
+      "usage-limits-006": 1,
+      "usage-limits-003": 1,
+      "usage-limits-005": 1,
+      "usage-limits-008": 1
+    },
+    "source_versions": [
+      "v2.70.0"
+    ],
+    "checked": "2026-11-28"
+  }
+}

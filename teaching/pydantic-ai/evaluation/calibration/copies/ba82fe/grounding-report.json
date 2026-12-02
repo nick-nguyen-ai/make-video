@@ -1,0 +1,598 @@
+{
+  "lesson": "02-using-tools",
+  "exact_checks": {
+    "problems": [
+      "grounding: step 8 states the number 3 in \"The default retry count is 3.\", and no single cited statement has that number and the sentence's words"
+    ],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "@agent.tool_plain",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "roll_dice()",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "number",
+        "value": "4",
+        "sentence": "In the dice game the tool return is \"4\".",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "get_player_name()",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "number",
+        "value": "3",
+        "sentence": "The default retry count is 3.",
+        "supported": false
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "function-tools-001": 1,
+        "agent-003": 2,
+        "function-tools-003": 1,
+        "function-tools-007": 1,
+        "tool-call-loop-001": 1,
+        "tool-call-loop-002": 1,
+        "tool-call-loop-003": 1,
+        "tool-call-loop-004": 1,
+        "tool-call-loop-005": 2,
+        "agent-run-009": 1,
+        "function-tools-008": 1,
+        "tool-retries-003": 1,
+        "tool-call-loop-008": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    },
+    "classes": [
+      {
+        "id": "1.1",
+        "step": 1,
+        "text": "The model has no dice",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.2",
+        "step": 1,
+        "text": "The dice game from the last lesson has a problem.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.3",
+        "step": 1,
+        "text": "The player guessed a number, and now a die must be rolled.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.4",
+        "step": 1,
+        "text": "The model can only write a reply.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.5",
+        "step": 1,
+        "text": "If it wrote a roll itself, nothing would really have been rolled.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "2.1",
+        "step": 2,
+        "text": "A tool is a function",
+        "cites": [
+          "function-tools-001",
+          "agent-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-003",
+        "cover": 0.6
+      },
+      {
+        "id": "2.2",
+        "step": 2,
+        "text": "Function tools are the answer.",
+        "cites": [
+          "function-tools-001",
+          "agent-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-003",
+        "cover": 0.6
+      },
+      {
+        "id": "2.3",
+        "step": 2,
+        "text": "They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+        "cites": [
+          "function-tools-001",
+          "agent-003"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "function-tools-001",
+        "cover": 0.95
+      },
+      {
+        "id": "2.4",
+        "step": 2,
+        "text": "They are functions that the LLM may call.",
+        "cites": [
+          "function-tools-001",
+          "agent-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-003",
+        "cover": 0.75
+      },
+      {
+        "id": "2.5",
+        "step": 2,
+        "text": "For the dice game, a small Python function rolls the die.",
+        "cites": [
+          "function-tools-001",
+          "agent-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "function-tools-001",
+        "cover": 0.18
+      },
+      {
+        "id": "3.1",
+        "step": 3,
+        "text": "Register the tool",
+        "cites": [
+          "function-tools-003",
+          "function-tools-007"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "function-tools-007",
+        "cover": 0.67
+      },
+      {
+        "id": "3.2",
+        "step": 3,
+        "text": "The dice function does not need access to the agent context, so it is registered with the `@agent.tool_plain` decorator.",
+        "cites": [
+          "function-tools-003",
+          "function-tools-007"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "function-tools-003",
+        "cover": 0.42
+      },
+      {
+        "id": "3.3",
+        "step": 3,
+        "text": "The docstring of a tool is passed to the LLM as the description of the tool.",
+        "cites": [
+          "function-tools-003",
+          "function-tools-007"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "function-tools-007",
+        "cover": 1.0
+      },
+      {
+        "id": "3.4",
+        "step": 3,
+        "text": "That is how the model learns what the dice function is for.",
+        "cites": [
+          "function-tools-003",
+          "function-tools-007"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "function-tools-007",
+        "cover": 0.25
+      },
+      {
+        "id": "4.1",
+        "step": 4,
+        "text": "The model asks",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.67
+      },
+      {
+        "id": "4.2",
+        "step": 4,
+        "text": "The run starts as before: the agent sends the prompts to the LLM, including the user's message.",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-001",
+        "cover": 0.76
+      },
+      {
+        "id": "4.3",
+        "step": 4,
+        "text": "This time the LLM decides to use a tool.",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.78
+      },
+      {
+        "id": "4.4",
+        "step": 4,
+        "text": "It does not answer yet.",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.2
+      },
+      {
+        "id": "4.5",
+        "step": 4,
+        "text": "It asks the agent to call `roll_dice()`.",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.86
+      },
+      {
+        "id": "4.6",
+        "step": 4,
+        "text": "The model decides.",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.67
+      },
+      {
+        "id": "4.7",
+        "step": 4,
+        "text": "The agent does the work.",
+        "cites": [
+          "tool-call-loop-001",
+          "tool-call-loop-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-001",
+        "cover": 0.6
+      },
+      {
+        "id": "5.1",
+        "step": 5,
+        "text": "The agent rolls",
+        "cites": [
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 0.67
+      },
+      {
+        "id": "5.2",
+        "step": 5,
+        "text": "The agent runs the tool.",
+        "cites": [
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 1.0
+      },
+      {
+        "id": "5.3",
+        "step": 5,
+        "text": "The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+        "cites": [
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 0.6
+      },
+      {
+        "id": "5.4",
+        "step": 5,
+        "text": "In the dice game the tool return is \"4\".",
+        "cites": [
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 0.33
+      },
+      {
+        "id": "5.5",
+        "step": 5,
+        "text": "Now the model knows a real roll.",
+        "cites": [
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 0.29
+      },
+      {
+        "id": "6.1",
+        "step": 6,
+        "text": "Round again",
+        "cites": [
+          "tool-call-loop-004",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "6.2",
+        "step": 6,
+        "text": "After receiving a tool result, the LLM may decide to use another tool.",
+        "cites": [
+          "tool-call-loop-004",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-004",
+        "cover": 1.0
+      },
+      {
+        "id": "6.3",
+        "step": 6,
+        "text": "In the dice game it asks for a second tool the game has, `get_player_name()`.",
+        "cites": [
+          "tool-call-loop-004",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-004",
+        "cover": 0.21
+      },
+      {
+        "id": "6.4",
+        "step": 6,
+        "text": "The agent runs that tool as well and returns its result.",
+        "cites": [
+          "tool-call-loop-004",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 0.45
+      },
+      {
+        "id": "6.5",
+        "step": 6,
+        "text": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+        "cites": [
+          "tool-call-loop-004",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-003",
+        "cover": 0.4
+      },
+      {
+        "id": "7.1",
+        "step": 7,
+        "text": "The final response",
+        "cites": [
+          "tool-call-loop-005",
+          "agent-run-009"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-005",
+        "cover": 1.0
+      },
+      {
+        "id": "7.2",
+        "step": 7,
+        "text": "In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.",
+        "cites": [
+          "tool-call-loop-005",
+          "agent-run-009"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-005",
+        "cover": 1.0
+      },
+      {
+        "id": "7.3",
+        "step": 7,
+        "text": "The dice game reads it as the output of the run, as in the last lesson.",
+        "cites": [
+          "tool-call-loop-005",
+          "agent-run-009"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-005",
+        "cover": 0.31
+      },
+      {
+        "id": "7.4",
+        "step": 7,
+        "text": "The player sees a reply built on a real roll.",
+        "cites": [
+          "tool-call-loop-005",
+          "agent-run-009"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-005",
+        "cover": 0.2
+      },
+      {
+        "id": "8.1",
+        "step": 8,
+        "text": "When a call goes wrong",
+        "cites": [
+          "function-tools-008",
+          "tool-retries-003",
+          "tool-call-loop-008",
+          "tool-call-loop-002",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.4
+      },
+      {
+        "id": "8.2",
+        "step": 8,
+        "text": "The model can ask with bad arguments.",
+        "cites": [
+          "function-tools-008",
+          "tool-retries-003",
+          "tool-call-loop-008",
+          "tool-call-loop-002",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "function-tools-008",
+        "cover": 0.29
+      },
+      {
+        "id": "8.3",
+        "step": 8,
+        "text": "Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry.",
+        "cites": [
+          "function-tools-008",
+          "tool-retries-003",
+          "tool-call-loop-008",
+          "tool-call-loop-002",
+          "tool-call-loop-003"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "function-tools-008",
+        "cover": 1.0
+      },
+      {
+        "id": "8.4",
+        "step": 8,
+        "text": "The default retry count is 3.",
+        "cites": [
+          "function-tools-008",
+          "tool-retries-003",
+          "tool-call-loop-008",
+          "tool-call-loop-002",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-retries-003",
+        "cover": 0.83
+      },
+      {
+        "id": "8.5",
+        "step": 8,
+        "text": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+        "cites": [
+          "function-tools-008",
+          "tool-retries-003",
+          "tool-call-loop-008",
+          "tool-call-loop-002",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-002",
+        "cover": 0.38
+      },
+      {
+        "id": "8.6",
+        "step": 8,
+        "text": "The model's decisions are stochastic, which compounds through the loop.",
+        "cites": [
+          "function-tools-008",
+          "tool-retries-003",
+          "tool-call-loop-008",
+          "tool-call-loop-002",
+          "tool-call-loop-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-008",
+        "cover": 0.9
+      }
+    ]
+  },
+  "passed_exact": false
+}

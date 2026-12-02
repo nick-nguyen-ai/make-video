@@ -1,0 +1,25 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-memory-and-context",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420",
+    "reader/3-02-tools-and-tool-calls.txt": "6a092c67daefc944d4f816a89e449be9d1d7df6227e0c94641b823e2719565f8",
+    "reader/4-03-memory-and-context.txt": "09e8a6bb43a3a94d0d816c17809d22df64b21212bfc87a931008b046058db66d"
+  },
+  "units": 8,
+  "extra": {
+    "reader_file": "4-03-memory-and-context.txt"
+  },
+  "skeleton_sha256": "424eb5aa60a9ff2ce1109345d43e79bb1d8195c4ef764231d5d4e5adb4bd2a48",
+  "round": 1,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

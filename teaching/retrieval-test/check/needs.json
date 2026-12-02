@@ -1,0 +1,372 @@
+[
+ {
+  "id": "l01",
+  "kind": "component",
+  "need": "Your Python program, the dice game. It asks and receives the answer."
+ },
+ {
+  "id": "l02",
+  "kind": "component",
+  "need": "The agent. It coordinates the run."
+ },
+ {
+  "id": "l03",
+  "kind": "component",
+  "need": "The language model. It answers."
+ },
+ {
+  "id": "l04",
+  "kind": "component",
+  "need": "The developer's instructions, a single value placed into the agent."
+ },
+ {
+  "id": "l05",
+  "kind": "component",
+  "need": "The messages exchanged in this run, accumulating in order."
+ },
+ {
+  "id": "l06",
+  "kind": "component",
+  "need": "Your Python program, the dice game."
+ },
+ {
+  "id": "l07",
+  "kind": "component",
+  "need": "The agent. It runs tools and keeps the loop going."
+ },
+ {
+  "id": "l08",
+  "kind": "component",
+  "need": "The language model. It decides which tool to ask for."
+ },
+ {
+  "id": "l09",
+  "kind": "component",
+  "need": "The dice tool, a Python function that does real work."
+ },
+ {
+  "id": "l10",
+  "kind": "component",
+  "need": "A second tool, a Python function."
+ },
+ {
+  "id": "l11",
+  "kind": "component",
+  "need": "The messages of this run, growing with each turn of the loop."
+ },
+ {
+  "id": "l12",
+  "kind": "component",
+  "need": "Your Python program, here a bank support program."
+ },
+ {
+  "id": "l13",
+  "kind": "component",
+  "need": "The agent. It validates the reply and prompts the model again."
+ },
+ {
+  "id": "l14",
+  "kind": "component",
+  "need": "The language model."
+ },
+ {
+  "id": "l15",
+  "kind": "component",
+  "need": "The output type, a structure the reply must fit."
+ },
+ {
+  "id": "l16",
+  "kind": "component",
+  "need": "Your own output validator, a Python function that checks and can fail."
+ },
+ {
+  "id": "l17",
+  "kind": "component",
+  "need": "The output retry budget, a count that runs out."
+ },
+ {
+  "id": "l18",
+  "kind": "component",
+  "need": "The request limit, a ceiling on model turns."
+ },
+ {
+  "id": "l19",
+  "kind": "connection",
+  "need": "The agent sends the prompts to the model and waits for its reply."
+ },
+ {
+  "id": "l20",
+  "kind": "connection",
+  "need": "The agent calls a tool, a Python function in our own program, and gets the result back."
+ },
+ {
+  "id": "l21",
+  "kind": "connection",
+  "need": "Your program calls the agent and waits for the result."
+ },
+ {
+  "id": "l22",
+  "kind": "packet",
+  "need": "The prompts and the user's message travelling to the model."
+ },
+ {
+  "id": "l23",
+  "kind": "packet",
+  "need": "The model's plain text answer coming back to the agent."
+ },
+ {
+  "id": "l24",
+  "kind": "packet",
+  "need": "The validator rejects the reply and the error goes back to the model."
+ },
+ {
+  "id": "b01",
+  "kind": "component",
+  "need": "The user, a person typing a question into the chat window."
+ },
+ {
+  "id": "b02",
+  "kind": "component",
+  "need": "The LLM, the model that reads the prompt and writes the next words."
+ },
+ {
+  "id": "b03",
+  "kind": "component",
+  "need": "The agent loop that keeps calling the model until it stops asking for tools."
+ },
+ {
+  "id": "b04",
+  "kind": "component",
+  "need": "The vector store where the chunks of our documents live as embeddings."
+ },
+ {
+  "id": "b05",
+  "kind": "component",
+  "need": "The embedding model, it turns a piece of text into a list of numbers."
+ },
+ {
+  "id": "b06",
+  "kind": "component",
+  "need": "The reranker that reorders the top twenty hits before they go into the prompt."
+ },
+ {
+  "id": "b07",
+  "kind": "component",
+  "need": "Everything the model can see on this call, the window that fills up as the chat goes on."
+ },
+ {
+  "id": "b08",
+  "kind": "component",
+  "need": "The model server, a GPU box running vLLM that answers completion requests."
+ },
+ {
+  "id": "b09",
+  "kind": "component",
+  "need": "The eval set, a few hundred questions with the answers we expect."
+ },
+ {
+  "id": "b10",
+  "kind": "component",
+  "need": "A judge model that scores each answer from 1 to 5."
+ },
+ {
+  "id": "b11",
+  "kind": "component",
+  "need": "The FastAPI backend that takes the chat request and hands it to the agent."
+ },
+ {
+  "id": "b12",
+  "kind": "component",
+  "need": "The Postgres database, it holds users and their orders."
+ },
+ {
+  "id": "b13",
+  "kind": "component",
+  "need": "Redis, sitting in front of the database so we do not fetch the same thing twice."
+ },
+ {
+  "id": "b14",
+  "kind": "component",
+  "need": "The S3 bucket where uploaded PDFs get dropped."
+ },
+ {
+  "id": "b15",
+  "kind": "component",
+  "need": "The Kafka topic, an ordered log of every order event."
+ },
+ {
+  "id": "b16",
+  "kind": "component",
+  "need": "The worker that pulls jobs off the queue one at a time."
+ },
+ {
+  "id": "b17",
+  "kind": "component",
+  "need": "The dead letter queue, where messages end up after failing too many times."
+ },
+ {
+  "id": "b18",
+  "kind": "component",
+  "need": "The browser, running the React app the customer actually sees."
+ },
+ {
+  "id": "b19",
+  "kind": "component",
+  "need": "The CDN edge that serves images from somewhere close to the user."
+ },
+ {
+  "id": "b20",
+  "kind": "component",
+  "need": "The load balancer that spreads traffic across three copies of the API."
+ },
+ {
+  "id": "b21",
+  "kind": "component",
+  "need": "A Kubernetes pod running two containers side by side."
+ },
+ {
+  "id": "b22",
+  "kind": "component",
+  "need": "One trace, the whole path of a single request through every service, stitched together from spans."
+ },
+ {
+  "id": "b23",
+  "kind": "component",
+  "need": "The image registry, where each built version of the container is kept."
+ },
+ {
+  "id": "b24",
+  "kind": "component",
+  "need": "The GitHub Actions runner, the machine that actually runs the workflow steps."
+ },
+ {
+  "id": "b25",
+  "kind": "component",
+  "need": "Where the deploy sits and waits until a person says yes."
+ },
+ {
+  "id": "b26",
+  "kind": "component",
+  "need": "The secrets vault, it holds the API keys so they never sit in the code."
+ },
+ {
+  "id": "b27",
+  "kind": "component",
+  "need": "The access token, a short-lived pass the service shows on every call."
+ },
+ {
+  "id": "b28",
+  "kind": "component",
+  "need": "The identity provider that checks who you are and hands out the login."
+ },
+ {
+  "id": "b29",
+  "kind": "component",
+  "need": "The customer's account record, just a row with their email and plan."
+ },
+ {
+  "id": "b30",
+  "kind": "component",
+  "need": "The dashboard with the request rate and error rate graphs."
+ },
+ {
+  "id": "b31",
+  "kind": "component",
+  "need": "The alert that fires when errors go over five percent and pages someone."
+ },
+ {
+  "id": "b32",
+  "kind": "component",
+  "need": "The on-call engineer who gets woken up at 3am."
+ },
+ {
+  "id": "b33",
+  "kind": "component",
+  "need": "The circuit breaker, it stops calling the payment service after enough failures in a row."
+ },
+ {
+  "id": "b34",
+  "kind": "component",
+  "need": "The nightly backup, a copy of the database kept somewhere else in case things go wrong."
+ },
+ {
+  "id": "b35",
+  "kind": "component",
+  "need": "The audit log, an append-only record of who changed what and when."
+ },
+ {
+  "id": "b36",
+  "kind": "connection",
+  "need": "The backend calls the model and waits for the full answer before doing anything else."
+ },
+ {
+  "id": "b37",
+  "kind": "connection",
+  "need": "The order service drops an event on the topic and moves on without waiting."
+ },
+ {
+  "id": "b38",
+  "kind": "connection",
+  "need": "Tokens flow back from the model to the browser as they are written."
+ },
+ {
+  "id": "b39",
+  "kind": "connection",
+  "need": "Our agent calls the weather API, which someone else runs outside our network."
+ },
+ {
+  "id": "b40",
+  "kind": "connection",
+  "need": "The API cannot start unless the database is up, it depends on it."
+ },
+ {
+  "id": "b41",
+  "kind": "connection",
+  "need": "Every night the warehouse gets a copy of the production tables."
+ },
+ {
+  "id": "b42",
+  "kind": "connection",
+  "need": "The node pulls the new image from the registry when the pod is scheduled."
+ },
+ {
+  "id": "b43",
+  "kind": "connection",
+  "need": "Logs from every pod get shipped off to the log store."
+ },
+ {
+  "id": "b44",
+  "kind": "connection",
+  "need": "The primary database keeps the read replica in the other region up to date, change by change."
+ },
+ {
+  "id": "b45",
+  "kind": "connection",
+  "need": "GitHub pings our deploy service with a webhook whenever a commit lands on main."
+ },
+ {
+  "id": "b46",
+  "kind": "packet",
+  "need": "The user's question, travelling from the browser to the API."
+ },
+ {
+  "id": "b47",
+  "kind": "packet",
+  "need": "The answer coming back, with the sources it cited."
+ },
+ {
+  "id": "b48",
+  "kind": "packet",
+  "need": "An order-placed event."
+ },
+ {
+  "id": "b49",
+  "kind": "packet",
+  "need": "A 500 error coming back from the payment service."
+ },
+ {
+  "id": "b50",
+  "kind": "packet",
+  "need": "The same request sent a second time because the first one timed out."
+ }
+]

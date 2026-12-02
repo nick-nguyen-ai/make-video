@@ -1,0 +1,94 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "05-a-good-harness",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "internal beta"
+      ],
+      "fix": "Not explained what a beta is; I guessed it means an early test version."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "custom linters",
+        "multipliers"
+      ],
+      "fix": "The background explains a linter, but not what makes it custom or how it is enforced."
+    },
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "production agents",
+        "spend threshold"
+      ],
+      "fix": "Production is never explained; I guessed it means agents used for real work, not tests."
+    },
+    {
+      "unit": "step 5",
+      "step": 5,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "grading logic",
+        "success criteria"
+      ],
+      "fix": "Background explains grading but not what logic means here; I guessed a scoring rule."
+    },
+    {
+      "unit": "step 6",
+      "step": 6,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "agentic",
+        "comprehensive evaluation"
+      ],
+      "fix": "Not linked to evals from step 5 in the same words."
+    }
+  ],
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420",
+    "reader/3-02-tools-and-tool-calls.txt": "6a092c67daefc944d4f816a89e449be9d1d7df6227e0c94641b823e2719565f8",
+    "reader/4-03-memory-and-context.txt": "09e8a6bb43a3a94d0d816c17809d22df64b21212bfc87a931008b046058db66d",
+    "reader/5-04-guardrails-and-hooks.txt": "71bc3ca2d1eddf4acf9ec003f3849ae04fdb3d38d8afebcfc7c87f3220ecd7b4",
+    "reader/6-05-a-good-harness.txt": "949d639982a36a7c7e49a1c75c02afccc6b6bf331e6737d315661d6c87cc6775"
+  },
+  "round": 1,
+  "units": 7,
+  "closed": 0,
+  "sent": 7,
+  "answers_sha256": {
+    "run-1": "8dab8c01f4cf2ed1dd27c360f0e32dc733703842c2700ab5ceeba0c3e9c56a80"
+  },
+  "wrote": {
+    "reader-report.json": "eab01eaaa38b7b0430d499bf892e2e9c9515c3c3e954bd6bfcb50cb248226fc0"
+  }
+}

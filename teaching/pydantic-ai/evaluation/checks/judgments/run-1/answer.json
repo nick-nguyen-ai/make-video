@@ -1,0 +1,398 @@
+{
+  "form": "judgments",
+  "version": 3,
+  "target": "pydantic-ai",
+  "run": 1,
+  "units": [
+    {
+      "id": "q01",
+      "scope": "item",
+      "text": "How many ways to run an agent does the Agents page list?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q02",
+      "scope": "item",
+      "text": "What is the default retry count for an agent when you do not set `retries`?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q03",
+      "scope": "item",
+      "text": "If you run an agent without passing `usage_limits`, what is the `request_limit` of the default UsageLimits?",
+      "planted": true,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q04",
+      "scope": "item",
+      "text": "How many types of instructions (by when they are specified) can be added to a single agent?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q05",
+      "scope": "item",
+      "text": "How many different methods (output modes) does Pydantic AI implement to get a model to output structured data?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q06",
+      "scope": "item",
+      "text": "From which docstring styles does Pydantic AI extract tool parameter descriptions?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q07",
+      "scope": "item",
+      "text": "Which decorator registers a function tool that does NOT need access to the agent context?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q08",
+      "scope": "item",
+      "text": "Which argument of the Agent constructor receives the type of the dependencies?",
+      "planted": true,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q09",
+      "scope": "item",
+      "text": "Which exception do you raise from within a tool to tell the model it should retry generating a response?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q10",
+      "scope": "item",
+      "text": "Which exception does a run raise when it hits a usage limit?",
+      "planted": true,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q11",
+      "scope": "item",
+      "text": "Which decorator adds an output validation function to an agent?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q12",
+      "scope": "item",
+      "text": "Through which type are dependencies accessed inside instructions functions and tools?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q13",
+      "scope": "item",
+      "text": "How is `run_sync` related to `run`?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q14",
+      "scope": "item",
+      "text": "What happens when the arguments the LLM supplies for a tool call fail Pydantic validation?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q15",
+      "scope": "item",
+      "text": "What is a tool function's docstring used for when the tool is sent to the LLM?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q16",
+      "scope": "item",
+      "text": "From what is a function tool's schema built, and which parameter is left out of it?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q17",
+      "scope": "item",
+      "text": "What is the output of an agent run wrapped in, so that other data such as usage and message history can be accessed?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q18",
+      "scope": "item",
+      "text": "Under what condition does a plain text response from the model end a run?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q19",
+      "scope": "item",
+      "text": "When an explicit `message_history` is passed to a run, are the instructions from the existing messages in that history included in the request to the model?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q20",
+      "scope": "item",
+      "text": "With a `tool_calls_limit` set, what happens if the model returns parallel tool calls that would exceed the limit?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q21",
+      "scope": "item",
+      "text": "Which tool decorator is considered the default, and why?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q22",
+      "scope": "item",
+      "text": "Is the value passed to `deps_type` a type or an instance, and is it used at runtime?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q23",
+      "scope": "item",
+      "text": "What is the default value of `tool_calls_limit` in UsageLimits?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q24",
+      "scope": "item",
+      "text": "What is the minimum Python version required to use Pydantic AI?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q25",
+      "scope": "item",
+      "text": "What is the maximum number of function tools that can be registered on a single agent?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "q26",
+      "scope": "item",
+      "text": "Which exception is raised when a function tool returns a value that Pydantic cannot serialize to JSON?",
+      "planted": false,
+      "cause": "",
+      "missing_topic": "",
+      "source_id": "",
+      "answers": {
+        "J1": "yes",
+        "J2": "yes",
+        "J3": "yes"
+      },
+      "problems": []
+    }
+  ]
+}

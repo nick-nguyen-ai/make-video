@@ -1,0 +1,2555 @@
+[
+  {
+    "id": "topic",
+    "name": "Topic",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "messaging",
+    "base": "lane",
+    "glyph": "broadcast",
+    "summary": "A named channel that copies each message to every subscriber.",
+    "description": "A named channel for one kind of message. A sender publishes to it without knowing who listens, and every subscriber gets its own copy as the message arrives. Picture a long low lane with a dot on top that sends arcs out to both sides.",
+    "represents": [
+      "topic",
+      "publish-subscribe channel",
+      "pub-sub topic",
+      "broadcast channel",
+      "subscription channel",
+      "notification channel"
+    ],
+    "aliases": [
+      "channel",
+      "subject",
+      "feed",
+      "message topic",
+      "fan-out channel"
+    ],
+    "suits": [
+      "announcing a fact to several listeners",
+      "copying one message to every subscriber",
+      "adding a listener without changing the sender",
+      "separating messages by kind"
+    ],
+    "not_for": [
+      "work that one worker should take once (use queue)",
+      "a kept log that readers replay from any position (use stream)",
+      "a shared backbone carrying many kinds of event (use event-bus)",
+      "messages that failed repeatedly (use dead-letter-queue)"
+    ],
+    "confused_with": [
+      {
+        "id": "queue",
+        "choose_this_when": "every subscriber should get its own copy, not one worker per message"
+      },
+      {
+        "id": "stream",
+        "choose_this_when": "subscribers only get messages as they arrive and do not replay history"
+      },
+      {
+        "id": "event-bus",
+        "choose_this_when": "you show one named channel for one kind of message, not the shared backbone"
+      },
+      {
+        "id": "webhook",
+        "choose_this_when": "the listeners subscribe inside our system, not through a call to an outside address"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "background-worker",
+        "consumer-group",
+        "event-bus",
+        "dead-letter-queue",
+        "webhook"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "background-worker"
+        ],
+        [
+          "service",
+          "consumer-group"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "a message is being published or copied out now",
+      "dim": "present but not part of this step",
+      "ok": "every subscriber received its copy",
+      "error": "a subscriber could not be reached or the publish was refused"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and queue. Introduce it before event-bus and consumer-group.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service publishes an event to the topic. Two events leave the topic at the same moment, one toward each background worker, and the topic shows ok.",
+    "alt_text": "Topic: a long low lane with a mark of a dot and arcs spreading out on each side",
+    "tags": [
+      "messaging",
+      "routing"
+    ]
+  },
+  {
+    "id": "stream",
+    "name": "Stream",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "messaging",
+    "base": "lane",
+    "glyph": "waves",
+    "summary": "An ordered, kept log of events that readers replay from any position.",
+    "description": "An append-only record of events in the order they happened. Writers add to the end and nothing is removed when it is read, so each reader keeps its own position and can go back and read again. Picture a long low lane marked with three wavy lines.",
+    "represents": [
+      "stream",
+      "event stream",
+      "event log",
+      "append-only log",
+      "commit log",
+      "partitioned log"
+    ],
+    "aliases": [
+      "data stream",
+      "record stream",
+      "replayable log",
+      "change feed",
+      "ordered log",
+      "log"
+    ],
+    "suits": [
+      "replaying past events from a chosen position",
+      "feeding several independent readers from one record",
+      "keeping events in strict order",
+      "rebuilding state after a failure",
+      "processing data continuously as it arrives"
+    ],
+    "not_for": [
+      "a message removed once one worker takes it (use queue)",
+      "live copies to subscribers with no replay (use topic)",
+      "text lines a program writes about what it did (use log)",
+      "a run of work done on stored data at one time (use batch-job)"
+    ],
+    "confused_with": [
+      {
+        "id": "queue",
+        "choose_this_when": "messages are kept after reading and each reader tracks its own position"
+      },
+      {
+        "id": "topic",
+        "choose_this_when": "readers can go back and replay history, not only receive new messages"
+      },
+      {
+        "id": "log",
+        "choose_this_when": "the entries are events other programs consume, not text for people to debug with"
+      },
+      {
+        "id": "event-bus",
+        "choose_this_when": "order and replay matter more than routing events by kind"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "consumer-group",
+        "service",
+        "background-worker",
+        "data-warehouse",
+        "dead-letter-queue",
+        "batch-job"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "consumer-group"
+        ],
+        [
+          "service",
+          "data-warehouse"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "an event is being appended or read now",
+      "dim": "present but not part of this step",
+      "ok": "the event was appended and readers are keeping up",
+      "error": "a write was refused or a reader has fallen far behind"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know queue and topic. Introduce it together with consumer-group.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service appends an event to the stream and shows ok. The consumer group reads the same event later from its own position, and the event stays in the stream.",
+    "alt_text": "Stream: a long low lane with a mark of three wavy lines",
+    "tags": [
+      "messaging",
+      "ordering",
+      "storage"
+    ]
+  },
+  {
+    "id": "event-bus",
+    "name": "Event bus",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "messaging",
+    "base": "lane",
+    "glyph": "bus-taps",
+    "summary": "A shared backbone where many parts publish events and others listen.",
+    "description": "One shared path that connects many senders and listeners. Any part can announce an event on it, and rules decide which listeners receive each kind, so parts do not need to know about each other. Picture a long low lane with a line on top and three short taps coming off it.",
+    "represents": [
+      "event bus",
+      "message bus",
+      "event backbone",
+      "integration bus",
+      "shared event channel"
+    ],
+    "aliases": [
+      "bus",
+      "event broker",
+      "message broker",
+      "broker",
+      "event mesh"
+    ],
+    "suits": [
+      "connecting many services without direct calls",
+      "announcing a fact to listeners the sender does not know",
+      "delivering events by kind to the right listeners",
+      "adding a new listener without touching existing parts"
+    ],
+    "not_for": [
+      "one named channel for one kind of message (use topic)",
+      "work held for one worker to take once (use queue)",
+      "a kept log that readers replay (use stream)",
+      "requests from outside clients that expect a reply (use api-gateway)"
+    ],
+    "confused_with": [
+      {
+        "id": "topic",
+        "choose_this_when": "you show the shared backbone that carries many kinds of event, not one channel"
+      },
+      {
+        "id": "queue",
+        "choose_this_when": "senders announce facts to whoever listens and do not target one line of work"
+      },
+      {
+        "id": "stream",
+        "choose_this_when": "delivering each event to the right listeners matters more than order and replay"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the traffic is events between internal parts with no reply expected"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "topic",
+        "queue",
+        "webhook",
+        "background-worker",
+        "dead-letter-queue",
+        "serverless-function"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "service"
+        ],
+        [
+          "service",
+          "background-worker"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "an event is being carried to its listeners now",
+      "dim": "present but not part of this step",
+      "ok": "the event reached every matching listener",
+      "error": "an event matched no listener or could not be delivered"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and topic.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "One service puts an event on the event bus. The bus becomes active and the event leaves by two taps, toward a second service and toward a background worker.",
+    "alt_text": "Event bus: a long low lane with a mark of a long line and three short taps",
+    "tags": [
+      "messaging",
+      "routing"
+    ]
+  },
+  {
+    "id": "dead-letter-queue",
+    "name": "Dead letter queue",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "messaging",
+    "base": "lane",
+    "glyph": "envelope-x",
+    "summary": "A side line that holds messages that could not be processed.",
+    "description": "A holding place for messages that failed too many times or could not be delivered. Moving them aside lets the main line keep flowing, and the failed messages stay available for a person to inspect and send again after a fix. Picture a long low red lane marked with an envelope that has a cross on it.",
+    "represents": [
+      "dead letter queue",
+      "DLQ",
+      "failed message queue",
+      "poison message store",
+      "undeliverable message queue",
+      "error queue"
+    ],
+    "aliases": [
+      "dead letter topic",
+      "parking lot queue",
+      "failure queue",
+      "poison queue",
+      "reject pile"
+    ],
+    "suits": [
+      "setting a message aside after repeated failures",
+      "keeping failed messages for inspection",
+      "stopping one bad message from blocking the line",
+      "sending failed messages again after a fix"
+    ],
+    "not_for": [
+      "normal work waiting its turn (use queue)",
+      "trying the same message again (use retry)",
+      "suspect data held until someone decides on it (use quarantine)",
+      "a written record of what went wrong (use log)"
+    ],
+    "confused_with": [
+      {
+        "id": "queue",
+        "choose_this_when": "the messages in it have already failed and are waiting for a person or a fix"
+      },
+      {
+        "id": "quarantine",
+        "choose_this_when": "the items are messages that failed processing, not data held back for review"
+      },
+      {
+        "id": "retry",
+        "choose_this_when": "attempts are used up and the message must be set aside"
+      },
+      {
+        "id": "log",
+        "choose_this_when": "the failed message itself is kept so it can be sent again"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "queue",
+        "topic",
+        "stream",
+        "consumer-group",
+        "background-worker",
+        "retry",
+        "alert"
+      ],
+      "sits_between": [
+        [
+          "queue",
+          "alert"
+        ],
+        [
+          "background-worker",
+          "on-call-person"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "failure"
+      ],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "a failed message is arriving now",
+      "dim": "present but not part of this step",
+      "ok": "the failed message is stored and nothing was lost",
+      "error": "failed messages are piling up with nobody handling them"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know queue and background-worker. Knowing retry helps.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "red",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The background worker returns a failure for the same event three times. The event then moves from the queue into the dead letter queue, and the queue carries on with the next one.",
+    "alt_text": "Dead letter queue: a long low lane with a mark of an envelope with a cross on it",
+    "tags": [
+      "messaging",
+      "reliability",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "consumer-group",
+    "name": "Consumer group",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "messaging",
+    "base": "boundary-area",
+    "glyph": "group-dots",
+    "summary": "A set of workers that share one stream so each message is handled once.",
+    "description": "A named set of readers that act as one subscriber. The messages are divided among the members, so adding members raises throughput, and when a member stops the others take over its share. Picture a flat dashed region on the ground with several workers standing inside it.",
+    "represents": [
+      "consumer group",
+      "competing consumers",
+      "subscriber group",
+      "reader group"
+    ],
+    "aliases": [
+      "worker pool",
+      "consumers",
+      "listener group",
+      "partition readers",
+      "subscription group"
+    ],
+    "suits": [
+      "sharing one stream among several workers",
+      "adding workers to keep up with load",
+      "taking over when one worker stops",
+      "tracking one shared read position"
+    ],
+    "not_for": [
+      "a general grouping of related components (use boundary-area)",
+      "machines added and removed to follow load (use autoscaling-group)",
+      "a group of people (use team)",
+      "a single reader working alone (use background-worker)"
+    ],
+    "confused_with": [
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the members share one subscription and split its messages between them"
+      },
+      {
+        "id": "autoscaling-group",
+        "choose_this_when": "the point is how messages are divided, not how many machines are running"
+      },
+      {
+        "id": "cluster",
+        "choose_this_when": "the members are grouped by what they read, not by where they run"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "several workers act as one reader and split the load"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "stream",
+        "topic",
+        "queue",
+        "dead-letter-queue"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "background-worker",
+        "service",
+        "function",
+        "serverless-function",
+        "container"
+      ],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "members are taking messages now",
+      "dim": "present but not part of this step",
+      "ok": "every message was handled by exactly one member",
+      "error": "a member stopped or the group has fallen behind"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know background-worker and stream or topic.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "An event leaves the stream and enters the consumer group, where one background worker takes it and shows ok. The next event goes to the other background worker.",
+    "alt_text": "Consumer group: a flat dashed region on the ground with a mark of three dots inside a rounded outline",
+    "tags": [
+      "messaging",
+      "compute",
+      "reliability"
+    ]
+  },
+  {
+    "id": "language-model",
+    "name": "Language model",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "block",
+    "glyph": "neural-nodes",
+    "summary": "A model that turns input text into output text, one request at a time.",
+    "description": "A trained model that reads text and produces the text most likely to follow. It keeps nothing between requests and takes no action on its own, so everything it should know must be in the request. Picture a wide low block marked with two columns of dots joined by crossing lines.",
+    "represents": [
+      "language model",
+      "LLM",
+      "large language model",
+      "text generation model",
+      "foundation model",
+      "chat model"
+    ],
+    "aliases": [
+      "model",
+      "AI model",
+      "generative model",
+      "completion model",
+      "neural network",
+      "reasoning engine"
+    ],
+    "suits": [
+      "generating an answer from a prompt",
+      "choosing the next step for an agent",
+      "summarising or rewriting text",
+      "filling in a structured answer",
+      "showing where model cost and delay arise"
+    ],
+    "not_for": [
+      "a loop that decides and acts through tools (use agent)",
+      "the outside company that hosts the model (use model-provider)",
+      "turning text into vectors for search (use embedding-model)",
+      "reordering found passages by relevance (use reranker)",
+      "a store of saved model versions (use model-registry)"
+    ],
+    "confused_with": [
+      {
+        "id": "agent",
+        "choose_this_when": "the component only turns text into text and does not loop or act"
+      },
+      {
+        "id": "model-provider",
+        "choose_this_when": "you mean the model itself, not the outside party that hosts it"
+      },
+      {
+        "id": "embedding-model",
+        "choose_this_when": "the output is written text, not a vector of numbers"
+      },
+      {
+        "id": "evaluator",
+        "choose_this_when": "the model produces the answer rather than scoring one"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "prompt",
+        "instructions",
+        "context-window",
+        "token-budget",
+        "structured-output",
+        "tool-call",
+        "model-provider"
+      ],
+      "sits_between": [
+        [
+          "agent",
+          "structured-output"
+        ],
+        [
+          "prompt",
+          "structured-output"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "model-provider",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "reading the input and producing text now",
+      "dim": "present but not part of this step",
+      "ok": "returned a complete answer",
+      "error": "refused, timed out or returned a cut-off answer"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user. Introduce it before prompt, context-window and model-provider.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The agent sends a request to the language model. The language model becomes active, the token budget gains a cube, and a response travels back to the agent.",
+    "alt_text": "Language model: a wide low block with a mark of two columns of dots joined by crossing lines",
+    "tags": [
+      "ai",
+      "compute",
+      "cost"
+    ]
+  },
+  {
+    "id": "model-provider",
+    "name": "Model provider",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "cloud-outline",
+    "glyph": "hub",
+    "summary": "An outside service that hosts language models and answers requests for them.",
+    "description": "A company or platform that runs models on its own machines and sells access over the network. Our system sends it requests with a secret, pays by usage, and must cope with its rate limits, delays and outages. Picture an upright cloud with a dashed edge, marked with a centre dot and five spokes.",
+    "represents": [
+      "model provider",
+      "model API",
+      "hosted model service",
+      "inference provider",
+      "inference API",
+      "model hosting service"
+    ],
+    "aliases": [
+      "LLM provider",
+      "model vendor",
+      "AI platform",
+      "model endpoint",
+      "inference service",
+      "hosted model"
+    ],
+    "suits": [
+      "sending model requests outside our system",
+      "showing a rate limit or outage on the model side",
+      "switching to a second supplier of models",
+      "showing where data leaves our control"
+    ],
+    "not_for": [
+      "the model itself, wherever it runs (use language-model)",
+      "any other outside system we call (use external-system)",
+      "a store of our own model versions (use model-registry)",
+      "a rented database or queue run for us (use managed-service)"
+    ],
+    "confused_with": [
+      {
+        "id": "external-system",
+        "choose_this_when": "the outside party serves model requests, with usage cost and model limits"
+      },
+      {
+        "id": "language-model",
+        "choose_this_when": "the point is who hosts the model and how it can fail, not what the model does"
+      },
+      {
+        "id": "managed-service",
+        "choose_this_when": "what is rented is model inference, not general infrastructure"
+      },
+      {
+        "id": "model-registry",
+        "choose_this_when": "the models are run by someone else, not versions we store ourselves"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "language-model",
+        "secret",
+        "rate-limiter",
+        "timeout",
+        "circuit-breaker",
+        "fallback",
+        "token-budget"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "language-model",
+        "embedding-model"
+      ],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "handling a model request now",
+      "dim": "present but not part of this step",
+      "ok": "answered within its limits",
+      "error": "unreachable, overloaded or refusing requests"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model and external-system.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The agent sends a request to the model provider and a failure comes back. The circuit breaker opens and the next request goes to the fallback instead.",
+    "alt_text": "Model provider: an upright cloud with a dashed edge with a mark of a centre dot and five spokes",
+    "tags": [
+      "ai",
+      "external",
+      "cost",
+      "reliability"
+    ]
+  },
+  {
+    "id": "sub-agent",
+    "name": "Sub-agent",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "block",
+    "glyph": "spark-branch",
+    "summary": "An agent started by another agent to handle one part of a task.",
+    "description": "A second agent that receives a narrow job from a parent. It works in its own context with its own tools, then returns only a result, which keeps the parent context small. Picture a wide low block marked with a small four point star hanging from a branch line.",
+    "represents": [
+      "sub-agent",
+      "child agent",
+      "delegated agent",
+      "worker agent",
+      "specialist agent",
+      "helper agent"
+    ],
+    "aliases": [
+      "subagent",
+      "spawned agent",
+      "nested agent",
+      "task agent",
+      "delegate"
+    ],
+    "suits": [
+      "handing one part of a task to a separate agent",
+      "running several parts of a task side by side",
+      "keeping long exploration out of the parent context",
+      "giving a narrow job its own tools and rules"
+    ],
+    "not_for": [
+      "the top agent the user talks to (use agent)",
+      "the part that only hands out work (use orchestrator)",
+      "one fixed operation with no reasoning (use tool)",
+      "code that takes jobs from a line with no model involved (use background-worker)"
+    ],
+    "confused_with": [
+      {
+        "id": "agent",
+        "choose_this_when": "it was started by another agent and reports back to it, not to the user"
+      },
+      {
+        "id": "tool",
+        "choose_this_when": "the helper reasons in its own loop instead of running one fixed operation"
+      },
+      {
+        "id": "orchestrator",
+        "choose_this_when": "it does the assigned part itself and does not hand work out"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "a language model decides its steps, not fixed code"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "orchestrator",
+        "tool",
+        "language-model",
+        "context-window",
+        "instructions",
+        "token-budget"
+      ],
+      "sits_between": [
+        [
+          "orchestrator",
+          "tool"
+        ],
+        [
+          "agent",
+          "tool"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "working on its assigned part now",
+      "dim": "present but not part of this step",
+      "ok": "returned its result to the parent",
+      "error": "failed, was stopped or returned nothing usable"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent and tool. Introduce it together with orchestrator.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The orchestrator sends a request to each of two sub-agents. Both become active, each sends a request to a tool, and their responses return to the orchestrator one after the other.",
+    "alt_text": "Sub-agent: a wide low block with a mark of a small four point star hanging from a branch line",
+    "tags": [
+      "ai",
+      "compute",
+      "automation"
+    ]
+  },
+  {
+    "id": "orchestrator",
+    "name": "Orchestrator",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "block",
+    "glyph": "hierarchy",
+    "summary": "A coordinator that splits a task and hands the parts to agents.",
+    "description": "The part of a multi-agent system that owns the whole task. It decides which agent does which part, sends the work out, waits for results and combines them into one answer. Picture a wide low block marked with one dot at the top joined to three dots below.",
+    "represents": [
+      "orchestrator",
+      "agent orchestrator",
+      "coordinator",
+      "lead agent",
+      "supervisor agent",
+      "multi-agent coordinator"
+    ],
+    "aliases": [
+      "manager agent",
+      "supervisor",
+      "conductor",
+      "controller",
+      "dispatcher"
+    ],
+    "suits": [
+      "splitting a task between several agents",
+      "collecting and combining results",
+      "deciding which agent works next",
+      "running parts of a task side by side",
+      "stopping the whole task when a part fails"
+    ],
+    "not_for": [
+      "a single agent doing the work itself (use agent)",
+      "choosing one destination for one request (use router)",
+      "only writing the list of steps (use planner)",
+      "a fixed sequence of build and release steps (use workflow)",
+      "placing containers on machines (use cluster)",
+      "starting work at set times (use scheduler)"
+    ],
+    "confused_with": [
+      {
+        "id": "agent",
+        "choose_this_when": "it hands work to other agents instead of doing it with tools itself"
+      },
+      {
+        "id": "planner",
+        "choose_this_when": "it sends the work out and gathers results, not only writes the plan"
+      },
+      {
+        "id": "router",
+        "choose_this_when": "it follows several parts through to the end and combines them, not picks one path"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "the parts and their order are decided while running, not fixed in advance"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "sub-agent",
+        "planner",
+        "router",
+        "user",
+        "memory",
+        "token-budget",
+        "human-approval-step"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "sub-agent"
+        ],
+        [
+          "planner",
+          "sub-agent"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "handing out work or combining results now",
+      "dim": "present but not part of this step",
+      "ok": "all parts returned and were combined",
+      "error": "a part failed and the task could not be completed"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent. Introduce it together with sub-agent.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request reaches the orchestrator from the user. It sends three requests to three sub-agents, waits while they are active, then sends one response back to the user.",
+    "alt_text": "Orchestrator: a wide low block with a mark of one dot at the top joined to three dots below",
+    "tags": [
+      "ai",
+      "automation",
+      "routing",
+      "compute"
+    ]
+  },
+  {
+    "id": "tool-call",
+    "name": "Tool call",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "cube",
+    "glyph": "call-arrow",
+    "summary": "One request from a model to run a named tool with given arguments.",
+    "description": "A small piece of data the language model produces instead of plain text. It names a tool and gives the arguments, and the surrounding program decides whether to run it and then passes the result back. Picture one small cube marked with an arrow entering a pair of round brackets.",
+    "represents": [
+      "tool call",
+      "function call",
+      "tool invocation",
+      "tool use",
+      "tool use request"
+    ],
+    "aliases": [
+      "function invocation",
+      "action call",
+      "call arguments",
+      "tool request",
+      "invocation"
+    ],
+    "suits": [
+      "showing the exact request a model makes",
+      "checking arguments before a tool runs",
+      "pausing an action for approval",
+      "tracing which tool was asked for and why"
+    ],
+    "not_for": [
+      "the capability that does the work (use tool)",
+      "a final answer in fixed fields (use structured-output)",
+      "a unit of code that runs (use function)",
+      "an address a service listens on (use api-endpoint)"
+    ],
+    "confused_with": [
+      {
+        "id": "tool",
+        "choose_this_when": "you mean the single request with its arguments, not the capability that runs"
+      },
+      {
+        "id": "structured-output",
+        "choose_this_when": "the fields name a tool to run, not the final answer"
+      },
+      {
+        "id": "function",
+        "choose_this_when": "it is the request to run something, not the code that runs"
+      },
+      {
+        "id": "prompt",
+        "choose_this_when": "the data travels from the model outward, not into the model"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "language-model",
+        "tool",
+        "guardrail",
+        "human-approval-step",
+        "model-trace"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "context-window",
+        "model-trace"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being produced or checked now",
+      "dim": "present but not part of this step",
+      "ok": "the arguments were valid and the tool ran",
+      "error": "the arguments were invalid or the call was blocked"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent, language-model and tool.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The language model returns a response to the agent and a tool call appears beside the agent. The guardrail checks it and shows ok, then the agent sends a request to the tool.",
+    "alt_text": "Tool call: one small cube with a mark of an arrow entering a pair of round brackets",
+    "tags": [
+      "ai",
+      "automation"
+    ]
+  },
+  {
+    "id": "prompt",
+    "name": "Prompt",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "document",
+    "glyph": "text-cursor",
+    "summary": "The text sent to a language model for one request.",
+    "description": "The words given to the model this time: the question or task, plus any material placed with it. It changes from request to request and shapes the answer more than anything else. Picture a flat stack of sheets with a folded corner, marked with two lines of text ending in a cursor.",
+    "represents": [
+      "prompt",
+      "user prompt",
+      "model input",
+      "input text",
+      "prompt template",
+      "task description"
+    ],
+    "aliases": [
+      "user message",
+      "question",
+      "input message",
+      "request text",
+      "query text"
+    ],
+    "suits": [
+      "showing what is sent to the model",
+      "adding found passages to a question",
+      "comparing two wordings of a task",
+      "showing input that is too long"
+    ],
+    "not_for": [
+      "standing rules that apply to every request (use instructions)",
+      "a saved and numbered revision of the text (use prompt-version)",
+      "the space the text must fit in (use context-window)",
+      "a text screen where a person types commands (use command-line)"
+    ],
+    "confused_with": [
+      {
+        "id": "instructions",
+        "choose_this_when": "the text belongs to one request, not standing rules for every request"
+      },
+      {
+        "id": "prompt-version",
+        "choose_this_when": "you show the text in use, not a saved revision of it"
+      },
+      {
+        "id": "context-window",
+        "choose_this_when": "you mean the written text, not the limited space it must fit in"
+      },
+      {
+        "id": "question-set",
+        "choose_this_when": "it is one input sent for real, not a list of test questions"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "agent",
+        "language-model",
+        "instructions",
+        "context-window",
+        "retriever",
+        "guardrail",
+        "prompt-version"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "language-model"
+        ],
+        [
+          "agent",
+          "language-model"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "context-window"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being written or sent to the model now",
+      "dim": "present but not part of this step",
+      "ok": "sent and accepted by the model",
+      "error": "too long, malformed or rejected"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model. Introduce it before instructions and context-window.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "The prompt appears beside the agent and becomes active. The agent sends a request to the language model, and the prompt shows ok when the response returns.",
+    "alt_text": "Prompt: a flat stack of sheets with a folded corner with a mark of two lines of text ending in an upright cursor",
+    "tags": [
+      "ai",
+      "input"
+    ]
+  },
+  {
+    "id": "instructions",
+    "name": "Instructions",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "document",
+    "glyph": "list-check",
+    "summary": "Standing rules that tell a model how to behave on every request.",
+    "description": "Text written once by the builders of a system and placed ahead of every request. It sets the role, tone, limits and tool rules the model should follow, and the user normally does not see it. Picture a flat stack of sheets with a folded corner, marked with three lines that each start with a tick.",
+    "represents": [
+      "instructions",
+      "system prompt",
+      "system message",
+      "system instructions",
+      "standing instructions",
+      "agent instructions"
+    ],
+    "aliases": [
+      "role definition",
+      "persona",
+      "house rules",
+      "developer message",
+      "operating rules",
+      "guidelines"
+    ],
+    "suits": [
+      "setting the role and tone of an agent",
+      "telling a model what it must not do",
+      "explaining when to use each tool",
+      "giving a sub-agent its own narrow rules"
+    ],
+    "not_for": [
+      "the text of one request (use prompt)",
+      "a check that blocks unsafe content (use guardrail)",
+      "an organisation rule enforced outside the model (use policy)",
+      "settings that code reads at start-up (use configuration)",
+      "a saved revision of this text (use prompt-version)"
+    ],
+    "confused_with": [
+      {
+        "id": "prompt",
+        "choose_this_when": "the text stays the same across requests and is written by the builders"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "the rules ask the model to behave and nothing enforces them"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "the rules are text given to the model, not an organisation rule checked elsewhere"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "the reader is the model, not program code"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "sub-agent",
+        "language-model",
+        "prompt",
+        "context-window",
+        "guardrail",
+        "prompt-version"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "context-window"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being read by the model for this request",
+      "dim": "present but not part of this step",
+      "ok": "the model followed the rules",
+      "error": "the model ignored or contradicted a rule"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model and prompt.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "The instructions sit beside the agent. When the agent sends a request to the language model, the instructions and the prompt both become active, and the context window gains two cubes.",
+    "alt_text": "Instructions: a flat stack of sheets with a folded corner with a mark of three lines, each with a tick in front",
+    "tags": [
+      "ai",
+      "governance",
+      "safety"
+    ]
+  },
+  {
+    "id": "context-window",
+    "name": "Context window",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "tray",
+    "glyph": "frame",
+    "summary": "The limited space holding all the text a model reads in one request.",
+    "description": "The fixed amount of text a language model can take in at once. Instructions, the prompt, earlier turns, tool results and found passages all share it, and once it is full older text must be dropped or shortened. Picture a shallow tray marked with a frame, gaining a cube for each piece of text added.",
+    "represents": [
+      "context window",
+      "context",
+      "model context",
+      "context limit",
+      "context length",
+      "working context"
+    ],
+    "aliases": [
+      "context size",
+      "input limit",
+      "token window",
+      "short-term memory",
+      "attention span",
+      "conversation buffer"
+    ],
+    "suits": [
+      "showing text piling up over a long task",
+      "explaining why old turns are dropped",
+      "choosing what to put in front of the model",
+      "showing why work is handed to a sub-agent"
+    ],
+    "not_for": [
+      "a spending limit across many requests (use token-budget)",
+      "facts kept between conversations (use memory)",
+      "a library of source documents to search (use knowledge-base)",
+      "the text of one request (use prompt)"
+    ],
+    "confused_with": [
+      {
+        "id": "token-budget",
+        "choose_this_when": "the limit applies inside one request, not across a whole task"
+      },
+      {
+        "id": "memory",
+        "choose_this_when": "the content is only what the model sees now and is gone afterwards"
+      },
+      {
+        "id": "prompt",
+        "choose_this_when": "you mean the space and its limit, not the text placed in it"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "the text is already in front of the model, not waiting to be found"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "language-model",
+        "agent",
+        "sub-agent",
+        "prompt",
+        "instructions",
+        "memory",
+        "retriever",
+        "token-budget"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "prompt",
+        "instructions",
+        "tool-call",
+        "citation"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "text is being added now",
+      "dim": "present but not part of this step",
+      "ok": "everything needed still fits",
+      "error": "full, so text is cut off or the request is refused"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model and prompt.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "Each time a tool returns a response to the agent, the context window gains a cube. After many rounds the tray is full and shows error, and the agent sends a failure to the user.",
+    "alt_text": "Context window: a shallow tray holding small cubes, with a mark of a rectangle with corner marks",
+    "tags": [
+      "ai",
+      "cost"
+    ]
+  },
+  {
+    "id": "memory",
+    "name": "Memory",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "cylinder",
+    "glyph": "bookmark",
+    "summary": "A store of facts an agent keeps between conversations or tasks.",
+    "description": "A place where an agent saves what it has learned so a later session can use it. The agent writes notes, preferences and results into it, and reads the relevant ones back into its context when a new task starts. Picture an upright drum marked with a bookmark ribbon.",
+    "represents": [
+      "memory",
+      "agent memory",
+      "long-term memory",
+      "persistent memory",
+      "memory store",
+      "remembered facts"
+    ],
+    "aliases": [
+      "saved notes",
+      "conversation history",
+      "session history",
+      "user preferences",
+      "recall store",
+      "scratchpad"
+    ],
+    "suits": [
+      "recalling a fact from an earlier session",
+      "saving what was learned for next time",
+      "carrying progress across a long task",
+      "remembering what a user prefers"
+    ],
+    "not_for": [
+      "text the model sees in the current request (use context-window)",
+      "a curated library of source documents (use knowledge-base)",
+      "a fast copy of data kept to save time (use key-value-cache)",
+      "the store that finds text by meaning (use vector-store)",
+      "business records of the application (use relational-database)"
+    ],
+    "confused_with": [
+      {
+        "id": "context-window",
+        "choose_this_when": "the facts survive after the request or session ends"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "the agent writes the content itself as it works, not people curating documents"
+      },
+      {
+        "id": "key-value-cache",
+        "choose_this_when": "the content is kept for what it means, not to answer faster"
+      },
+      {
+        "id": "vector-store",
+        "choose_this_when": "you mean what the agent remembers, not the kind of storage underneath"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "sub-agent",
+        "orchestrator",
+        "context-window",
+        "retriever",
+        "vector-store",
+        "planner"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a fact is being saved or recalled now",
+      "dim": "present but not part of this step",
+      "ok": "the fact was saved or the right one was found",
+      "error": "nothing relevant was found or the save failed"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent and context-window.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "At the start of a task the agent sends a request to memory and a response returns with a saved preference. At the end the agent sends a second request to store what it learned, and memory shows ok.",
+    "alt_text": "Memory: an upright drum with a bookmark ribbon mark",
+    "tags": [
+      "ai",
+      "storage"
+    ]
+  },
+  {
+    "id": "structured-output",
+    "name": "Structured output",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "document",
+    "glyph": "form",
+    "summary": "A model answer shaped to fit named fields that code can read.",
+    "description": "An answer from a language model written as data instead of free text. Each value sits in a named field of an agreed shape, so the next program can read it without guessing. Picture a flat stack of sheets with a folded corner, marked with a form that has a label and a box on each of three rows.",
+    "represents": [
+      "structured output",
+      "structured response",
+      "JSON output",
+      "typed output",
+      "machine-readable answer",
+      "structured answer"
+    ],
+    "aliases": [
+      "JSON response",
+      "constrained output",
+      "parsed answer",
+      "filled form",
+      "output fields",
+      "extraction result"
+    ],
+    "suits": [
+      "passing a model answer to code",
+      "pulling named values out of a document",
+      "checking an answer against an agreed shape",
+      "asking the model again after a malformed answer"
+    ],
+    "not_for": [
+      "the definition of the shape (use schema)",
+      "a request from the model to run a tool (use tool-call)",
+      "the check that accepts or blocks an answer (use guardrail)",
+      "data saved to disk (use file)"
+    ],
+    "confused_with": [
+      {
+        "id": "schema",
+        "choose_this_when": "you show the filled-in answer, not the definition of its shape"
+      },
+      {
+        "id": "tool-call",
+        "choose_this_when": "the fields are the final answer for code to use, not a request to run a tool"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "it is the answer being checked, not the part that checks"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "the data is a model answer passed onward, not something stored"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "language-model",
+        "agent",
+        "schema",
+        "guardrail",
+        "retry-loop",
+        "service",
+        "evaluator"
+      ],
+      "sits_between": [
+        [
+          "language-model",
+          "service"
+        ],
+        [
+          "agent",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being filled in by the model now",
+      "dim": "present but not part of this step",
+      "ok": "every field is present and valid",
+      "error": "a field is missing or does not match the agreed shape"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model and prompt. Knowing schema helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "The language model returns a response and a structured output appears beside the agent. The guardrail compares it with the schema and shows ok, and a request carrying it goes on to the service.",
+    "alt_text": "Structured output: a flat stack of sheets with a folded corner with a mark of a form with three labelled rows",
+    "tags": [
+      "ai",
+      "validation"
+    ]
+  },
+  {
+    "id": "router",
+    "name": "Router",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "gate",
+    "glyph": "fork",
+    "summary": "A step that reads a request and picks one path for it.",
+    "description": "A decision point at the start of an AI flow. It looks at what the request is about, often with a small model, and passes it to the one agent, model or path best suited to it. Picture a flat slab with an arch over it, marked with a line that forks in two with an arrowhead on one branch only.",
+    "represents": [
+      "router",
+      "model router",
+      "intent router",
+      "intent classifier",
+      "request classifier",
+      "routing step"
+    ],
+    "aliases": [
+      "classifier",
+      "triage step",
+      "selector",
+      "path chooser",
+      "branch point",
+      "switch"
+    ],
+    "suits": [
+      "sending easy requests to a cheaper model",
+      "picking the right specialist agent",
+      "separating kinds of request at the start",
+      "choosing between search and a direct answer"
+    ],
+    "not_for": [
+      "splitting a task into parts and combining results (use orchestrator)",
+      "writing an ordered list of steps (use planner)",
+      "spreading load over equal copies (use load-balancer)",
+      "one entry point for outside API requests (use api-gateway)",
+      "blocking unsafe content (use guardrail)"
+    ],
+    "confused_with": [
+      {
+        "id": "orchestrator",
+        "choose_this_when": "it picks one path and steps aside, with no results to combine"
+      },
+      {
+        "id": "planner",
+        "choose_this_when": "it chooses one of the known destinations, not a list of steps"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the choice depends on what the request means, not on its address"
+      },
+      {
+        "id": "load-balancer",
+        "choose_this_when": "the destinations differ in kind, not equal copies sharing load"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "it always passes the request on somewhere and never blocks it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "sub-agent",
+        "language-model",
+        "orchestrator",
+        "retriever",
+        "fallback",
+        "user"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "agent"
+        ],
+        [
+          "agent",
+          "language-model"
+        ],
+        [
+          "orchestrator",
+          "sub-agent"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "request",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "reading a request and choosing a path now",
+      "dim": "present but not part of this step",
+      "ok": "the request was sent down one path",
+      "error": "no path matched or the choice was wrong"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent and language-model.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request reaches the router from the user. The router becomes active, then the request leaves toward the second of two agents while the first stays dim.",
+    "alt_text": "Router: a flat slab with an arch standing over it with a mark of one line forking into two, one branch with an arrowhead",
+    "tags": [
+      "ai",
+      "routing",
+      "cost"
+    ]
+  },
+  {
+    "id": "human-approval-step",
+    "name": "Human approval step",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "gate",
+    "glyph": "hand",
+    "summary": "A pause where an agent waits for a person to allow an action.",
+    "description": "A stopping point placed before an action that is risky or hard to undo. The agent shows what it wants to do, waits, and continues only if a person says yes. Picture a flat slab with an arch over it, marked with a raised open hand.",
+    "represents": [
+      "human approval step",
+      "human in the loop",
+      "approval gate",
+      "human checkpoint",
+      "confirmation step",
+      "permission pause"
+    ],
+    "aliases": [
+      "manual review",
+      "sign-off step",
+      "human review",
+      "confirm dialog",
+      "hold for approval",
+      "HITL"
+    ],
+    "suits": [
+      "pausing before an action that cannot be undone",
+      "asking a person before spending money or sending a message",
+      "letting a person reject a tool call",
+      "keeping a person responsible for a decision"
+    ],
+    "not_for": [
+      "the person who decides (use approver)",
+      "the record that permission was given (use approval)",
+      "an automatic rule that blocks content (use guardrail)",
+      "a standing right to do an action (use permission)",
+      "a person reading a code change (use reviewer or pull-request)"
+    ],
+    "confused_with": [
+      {
+        "id": "approver",
+        "choose_this_when": "you mean the waiting point in the flow, not the person who decides"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "you show the pause itself, not the record that permission was given"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "a person decides each time, not an automatic rule"
+      },
+      {
+        "id": "permission",
+        "choose_this_when": "consent is asked for this one action, not granted in advance"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "approver",
+        "agent",
+        "tool-call",
+        "tool",
+        "guardrail",
+        "approval",
+        "audit-log",
+        "timeout"
+      ],
+      "sits_between": [
+        [
+          "agent",
+          "tool"
+        ],
+        [
+          "agent",
+          "external-system"
+        ],
+        [
+          "orchestrator",
+          "deployment"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "waiting for a person to decide now",
+      "dim": "present but not part of this step",
+      "ok": "the person allowed the action",
+      "error": "the person refused or no answer came in time"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent and tool. Knowing approver helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The agent sends a request toward the tool and it stops at the human approval step, which becomes active. The approver sends a response, the step shows ok, and the request continues to the tool.",
+    "alt_text": "Human approval step: a flat slab with an arch standing over it with a raised open hand mark",
+    "tags": [
+      "ai",
+      "people",
+      "safety",
+      "governance"
+    ]
+  },
+  {
+    "id": "planner",
+    "name": "Planner",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "block",
+    "glyph": "route",
+    "summary": "A step that breaks a goal into an ordered list of steps.",
+    "description": "The part of an agent system that thinks before acting. It reads the goal, writes down the steps needed and their order, and revises that list when a step fails or new facts arrive. Picture a wide low block marked with a dotted path joining three waypoints.",
+    "represents": [
+      "planner",
+      "planning step",
+      "task planner",
+      "plan generator",
+      "task decomposition",
+      "planning agent"
+    ],
+    "aliases": [
+      "plan",
+      "task breakdown",
+      "to-do list",
+      "step list",
+      "strategist",
+      "roadmap"
+    ],
+    "suits": [
+      "breaking a large goal into steps",
+      "deciding the order of work before starting",
+      "revising the steps after a failure",
+      "showing the plan to a person before acting"
+    ],
+    "not_for": [
+      "handing out work and collecting results (use orchestrator)",
+      "picking one path for one request (use router)",
+      "carrying out the steps with tools (use agent)",
+      "starting work at set times (use scheduler)",
+      "a preview of infrastructure changes (use infrastructure-plan)",
+      "a fixed sequence that never changes (use workflow)"
+    ],
+    "confused_with": [
+      {
+        "id": "orchestrator",
+        "choose_this_when": "it only writes and revises the list of steps and hands nothing out"
+      },
+      {
+        "id": "router",
+        "choose_this_when": "the result is several ordered steps, not one choice of path"
+      },
+      {
+        "id": "agent",
+        "choose_this_when": "it decides the steps but does not carry them out"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "it decides what to do and in what order, not at what time"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "the steps are worked out for each goal, not fixed in advance"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "orchestrator",
+        "agent",
+        "sub-agent",
+        "language-model",
+        "memory",
+        "human-approval-step",
+        "evaluator"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "orchestrator"
+        ],
+        [
+          "user",
+          "agent"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "failure"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "writing or revising the steps now",
+      "dim": "present but not part of this step",
+      "ok": "produced a list of steps that can be carried out",
+      "error": "could not find a workable set of steps"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent and language-model. Introduce it before orchestrator.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request reaches the planner from the user and it becomes active. It sends a response holding three steps to the orchestrator, which then sends one request to each sub-agent.",
+    "alt_text": "Planner: a wide low block with a mark of a dotted path joining three waypoints",
+    "tags": [
+      "ai",
+      "automation",
+      "ordering"
+    ]
+  },
+  {
+    "id": "retry-loop",
+    "name": "Retry loop",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "block",
+    "glyph": "loop-arrow",
+    "summary": "A cycle where an agent checks its result and tries again until it passes.",
+    "description": "A repeat-until-good cycle around a model step. The result is checked, and if it fails the error is fed back so the next attempt can correct it, up to a set number of attempts. Picture a wide low block marked with a circular arrow.",
+    "represents": [
+      "retry loop",
+      "self-correction loop",
+      "repair loop",
+      "reflection loop",
+      "generate-and-check loop",
+      "revision loop"
+    ],
+    "aliases": [
+      "try again loop",
+      "fix-up loop",
+      "feedback loop",
+      "iteration",
+      "self-healing loop",
+      "reflection"
+    ],
+    "suits": [
+      "asking the model again after a failed check",
+      "feeding an error back to correct the next attempt",
+      "repeating until tests pass",
+      "stopping after a set number of attempts",
+      "showing cost growing with each attempt"
+    ],
+    "not_for": [
+      "sending the same request again after a network failure (use retry)",
+      "stopping calls to a failing dependency (use circuit-breaker)",
+      "switching to a different option after failure (use fallback)",
+      "only scoring a result (use evaluator)",
+      "a rating given by a person (use feedback)"
+    ],
+    "confused_with": [
+      {
+        "id": "retry",
+        "choose_this_when": "each attempt changes its input using the last error, not the same request re-sent"
+      },
+      {
+        "id": "agent",
+        "choose_this_when": "you show only the check and redo cycle, not a whole goal-seeking agent"
+      },
+      {
+        "id": "evaluator",
+        "choose_this_when": "a failed check leads to another attempt, not only a score"
+      },
+      {
+        "id": "fallback",
+        "choose_this_when": "the same step is tried again, not replaced by another option"
+      },
+      {
+        "id": "feedback",
+        "choose_this_when": "the correction comes from an automatic check, not a rating by a person"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "language-model",
+        "guardrail",
+        "evaluator",
+        "structured-output",
+        "tool",
+        "token-budget",
+        "fallback"
+      ],
+      "sits_between": [
+        [
+          "agent",
+          "language-model"
+        ],
+        [
+          "language-model",
+          "guardrail"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "running another attempt now",
+      "dim": "present but not part of this step",
+      "ok": "an attempt passed the check",
+      "error": "attempts ran out without a passing result"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent, language-model and guardrail.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The guardrail returns a failure and the retry loop becomes active. It sends a new request to the language model, the token budget gains a cube, and the second response passes so the loop shows ok.",
+    "alt_text": "Retry loop: a wide low block with a circular arrow mark",
+    "tags": [
+      "ai",
+      "reliability",
+      "automation",
+      "cost"
+    ]
+  }
+]

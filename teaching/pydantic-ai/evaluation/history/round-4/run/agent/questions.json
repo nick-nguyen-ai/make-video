@@ -1,0 +1,94 @@
+[
+  {
+    "id": "q01",
+    "question": "How many ways to run an agent does the Agents page list?"
+  },
+  {
+    "id": "q02",
+    "question": "What is the default retry count for an agent when you do not set `retries`?"
+  },
+  {
+    "id": "q04",
+    "question": "How many types of instructions (by when they are specified) can be added to a single agent?"
+  },
+  {
+    "id": "q05",
+    "question": "How many different methods (output modes) does Pydantic AI implement to get a model to output structured data?"
+  },
+  {
+    "id": "q06",
+    "question": "From which docstring styles does Pydantic AI extract tool parameter descriptions?"
+  },
+  {
+    "id": "q07",
+    "question": "Which decorator registers a function tool that does NOT need access to the agent context?"
+  },
+  {
+    "id": "q09",
+    "question": "Which exception do you raise from within a tool to tell the model it should retry generating a response?"
+  },
+  {
+    "id": "q11",
+    "question": "Which decorator adds an output validation function to an agent?"
+  },
+  {
+    "id": "q12",
+    "question": "Through which type are dependencies accessed inside instructions functions and tools?"
+  },
+  {
+    "id": "q13",
+    "question": "How is `run_sync` related to `run`?"
+  },
+  {
+    "id": "q14",
+    "question": "What happens when the arguments the LLM supplies for a tool call fail Pydantic validation?"
+  },
+  {
+    "id": "q15",
+    "question": "What is a tool function's docstring used for when the tool is sent to the LLM?"
+  },
+  {
+    "id": "q16",
+    "question": "From what is a function tool's schema built, and which parameter is left out of it?"
+  },
+  {
+    "id": "q17",
+    "question": "What is the output of an agent run wrapped in, so that other data such as usage and message history can be accessed?"
+  },
+  {
+    "id": "q18",
+    "question": "Under what condition does a plain text response from the model end a run?"
+  },
+  {
+    "id": "q19",
+    "question": "When an explicit `message_history` is passed to a run, are the instructions from the existing messages in that history included in the request to the model?"
+  },
+  {
+    "id": "q20",
+    "question": "With a `tool_calls_limit` set, what happens if the model returns parallel tool calls that would exceed the limit?"
+  },
+  {
+    "id": "q21",
+    "question": "Which tool decorator is considered the default, and why?"
+  },
+  {
+    "id": "q22",
+    "question": "Is the value passed to `deps_type` a type or an instance, and is it used at runtime?"
+  },
+  {
+    "id": "q23",
+    "question": "What is the default value of `tool_calls_limit` in UsageLimits?"
+  },
+  {
+    "id": "q24",
+    "question": "What is the minimum Python version required to use Pydantic AI?"
+  },
+  {
+    "id": "q25",
+    "question": "What is the maximum number of function tools that can be registered on a single agent?"
+  },
+  {
+    "id": "q26",
+    "question": "Which exception is raised when a function tool returns a value that Pydantic cannot serialize to JSON?"
+  }
+]

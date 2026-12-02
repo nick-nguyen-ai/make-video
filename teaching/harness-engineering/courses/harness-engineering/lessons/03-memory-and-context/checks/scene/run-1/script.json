@@ -1,0 +1,163 @@
+{
+  "id": "03-memory-and-context",
+  "title": "Memory and context",
+  "question": "How does the agent keep track of the failing tests, in a session and across sessions?",
+  "answer": "In a session, everything accumulates in the context window; CLAUDE.md files and auto memory carry knowledge across sessions, and Claude treats them as context, not enforced configuration.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "You have read the first two lessons: agent harness, Claude, Claude Code, loop, turn, session, tool, tool call and tool description. Plain English used here: curating means choosing carefully what goes in; high-signal means useful for the task; enforced configuration means settings the software makes sure are followed; verbose means long and wordy. Auto memory, named before this lesson explains it, means notes Claude writes for itself.",
+  "assumed_terms": [
+    "auto memory",
+    "curating",
+    "high-signal",
+    "enforced configuration",
+    "agent harness",
+    "Claude Code",
+    "loop",
+    "turn",
+    "session",
+    "tool call",
+    "tool description"
+  ],
+  "carried_example": [
+    "failing tests"
+  ],
+  "terms": [
+    {
+      "term": "context window",
+      "step": 1
+    },
+    {
+      "term": "compaction",
+      "step": 4
+    },
+    {
+      "term": "auto memory",
+      "step": 5
+    }
+  ],
+  "steps": [
+    {
+      "title": "Where the failing tests sit",
+      "body": [
+        "The agent is fixing the failing tests. It runs tests, reads files and writes replies. Where does all of that go?",
+        "The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session."
+      ],
+      "cites": [
+        "context-window-001"
+      ]
+    },
+    {
+      "title": "What fills the window",
+      "body": [
+        "Everything accumulates in the context window: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.",
+        "Large tool outputs consume significant context, and reading a big file or running a command with verbose output can use thousands of tokens in a single turn. A long report from the failing tests can be such an output."
+      ],
+      "background": "A token is a small piece of text, such as part of a word, and a system prompt is standing text placed before your own prompt.",
+      "cites": [
+        "context-window-002",
+        "context-window-009"
+      ]
+    },
+    {
+      "title": "Curate what goes in",
+      "body": [
+        "Context engineering is the art and science of curating what will go into the limited context window from a constantly evolving universe of possible information.",
+        "Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome. For the failing tests, the desired outcome is passing tests."
+      ],
+      "cites": [
+        "context-engineering-004",
+        "context-engineering-011"
+      ]
+    },
+    {
+      "title": "Compaction for long sessions",
+      "body": [
+        "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.",
+        "Overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later. A long session on the failing tests can reach that limit."
+      ],
+      "cites": [
+        "context-engineering-030",
+        "context-engineering-034"
+      ]
+    },
+    {
+      "title": "The failing tests, tomorrow",
+      "body": [
+        "Tomorrow you start a new session on the failing tests. Each Claude Code session begins with a fresh context window, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "CLAUDE.md files are instructions you write to give Claude persistent context."
+      ],
+      "cites": [
+        "claude-md-memory-001",
+        "claude-md-memory-002"
+      ]
+    },
+    {
+      "title": "Notes Claude writes itself",
+      "body": [
+        "Auto memory is notes Claude writes itself based on your corrections and preferences. A correction about the failing tests can become such a note.",
+        "Claude does not save something every session, and it decides what is worth remembering based on whether the information would be useful in a future conversation."
+      ],
+      "cites": [
+        "claude-md-memory-003",
+        "auto-memory-008"
+      ]
+    },
+    {
+      "title": "Context, not rules",
+      "body": [
+        "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "Claude treats CLAUDE.md files and auto memory as context, and they are not enforced configuration."
+      ],
+      "cites": [
+        "context-window-001",
+        "claude-md-memory-001",
+        "claude-md-memory-010"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "Does the context window reset between turns within a session?",
+      "a": "No, it does not reset between turns within a session.",
+      "cites": [
+        "context-window-001"
+      ]
+    },
+    {
+      "q": "Who writes CLAUDE.md files, and who writes auto memory?",
+      "a": "You write CLAUDE.md files; Claude writes auto memory notes itself.",
+      "cites": [
+        "claude-md-memory-002",
+        "claude-md-memory-003"
+      ]
+    },
+    {
+      "q": "How does Claude decide what to save in auto memory?",
+      "a": "Based on whether the information would be useful in a future conversation.",
+      "cites": [
+        "auto-memory-008"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "context-window-001": 1,
+      "context-window-002": 1,
+      "context-window-009": 1,
+      "context-engineering-004": 1,
+      "context-engineering-011": 1,
+      "context-engineering-030": 1,
+      "context-engineering-034": 1,
+      "claude-md-memory-001": 1,
+      "claude-md-memory-002": 1,
+      "claude-md-memory-003": 1,
+      "auto-memory-008": 1,
+      "claude-md-memory-010": 1
+    },
+    "source_versions": [
+      "2026-12-01"
+    ],
+    "checked": "2026-12-01"
+  }
+}

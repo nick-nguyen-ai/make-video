@@ -1,0 +1,34 @@
+{
+  "engine": "kokoro",
+  "voice": "am_puck",
+  "speed": 0.92,
+  "gap": 0.3,
+  "loudness": -17.5,
+  "say": {},
+  "scenes": [
+    [
+      "You ask an agent to fix the failing tests in your project.",
+      "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+      "This course shows what a model needs around it to work as an agent."
+    ],
+    [
+      "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.",
+      "The first lesson follows the failing tests through that harness and its loop."
+    ],
+    [
+      "With tools, Claude can read files, run commands, search code, and interact with external services.",
+      "The second lesson shows tools and tool calls.",
+      "The third lesson shows memory and context.",
+      "The fourth lesson shows guardrails, permissions and hooks."
+    ],
+    [
+      "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+      "The last lesson shows what makes a good harness."
+    ],
+    [
+      "Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI.",
+      "Each lesson shows the version it was built from and lists its sources.",
+      "This course teaches what a model needs around it to work as an agent."
+    ]
+  ]
+}

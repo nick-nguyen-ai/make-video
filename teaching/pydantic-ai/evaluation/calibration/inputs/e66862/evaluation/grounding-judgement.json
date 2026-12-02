@@ -1,0 +1,22 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "The result also records the run's duration.",
+        "problem": "No cited statement says the result records the run's duration. The cited statement (agent-run-011, docs-output line 11) names usage of the run, and the source paragraph adds message history. Duration is an invented fact.",
+        "fix": "The result also records the run's usage."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions without first showing the gap in the dice game (the agent has nothing yet telling the model how the game works).",
+        "fix": "Open the step with example glue that shows the gap, for example: \"So far the dice game's agent holds no rules for the game. Instructions are a set of instructions for the LLM, written by the developer.\""
+      }
+    ],
+    "notes": "Steps 1, 2, 4, 5, 6 and 8 match their cited statements with conditions kept (step 6 correctly scopes the plain-text rule and run end to the no-output-type case; step 8 states both the unlimited-messages fact and the default request limit as the source does). Background passages are general, carry no numbers or API names and contradict nothing; the step 2 line 'An SDK is a library' is a beginner simplification (an SDK is a kit that usually includes libraries) but not wrong for this subject. All narration fields are null, so there was nothing to compare against the body. The dice game example appears in every step, the first step shows a situation, and the last step recaps the run as a conversation from message to output and names a limit (the default request limit). Minor wording to consider: in step 8, 'The last lesson shows it' could be read by a beginner as 'the previous lesson' in lesson 01; 'A later lesson shows it' or 'The final lesson shows it' is clearer. Steps 4 and 6 introduce the model and output type without a 'what goes wrong without it' beat, but step 1 already set up the need to carry the question to a model and get an answer back, so these were not flagged."
+  }
+}

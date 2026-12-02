@@ -1,0 +1,14 @@
+[
+  {
+    "id": "q03",
+    "question": "How many tokens is the example detailed tool response in the tool-writing guidance?"
+  },
+  {
+    "id": "q06",
+    "question": "Above what size does Claude Code skip a CLAUDE.md file and load none of it?"
+  },
+  {
+    "id": "q12",
+    "question": "Which annotation field must be set to let a custom tool run in parallel?"
+  }
+]

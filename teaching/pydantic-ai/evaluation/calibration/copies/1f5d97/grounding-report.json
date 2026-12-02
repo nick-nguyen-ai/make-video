@@ -1,0 +1,585 @@
+{
+  "lesson": "01-running-an-agent",
+  "exact_checks": {
+    "problems": [
+      "grounding: step 7 cites agent-run-010, which shares no meaningful word with any sentence of the step (a wrong or unused citation)",
+      "grounding: step 3 qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\") in \"They go in the `instructions` parameter of the `Agent` constructor.\""
+    ],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "instructions",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "agent.run_sync()",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "number",
+        "value": "1",
+        "sentence": "An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "output",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "agent-008": 1,
+        "agent-001": 1,
+        "agent-002": 1,
+        "instructions-001": 1,
+        "instructions-002": 1,
+        "agent-005": 1,
+        "agent-006": 1,
+        "agent-run-003": 1,
+        "agent-run-005": 1,
+        "tool-call-loop-001": 1,
+        "agent-run-009": 1,
+        "agent-004": 2,
+        "structured-output-003": 1,
+        "agent-run-010": 1,
+        "agent-run-004": 1,
+        "agent-run-006": 1,
+        "usage-limits-004": 1,
+        "usage-limits-006": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    },
+    "classes": [
+      {
+        "id": "1.1",
+        "step": 1,
+        "text": "A question for a model",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.2",
+        "step": 1,
+        "text": "Your Python program is running a dice game.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.3",
+        "step": 1,
+        "text": "A player has made a guess, and you want a language model to tell them how it went.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.4",
+        "step": 1,
+        "text": "Something has to carry that question to the model and bring an answer back.",
+        "cites": [],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "2.1",
+        "step": 2,
+        "text": "Meet the agent",
+        "cites": [
+          "agent-008",
+          "agent-001",
+          "agent-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-008",
+        "cover": 0.67
+      },
+      {
+        "id": "2.2",
+        "step": 2,
+        "text": "Pydantic AI is the Python AI SDK this course is about.",
+        "cites": [
+          "agent-008",
+          "agent-001",
+          "agent-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-008",
+        "cover": 0.64
+      },
+      {
+        "id": "2.3",
+        "step": 2,
+        "text": "In it, agents are the primary interface for interacting with LLMs.",
+        "cites": [
+          "agent-008",
+          "agent-001",
+          "agent-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-001",
+        "cover": 0.73
+      },
+      {
+        "id": "2.4",
+        "step": 2,
+        "text": "You can think of an agent, the `Agent` class, as a container for a set of components.",
+        "cites": [
+          "agent-008",
+          "agent-001",
+          "agent-002"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "agent-002",
+        "cover": 1.0
+      },
+      {
+        "id": "2.5",
+        "step": 2,
+        "text": "The dice game will fill that container in the next steps.",
+        "cites": [
+          "agent-008",
+          "agent-001",
+          "agent-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-002",
+        "cover": 0.18
+      },
+      {
+        "id": "3.1",
+        "step": 3,
+        "text": "Instructions set the rules",
+        "cites": [
+          "instructions-001",
+          "instructions-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "instructions-001",
+        "cover": 0.75
+      },
+      {
+        "id": "3.2",
+        "step": 3,
+        "text": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "cites": [
+          "instructions-001",
+          "instructions-002"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "instructions-001",
+        "cover": 1.0
+      },
+      {
+        "id": "3.3",
+        "step": 3,
+        "text": "For the dice game they explain how to judge a guess.",
+        "cites": [
+          "instructions-001",
+          "instructions-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "instructions-001",
+        "cover": 0.18
+      },
+      {
+        "id": "3.4",
+        "step": 3,
+        "text": "Instructions you already know when writing the code are static.",
+        "cites": [
+          "instructions-001",
+          "instructions-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "instructions-002",
+        "cover": 0.5
+      },
+      {
+        "id": "3.5",
+        "step": 3,
+        "text": "They go in the `instructions` parameter of the `Agent` constructor.",
+        "cites": [
+          "instructions-001",
+          "instructions-002"
+        ],
+        "class": "judge",
+        "problems": [
+          "qualifier: drops \"can\" from instructions-002 (\"Static instructions are known when writing the code and can be defined via the `instructio\")"
+        ],
+        "statement": "instructions-002",
+        "cover": 0.7
+      },
+      {
+        "id": "4.1",
+        "step": 4,
+        "text": "Choose a model",
+        "cites": [
+          "agent-005",
+          "agent-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-005",
+        "cover": 0.33
+      },
+      {
+        "id": "4.2",
+        "step": 4,
+        "text": "An agent can have an optional default LLM model.",
+        "cites": [
+          "agent-005",
+          "agent-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-005",
+        "cover": 1.0
+      },
+      {
+        "id": "4.3",
+        "step": 4,
+        "text": "The model can also be specified when running the agent.",
+        "cites": [
+          "agent-005",
+          "agent-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-005",
+        "cover": 1.0
+      },
+      {
+        "id": "4.4",
+        "step": 4,
+        "text": "Virtually every model and provider can be used, and they are swappable with a string.",
+        "cites": [
+          "agent-005",
+          "agent-006"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "agent-006",
+        "cover": 1.0
+      },
+      {
+        "id": "4.5",
+        "step": 4,
+        "text": "The dice game names its model with such a string.",
+        "cites": [
+          "agent-005",
+          "agent-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-006",
+        "cover": 0.4
+      },
+      {
+        "id": "5.1",
+        "step": 5,
+        "text": "Run the agent",
+        "cites": [
+          "agent-run-003",
+          "agent-run-005",
+          "tool-call-loop-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-005",
+        "cover": 1.0
+      },
+      {
+        "id": "5.2",
+        "step": 5,
+        "text": "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
+        "cites": [
+          "agent-run-003",
+          "agent-run-005",
+          "tool-call-loop-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-001",
+        "cover": 0.4
+      },
+      {
+        "id": "5.3",
+        "step": 5,
+        "text": "The agent sends the prompts to the LLM, including the user's message.",
+        "cites": [
+          "agent-run-003",
+          "agent-run-005",
+          "tool-call-loop-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "tool-call-loop-001",
+        "cover": 0.92
+      },
+      {
+        "id": "5.4",
+        "step": 5,
+        "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+        "cites": [
+          "agent-run-003",
+          "agent-run-005",
+          "tool-call-loop-001"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "agent-run-005",
+        "cover": 1.0
+      },
+      {
+        "id": "5.5",
+        "step": 5,
+        "text": "Running an agent means conducting a conversation with the LLM until a final response is reached.",
+        "cites": [
+          "agent-run-003",
+          "agent-run-005",
+          "tool-call-loop-001"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "agent-run-005",
+        "cover": 0.94
+      },
+      {
+        "id": "6.1",
+        "step": 6,
+        "text": "The run ends",
+        "cites": [
+          "agent-run-009",
+          "agent-004",
+          "structured-output-003",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-004",
+        "cover": 0.67
+      },
+      {
+        "id": "6.2",
+        "step": 6,
+        "text": "Output is the final value returned from running an agent.",
+        "cites": [
+          "agent-run-009",
+          "agent-004",
+          "structured-output-003",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-009",
+        "cover": 0.9
+      },
+      {
+        "id": "6.3",
+        "step": 6,
+        "text": "An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "cites": [
+          "agent-run-009",
+          "agent-004",
+          "structured-output-003",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-004",
+        "cover": 0.79
+      },
+      {
+        "id": "6.4",
+        "step": 6,
+        "text": "The dice game agent specifies none.",
+        "cites": [
+          "agent-run-009",
+          "agent-004",
+          "structured-output-003",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-009",
+        "cover": 0.33
+      },
+      {
+        "id": "6.5",
+        "step": 6,
+        "text": "Any plain text response from the model is then used as the output, and the run ends when it arrives.",
+        "cites": [
+          "agent-run-009",
+          "agent-004",
+          "structured-output-003",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-003",
+        "cover": 0.55
+      },
+      {
+        "id": "7.1",
+        "step": 7,
+        "text": "Read the answer",
+        "cites": [
+          "agent-run-004",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-004",
+        "cover": 0.67
+      },
+      {
+        "id": "7.2",
+        "step": 7,
+        "text": "The run hands back a result.",
+        "cites": [
+          "agent-run-004",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-004",
+        "cover": 0.33
+      },
+      {
+        "id": "7.3",
+        "step": 7,
+        "text": "The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
+        "cites": [
+          "agent-run-004",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-004",
+        "cover": 0.44
+      },
+      {
+        "id": "7.4",
+        "step": 7,
+        "text": "The output is wrapped in a result so that you can access other data about the run as well.",
+        "cites": [
+          "agent-run-004",
+          "agent-run-010"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-010",
+        "cover": 0.21
+      },
+      {
+        "id": "8.1",
+        "step": 8,
+        "text": "How long can a run be?",
+        "cites": [
+          "agent-run-006",
+          "usage-limits-004",
+          "usage-limits-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-006",
+        "cover": 0.67
+      },
+      {
+        "id": "8.2",
+        "step": 8,
+        "text": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "cites": [
+          "agent-run-006",
+          "usage-limits-004",
+          "usage-limits-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "agent-run-006",
+        "cover": 0.12
+      },
+      {
+        "id": "8.3",
+        "step": 8,
+        "text": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+        "cites": [
+          "agent-run-006",
+          "usage-limits-004",
+          "usage-limits-006"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "agent-run-006",
+        "cover": 1.0
+      },
+      {
+        "id": "8.4",
+        "step": 8,
+        "text": "A separate guard does exist by default: a limit on requests to the model.",
+        "cites": [
+          "agent-run-006",
+          "usage-limits-004",
+          "usage-limits-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-006",
+        "cover": 0.21
+      },
+      {
+        "id": "8.5",
+        "step": 8,
+        "text": "The last lesson shows it.",
+        "cites": [
+          "agent-run-006",
+          "usage-limits-004",
+          "usage-limits-006"
+        ],
+        "class": "course-meta",
+        "problems": []
+      }
+    ]
+  },
+  "passed_exact": false
+}

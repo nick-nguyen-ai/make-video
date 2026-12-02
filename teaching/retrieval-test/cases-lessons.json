@@ -1,0 +1,351 @@
+[
+ {
+  "id": "l01",
+  "kind": "component",
+  "need": "Your Python program, the dice game. It asks and receives the answer.",
+  "level": "beginner",
+  "old": "client",
+  "answer": [
+   "your-program"
+  ],
+  "note": "kit revision of 2026-12-01 added your-program for this gap. Before: no 'your program' component; a program that calls the agent is closest to service or a command-line program",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "service",
+   "command-line"
+  ]
+ },
+ {
+  "id": "l02",
+  "kind": "component",
+  "need": "The agent. It coordinates the run.",
+  "level": "beginner",
+  "old": "service",
+  "answer": [
+   "agent"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l03",
+  "kind": "component",
+  "need": "The language model. It answers.",
+  "level": "beginner",
+  "old": "external",
+  "answer": [
+   "language-model"
+  ],
+  "also": [
+   "model-provider"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l04",
+  "kind": "component",
+  "need": "The developer's instructions, a single value placed into the agent.",
+  "level": "beginner",
+  "old": "cube",
+  "answer": [
+   "instructions"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l05",
+  "kind": "component",
+  "need": "The messages exchanged in this run, accumulating in order.",
+  "level": "beginner",
+  "old": "queue",
+  "answer": [
+   "message-history"
+  ],
+  "also": [
+   "model-trace"
+  ],
+  "note": "kit revision of 2026-12-01 added message-history for this gap. Before: the message history of one run; queue would be wrong in the new catalogue (a queue is taken once by one worker)",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "context-window"
+  ]
+ },
+ {
+  "id": "l06",
+  "kind": "component",
+  "need": "Your Python program, the dice game.",
+  "level": "beginner",
+  "old": "client",
+  "answer": [
+   "your-program"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "service",
+   "command-line"
+  ],
+  "note": "kit revision of 2026-12-01 added your-program for this gap. Before: "
+ },
+ {
+  "id": "l07",
+  "kind": "component",
+  "need": "The agent. It runs tools and keeps the loop going.",
+  "level": "beginner",
+  "old": "service",
+  "answer": [
+   "agent"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l08",
+  "kind": "component",
+  "need": "The language model. It decides which tool to ask for.",
+  "level": "beginner",
+  "old": "external",
+  "answer": [
+   "language-model"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l09",
+  "kind": "component",
+  "need": "The dice tool, a Python function that does real work.",
+  "level": "beginner",
+  "old": "worker",
+  "answer": [
+   "tool"
+  ],
+  "also": [
+   "function"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l10",
+  "kind": "component",
+  "need": "A second tool, a Python function.",
+  "level": "beginner",
+  "old": "worker",
+  "answer": [
+   "tool"
+  ],
+  "also": [
+   "function"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l11",
+  "kind": "component",
+  "need": "The messages of this run, growing with each turn of the loop.",
+  "level": "beginner",
+  "old": "queue",
+  "answer": [
+   "message-history"
+  ],
+  "also": [
+   "model-trace"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "context-window"
+  ],
+  "note": "kit revision of 2026-12-01 added message-history for this gap. Before: "
+ },
+ {
+  "id": "l12",
+  "kind": "component",
+  "need": "Your Python program, here a bank support program.",
+  "level": "beginner",
+  "old": "client",
+  "answer": [
+   "your-program"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "service"
+  ],
+  "note": "kit revision of 2026-12-01 added your-program for this gap. Before: "
+ },
+ {
+  "id": "l13",
+  "kind": "component",
+  "need": "The agent. It validates the reply and prompts the model again.",
+  "level": "beginner",
+  "old": "service",
+  "answer": [
+   "agent"
+  ],
+  "also": [
+   "retry-loop"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l14",
+  "kind": "component",
+  "need": "The language model.",
+  "level": "beginner",
+  "old": "external",
+  "answer": [
+   "language-model"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l15",
+  "kind": "component",
+  "need": "The output type, a structure the reply must fit.",
+  "level": "beginner",
+  "old": "cube",
+  "answer": [
+   "structured-output",
+   "schema"
+  ],
+  "also": [],
+  "split": "tune",
+  "note": "answer settled with the independent check",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l16",
+  "kind": "component",
+  "need": "Your own output validator, a Python function that checks and can fail.",
+  "level": "beginner",
+  "old": "worker",
+  "answer": [
+   "guardrail",
+   "evaluator"
+  ],
+  "also": [
+   "function"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l17",
+  "kind": "component",
+  "need": "The output retry budget, a count that runs out.",
+  "level": "beginner",
+  "old": "tray",
+  "answer": [
+   "retry-budget"
+  ],
+  "note": "kit revision of 2026-12-01 added retry-budget for this gap. Before: no exact 'retry budget' component; may be a catalogue gap",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "retry-loop",
+   "token-budget"
+  ]
+ },
+ {
+  "id": "l18",
+  "kind": "component",
+  "need": "The request limit, a ceiling on model turns.",
+  "level": "beginner",
+  "old": "tray",
+  "answer": [
+   "token-budget"
+  ],
+  "also": [
+   "rate-limiter"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l19",
+  "kind": "connection",
+  "need": "The agent sends the prompts to the model and waits for its reply.",
+  "level": "beginner",
+  "old": "link",
+  "answer": [
+   "external-call",
+   "call-and-reply"
+  ],
+  "note": "the model is hosted outside, so external-call; call-and-reply also fine",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l20",
+  "kind": "connection",
+  "need": "The agent calls a tool, a Python function in our own program, and gets the result back.",
+  "level": "beginner",
+  "old": "link",
+  "answer": [
+   "call-and-reply"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l21",
+  "kind": "connection",
+  "need": "Your program calls the agent and waits for the result.",
+  "level": "beginner",
+  "old": "link",
+  "answer": [
+   "call-and-reply"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l22",
+  "kind": "packet",
+  "need": "The prompts and the user's message travelling to the model.",
+  "level": "beginner",
+  "old": "req",
+  "answer": [
+   "request"
+  ],
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l23",
+  "kind": "packet",
+  "need": "The model's plain text answer coming back to the agent.",
+  "level": "beginner",
+  "old": "res",
+  "answer": [
+   "response"
+  ],
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "l24",
+  "kind": "packet",
+  "need": "The validator rejects the reply and the error goes back to the model.",
+  "level": "beginner",
+  "old": "bad",
+  "answer": [
+   "failure"
+  ],
+  "split": "held",
+  "also": [
+   "request"
+  ],
+  "note": "answer settled with the independent check",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ }
+]

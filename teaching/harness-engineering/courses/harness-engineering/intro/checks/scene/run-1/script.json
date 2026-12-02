@@ -1,0 +1,89 @@
+{
+  "id": "intro",
+  "title": "Harness engineering",
+  "question": "What will this course teach you?",
+  "answer": "What a model needs around it to work as an agent that can fix the failing tests in your project: a harness with tools, memory and context, and guardrails, and what the sources recommend for a good one.",
+  "level": "beginner",
+  "story_style": "note",
+  "prerequisite": "You can read simple code, and you know what files, tests, shell commands and git are. You know that a language model (LLM) is a program that reads text and writes text in reply, and that an agent is a program that uses a language model to act. Plain English used here: orchestrates tool calls means coordinates the calls to tools, and a scaffold is a supporting frame. The lessons explain the harness, memory and context, and guardrails, permissions and hooks.",
+  "assumed_terms": [
+    "agent",
+    "orchestrates tool calls",
+    "scaffold",
+    "harness",
+    "memory and context",
+    "guardrails, permissions and hooks",
+    "code",
+    "file",
+    "test",
+    "shell command",
+    "git",
+    "language model",
+    "LLM"
+  ],
+  "terms": [],
+  "steps": [
+    {
+      "title": "Fix the failing tests",
+      "body": [
+        "You ask an agent to fix the failing tests in your project. Tools give your agent the ability to take action, and without tools Claude can only respond with text. This course shows what a model needs around it to work as an agent."
+      ],
+      "narration": "You ask an agent to fix the failing tests in your project. Tools give your agent the ability to take action, and without tools Claude can only respond with text. This course shows what a model needs around it to work as an agent.",
+      "background": "Claude is a language model made by Anthropic.",
+      "cites": [
+        "tool-calling-001"
+      ]
+    },
+    {
+      "title": "The harness around the model",
+      "body": [
+        "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. The first lesson follows the failing tests through that harness and its loop."
+      ],
+      "narration": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. The first lesson follows the failing tests through that harness and its loop.",
+      "cites": [
+        "evals-and-harness-004"
+      ]
+    },
+    {
+      "title": "Tools, memory, guardrails",
+      "body": [
+        "With tools, Claude can read files, run commands, search code, and interact with external services. The second lesson shows tools and tool calls. The third lesson shows memory and context. The fourth lesson shows guardrails, permissions and hooks."
+      ],
+      "narration": "With tools, Claude can read files, run commands, search code, and interact with external services. The second lesson shows tools and tool calls. The third lesson shows memory and context. The fourth lesson shows guardrails, permissions and hooks.",
+      "cites": [
+        "tool-calling-002"
+      ]
+    },
+    {
+      "title": "What makes a good harness",
+      "body": [
+        "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed. The last lesson shows what makes a good harness."
+      ],
+      "narration": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed. The last lesson shows what makes a good harness.",
+      "cites": [
+        "what-is-an-agent-004"
+      ]
+    },
+    {
+      "title": "Built from the sources",
+      "body": [
+        "Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI. Each lesson shows the version it was built from and lists its sources. This course teaches what a model needs around it to work as an agent."
+      ],
+      "narration": "Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI. Each lesson shows the version it was built from and lists its sources. This course teaches what a model needs around it to work as an agent.",
+      "cites": []
+    }
+  ],
+  "check_questions": [],
+  "built_from": {
+    "statements": {
+      "tool-calling-001": 1,
+      "evals-and-harness-004": 1,
+      "tool-calling-002": 1,
+      "what-is-an-agent-004": 1
+    },
+    "source_versions": [
+      "2026-12-01"
+    ],
+    "checked": "2026-12-01"
+  }
+}

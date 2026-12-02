@@ -1,0 +1,128 @@
+{
+  "id": "permission-modes",
+  "title": "Permission modes",
+  "description": "The Claude Code modes that control how tool calls are approved.",
+  "understand_before": [],
+  "statements": [
+    {
+      "id": "permission-modes-016",
+      "text": "Claude Code supports several permission modes that control how it approves tool calls.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "Claude Code supports several permission modes that control how it approves tool calls.",
+      "critical": false
+    },
+    {
+      "id": "permission-modes-017",
+      "text": "To change the default permission mode for new sessions, set `defaultMode` in your settings files.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "To change the default permission mode for new sessions, set `defaultMode` in your [settings files](https://code.claude.com/docs/en/settings.md#where-settings-live).",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-018",
+      "text": "The `default` mode prompts before most edits, shell commands, and network requests, is labeled Manual in the CLI, the VS Code and JetBrains extensions, and the desktop app, and Claude Code accepts `manual` as an alias.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`default` | Prompts before most edits, shell commands, and network requests. Labeled Manual in the CLI, the VS Code and JetBrains extensions, and the desktop app, and Claude Code accepts `manual` as an alias",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-019",
+      "text": "The `acceptEdits` mode automatically accepts file edits and common filesystem commands such as `mkdir`, `touch`, `mv`, and `cp` for paths in the working directory or `additionalDirectories`.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`acceptEdits` | Automatically accepts file edits and common filesystem commands such as `mkdir`, `touch`, `mv`, and `cp` for paths in the working directory or `additionalDirectories`",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-020",
+      "text": "In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`plan` | Claude reads files and runs read-only shell commands to explore but doesn't edit your source files",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-021",
+      "text": "The `auto` mode runs without routine prompts, and before actions such as shell commands and network requests run, a background classifier checks that they align with your request.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`auto` | Runs without routine prompts; before actions such as shell commands and network requests run, a background [classifier](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) checks that they align with your request",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-022",
+      "text": "The `dontAsk` mode auto-denies every call that would otherwise prompt, though in some setups a mod you installed can still approve some of those calls.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`dontAsk` | Auto-denies every call that would otherwise prompt, though in [some setups](#precedence-among-rules-hooks-and-mods) a [mod](https://code.claude.com/docs/en/plugins/mods/overview.md) you installed can still approve some of those calls.",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-023",
+      "text": "In the don't-ask mode, file reads in your working directories and other actions that need no approval still run, as do tools pre-approved via `/permissions` or `permissions.allow` rules.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "File reads in your working directories and other actions that need no approval still run, as do tools pre-approved via `/permissions` or `permissions.allow` rules.",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-024",
+      "text": "In the don't-ask mode, `AskUserQuestion` and some other calls are denied even if you have allowed them.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`AskUserQuestion` and [some other calls](https://code.claude.com/docs/en/permission-modes.md#allow-only-pre-approved-tools-with-dontask-mode) are denied even if you've allowed them",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-025",
+      "text": "The `bypassPermissions` mode skips permission prompts, except for the actions no mode auto-approves.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`bypassPermissions` | Skips permission prompts, except for the [actions no mode auto-approves](https://code.claude.com/docs/en/permission-modes.md#actions-no-mode-auto-approves)",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-026",
+      "text": "In `bypassPermissions` mode, Claude Code skips permission prompts, including for writes to protected paths such as `.git` and `.claude`.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "In `bypassPermissions` mode, Claude Code skips permission prompts, including for writes to [protected paths](https://code.claude.com/docs/en/permission-modes.md#protected-paths) such as `.git` and `.claude`.",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-027",
+      "text": "Only use the bypass-permissions mode in isolated environments like containers or VMs where Claude Code cannot cause damage.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "Only use this mode in isolated environments like containers or VMs where Claude Code can't cause damage.",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-028",
+      "text": "To prevent `bypassPermissions` or `auto` mode from being used, set `permissions.disableBypassPermissionsMode` or `permissions.disableAutoMode` to `\"disable\"`.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "To prevent `bypassPermissions` or `auto` mode from being used, set [`permissions.disableBypassPermissionsMode`](https://code.claude.com/docs/en/settings-reference#permissions-disablebypasspermissionsmode) or [`permissions.disableAutoMode`](https://code.claude.com/docs/en/settings-reference#disableautomode) to `\"disable\"`.",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-029",
+      "text": "To deny calls that would wait on a permission prompt so an unattended session keeps working, set `permissions.denyInsteadOfPrompting` to `true` in your user or managed settings.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "To deny calls that would wait on a permission prompt, so an unattended session keeps working, set [`permissions.denyInsteadOfPrompting`](https://code.claude.com/docs/en/settings-reference#permissions-denyinsteadofprompting) to `true` in your user or managed settings.",
+      "critical": true
+    },
+    {
+      "id": "permission-modes-030",
+      "text": "`dontAsk` is a permission mode of its own, while the key that denies calls instead of prompting works with whichever permission mode you are in.",
+      "source_id": "docs-permissions",
+      "heading": "Permission modes",
+      "quote": "`dontAsk` is a permission mode of its own, while this key works with the permission mode you're in.",
+      "critical": true
+    }
+  ]
+}

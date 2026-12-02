@@ -1,0 +1,108 @@
+{
+  "id": "agent-run",
+  "title": "Running an agent",
+  "description": "What happens when you call a run method on an agent: it converses with the LLM until a final response is reached and returns a result.",
+  "understand_before": [
+    "function-tools",
+    "structured-output",
+    "usage-limits"
+  ],
+  "statements": [
+    {
+      "id": "agent-run-001",
+      "text": "There are five ways to run an agent.",
+      "source_id": "docs-agent",
+      "heading": "Running Agents",
+      "quote": "There are five ways to run an agent:\n\n1. [`agent.run()`][pydantic_ai.agent.AbstractAgent.run]",
+      "critical": true
+    },
+    {
+      "id": "agent-run-002",
+      "text": "`agent.run()` is an async function which returns a `RunResult` containing a completed response.",
+      "source_id": "docs-agent",
+      "heading": "Running Agents",
+      "quote": "[`agent.run()`][pydantic_ai.agent.AbstractAgent.run] — an async function which returns a [`RunResult`][pydantic_ai.agent.AgentRunResult] containing a completed response.",
+      "critical": true
+    },
+    {
+      "id": "agent-run-003",
+      "text": "`agent.run_sync()` is a plain, synchronous function which returns a `RunResult` containing a completed response.",
+      "source_id": "docs-agent",
+      "heading": "Running Agents",
+      "quote": "[`agent.run_sync()`][pydantic_ai.agent.AbstractAgent.run_sync] — a plain, synchronous function which returns a [`RunResult`][pydantic_ai.agent.AgentRunResult] containing a completed response",
+      "critical": true
+    },
+    {
+      "id": "agent-run-004",
+      "text": "The final answer of a run is read from the result's `output` attribute, for example `result_sync.output`.",
+      "source_id": "docs-agent",
+      "heading": "Running Agents",
+      "quote": "result_sync = agent.run_sync('What is the capital of Italy?')\nprint(result_sync.output)\n#> The capital of Italy is Rome.",
+      "critical": true
+    },
+    {
+      "id": "agent-run-005",
+      "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+      "source_id": "docs-index",
+      "heading": "Putting it together: a bank support agent",
+      "quote": "[Run the agent](agent.md#running-agents) asynchronously, conducting a conversation with the LLM until a final response is reached.",
+      "critical": false
+    },
+    {
+      "id": "agent-run-006",
+      "text": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+      "source_id": "docs-agent",
+      "heading": "Runs vs. Conversations",
+      "quote": "there's no limit to how many messages can be exchanged in a single run.",
+      "critical": true
+    },
+    {
+      "id": "agent-run-007",
+      "text": "A conversation might also be composed of multiple runs, especially if you need to maintain state between separate interactions or API calls.",
+      "source_id": "docs-agent",
+      "heading": "Runs vs. Conversations",
+      "quote": "a **conversation** might also be composed of multiple runs, especially if you need to maintain state between separate interactions or API calls.",
+      "critical": false
+    },
+    {
+      "id": "agent-run-008",
+      "text": "In the example, a second run continues the first run's conversation by passing `conversation=result1.conversation`.",
+      "source_id": "docs-agent",
+      "heading": "Runs vs. Conversations",
+      "quote": "result2 = agent.run_sync(\n    'What was his most famous equation?',\n    conversation=result1.conversation,  # (1)!",
+      "critical": true
+    },
+    {
+      "id": "agent-run-009",
+      "text": "\"Output\" refers to the final value returned from running an agent.",
+      "source_id": "docs-output",
+      "heading": "(page introduction)",
+      "quote": "\"Output\" refers to the final value returned from [running an agent](agent.md#running-agents).",
+      "critical": false
+    },
+    {
+      "id": "agent-run-010",
+      "text": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received.",
+      "source_id": "docs-output",
+      "heading": "(page introduction)",
+      "quote": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received.",
+      "critical": true
+    },
+    {
+      "id": "agent-run-011",
+      "text": "The output is wrapped in `AgentRunResult` or `StreamedRunResult` so that you can access other data, like the usage of the run.",
+      "source_id": "docs-output",
+      "heading": "(page introduction)",
+      "quote": "The output is wrapped in [`AgentRunResult`][pydantic_ai.agent.AgentRunResult] or [`StreamedRunResult`][pydantic_ai.result.StreamedRunResult] so that you can access other data, like [usage][pydantic_ai.usage.RunUsage] of the run",
+      "critical": true
+    },
+    {
+      "id": "agent-run-012",
+      "text": "`run_sync` is just a wrapper around `run`, and agents are always run in an async context.",
+      "source_id": "docs-dependencies",
+      "heading": "Asynchronous vs. Synchronous dependencies",
+      "quote": "`run_sync` is just a wrapper around `run` and agents are always run in an async context.",
+      "critical": true
+    }
+  ]
+}

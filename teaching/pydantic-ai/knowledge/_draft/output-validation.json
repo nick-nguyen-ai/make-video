@@ -1,0 +1,72 @@
+{
+  "id": "output-validation",
+  "title": "Output validation and output retries",
+  "description": "How the final answer is checked against the output type and extra validators, and how the model is asked to try again when the check fails.",
+  "understand_before": [],
+  "statements": [
+    {
+      "id": "output-validation-001",
+      "text": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`, the agent's output type.",
+      "source_id": "docs-index",
+      "heading": "Putting it together: a bank support agent",
+      "quote": "The response from the agent will be guaranteed to be a `SupportOutput`.",
+      "critical": true
+    },
+    {
+      "id": "output-validation-002",
+      "text": "If validation of the output fails, the agent is prompted to try again.",
+      "source_id": "docs-index",
+      "heading": "Putting it together: a bank support agent",
+      "quote": "If validation fails, the agent is [prompted to try again](agent.md#reflection-and-self-correction).",
+      "critical": false
+    },
+    {
+      "id": "output-validation-003",
+      "text": "Validation functions can be added with the `agent.output_validator` decorator.",
+      "source_id": "docs-output",
+      "heading": "Output validators {#output-validator-functions}",
+      "quote": "Pydantic AI provides a way to add validation functions via the [`agent.output_validator`][pydantic_ai.agent.Agent.output_validator] decorator.",
+      "critical": true
+    },
+    {
+      "id": "output-validation-004",
+      "text": "Output validators are for validation that is inconvenient or impossible to do in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+      "source_id": "docs-output",
+      "heading": "Output validators {#output-validator-functions}",
+      "quote": "Some validation is inconvenient or impossible to do in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+      "critical": false
+    },
+    {
+      "id": "output-validation-005",
+      "text": "Each `ModelRetry` raised in an output validator consumes one unit of the run's output retry budget.",
+      "source_id": "docs-output",
+      "heading": "Output validators {#output-validator-functions}",
+      "quote": "Each [`ModelRetry`][pydantic_ai.exceptions.ModelRetry] raised here consumes one unit of the run's output retry budget.",
+      "critical": true
+    },
+    {
+      "id": "output-validation-006",
+      "text": "The output retry budget defaults to `1` and can be set on the agent via `Agent(retries={'output': N})`.",
+      "source_id": "docs-output",
+      "heading": "Output validators {#output-validator-functions}",
+      "quote": "The budget defaults to `1` and can be set on the agent with [`AgentRetries`][pydantic_ai.agent.AgentRetries] via `Agent(retries={'output': N})`",
+      "critical": true
+    },
+    {
+      "id": "output-validation-007",
+      "text": "On the text output path, when the output retry budget is exhausted the run raises `UnexpectedModelBehavior` with the message 'Exceeded maximum output retries (N)'.",
+      "source_id": "docs-agent",
+      "heading": "How output retries are enforced",
+      "quote": "when it's exhausted, the run raises [`UnexpectedModelBehavior`][pydantic_ai.exceptions.UnexpectedModelBehavior] with message `'Exceeded maximum output retries (N)'`.",
+      "critical": true
+    },
+    {
+      "id": "output-validation-008",
+      "text": "On the tool output path, used for structured outputs, the output retry budget is the default per-tool limit.",
+      "source_id": "docs-agent",
+      "heading": "How output retries are enforced",
+      "quote": "structured outputs): the output retry budget is the *default per-tool limit*.",
+      "critical": true
+    }
+  ]
+}

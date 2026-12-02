@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising ModelRetry does, so a beginner cannot tell why a validator would raise it. The source paragraph (docs-output lines 803-837) says 'Raise `ModelRetry` to ask the model for another output.' The background line ('signals a problem to the code that called it') does not fill this gap. The budget sentence is also repeated almost word for word in step 6, which is the step about the budget, so step 5 carries two ideas.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output statement 'Raise `ModelRetry` to ask the model for another output.' and leave the budget sentence to step 6.)"
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "This is a claim about the subject that no cited statement supports. The source says only that the limit that stops you differs: the global budget on the text path and the per-tool limit on the tool path. It does not say that handling an exhausted budget differs by kind of output.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "With no `usage_limit`, a run gets the default, whose `request_limit` is 50.",
+        "problem": "The API name is wrong. The cited statement and the source say `usage_limits` (plural). The script missed it because `usage_limit` is a substring of `usage_limits`.",
+        "fix": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough style requires that a feature be introduced by first showing what goes wrong without it. Step 7 opens with the feature and mentions the risk it guards against (infinite loops, excessive tool calling) only in its last sentence. Steps 2 and 5 open on the gap correctly.",
+        "fix": "Open with the risk: 'The support agent's run could also loop: restricting the number of requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns.' Then give the default and the `UsageLimitExceeded` behaviour."
+      }
+    ],
+    "notes": "Steps 1-4 and 8 are faithful to the cited statements. The background passages in steps 2, 3 and 5 are general and correct, with no numbers or API names. Every step's narration is null, so there was no narration to check against the body. The bank support agent appears in every step. Step 1 opens on a situation rather than a definition. Step 8 answers the opening question (a SupportOutput, and a run that hits a limit raises) and names a cost (a limit can cut a good run short). The rule 'the picture changes first' could not be checked because the pack holds no visuals."
+  }
+}

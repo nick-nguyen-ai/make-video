@@ -1,0 +1,14 @@
+name: note
+suits: One concept, explained quickly for a meeting, a brainstorm or planning.
+shape:
+  - Say what it is in plain words.
+  - Say why it exists.
+  - Show how it is used, with the exact names.
+  - Name the limit or default that matters most.
+rules_for_the_checker:
+  - It answers its question in the first two steps.
+  - It can be read in two minutes.
+checks:
+  steps: [3, 5]
+  max_words: 60
+  max_title_words: 6

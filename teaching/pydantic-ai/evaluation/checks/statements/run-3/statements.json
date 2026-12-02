@@ -1,0 +1,10 @@
+[
+  {
+    "id": "instructions-008",
+    "text": "All three types of instructions can be added to a single agent.",
+    "source_id": "docs-agent",
+    "source_version": "v2.77.0",
+    "heading": "Instructions",
+    "quote": "All three types of instructions can be added to a single agent, and they are appended in the order they are defined at runtime."
+  }
+]

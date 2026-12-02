@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement says this. It is a claim about the framework, not about the example. The source paragraph (docs-output lines 803-837) says something different: what differs is which limit actually stops you (the global budget on the text path, or the per-tool limit on the tool path), not how an exhausted budget is handled.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "problem": "None of the four statements cited in step 7 contains this fact or the API name `UsageLimitExceeded`. The supporting statement usage-limits-003 is cited only in step 8. Step 7 also cites structured-output-004 (str not among output types), which no sentence in step 7 uses, so the citation looks mis-wired.",
+        "fix": "Keep the sentence as written, add usage-limits-003 to step 7's cited statements, and remove structured-output-004 from step 7."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 introduces the request limit first, and the problem it guards against (infinite loops or excessive tool calling) appears only in the last sentence.",
+        "fix": "Open the step with the problem, then the guard: \"Restricting requests can be useful in preventing infinite loops or excessive tool calling. So a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+      }
+    ],
+    "notes": "Step 2, 'The support agent uses a Pydantic model named `SupportOutput`.': 'Pydantic model' is not in the cited statements, but the sentence describes the lesson's example, adds nothing about the framework beyond the cited 'supports ... Pydantic models', and docs-index note 3 ('This Pydantic model is used to constrain the structured data returned by the agent') supports it, so it is not flagged. Steps 5 and 6 repeat the same retry-budget sentence, and steps 7 and 8 repeat the UsageLimitExceeded sentence. 'One new idea per step' is under shape rather than rules_for_the_checker, so this is not flagged, but consider moving the budget sentence out of step 5 so that step 6 owns it. The step 3 background 'Structured data is data with named fields' is slightly narrower than the docs' use, since scalar outputs such as int are wrapped in a single-element object, but it contradicts nothing in the lesson. Narration is null in every step, so dimension 5 had nothing to check. 'The picture changes first' cannot be checked from the pack. The first step shows a situation, the bank support example appears in every step, and step 8 answers the opening question and names a cost (a limit can cut a good run short). Pipeline issue: step 7 uses the API name `UsageLimitExceeded`, which none of its cited statements contains, so the script that is meant to check API names against each step's citations either missed it or did not run on this step. Please check the script or the pack builder."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Harness engineering",
+  "summary": "Five short lessons on the agent harness: the system around a model that lets it act as an agent, with its tools, memory and context, guardrails, and what the sources recommend for a good one.",
+  "level": "Beginner",
+  "version": "1.0",
+  "video": "intro/video/renders/intro.mp4",
+  "lessons": ["01-what-a-harness-is", "02-tools-and-tool-calls", "03-memory-and-context", "04-guardrails-and-hooks", "05-a-good-harness"]
+}

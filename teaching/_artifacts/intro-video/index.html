@@ -1,0 +1,58 @@
+<title>How Pydantic AI agents work</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* One column: a yellow course bar, the video on a dark stage, then the three lessons it introduces.
+   One deliberate light look, the course's own: white, grey, one yellow, black ink. */
+:root {
+  --page: #efefec; --panel: #ffffff; --ink: #111111; --muted: #5f5f5c; --line: #dcdcd8;
+  --yellow: #ffcc00; --bar-ink: #3a3200; --stage: #111111;
+  --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--font); }
+.bar { background: var(--yellow); }
+.bar .in { max-width: 960px; margin: 0 auto; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.bar .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--bar-ink); font-weight: 600; }
+.bar h1 { margin: 0; font-size: clamp(20px, 3.2vw, 26px); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+main { max-width: 960px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+.stage { background: var(--stage); border-radius: 10px; overflow: hidden; box-shadow: 0 12px 30px -18px rgba(0,0,0,.55); }
+video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--stage); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.meta li { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.lead { margin: 0; max-width: 62ch; color: var(--ink); }
+.lessons { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px 18px; }
+.lessons h2 { margin: 0 0 10px; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.lessons ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.lessons li { display: flex; gap: 12px; align-items: baseline; min-width: 0; }
+.lessons .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font-size: 12.5px; font-weight: 700; transform: translateY(3px); }
+.lessons .q { color: var(--muted); font-size: 14.5px; }
+.note { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 70ch; }
+</style>
+
+<header class="bar"><div class="in">
+  <span class="kicker">Course introduction</span>
+  <h1>How Pydantic AI agents work</h1>
+</div></header>
+
+<main>
+  <div class="stage">
+    <video id="intro" src="intro.mp4" controls playsinline preload="metadata" aria-label="Course introduction video, about 1 minute 32 seconds"></video>
+  </div>
+  <ul class="meta" aria-label="About the video">
+    <li>1:32</li>
+    <li>Narrated</li>
+    <li>Beginner</li>
+    <li>3 lessons</li>
+  </ul>
+  <p class="lead">A short narrated walk through what the course covers: what an agent is, how it uses tools, and how it gives answers your program can rely on.</p>
+  <section class="lessons" aria-labelledby="lessons-h">
+    <h2 id="lessons-h">The three lessons</h2>
+    <ol>
+      <li><span class="n">1</span><span><b>What happens when you run an agent</b><br><span class="q">The program, the agent and the model, and the conversation between them.</span></span></li>
+      <li><span class="n">2</span><span><b>How an agent uses a tool</b><br><span class="q">The model asks, the agent runs the function, the result goes back.</span></span></li>
+      <li><span class="n">3</span><span><b>Getting an answer you can rely on</b><br><span class="q">Output types, validators, retries and the limits that stop a run.</span></span></li>
+    </ol>
+  </section>
+  <p class="note">Built from the Pydantic AI documentation (v2.70.0). The voice is generated on the computer, not recorded.</p>
+</main>

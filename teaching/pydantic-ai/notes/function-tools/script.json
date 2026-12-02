@@ -1,0 +1,103 @@
+{
+  "id": "function-tools",
+  "title": "Function tools in one page",
+  "question": "What is a function tool in Pydantic AI, and how do I register one?",
+  "answer": "A function the model may ask the agent to call. You register it with a decorator or the tools argument.",
+  "level": "beginner",
+  "story_style": "note",
+  "assumed_terms": [
+    "Python",
+    "function",
+    "agent",
+    "language model"
+  ],
+  "terms": [],
+  "steps": [
+    {
+      "title": "What it is",
+      "body": [
+        "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+        "They are functions that the LLM may call while generating a response."
+      ],
+      "cites": [
+        "function-tools-001",
+        "agent-003"
+      ]
+    },
+    {
+      "title": "How to register it",
+      "body": [
+        "Use the `@agent.tool` decorator for tools that need access to the agent context, and `@agent.tool_plain` for tools that do not.",
+        "Tools can also be registered via the `tools` keyword argument to `Agent`, which takes plain functions or instances of `Tool`."
+      ],
+      "cites": [
+        "function-tools-002",
+        "function-tools-003",
+        "function-tools-004"
+      ]
+    },
+    {
+      "title": "Which decorator to pick",
+      "body": [
+        "Pydantic AI can provide data and services, called dependencies, to your tools. They are accessed through the `RunContext` type, and to pass `RunContext` to a tool you use the `tool` decorator.",
+        "`@agent.tool` is considered the default decorator, since in the majority of cases tools need access to the agent context. Tools that do not can use `@agent.tool_plain`."
+      ],
+      "cites": [
+        "dependencies-001",
+        "dependencies-005",
+        "dependencies-007",
+        "function-tools-010",
+        "function-tools-003"
+      ]
+    },
+    {
+      "title": "What the model sees",
+      "body": [
+        "The docstring of a tool is passed to the LLM as the description of the tool.",
+        "Function parameters are extracted from the function signature. All parameters except `RunContext` are used to build the schema for that tool call."
+      ],
+      "cites": [
+        "function-tools-007",
+        "function-tools-006"
+      ],
+      "background": "A schema is a precise description of the fields that data must have."
+    },
+    {
+      "title": "What to remember",
+      "body": [
+        "Tools can return anything that Pydantic can serialize to JSON.",
+        "Pydantic validates the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1."
+      ],
+      "cites": [
+        "function-tools-005",
+        "function-tools-008",
+        "tool-retries-003"
+      ],
+      "background": "JSON is a common text format for data. To serialize data is to turn it into such text. To validate data is to check that it has the expected form."
+    }
+  ],
+  "check_questions": [],
+  "built_from": {
+    "statements": {
+      "function-tools-001": 1,
+      "agent-003": 1,
+      "function-tools-002": 1,
+      "function-tools-003": 1,
+      "function-tools-004": 1,
+      "dependencies-001": 1,
+      "dependencies-005": 1,
+      "dependencies-007": 1,
+      "function-tools-010": 1,
+      "function-tools-007": 1,
+      "function-tools-006": 1,
+      "function-tools-005": 1,
+      "function-tools-008": 1,
+      "tool-retries-003": 1
+    },
+    "source_versions": [
+      "v2.70.0"
+    ],
+    "checked": "2026-11-28"
+  },
+  "prerequisite": "For readers who already know what an agent and a language model (LLM) are, and who can read Python."
+}

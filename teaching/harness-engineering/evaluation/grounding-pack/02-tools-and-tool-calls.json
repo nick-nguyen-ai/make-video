@@ -1,0 +1,211 @@
+{
+  "lesson": "02-tools-and-tool-calls",
+  "story_style": "walkthrough",
+  "question": "How does the agent that fixes the failing tests act on your project?",
+  "answer": "Through tool calls: Claude requests them, the SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Text is not enough",
+      "body": [
+        "The agent from the first lesson has to fix the failing tests. It must run the tests, open the files and edit the code.",
+        "Tools give your agent the ability to take action, and without tools Claude can only respond with text."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-calling-001",
+          "text": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool execution",
+          "quote": "Tools give your agent the ability to take action. Without tools, Claude can only respond with text."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "Built-in tools for failing tests",
+      "body": [
+        "The SDK includes the same built-in tools that power Claude Code. The file operation tools `Read`, `Edit`, and `Write` read, modify, and create files.",
+        "The execution tool `Bash` runs shell commands, scripts, and git operations. In the example, in turn 1 Claude calls `Bash` to run `npm test`."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-calling-003",
+          "text": "The SDK includes the same built-in tools that power Claude Code.",
+          "source_id": "docs-agent-loop",
+          "heading": "Built-in tools",
+          "quote": "The SDK includes the same tools that power Claude Code:"
+        },
+        {
+          "id": "tool-calling-004",
+          "text": "The file operation tools `Read`, `Edit`, and `Write` read, modify, and create files.",
+          "source_id": "docs-agent-loop",
+          "heading": "Built-in tools",
+          "quote": "`Read`, `Edit`, `Write` | Read, modify, and create files"
+        },
+        {
+          "id": "tool-calling-006",
+          "text": "The execution tool `Bash` runs shell commands, scripts, and git operations.",
+          "source_id": "docs-agent-loop",
+          "heading": "Built-in tools",
+          "quote": "`Bash` | Run shell commands, scripts, git operations"
+        },
+        {
+          "id": "agent-loop-009",
+          "text": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+          "source_id": "docs-agent-loop",
+          "heading": "Turns and messages",
+          "quote": "Turn 1:** Claude calls `Bash` to run `npm test`. The SDK yields an"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Claude asks, the SDK runs",
+      "body": [
+        "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+        "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision. Each run of the failing tests comes back to Claude this way."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-loop-004",
+          "text": "Claude evaluates the current state and may respond with text, request one or more tool calls, or both.",
+          "source_id": "docs-agent-loop",
+          "heading": "The loop at a glance",
+          "quote": "Claude evaluates the current state and determines how to proceed. It may respond with text, request one or more tool calls, or both."
+        },
+        {
+          "id": "agent-loop-005",
+          "text": "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+          "source_id": "docs-agent-loop",
+          "heading": "The loop at a glance",
+          "quote": "The SDK runs each requested tool and collects the results. Each set of tool results feeds back to Claude for the next decision."
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Descriptions steer the calls",
+      "body": [
+        "Tool descriptions and specs are loaded into the agent's context, so they can collectively steer agents toward effective tool-calling behaviors.",
+        "Avoid ambiguity by clearly describing expected inputs and outputs. A tool that runs the failing tests needs such a description too."
+      ],
+      "note": null,
+      "background": "An agent's context is the text the model can see while it works.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-design-048",
+          "text": "Tool descriptions and specs are loaded into the agent's context, so they can collectively steer agents toward effective tool-calling behaviors.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Prompt-engineering your tool descriptions",
+          "quote": "Because these are loaded into your agents’ context, they can collectively steer agents toward effective tool-calling behaviors."
+        },
+        {
+          "id": "tool-design-050",
+          "text": "Avoid ambiguity by clearly describing expected inputs and outputs, and name input parameters unambiguously: instead of a parameter named `user`, try a parameter named `user_id`.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Prompt-engineering your tool descriptions",
+          "quote": "Avoid ambiguity by clearly describing (and enforcing with strict data models) expected inputs and outputs. In particular, input parameters should be unambiguously named: instead of a parameter named `user`, try a parameter named `user_id`."
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Clear, distinct tools",
+      "body": [
+        "More tools do not always lead to better outcomes. Each tool you build should have a clear, distinct purpose.",
+        "Too many tools or overlapping tools can distract agents from pursuing efficient strategies. The failing tests need a way to run the tests and a way to change the code."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-design-017",
+          "text": "More tools do not always lead to better outcomes.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Choosing the right tools for agents",
+          "quote": "More tools don’t always lead to better outcomes."
+        },
+        {
+          "id": "tool-design-026",
+          "text": "Each tool you build should have a clear, distinct purpose.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Choosing the right tools for agents",
+          "quote": "Make sure each tool you build has a clear, distinct purpose."
+        },
+        {
+          "id": "tool-design-027",
+          "text": "Too many tools or overlapping tools can distract agents from pursuing efficient strategies.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Choosing the right tools for agents",
+          "quote": "Too many tools or overlapping tools can also distract agents from pursuing efficient strategies."
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Return what matters",
+      "body": [
+        "Tool implementations should return only high signal information back to agents and prioritize contextual relevance over flexibility.",
+        "In the example, instead of a `read_logs` tool, the source suggests a `search_logs` tool which only returns relevant log lines and some surrounding context. The same advice holds for a tool that runs the failing tests."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-design-033",
+          "text": "Tool implementations should return only high signal information back to agents and prioritize contextual relevance over flexibility.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Returning meaningful context from your tools",
+          "quote": "tool implementations should take care to return only high signal information back to agents. They should prioritize contextual relevance over flexibility"
+        },
+        {
+          "id": "tool-design-024",
+          "text": "In the example, instead of a `read_logs` tool, the source suggests a `search_logs` tool which only returns relevant log lines and some surrounding context.",
+          "source_id": "docs-writing-tools-for-agents",
+          "heading": "Choosing the right tools for agents",
+          "quote": "Instead of implementing a `read_logs` tool, consider implementing a `search_logs` tool which only returns relevant log lines and some surrounding context."
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "title": "How the failing tests get fixed",
+      "body": [
+        "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+        "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute. The fourth lesson shows how."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "agent-loop-005",
+          "text": "The SDK runs each requested tool and collects the results, and each set of tool results feeds back to Claude for the next decision.",
+          "source_id": "docs-agent-loop",
+          "heading": "The loop at a glance",
+          "quote": "The SDK runs each requested tool and collects the results. Each set of tool results feeds back to Claude for the next decision."
+        },
+        {
+          "id": "tool-calling-014",
+          "text": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool permissions",
+          "quote": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute."
+        }
+      ]
+    }
+  ]
+}

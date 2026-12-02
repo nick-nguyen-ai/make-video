@@ -1,0 +1,316 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 92.309,
+    "samples": [
+      5.128,
+      15.385,
+      25.641,
+      35.898,
+      46.155,
+      56.411,
+      66.668,
+      76.924,
+      87.181
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.128,
+      25.641,
+      46.155,
+      66.668,
+      87.181
+    ],
+    "checked": 47,
+    "passed": 47
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 15.41 s (0.00–15.41 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "seconds": 15.411,
+        "floorSeconds": 3,
+        "until": 15.411
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.78 s (17.41–22.19 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 17.414,
+        "seconds": 4.777,
+        "floorSeconds": 3,
+        "until": 22.191
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.47 s (28.05–32.52 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 28.047,
+        "seconds": 4.469,
+        "floorSeconds": 3,
+        "until": 32.516
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.70 s (34.52–40.22 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 34.52,
+        "seconds": 5.701,
+        "floorSeconds": 3,
+        "until": 40.221
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements stay under it for 0.5 s or more, the smallest \"validated output\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "validated output",
+        "selector": "#s04-p1 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/diagram.html",
+        "bbox": {
+          "x": 638.44,
+          "y": 636.09,
+          "width": 163.94,
+          "height": 25.66
+        },
+        "time": 55.94,
+        "times": [
+          0,
+          16.643,
+          40.376,
+          47.464,
+          52.858,
+          53.012,
+          55.94,
+          69.347,
+          69.501
+        ],
+        "fontPx": 20.85,
+        "floorPx": 28,
+        "seconds": 12.637,
+        "elements": [
+          {
+            "selector": "#s04-p1 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "validated output",
+            "fontPx": 20.85,
+            "time": 55.94,
+            "seconds": 12.637
+          },
+          {
+            "selector": "#s03-p0 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "asks for a tool",
+            "fontPx": 21.16,
+            "time": 40.376,
+            "seconds": 10.633
+          },
+          {
+            "selector": "#s03-p3 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "result",
+            "fontPx": 21.3,
+            "time": 47.464,
+            "seconds": 3.545
+          },
+          {
+            "selector": "g.tag.note-box > text:nth-of-type(1)",
+            "text": "every fact has a source",
+            "fontPx": 21.39,
+            "time": 69.501,
+            "seconds": 22.808
+          },
+          {
+            "selector": "#node-model > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Model (LLM)",
+            "fontPx": 21.61,
+            "time": 0,
+            "seconds": 92.309
+          },
+          {
+            "selector": "#node-agent > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Agent",
+            "fontPx": 21.61,
+            "time": 16.643,
+            "seconds": 75.666
+          },
+          {
+            "selector": "#node-shape > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Output type",
+            "fontPx": 21.61,
+            "time": 52.858,
+            "seconds": 39.451
+          },
+          {
+            "selector": "#node-program > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Your program",
+            "fontPx": 21.61,
+            "time": 53.012,
+            "seconds": 39.297
+          },
+          {
+            "selector": "#node-tool > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "A tool",
+            "fontPx": 21.61,
+            "time": 69.347,
+            "seconds": 22.962
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 10.48 s (57.63–68.11 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 57.635,
+        "seconds": 10.479,
+        "floorSeconds": 3,
+        "until": 68.114
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 19.50 s (69.81–89.31 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 69.81,
+        "seconds": 19.499,
+        "floorSeconds": 3,
+        "until": 89.309
+      }
+    ],
+    "enabled": true,
+    "step": 0.15399999999999991,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "eaac79bc-7260-4d43-94b0-16e6018ab79e",
+    "revision": null,
+    "report": "D:\\Project\\make-video\\teaching\\pydantic-ai\\courses\\how-agents-work\\intro\\video-kit2\\.hyperframes\\artifacts\\checks\\eaac79bc-7260-4d43-94b0-16e6018ab79e.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.9.106",
+    "updateAvailable": false
+  }
+}

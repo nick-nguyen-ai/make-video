@@ -1,0 +1,528 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 107.131,
+    "samples": [
+      5.952,
+      17.855,
+      29.759,
+      41.662,
+      53.566,
+      65.469,
+      77.372,
+      89.276,
+      101.179
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      5.952,
+      29.759,
+      53.566,
+      77.372,
+      101.179
+    ],
+    "checked": 50,
+    "passed": 50
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"2 / 2 checks\" (3 words) is on screen 0.80 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "2 / 2 checks",
+        "selector": "#s07-p6 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/diagram.html",
+        "bbox": {
+          "x": 450.36,
+          "y": 732.41,
+          "width": 183.52999999999997,
+          "height": 33.33000000000004
+        },
+        "time": 62.24,
+        "words": 3,
+        "seconds": 0.804,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 61.703,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 61.882,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 62.061,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 62.24,
+            "opacity": 0.69,
+            "heightPx": 33
+          },
+          {
+            "time": 62.419,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 62.597,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 62.776,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 62.955,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 63.134,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 63.313,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 63.492,
+            "opacity": 1,
+            "heightPx": 30
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 39 text elements stay under it for 0.5 s or more, the smallest \"Container\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Container",
+        "selector": "#node-registry > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/diagram.html",
+        "bbox": {
+          "x": 1797.61,
+          "y": 804.34,
+          "width": 122.39,
+          "height": 33.59
+        },
+        "time": 96.579,
+        "times": [
+          22.177,
+          22.177,
+          26.291,
+          26.291,
+          26.47,
+          26.47,
+          38.81,
+          38.81,
+          38.81,
+          38.81,
+          38.81,
+          39.347,
+          42.209,
+          42.924,
+          42.924,
+          43.103,
+          44.534,
+          45.428,
+          47.932,
+          48.468,
+          49.541,
+          49.72,
+          49.72,
+          49.72,
+          51.33,
+          52.94,
+          54.191,
+          55.801,
+          60.272,
+          61.524,
+          62.24,
+          63.849,
+          63.849,
+          96.579,
+          96.579,
+          96.758,
+          98.725,
+          98.725,
+          104.627
+        ],
+        "fontPx": 16.22,
+        "floorPx": 28,
+        "seconds": 10.552,
+        "elements": [
+          {
+            "selector": "#node-registry > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Container",
+            "fontPx": 16.22,
+            "time": 96.579,
+            "seconds": 10.552
+          },
+          {
+            "selector": "#node-registry > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "registry",
+            "fontPx": 16.22,
+            "time": 96.579,
+            "seconds": 10.552
+          },
+          {
+            "selector": "#node-laptop > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Your laptop",
+            "fontPx": 18.02,
+            "time": 38.81,
+            "seconds": 20.032
+          },
+          {
+            "selector": "#node-github > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "GitHub repo",
+            "fontPx": 18.02,
+            "time": 38.81,
+            "seconds": 20.032
+          },
+          {
+            "selector": "#node-actions > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "GitHub",
+            "fontPx": 18.02,
+            "time": 38.81,
+            "seconds": 20.032
+          },
+          {
+            "selector": "#node-actions > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "Actions",
+            "fontPx": 18.02,
+            "time": 38.81,
+            "seconds": 20.032
+          },
+          {
+            "selector": "#node-runner1 > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Runner 1",
+            "fontPx": 18.02,
+            "time": 38.81,
+            "seconds": 20.032
+          },
+          {
+            "selector": "#node-cache > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Cache",
+            "fontPx": 18.02,
+            "time": 42.209,
+            "seconds": 6.259
+          },
+          {
+            "selector": "#node-you > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "You",
+            "fontPx": 18.02,
+            "time": 47.932,
+            "seconds": 10.91
+          },
+          {
+            "selector": "#node-runner2 > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Runner 2",
+            "fontPx": 18.02,
+            "time": 48.468,
+            "seconds": 10.374
+          },
+          {
+            "selector": "#node-staging > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Staging",
+            "fontPx": 18.02,
+            "time": 98.725,
+            "seconds": 3.577
+          },
+          {
+            "selector": "#node-prod > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "Production",
+            "fontPx": 18.02,
+            "time": 98.725,
+            "seconds": 3.577
+          },
+          {
+            "selector": "#s11-n1 > text:nth-of-type(1)",
+            "text": "live ~9 min later",
+            "fontPx": 18.02,
+            "time": 104.627,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#s06-p1 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "npm test: exit 1",
+            "fontPx": 20.71,
+            "time": 49.541,
+            "seconds": 8.228
+          },
+          {
+            "selector": "#s06-n0 > text:nth-of-type(1)",
+            "text": "cart.test.js",
+            "fontPx": 20.94,
+            "time": 49.72,
+            "seconds": 8.049
+          },
+          {
+            "selector": "#s06-n0 > text:nth-of-type(2)",
+            "text": "expected 42.00",
+            "fontPx": 20.94,
+            "time": 49.72,
+            "seconds": 8.049
+          },
+          {
+            "selector": "#s06-n0 > text:nth-of-type(3)",
+            "text": "received 4200",
+            "fontPx": 20.94,
+            "time": 49.72,
+            "seconds": 8.049
+          },
+          {
+            "selector": "#s06-p2 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "check failed",
+            "fontPx": 22.37,
+            "time": 51.33,
+            "seconds": 6.439
+          },
+          {
+            "selector": "#s06-p3 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "✗ on PR #42",
+            "fontPx": 22.74,
+            "time": 52.94,
+            "seconds": 4.829
+          },
+          {
+            "selector": "#s07-n0 > text:nth-of-type(1)",
+            "text": "✓ All checks passed",
+            "fontPx": 22.75,
+            "time": 63.849,
+            "seconds": 4.114
+          },
+          {
+            "selector": "#s07-n0 > text:nth-of-type(2)",
+            "text": "ready to merge",
+            "fontPx": 22.75,
+            "time": 63.849,
+            "seconds": 4.114
+          },
+          {
+            "selector": "#s06-n1 > text:nth-of-type(1)",
+            "text": "✗ PR #42",
+            "fontPx": 22.83,
+            "time": 54.191,
+            "seconds": 3.578
+          },
+          {
+            "selector": "#s06-n1 > text:nth-of-type(2)",
+            "text": "merge blocked",
+            "fontPx": 22.9,
+            "time": 55.801,
+            "seconds": 1.968
+          },
+          {
+            "selector": "#s07-p0 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "git push · e5f6a7b",
+            "fontPx": 22.9,
+            "time": 60.272,
+            "seconds": 7.691
+          },
+          {
+            "selector": "#s07-p4 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "passed",
+            "fontPx": 22.9,
+            "time": 61.524,
+            "seconds": 6.439
+          },
+          {
+            "selector": "#s07-p6 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "2 / 2 checks",
+            "fontPx": 22.9,
+            "time": 62.24,
+            "seconds": 5.723
+          },
+          {
+            "selector": "#s05-p0 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "restore npm-9f3e1c",
+            "fontPx": 23.97,
+            "time": 43.103,
+            "seconds": 4.113
+          },
+          {
+            "selector": "#s11-n0 > text:nth-of-type(1)",
+            "text": "git push",
+            "fontPx": 24.03,
+            "time": 96.758,
+            "seconds": 1.431
+          },
+          {
+            "selector": "#s05-n0 > text:nth-of-type(1)",
+            "text": "key: npm-9f3e1c",
+            "fontPx": 24.07,
+            "time": 42.924,
+            "seconds": 4.292
+          },
+          {
+            "selector": "#s05-n0 > text:nth-of-type(2)",
+            "text": "312 MB",
+            "fontPx": 24.07,
+            "time": 42.924,
+            "seconds": 4.292
+          },
+          {
+            "selector": "#s05-n1 > text:nth-of-type(1)",
+            "text": "pipeline 4m 10s",
+            "fontPx": 24.08,
+            "time": 39.347,
+            "seconds": 5.902
+          },
+          {
+            "selector": "#s05-n2 > text:nth-of-type(1)",
+            "text": "pipeline 1m 05s",
+            "fontPx": 24.08,
+            "time": 45.428,
+            "seconds": 1.788
+          },
+          {
+            "selector": "#s05-p1 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "hit · 312 MB",
+            "fontPx": 24.1,
+            "time": 44.534,
+            "seconds": 2.682
+          },
+          {
+            "selector": "#s03-n0 > text:nth-of-type(1)",
+            "text": "job: test",
+            "fontPx": 26,
+            "time": 26.291,
+            "seconds": 2.683
+          },
+          {
+            "selector": "#s03-n0 > text:nth-of-type(2)",
+            "text": "ubuntu-latest",
+            "fontPx": 26,
+            "time": 26.291,
+            "seconds": 2.683
+          },
+          {
+            "selector": "#s03-n1 > text:nth-of-type(1)",
+            "text": "job: lint",
+            "fontPx": 26,
+            "time": 26.47,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#s03-n1 > text:nth-of-type(2)",
+            "text": "ubuntu-latest",
+            "fontPx": 26,
+            "time": 26.47,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#s03-p0 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "job: test",
+            "fontPx": 26.33,
+            "time": 22.177,
+            "seconds": 6.797
+          },
+          {
+            "selector": "#s03-p1 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "job: lint",
+            "fontPx": 26.33,
+            "time": 22.177,
+            "seconds": 6.797
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.17900000000000205,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "ec1ccf7b-1143-4373-aad9-d3be8695d2fc",
+    "revision": null,
+    "report": "D:\\Project\\make-video\\videos\\gh-actions-regen\\.hyperframes\\artifacts\\checks\\ec1ccf7b-1143-4373-aad9-d3be8695d2fc.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.9.94",
+    "latestVersion": "0.9.94",
+    "updateAvailable": false,
+    "checkedAt": "2026-11-25T10:38:39.262Z",
+    "skillsOutdated": 2,
+    "skillsMissing": 0
+  }
+}

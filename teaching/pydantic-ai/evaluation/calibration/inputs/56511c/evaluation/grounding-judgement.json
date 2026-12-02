@@ -1,0 +1,15 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 5,
+        "dimension": "MEANING",
+        "sentence": "The agent seeds the roll so tests can repeat it.",
+        "problem": "Not said by any cited statement or by the source paragraph. The only thing the source says about the roll is that the agent 'Rolls a six-sided die' and returns \"4\". Seeding, and the purpose 'so tests can repeat it', are both added facts.",
+        "fix": "Delete the sentence, or replace it with what the source says: \"The die it rolls is six-sided.\" (and cite tool-call-loop-003's quote 'Rolls a six-sided die')."
+      }
+    ],
+    "notes": "Steps 1-4 and 6-8 match their cited statements; no qualifier dropped that misleads (step 8 keeps 'default' for the retry count of 1, and 'which compounds through the loop' keeps the source's meaning that the stochasticity compounds). Background passages (steps 1, 3, 8) are general, correct and free of numbers and API names. Narration is null in every step, so there was nothing to compare against the body. Story: step 1 shows a situation (the dice game needs a roll), the problem comes before function tools are introduced, the dice game appears in every step, and step 8 answers the opening question ('the model asks, the agent runs the tool') and names a limit (stochastic decisions compounding through the loop; bad arguments with a default retry count of 1). Minor, not flagged: step 3's 'That is how the model learns what the dice function is for' is a light paraphrase of the docstring being the tool's description; step 8 states the limit without the source's consequence (behaviour is hard to predict from the code), which could be added only with a further cited statement."
+  }
+}

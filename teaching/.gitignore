@@ -1,0 +1,5 @@
+pydantic-ai/evaluation/run/agent/
+pydantic-ai/evaluation/run/agent-planted/
+__pycache__/
+.pytest_cache/
+*.pyc

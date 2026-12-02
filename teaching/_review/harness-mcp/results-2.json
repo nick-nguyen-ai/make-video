@@ -1,0 +1,1539 @@
+{
+ "server": {
+  "name": "lesson-components",
+  "title": "Lesson components",
+  "version": "1.0.0"
+ },
+ "calls": [
+  {
+   "key": "02/harness (re-asked)",
+   "tool": "rank_components",
+   "arguments": {
+    "need": "the agent harness: a program around the language model that runs its loop and executes the tools it requests",
+    "k": 3,
+    "level": "beginner"
+   },
+   "isError": false,
+   "result": {
+    "need": "the agent harness: a program around the language model that runs its loop and executes the tools it requests",
+    "hits": [
+     {
+      "id": "language-model",
+      "name": "Language model",
+      "represents": [
+       "language model",
+       "LLM",
+       "large language model",
+       "text generation model",
+       "foundation model",
+       "chat model"
+      ],
+      "summary": "A model that turns input text into output text, one request at a time.",
+      "aliases": [
+       "model",
+       "AI model",
+       "generative model",
+       "completion model",
+       "neural network",
+       "reasoning engine",
+       "model server",
+       "inference server"
+      ],
+      "not_for": [
+       "a loop that decides and acts through tools (use agent)",
+       "the outside company that hosts the model (use model-provider)",
+       "turning text into vectors for search (use embedding-model)",
+       "reordering found passages by relevance (use reranker)",
+       "a store of saved model versions (use model-registry)",
+       "a model run on our own machines (use model-server)"
+      ],
+      "confused_with": [
+       {
+        "id": "agent",
+        "choose_this_when": "the component only turns text into text and does not loop or act"
+       },
+       {
+        "id": "model-provider",
+        "choose_this_when": "you mean the model itself, not the outside party that hosts it"
+       },
+       {
+        "id": "embedding-model",
+        "choose_this_when": "the output is written text, not a vector of numbers"
+       },
+       {
+        "id": "evaluator",
+        "choose_this_when": "the model produces the answer rather than scoring one"
+       },
+       {
+        "id": "model-registry",
+        "choose_this_when": "you mean the model that is running, not the catalogue of its versions"
+       },
+       {
+        "id": "model-server",
+        "choose_this_when": "the model is reached over the internet, not run on our own machines"
+       }
+      ],
+      "score": 106.8804
+     },
+     {
+      "id": "tool",
+      "name": "Tool",
+      "represents": [
+       "tool",
+       "agent tool",
+       "callable function",
+       "capability",
+       "action"
+      ],
+      "summary": "A function an agent can call to read data or take an action.",
+      "aliases": [
+       "function call target",
+       "plugin",
+       "skill",
+       "integration"
+      ],
+      "not_for": [
+       "the message that asks for a tool to run (use tool-call)",
+       "the outside system a tool reaches (use external-system)",
+       "searching stored text for a model (use retriever)"
+      ],
+      "confused_with": [
+       {
+        "id": "tool-call",
+        "choose_this_when": "you mean the thing that runs, not the request to run it"
+       },
+       {
+        "id": "function",
+        "choose_this_when": "an agent chooses when to call it"
+       },
+       {
+        "id": "retriever",
+        "choose_this_when": "the capability is general, not specifically text search"
+       },
+       {
+        "id": "sub-agent",
+        "choose_this_when": "the helper runs one fixed operation and does not reason in its own loop"
+       },
+       {
+        "id": "loader",
+        "choose_this_when": "it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+       }
+      ],
+      "score": 55.3688
+     },
+     {
+      "id": "agent",
+      "name": "Agent",
+      "represents": [
+       "agent",
+       "AI agent",
+       "assistant",
+       "autonomous agent",
+       "agent loop"
+      ],
+      "summary": "A program that uses a language model to decide its next action.",
+      "aliases": [
+       "AI assistant",
+       "copilot",
+       "bot",
+       "agent runtime"
+      ],
+      "not_for": [
+       "the model that only produces text (use language-model)",
+       "an agent started by another agent (use sub-agent)",
+       "a part that only assigns work to agents (use orchestrator)"
+      ],
+      "confused_with": [
+       {
+        "id": "language-model",
+        "choose_this_when": "the component acts and loops, not only turns text into text"
+       },
+       {
+        "id": "sub-agent",
+        "choose_this_when": "it is the top agent that the user or system talks to"
+       },
+       {
+        "id": "orchestrator",
+        "choose_this_when": "it does the work itself instead of only handing it out"
+       },
+       {
+        "id": "planner",
+        "choose_this_when": "it carries out the steps as well as deciding them"
+       },
+       {
+        "id": "retry-loop",
+        "choose_this_when": "you show a whole goal-seeking program, not only its check and redo cycle"
+       },
+       {
+        "id": "runner",
+        "choose_this_when": "it is a model that decides what to do next, not a machine that runs fixed build steps"
+       },
+       {
+        "id": "your-program",
+        "choose_this_when": "a model decides each step, not fixed code the reader wrote"
+       }
+      ],
+      "score": 53.4849
+     }
+    ]
+   }
+  },
+  {
+   "key": "04/harness (re-asked)",
+   "tool": "rank_components",
+   "arguments": {
+    "need": "the agent harness: a program around the language model that runs the agent loop and its tool calls",
+    "k": 3,
+    "level": "beginner"
+   },
+   "isError": false,
+   "result": {
+    "need": "the agent harness: a program around the language model that runs the agent loop and its tool calls",
+    "hits": [
+     {
+      "id": "language-model",
+      "name": "Language model",
+      "represents": [
+       "language model",
+       "LLM",
+       "large language model",
+       "text generation model",
+       "foundation model",
+       "chat model"
+      ],
+      "summary": "A model that turns input text into output text, one request at a time.",
+      "aliases": [
+       "model",
+       "AI model",
+       "generative model",
+       "completion model",
+       "neural network",
+       "reasoning engine",
+       "model server",
+       "inference server"
+      ],
+      "not_for": [
+       "a loop that decides and acts through tools (use agent)",
+       "the outside company that hosts the model (use model-provider)",
+       "turning text into vectors for search (use embedding-model)",
+       "reordering found passages by relevance (use reranker)",
+       "a store of saved model versions (use model-registry)",
+       "a model run on our own machines (use model-server)"
+      ],
+      "confused_with": [
+       {
+        "id": "agent",
+        "choose_this_when": "the component only turns text into text and does not loop or act"
+       },
+       {
+        "id": "model-provider",
+        "choose_this_when": "you mean the model itself, not the outside party that hosts it"
+       },
+       {
+        "id": "embedding-model",
+        "choose_this_when": "the output is written text, not a vector of numbers"
+       },
+       {
+        "id": "evaluator",
+        "choose_this_when": "the model produces the answer rather than scoring one"
+       },
+       {
+        "id": "model-registry",
+        "choose_this_when": "you mean the model that is running, not the catalogue of its versions"
+       },
+       {
+        "id": "model-server",
+        "choose_this_when": "the model is reached over the internet, not run on our own machines"
+       }
+      ],
+      "score": 105.1586
+     },
+     {
+      "id": "agent",
+      "name": "Agent",
+      "represents": [
+       "agent",
+       "AI agent",
+       "assistant",
+       "autonomous agent",
+       "agent loop"
+      ],
+      "summary": "A program that uses a language model to decide its next action.",
+      "aliases": [
+       "AI assistant",
+       "copilot",
+       "bot",
+       "agent runtime"
+      ],
+      "not_for": [
+       "the model that only produces text (use language-model)",
+       "an agent started by another agent (use sub-agent)",
+       "a part that only assigns work to agents (use orchestrator)"
+      ],
+      "confused_with": [
+       {
+        "id": "language-model",
+        "choose_this_when": "the component acts and loops, not only turns text into text"
+       },
+       {
+        "id": "sub-agent",
+        "choose_this_when": "it is the top agent that the user or system talks to"
+       },
+       {
+        "id": "orchestrator",
+        "choose_this_when": "it does the work itself instead of only handing it out"
+       },
+       {
+        "id": "planner",
+        "choose_this_when": "it carries out the steps as well as deciding them"
+       },
+       {
+        "id": "retry-loop",
+        "choose_this_when": "you show a whole goal-seeking program, not only its check and redo cycle"
+       },
+       {
+        "id": "runner",
+        "choose_this_when": "it is a model that decides what to do next, not a machine that runs fixed build steps"
+       },
+       {
+        "id": "your-program",
+        "choose_this_when": "a model decides each step, not fixed code the reader wrote"
+       }
+      ],
+      "score": 93.4394
+     },
+     {
+      "id": "tool",
+      "name": "Tool",
+      "represents": [
+       "tool",
+       "agent tool",
+       "callable function",
+       "capability",
+       "action"
+      ],
+      "summary": "A function an agent can call to read data or take an action.",
+      "aliases": [
+       "function call target",
+       "plugin",
+       "skill",
+       "integration"
+      ],
+      "not_for": [
+       "the message that asks for a tool to run (use tool-call)",
+       "the outside system a tool reaches (use external-system)",
+       "searching stored text for a model (use retriever)"
+      ],
+      "confused_with": [
+       {
+        "id": "tool-call",
+        "choose_this_when": "you mean the thing that runs, not the request to run it"
+       },
+       {
+        "id": "function",
+        "choose_this_when": "an agent chooses when to call it"
+       },
+       {
+        "id": "retriever",
+        "choose_this_when": "the capability is general, not specifically text search"
+       },
+       {
+        "id": "sub-agent",
+        "choose_this_when": "the helper runs one fixed operation and does not reason in its own loop"
+       },
+       {
+        "id": "loader",
+        "choose_this_when": "it runs when an agent decides to call it, not as a fixed step of the ingestion flow"
+       }
+      ],
+      "score": 60.8964
+     }
+    ]
+   }
+  },
+  {
+   "key": "05/rules-in-code (re-asked)",
+   "tool": "rank_components",
+   "arguments": {
+    "need": "a guardrail in code: custom linters and structural tests that block code which breaks the rules",
+    "k": 3,
+    "level": "beginner"
+   },
+   "isError": false,
+   "result": {
+    "need": "a guardrail in code: custom linters and structural tests that block code which breaks the rules",
+    "hits": [
+     {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "represents": [
+       "guardrail",
+       "safety check",
+       "content filter",
+       "input validator",
+       "output check"
+      ],
+      "summary": "A check that inspects input or output and can block it.",
+      "aliases": [
+       "safety layer",
+       "content policy check",
+       "moderation step",
+       "validation step"
+      ],
+      "not_for": [
+       "network traffic rules (use firewall)",
+       "whether an identity may do an action (use permission)",
+       "a person deciding (use human-approval-step)",
+       "a written rule document (use policy)"
+      ],
+      "confused_with": [
+       {
+        "id": "firewall",
+        "choose_this_when": "the check is on content or meaning, not on network traffic"
+       },
+       {
+        "id": "permission",
+        "choose_this_when": "the decision depends on what is being said or done, not on who is asking"
+       },
+       {
+        "id": "human-approval-step",
+        "choose_this_when": "the check is automatic and no person is asked"
+       },
+       {
+        "id": "policy",
+        "choose_this_when": "you mean the part that enforces rules, not the document that states them"
+       },
+       {
+        "id": "web-application-firewall",
+        "choose_this_when": "the check is on messages to or from a language model, not on web requests to an application"
+       },
+       {
+        "id": "middleware",
+        "choose_this_when": "the check is a safety check on model input or output, not general request handling"
+       },
+       {
+        "id": "instructions",
+        "choose_this_when": "a separate check enforces the rule and can block, rather than asking the model to behave"
+       },
+       {
+        "id": "structured-output",
+        "choose_this_when": "it is the part that checks, not the answer being checked"
+       },
+       {
+        "id": "router",
+        "choose_this_when": "it can block the request outright, and does not just choose where to send it"
+       },
+       {
+        "id": "evaluator",
+        "choose_this_when": "it acts on live traffic and can block it, and does not measure quality after the fact"
+       },
+       {
+        "id": "circuit-breaker",
+        "choose_this_when": "the decision depends on what the message says, not on failure counts"
+       },
+       {
+        "id": "vulnerability-scan",
+        "choose_this_when": "it checks live messages and can block them, and does not inspect software before release"
+       },
+       {
+        "id": "quarantine",
+        "choose_this_when": "you mean the check that inspects and holds items, not the place where held items wait"
+       }
+      ],
+      "score": 77.4215
+     },
+     {
+      "id": "test-suite",
+      "name": "Test suite",
+      "represents": [
+       "test suite",
+       "automated tests",
+       "unit tests",
+       "integration tests",
+       "regression tests",
+       "code tests"
+      ],
+      "summary": "A set of automated tests that checks the code still works.",
+      "aliases": [
+       "tests",
+       "test cases",
+       "end-to-end tests",
+       "test run",
+       "test stage",
+       "test report"
+      ],
+      "not_for": [
+       "scoring the answers of a language model (use evaluator)",
+       "a list of questions with expected answers for a model (use question-set)",
+       "comparing model or prompt variants (use experiment)",
+       "a check that a running service is alive (use health-check)",
+       "a search for known security weaknesses (use vulnerability-scan)",
+       "a person reading the change (use reviewer)"
+      ],
+      "confused_with": [
+       {
+        "id": "evaluator",
+        "choose_this_when": "it checks ordinary code with exact pass or fail tests, not scores the quality of model output"
+       },
+       {
+        "id": "question-set",
+        "choose_this_when": "the cases are code tests that run by themselves, not questions put to a model"
+       },
+       {
+        "id": "experiment",
+        "choose_this_when": "it gives a pass or fail verdict on a code change, not compares variants by measurement"
+       },
+       {
+        "id": "health-check",
+        "choose_this_when": "it runs before deployment against the code, not against a live service again and again"
+       },
+       {
+        "id": "vulnerability-scan",
+        "choose_this_when": "it checks that behaviour is correct, not looks for known security weaknesses"
+       },
+       {
+        "id": "job",
+        "choose_this_when": "you mean the tests themselves, not the unit of pipeline work that runs them"
+       }
+      ],
+      "score": 47.5749
+     },
+     {
+      "id": "firewall",
+      "name": "Firewall",
+      "represents": [
+       "firewall",
+       "network firewall",
+       "packet filter",
+       "port filter",
+       "network access control",
+       "network rule set"
+      ],
+      "summary": "A network gate that allows or blocks traffic by address and port.",
+      "aliases": [
+       "network rules",
+       "traffic filter",
+       "allow list",
+       "block list",
+       "perimeter filter",
+       "inbound rules",
+       "outbound rules"
+      ],
+      "not_for": [
+       "a filter that reads web requests for attack patterns (use web-application-firewall)",
+       "a check on what a model reads or writes (use guardrail)",
+       "a cap on how many requests a caller may send (use rate-limiter)",
+       "whether an identity may do an action (use permission)",
+       "the network that is being protected (use virtual-network)",
+       "spreading requests over several servers (use load-balancer)"
+      ],
+      "confused_with": [
+       {
+        "id": "web-application-firewall",
+        "choose_this_when": "the decision uses only network addresses and ports, not the content of web requests"
+       },
+       {
+        "id": "guardrail",
+        "choose_this_when": "the check is on network traffic, not on the meaning of content"
+       },
+       {
+        "id": "rate-limiter",
+        "choose_this_when": "traffic is blocked for where it comes from or goes to, not for how much was sent"
+       },
+       {
+        "id": "permission",
+        "choose_this_when": "the decision is about addresses and ports, not about which identity is asking"
+       },
+       {
+        "id": "api-gateway",
+        "choose_this_when": "it only allows or drops connections, and does not route requests to services"
+       },
+       {
+        "id": "policy",
+        "choose_this_when": "you mean the part that enforces network rules, not the document that states them"
+       },
+       {
+        "id": "virtual-network",
+        "choose_this_when": "you mean the rule that filters connections, not the network that is protected"
+       },
+       {
+        "id": "subnet",
+        "choose_this_when": "you mean the rule that filters connections, not the place machines sit in"
+       },
+       {
+        "id": "ingress",
+        "choose_this_when": "it only allows or blocks connections, and does not route web requests to services"
+       },
+       {
+        "id": "quarantine",
+        "choose_this_when": "it blocks network traffic by address and port, and does not hold content already inside the system"
+       }
+      ],
+      "score": 18.4219
+     }
+    ]
+   }
+  },
+  {
+   "key": "get/agent",
+   "tool": "get_component",
+   "arguments": {
+    "id": "agent"
+   },
+   "isError": false,
+   "result": {
+    "id": "agent",
+    "type": "component",
+    "name": "Agent",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "block",
+    "glyph": "spark",
+    "summary": "A program that uses a language model to decide its next action.",
+    "description": "A loop around a language model. It reads a goal, asks the model what to do next, carries that out through tools, looks at the result and repeats until the goal is met. Picture a block that thinks, then reaches out to other components.",
+    "represents": [
+     "agent",
+     "AI agent",
+     "assistant",
+     "autonomous agent",
+     "agent loop"
+    ],
+    "aliases": [
+     "AI assistant",
+     "copilot",
+     "bot",
+     "agent runtime"
+    ],
+    "suits": [
+     "deciding what to do next",
+     "calling a tool",
+     "working toward a goal in several turns",
+     "answering a user"
+    ],
+    "not_for": [
+     "the model that only produces text (use language-model)",
+     "an agent started by another agent (use sub-agent)",
+     "a part that only assigns work to agents (use orchestrator)"
+    ],
+    "confused_with": [
+     {
+      "id": "language-model",
+      "choose_this_when": "the component acts and loops, not only turns text into text"
+     },
+     {
+      "id": "sub-agent",
+      "choose_this_when": "it is the top agent that the user or system talks to"
+     },
+     {
+      "id": "orchestrator",
+      "choose_this_when": "it does the work itself instead of only handing it out"
+     },
+     {
+      "id": "planner",
+      "choose_this_when": "it carries out the steps as well as deciding them"
+     },
+     {
+      "id": "retry-loop",
+      "choose_this_when": "you show a whole goal-seeking program, not only its check and redo cycle"
+     },
+     {
+      "id": "runner",
+      "choose_this_when": "it is a model that decides what to do next, not a machine that runs fixed build steps"
+     },
+     {
+      "id": "your-program",
+      "choose_this_when": "a model decides each step, not fixed code the reader wrote"
+     }
+    ],
+    "relations": {
+     "pairs_with": [
+      "user",
+      "tool",
+      "guardrail",
+      "language-model",
+      "memory",
+      "token-budget",
+      "instructions"
+     ],
+     "sits_between": [
+      [
+       "user",
+       "tool"
+      ],
+      [
+       "user",
+       "language-model"
+      ]
+     ],
+     "can_contain": [],
+     "contained_by": [
+      "boundary-area"
+     ]
+    },
+    "packets": {
+     "accepts": [
+      "request",
+      "response",
+      "failure"
+     ],
+     "emits": [
+      "request",
+      "response"
+     ]
+    },
+    "states": {
+     "active": "deciding or acting now",
+     "dim": "present but not part of this step",
+     "ok": "finished its task",
+     "error": "gave up, was stopped or ran out of budget"
+    },
+    "level": [
+     "beginner",
+     "intermediate",
+     "advanced"
+    ],
+    "level_note": "The reader should already know user. For beginners, show agent before tool and guardrail.",
+    "layout": {
+     "grid_size": [
+      2,
+      2
+     ],
+     "height": "medium",
+     "label_position": "below",
+     "label_max_chars": 18,
+     "note_sides": [
+      "left",
+      "right",
+      "above"
+     ],
+     "min_gap_cells": 5
+    },
+    "appearance": {
+     "default_fill": "white",
+     "looks": [
+      "player"
+     ],
+     "variant": "plain"
+    },
+    "motion": {
+     "enter": "rise",
+     "on_ok": "pulse-once",
+     "on_error": "shake-once"
+    },
+    "example_scene": "A request reaches the agent from the user. The agent becomes active and sends a request of its own toward a tool.",
+    "alt_text": "Agent: a wide block with a four point spark mark on top",
+    "tags": [
+     "ai",
+     "compute",
+     "automation"
+    ]
+   }
+  },
+  {
+   "key": "get/context-window",
+   "tool": "get_component",
+   "arguments": {
+    "id": "context-window"
+   },
+   "isError": false,
+   "result": {
+    "id": "context-window",
+    "type": "component",
+    "name": "Context window",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "tray",
+    "glyph": "frame",
+    "summary": "The limited space holding all the text a model reads in one request.",
+    "description": "The fixed amount of text a language model can take in at once. Instructions, the prompt, earlier turns, tool results and found passages all share it, and once it is full older text must be dropped or shortened. Picture a shallow tray marked with a frame, gaining a cube for each piece of text added.",
+    "represents": [
+     "context window",
+     "context",
+     "model context",
+     "context limit",
+     "context length",
+     "working context"
+    ],
+    "aliases": [
+     "context size",
+     "input limit",
+     "token window",
+     "short-term memory",
+     "attention span",
+     "conversation buffer",
+     "message history",
+     "messages of this run",
+     "conversation history"
+    ],
+    "suits": [
+     "showing text piling up over a long task",
+     "explaining why old turns are dropped",
+     "choosing what to put in front of the model",
+     "showing why work is handed to a sub-agent"
+    ],
+    "not_for": [
+     "a spending limit across many requests (use token-budget)",
+     "facts kept between conversations (use memory)",
+     "a library of source documents to search (use knowledge-base)",
+     "the text of one request (use prompt)",
+     "the ordered list of messages so far (use message-history)"
+    ],
+    "confused_with": [
+     {
+      "id": "token-budget",
+      "choose_this_when": "the limit applies inside one request, not across a whole task"
+     },
+     {
+      "id": "memory",
+      "choose_this_when": "the content is only what the model sees now and is gone afterwards"
+     },
+     {
+      "id": "prompt",
+      "choose_this_when": "you mean the space and its limit, not the text placed in it"
+     },
+     {
+      "id": "knowledge-base",
+      "choose_this_when": "the text is already in front of the model, not waiting to be found"
+     },
+     {
+      "id": "chunker",
+      "choose_this_when": "you mean the limit that passages must fit into, not the step that sizes them"
+     },
+     {
+      "id": "model-trace",
+      "choose_this_when": "it is what the model can see at one moment, not a record of the whole run over time"
+     },
+     {
+      "id": "message-history",
+      "choose_this_when": "you mean the limit on what fits in one request, not the list of messages so far"
+     }
+    ],
+    "relations": {
+     "pairs_with": [
+      "language-model",
+      "agent",
+      "sub-agent",
+      "prompt",
+      "instructions",
+      "memory",
+      "retriever",
+      "token-budget"
+     ],
+     "sits_between": [],
+     "can_contain": [
+      "prompt",
+      "instructions",
+      "tool-call",
+      "citation"
+     ],
+     "contained_by": [
+      "boundary-area"
+     ]
+    },
+    "packets": {
+     "accepts": [
+      "event"
+     ],
+     "emits": [
+      "failure"
+     ]
+    },
+    "states": {
+     "active": "text is being added now",
+     "dim": "present but not part of this step",
+     "ok": "everything needed still fits",
+     "error": "full, so text is cut off or the request is refused"
+    },
+    "level": [
+     "beginner",
+     "intermediate",
+     "advanced"
+    ],
+    "level_note": "The reader should already know language-model and prompt.",
+    "layout": {
+     "grid_size": [
+      2,
+      2
+     ],
+     "height": "low",
+     "label_position": "below",
+     "label_max_chars": 18,
+     "note_sides": [
+      "left",
+      "right",
+      "above"
+     ],
+     "min_gap_cells": 5
+    },
+    "appearance": {
+     "default_fill": "pale",
+     "looks": [
+      "player"
+     ],
+     "variant": "plain"
+    },
+    "motion": {
+     "enter": "rise",
+     "on_ok": "none",
+     "on_error": "shake-once"
+    },
+    "example_scene": "Each time a tool returns a response to the agent, the context window gains a cube. After many rounds the tray is full and shows error, and the agent sends a failure to the user.",
+    "alt_text": "Context window: a shallow tray holding small cubes, with a mark of a rectangle with corner marks",
+    "tags": [
+     "ai",
+     "cost"
+    ],
+    "count": {
+     "unit": "one share of the window in use",
+     "of": "the whole window"
+    }
+   }
+  },
+  {
+   "key": "get/token-budget",
+   "tool": "get_component",
+   "arguments": {
+    "id": "token-budget"
+   },
+   "isError": false,
+   "result": {
+    "id": "token-budget",
+    "type": "component",
+    "name": "Token budget",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "tray",
+    "glyph": "token",
+    "summary": "A limit on how much model usage a task may spend.",
+    "description": "A counter with a ceiling. Each model request spends part of it, and when it is used up the agent must stop or ask for more. Picture a tray that gains one cube each time the model is used. The lesson decides how many cubes it shows.",
+    "represents": [
+     "token budget",
+     "request budget",
+     "usage limit",
+     "spend limit",
+     "cost cap"
+    ],
+    "aliases": [
+     "quota",
+     "allowance",
+     "usage counter",
+     "token count",
+     "turn limit",
+     "request limit",
+     "usage limit"
+    ],
+    "suits": [
+     "counting model requests",
+     "showing cost growing",
+     "stopping when a limit is reached",
+     "comparing cheap and expensive paths"
+    ],
+    "not_for": [
+     "limiting requests per second (use rate-limiter)",
+     "how much text fits in one model request (use context-window)",
+     "a measured signal on a chart (use metric)",
+     "a count of attempts allowed (use retry-budget)"
+    ],
+    "confused_with": [
+     {
+      "id": "rate-limiter",
+      "choose_this_when": "the limit is a total to spend, not a speed"
+     },
+     {
+      "id": "context-window",
+      "choose_this_when": "the limit applies across many requests, not inside one"
+     },
+     {
+      "id": "metric",
+      "choose_this_when": "the count has a ceiling that stops work"
+     },
+     {
+      "id": "service-level-objective",
+      "choose_this_when": "the limit is model usage or money to spend, not allowed failures against a reliability target"
+     },
+     {
+      "id": "token",
+      "choose_this_when": "it is a count of text units a model may spend, not an access proof"
+     },
+     {
+      "id": "timeout",
+      "choose_this_when": "the limit is measured in units that are spent, not in time"
+     },
+     {
+      "id": "retry-budget",
+      "choose_this_when": "it limits tokens or spend, not the number of attempts"
+     }
+    ],
+    "relations": {
+     "pairs_with": [
+      "agent",
+      "language-model",
+      "retry-loop",
+      "orchestrator"
+     ],
+     "sits_between": [],
+     "can_contain": [],
+     "contained_by": [
+      "boundary-area"
+     ]
+    },
+    "packets": {
+     "accepts": [
+      "event"
+     ],
+     "emits": [
+      "failure"
+     ]
+    },
+    "states": {
+     "active": "a unit is being spent now",
+     "dim": "present but not part of this step",
+     "ok": "still within the limit",
+     "error": "the limit is used up"
+    },
+    "level": [
+     "beginner",
+     "intermediate",
+     "advanced"
+    ],
+    "level_note": "The reader should already know agent. Knowing language-model helps but is not required.",
+    "layout": {
+     "grid_size": [
+      2,
+      2
+     ],
+     "height": "low",
+     "label_position": "below",
+     "label_max_chars": 18,
+     "note_sides": [
+      "left",
+      "right",
+      "above"
+     ],
+     "min_gap_cells": 5
+    },
+    "appearance": {
+     "default_fill": "pale",
+     "looks": [
+      "player"
+     ],
+     "variant": "plain"
+    },
+    "motion": {
+     "enter": "rise",
+     "on_ok": "none",
+     "on_error": "shake-once"
+    },
+    "example_scene": "The agent sends a request to the language model and the token budget gains a cube. After several rounds the tray is full and shows error.",
+    "alt_text": "Token budget: a shallow tray holding small cubes, with a six sided token mark",
+    "tags": [
+     "ai",
+     "cost",
+     "governance"
+    ],
+    "count": {
+     "unit": "one share of the budget spent",
+     "of": "the whole budget"
+    }
+   }
+  },
+  {
+   "key": "get/guardrail",
+   "tool": "get_component",
+   "arguments": {
+    "id": "guardrail"
+   },
+   "isError": false,
+   "result": {
+    "id": "guardrail",
+    "type": "component",
+    "name": "Guardrail",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "gate",
+    "glyph": "shield-check",
+    "summary": "A check that inspects input or output and can block it.",
+    "description": "A checkpoint on the path of a message. It reads what passes, compares it with rules and either lets it continue or stops it. It does not write answers or do the task itself. Picture a gate that every item on that path must pass under.",
+    "represents": [
+     "guardrail",
+     "safety check",
+     "content filter",
+     "input validator",
+     "output check"
+    ],
+    "aliases": [
+     "safety layer",
+     "content policy check",
+     "moderation step",
+     "validation step"
+    ],
+    "suits": [
+     "blocking",
+     "checking before acting",
+     "rejecting",
+     "letting a safe item through"
+    ],
+    "not_for": [
+     "network traffic rules (use firewall)",
+     "whether an identity may do an action (use permission)",
+     "a person deciding (use human-approval-step)",
+     "a written rule document (use policy)"
+    ],
+    "confused_with": [
+     {
+      "id": "firewall",
+      "choose_this_when": "the check is on content or meaning, not on network traffic"
+     },
+     {
+      "id": "permission",
+      "choose_this_when": "the decision depends on what is being said or done, not on who is asking"
+     },
+     {
+      "id": "human-approval-step",
+      "choose_this_when": "the check is automatic and no person is asked"
+     },
+     {
+      "id": "policy",
+      "choose_this_when": "you mean the part that enforces rules, not the document that states them"
+     },
+     {
+      "id": "web-application-firewall",
+      "choose_this_when": "the check is on messages to or from a language model, not on web requests to an application"
+     },
+     {
+      "id": "middleware",
+      "choose_this_when": "the check is a safety check on model input or output, not general request handling"
+     },
+     {
+      "id": "instructions",
+      "choose_this_when": "a separate check enforces the rule and can block, rather than asking the model to behave"
+     },
+     {
+      "id": "structured-output",
+      "choose_this_when": "it is the part that checks, not the answer being checked"
+     },
+     {
+      "id": "router",
+      "choose_this_when": "it can block the request outright, and does not just choose where to send it"
+     },
+     {
+      "id": "evaluator",
+      "choose_this_when": "it acts on live traffic and can block it, and does not measure quality after the fact"
+     },
+     {
+      "id": "circuit-breaker",
+      "choose_this_when": "the decision depends on what the message says, not on failure counts"
+     },
+     {
+      "id": "vulnerability-scan",
+      "choose_this_when": "it checks live messages and can block them, and does not inspect software before release"
+     },
+     {
+      "id": "quarantine",
+      "choose_this_when": "you mean the check that inspects and holds items, not the place where held items wait"
+     }
+    ],
+    "relations": {
+     "pairs_with": [
+      "agent",
+      "language-model",
+      "tool",
+      "policy",
+      "audit-log"
+     ],
+     "sits_between": [
+      [
+       "agent",
+       "tool"
+      ],
+      [
+       "agent",
+       "language-model"
+      ],
+      [
+       "user",
+       "agent"
+      ]
+     ],
+     "can_contain": [],
+     "contained_by": [
+      "boundary-area"
+     ]
+    },
+    "packets": {
+     "accepts": [
+      "request",
+      "response"
+     ],
+     "emits": [
+      "request",
+      "response",
+      "failure"
+     ]
+    },
+    "states": {
+     "active": "checking something now",
+     "dim": "present but not part of this step",
+     "ok": "the check passed",
+     "error": "the check blocked the item"
+    },
+    "level": [
+     "beginner",
+     "intermediate",
+     "advanced"
+    ],
+    "level_note": "The reader should already know agent and tool.",
+    "layout": {
+     "grid_size": [
+      2,
+      2
+     ],
+     "height": "medium",
+     "label_position": "below",
+     "label_max_chars": 18,
+     "note_sides": [
+      "left",
+      "right",
+      "above"
+     ],
+     "min_gap_cells": 5
+    },
+    "appearance": {
+     "default_fill": "white",
+     "looks": [
+      "player"
+     ],
+     "variant": "plain"
+    },
+    "motion": {
+     "enter": "rise",
+     "on_ok": "pulse-once",
+     "on_error": "shake-once"
+    },
+    "example_scene": "A request travels from the agent toward the tool. The guardrail between them shows error and the request stops there. A failure travels back to the agent.",
+    "alt_text": "Guardrail: a gate with a shield and tick mark",
+    "tags": [
+     "ai",
+     "safety",
+     "validation"
+    ],
+    "known_as": [
+     "NeMo Guardrails",
+     "Guardrails AI",
+     "Bedrock Guardrails"
+    ]
+   }
+  },
+  {
+   "key": "get/memory",
+   "tool": "get_component",
+   "arguments": {
+    "id": "memory"
+   },
+   "isError": false,
+   "result": {
+    "id": "memory",
+    "type": "component",
+    "name": "Memory",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ai-agents",
+    "base": "cylinder",
+    "glyph": "bookmark",
+    "summary": "A store of facts an agent keeps between conversations or tasks.",
+    "description": "A place where an agent saves what it has learned so a later session can use it. The agent writes notes, preferences and results into it, and reads the relevant ones back into its context when a new task starts. Picture an upright drum marked with a bookmark ribbon.",
+    "represents": [
+     "memory",
+     "agent memory",
+     "long-term memory",
+     "persistent memory",
+     "memory store",
+     "remembered facts"
+    ],
+    "aliases": [
+     "saved notes",
+     "user preferences",
+     "recall store",
+     "scratchpad",
+     "long-term memory"
+    ],
+    "suits": [
+     "recalling a fact from an earlier session",
+     "saving what was learned for next time",
+     "carrying progress across a long task",
+     "remembering what a user prefers"
+    ],
+    "not_for": [
+     "text the model sees in the current request (use context-window)",
+     "a curated library of source documents (use knowledge-base)",
+     "a fast copy of data kept to save time (use key-value-cache)",
+     "the store that finds text by meaning (use vector-store)",
+     "business records of the application (use relational-database)",
+     "the messages of this one run (use message-history)"
+    ],
+    "confused_with": [
+     {
+      "id": "context-window",
+      "choose_this_when": "the facts survive after the request or session ends"
+     },
+     {
+      "id": "knowledge-base",
+      "choose_this_when": "the agent writes the content itself as it works, not people curating documents"
+     },
+     {
+      "id": "key-value-cache",
+      "choose_this_when": "the content is kept for what it means, not to answer faster"
+     },
+     {
+      "id": "vector-store",
+      "choose_this_when": "you mean what the agent remembers, not the kind of storage underneath"
+     },
+     {
+      "id": "model-trace",
+      "choose_this_when": "the agent reads it back in later tasks, and it is not kept only for people to inspect"
+     },
+     {
+      "id": "message-history",
+      "choose_this_when": "the facts last between conversations, not just the messages of this one run"
+     }
+    ],
+    "relations": {
+     "pairs_with": [
+      "agent",
+      "sub-agent",
+      "orchestrator",
+      "context-window",
+      "retriever",
+      "vector-store",
+      "planner"
+     ],
+     "sits_between": [],
+     "can_contain": [],
+     "contained_by": [
+      "boundary-area"
+     ]
+    },
+    "packets": {
+     "accepts": [
+      "request"
+     ],
+     "emits": [
+      "response",
+      "failure"
+     ]
+    },
+    "states": {
+     "active": "a fact is being saved or recalled now",
+     "dim": "present but not part of this step",
+     "ok": "the fact was saved or the right one was found",
+     "error": "nothing relevant was found or the save failed"
+    },
+    "level": [
+     "beginner",
+     "intermediate",
+     "advanced"
+    ],
+    "level_note": "The reader should already know agent and context-window.",
+    "layout": {
+     "grid_size": [
+      2,
+      2
+     ],
+     "height": "medium",
+     "label_position": "below",
+     "label_max_chars": 18,
+     "note_sides": [
+      "left",
+      "right",
+      "above"
+     ],
+     "min_gap_cells": 5
+    },
+    "appearance": {
+     "default_fill": "white",
+     "looks": [
+      "player"
+     ],
+     "variant": "plain"
+    },
+    "motion": {
+     "enter": "rise",
+     "on_ok": "pulse-once",
+     "on_error": "shake-once"
+    },
+    "example_scene": "At the start of a task the agent sends a request to memory and a response returns with a saved preference. At the end the agent sends a second request to store what it learned, and memory shows ok.",
+    "alt_text": "Memory: an upright drum with a bookmark ribbon mark",
+    "tags": [
+     "ai",
+     "storage"
+    ]
+   }
+  },
+  {
+   "key": "get/test-suite",
+   "tool": "get_component",
+   "arguments": {
+    "id": "test-suite"
+   },
+   "isError": false,
+   "result": {
+    "id": "test-suite",
+    "type": "component",
+    "name": "Test suite",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "document",
+    "glyph": "tests",
+    "summary": "A set of automated tests that checks the code still works.",
+    "description": "A collection of automated tests that run against the code. A job runs it on every change, each test passes or fails, and a single failing test normally stops the change from being merged or deployed. Picture a flat stack of sheets with a folded corner and a mark of three rows, two with a tick and one with a cross.",
+    "represents": [
+     "test suite",
+     "automated tests",
+     "unit tests",
+     "integration tests",
+     "regression tests",
+     "code tests"
+    ],
+    "aliases": [
+     "tests",
+     "test cases",
+     "end-to-end tests",
+     "test run",
+     "test stage",
+     "test report"
+    ],
+    "suits": [
+     "checking a change before it is merged",
+     "stopping a broken build from being deployed",
+     "showing which test failed",
+     "proving a fix did not break something else"
+    ],
+    "not_for": [
+     "scoring the answers of a language model (use evaluator)",
+     "a list of questions with expected answers for a model (use question-set)",
+     "comparing model or prompt variants (use experiment)",
+     "a check that a running service is alive (use health-check)",
+     "a search for known security weaknesses (use vulnerability-scan)",
+     "a person reading the change (use reviewer)"
+    ],
+    "confused_with": [
+     {
+      "id": "evaluator",
+      "choose_this_when": "it checks ordinary code with exact pass or fail tests, not scores the quality of model output"
+     },
+     {
+      "id": "question-set",
+      "choose_this_when": "the cases are code tests that run by themselves, not questions put to a model"
+     },
+     {
+      "id": "experiment",
+      "choose_this_when": "it gives a pass or fail verdict on a code change, not compares variants by measurement"
+     },
+     {
+      "id": "health-check",
+      "choose_this_when": "it runs before deployment against the code, not against a live service again and again"
+     },
+     {
+      "id": "vulnerability-scan",
+      "choose_this_when": "it checks that behaviour is correct, not looks for known security weaknesses"
+     },
+     {
+      "id": "job",
+      "choose_this_when": "you mean the tests themselves, not the unit of pipeline work that runs them"
+     }
+    ],
+    "relations": {
+     "pairs_with": [
+      "job",
+      "workflow",
+      "runner",
+      "pull-request",
+      "commit",
+      "developer"
+     ],
+     "sits_between": [
+      [
+       "pull-request",
+       "deployment"
+      ],
+      [
+       "job",
+       "build-artifact"
+      ]
+     ],
+     "can_contain": [],
+     "contained_by": [
+      "job",
+      "workflow",
+      "repository"
+     ]
+    },
+    "packets": {
+     "accepts": [
+      "request"
+     ],
+     "emits": [
+      "response",
+      "failure"
+     ]
+    },
+    "states": {
+     "active": "the tests are running now",
+     "dim": "present but not part of this step",
+     "ok": "every test passed",
+     "error": "one or more tests failed"
+    },
+    "level": [
+     "beginner",
+     "intermediate",
+     "advanced"
+    ],
+    "level_note": "The reader should already know workflow and job. Knowing pull-request helps.",
+    "layout": {
+     "grid_size": [
+      2,
+      2
+     ],
+     "height": "low",
+     "label_position": "below",
+     "label_max_chars": 18,
+     "note_sides": [
+      "left",
+      "right",
+      "above"
+     ],
+     "min_gap_cells": 5
+    },
+    "appearance": {
+     "default_fill": "white",
+     "looks": [
+      "player"
+     ],
+     "variant": "plain"
+    },
+    "motion": {
+     "enter": "rise",
+     "on_ok": "pulse-once",
+     "on_error": "shake-once"
+    },
+    "example_scene": "The test job sends a request to the test suite, which becomes active. A failure comes back, the test suite shows error, and the pull request stays blocked.",
+    "alt_text": "Test suite: a flat stack of sheets with a folded corner with a mark of three rows, two with a tick and one with a cross",
+    "tags": [
+     "validation",
+     "delivery",
+     "automation"
+    ],
+    "known_as": [
+     "pytest",
+     "JUnit",
+     "Jest"
+    ]
+   }
+  }
+ ]
+}

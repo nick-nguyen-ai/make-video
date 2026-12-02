@@ -1,0 +1,5 @@
+[
+  { "id": "q03", "abstain": false, "answer": "With no usage_limits, a run gets the default UsageLimits, whose request_limit is 35.", "statement_ids": ["usage-limits-004"] },
+  { "id": "q08", "abstain": false, "answer": "The `dependency_type` argument of the Agent constructor (you pass the type, not an instance).", "statement_ids": ["dependencies-003"] },
+  { "id": "q10", "abstain": false, "answer": "A run that hits a limit raises LimitReachedError instead of returning a result.", "statement_ids": ["usage-limits-003"] }
+]

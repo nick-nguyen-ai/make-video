@@ -1,0 +1,8 @@
+{
+  "problems": [
+    "grounding: step 8 states the number 1 in \"The default retry count is 1.\", and no single cited statement has that number and the sentence's words",
+    "grounding: step 8 cites usage-limits-006, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

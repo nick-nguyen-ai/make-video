@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 2,
+        "dimension": "MEANING",
+        "sentence": "The `Agent` class constructor takes a `result_type` argument.",
+        "problem": "Wrong argument name. The cited statement structured-output-001 and the source paragraph (docs-output lines 36-77) name the argument `output_type`; `result_type` appears nowhere in the cited statements or sources. A learner copying this would write code that does not match the documentation.",
+        "fix": "The `Agent` class constructor takes an `output_type` argument."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "Asserts a fact about the subject that no cited statement supports. The source paragraph (docs-output lines 803-837) says what differs is which limit actually stops the run (the global budget on the text path, the per-tool limit on the tool path), not how an exhausted budget is handled. The sentence is uncited and drifts from the source.",
+        "fix": "Exactly how the budget is enforced is left to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "Walkthrough rule 'A feature is introduced by first showing what goes wrong without it' is broken: the request limit is introduced before any problem is shown, and the problem it solves (infinite loops, excessive tool calling) only appears as the step's last sentence, as an afterthought.",
+        "fix": "Reorder the step to lead with the problem: \"What if the support agent's run never stops? Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.\""
+      }
+    ],
+    "notes": "Checked all 8 steps against the cited statements and the source paragraphs in docs-output, docs-index and docs-agent. Every other factual sentence matches a cited statement. Narrowings in scope are acceptable: step 1 drops the 'or when `str` is among the output types' branch but only claims the no-output-type case, and step 4 'Pydantic validates the data returned by the model' sits in the structured-output context. Step 2 'The support agent uses a Pydantic model named `SupportOutput`': the cited statement only says `SupportOutput` is the output type, but the surrounding source paragraph (docs-index note 3) identifies the constraining type as a Pydantic model, so it is not flagged. Background passages in steps 2, 3 and 5 are general, correct, free of numbers and API names, and contradict nothing. All narration fields are null, so there is nothing to compare against the body; the narration must be checked once written. Story: step 1 opens on a situation, the bank support agent is carried through every step, steps 2 and 5 are preceded by a problem, and step 8 answers the opening question (trusted `SupportOutput`, a limit that stops runaway runs) and names a cost (a limit can cut a good run short). Minor, not flagged: step 5 says a validator 'can raise `ModelRetry`' without saying that this asks the model for another output (docs-output line 92); adding that would help a beginner. The 'picture changes first' rule cannot be checked from the packs."
+  }
+}

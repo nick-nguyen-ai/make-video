@@ -1,0 +1,25 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "02-using-tools",
+  "run": 2,
+  "units": [
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "G8": "no"
+      },
+      "quotes": {
+        "G8": "How does an agent get something done that a model cannot do by itself?"
+      },
+      "problems": [
+        {
+          "q": "G8",
+          "quote": "How does an agent get something done that a model cannot do by itself?",
+          "fix": "End the last step by answering the question: you register a function as a tool, the model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response. The last step now only covers retries and stochastic decisions."
+        }
+      ]
+    }
+  ]
+}

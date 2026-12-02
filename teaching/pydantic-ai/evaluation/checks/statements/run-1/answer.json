@@ -1,0 +1,20 @@
+{
+  "form": "statements",
+  "version": 2,
+  "target": "pydantic-ai",
+  "run": 1,
+  "units": [
+    {
+      "id": "instructions-008",
+      "scope": "item",
+      "text": "All three types of instructions can be added to a single agent.",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "sentence": "An agent run always represents an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+        "problem": "The cited statement (agent-run-006) and the source paragraph (docs-agent lines 1519-1547, 'Runs vs. Conversations') say a run MIGHT represent an entire conversation. The same paragraph goes on to say a conversation might also be made of several runs. Changing 'might' to 'always' reverses the meaning and drops that point, so a beginner would wrongly think one run is always one whole conversation.",
+        "fix": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run. A conversation can also be made of several runs."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "The walkthrough style requires every feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions straight away, without first showing the dice game's gap.",
+        "fix": "Open the step with a sentence about the example only, for example: 'So far, nothing in the dice game's agent says how to judge a guess.' Then continue: 'Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.'"
+      },
+      {
+        "step": 4,
+        "dimension": "STORY",
+        "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "problem": "The walkthrough style requires every feature to be introduced by first showing what goes wrong without it. Step 4 introduces the model straight away, without first showing the gap in the dice game.",
+        "fix": "Open the step with a sentence about the example only, for example: 'The dice game has not yet said which model should answer the player.' Then continue: 'An agent can have an optional default LLM model. The model can also be specified when running the agent.'"
+      }
+    ],
+    "notes": "All other fact sentences match their cited statements with conditions kept: Agent as primary interface and container (step 2), static instructions via the `instructions` parameter (step 3), optional default model and string-swappable providers (step 4), run_sync as a plain synchronous function, sending prompts, and conversing until a final response (step 5), the definition of output, the optional structured output type and plain-text ending with no output type (step 6), reading `output` and the reason for the result wrapper (step 7), and the default request limit as a separate guard (step 8). The background passages (LLM, SDK, provider, synchronous function) are general and correct, with no numbers or API names. Narration is null in every step, so there is nothing to compare with the body. The dice game example appears in every step. Step 1 opens on a situation rather than a definition. The last step recaps the run as a conversation from message to output and names a limit (the request limit), which answers the opening question together with step 7. The picture rule could not be checked because no picture data is in the pack. The only fact error is in step 8 ('always'); the two STORY problems are about the problem-first rule. Fixing all three should let the lesson pass."
+  }
+}

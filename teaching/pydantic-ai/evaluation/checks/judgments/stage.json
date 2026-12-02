@@ -1,0 +1,28 @@
+{
+  "form": "judgments",
+  "version": 3,
+  "target": "pydantic-ai",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "run/answers.json": "e36554f43e01e2ce95f3ed8bb35518d34199a854675f9fb89a1fa8b2cad28f9b",
+    "run/answers-planted.json": "f91d078f09ec8fc0d2104843c472c01fe86cbe3bcd5012dd32ec20cfbb660aff",
+    "run/agent-planted/knowledge/agent-run.md": "2b72c2da95eb4d3b9fddaa5ec6854fabed00ce4a6925fab142cb7a47a8ac60e7",
+    "run/agent-planted/knowledge/agent.md": "45155d1b04162fa769b73a07a5d4aa6a20b4e83b76414dd60b207171e659dfee",
+    "run/agent-planted/knowledge/dependencies.md": "166b7c10fbe48173720275c94fa7dcce9b48e4c4f0db9b7533cab2b18e7c0cee",
+    "run/agent-planted/knowledge/function-tools.md": "a38ff9af6ce40b2f2c39ef112ab697ff614cd7a2b48f2ecedc1c6b82397b5103",
+    "run/agent-planted/knowledge/index.md": "cdfa9ec9e69ad3525021bfb899d5fd5a68ac74cf61c0d3f01002a1bf048d05d8",
+    "run/agent-planted/knowledge/instructions.md": "498eeeaa8adfcf949ea930deaebf85f708379115638c122868307443a5ce12e5",
+    "run/agent-planted/knowledge/output-validation.md": "07a1c262c8ca92bdf8c1943b17dd1d9b9b5a8553c1c23d066e415ae8419e3c42",
+    "run/agent-planted/knowledge/structured-output.md": "353b1f34d48367c91eb5f1d29bb8fd0246da3c019607169f50188b87a261b576",
+    "run/agent-planted/knowledge/tool-call-loop.md": "792d7130e0126ccc5482e63a6bb0a9bf486b21f8316feecef539b04ee7d626f7",
+    "run/agent-planted/knowledge/tool-retries.md": "91e3c607c80b8869f45a10cef64b8584bcf7cc9d4b5f18d4bd291a3dacae8b56",
+    "run/agent-planted/knowledge/usage-limits.md": "1f00750bc9ea5c691600d757935f9e63dc95e6c7ad7efcd2491c835c734f0a6b",
+    "questions.json": "23de4d69b0b2714842eb515049a0db2332ee7495b58bfed21ce66e55637f6ef5",
+    "planted.json": "3cadc02a2f63197eb6e11af56811016f2383acc58d3ba0fbeb3f1e6b83de5b6b"
+  },
+  "units": 26,
+  "extra": {},
+  "skeleton_sha256": "a63fbf3b6c052fc5bf6bf9928a557160c518e13d717ac08eb1e80b827ccb3d39"
+}

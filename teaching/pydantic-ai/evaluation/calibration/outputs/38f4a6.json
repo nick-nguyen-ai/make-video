@@ -1,0 +1,57 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 1,
+        "dimension": "BACKGROUND",
+        "sentence": "A language model, often shortened to LLM, is a program that reads text and writes text in reply.",
+        "problem": "Not correct as written: LLM stands for large language model, so 'a language model' is not what is shortened to LLM.",
+        "fix": "A large language model, or LLM, is a program that reads text and writes text in reply."
+      },
+      {
+        "step": 3,
+        "dimension": "CONDITIONS",
+        "sentence": "Instructions go in the `instructions` parameter of the `Agent` constructor.",
+        "problem": "The cited statement (instructions-002) is about static instructions only, ones known when writing the code. The source paragraph lists two other kinds: dynamic instructions defined with functions decorated with `@agent.instructions`, and runtime instructions passed to a run method. Dropping 'static' and 'known when writing the code' widens the scope to all instructions.",
+        "fix": "Instructions known when writing the code, like the dice game's rules, can be defined in the `instructions` parameter of the `Agent` constructor."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' The step defines instructions straight away and never shows the dice game's problem without them.",
+        "fix": "Open the step on the example's gap, for example: 'Sent on its own, the player's guess tells the model nothing about the dice game's rules.' Then keep: 'Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.'"
+      },
+      {
+        "step": 4,
+        "dimension": "STORY",
+        "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' The model is introduced without first showing the gap in the dice game, which so far has nowhere to send the guess.",
+        "fix": "Open with: 'The dice game's agent still has no model to carry the guess to.' Then keep: 'An agent can have an optional default LLM model. The model can also be specified when running the agent.'"
+      },
+      {
+        "step": 6,
+        "dimension": "STORY",
+        "sentence": "Output is the final value returned from running an agent. An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "problem": "Walkthrough rule: 'A feature is introduced by first showing what goes wrong without it.' Step 5 says the conversation lasts 'until a final response is reached', but step 6 never raises the dice game's question of which response counts as final before it introduces output and the output type.",
+        "fix": "Open with: 'The dice game needs to know which of the model's responses ends the run.' Then keep the existing definition of output and output type."
+      },
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "sentence": "A separate guard does exist by default: a limit on requests to the model. The last lesson shows it.",
+        "problem": "Calling the guard 'separate' is an added inference. No source says the request limit is independent of how many messages a run exchanges. The cited usage-limits-006 says `request_limit` bounds the number of model turns, so the default limit does bound a run. Placed right after 'there is no limit to how many messages can be exchanged', the 'separate guard' framing gives a beginner a contradictory picture. The step also leaves out what the docs-output introduction says next to the cited run-end statement: 'A run can also be cancelled if usage limits are exceeded.' So a beginner does not learn what the limit does to a run.",
+        "fix": "By default, though, a run has a limit on its requests to the model, which bounds the number of model turns, and a run can be cancelled if usage limits are exceeded. The last lesson shows it. (Cite agent-run-010's source paragraph, docs-output lines 1-72, for the cancellation clause.)"
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "problem": "Walkthrough rule: 'The last step answers the opening question and names a limit or cost.' The opening question asks what happens between asking an agent a question and reading its answer. This sentence only calls the run a conversation and never states the lesson's answer: the agent sends the message to a model, holds a conversation until a final response arrives, and hands back a result whose output is the answer.",
+        "fix": "Between the player's guess and the answer on screen, the agent sent the guess to the model, held a conversation with it until a final response arrived, and handed back a result whose `output` is the answer."
+      }
+    ],
+    "notes": "Every cited quote was checked against its source paragraph in sources/. Steps 2, 5 and 7 are faithful. In step 5, applying 'conducting a conversation with the LLM until a final response is reached' to `run_sync()` is supported by the source paragraph, which says `run_sync()` internally calls `run()`. Step 6's run-end and plain-text-output sentences keep the 'no output type specified' condition through the dice game having none. The step 2, 4 and 5 background passages are general and correct. All narration fields are null, so there is no narration to compare with the body. If narration is generated later it must match the body. The rule 'The picture changes first, and the text says why' cannot be checked because the pack has no visuals. The carried dice-game example appears in every step. A possible gap that is not flagged: the dice game has no tools, so its run is a single exchange. The source's 'conversation' and multiple-message framing comes from examples where tools are called, which a later lesson may cover."
+  }
+}

@@ -1,0 +1,129 @@
+# Field notes: what went wrong during the pilot, and the rule that prevents it
+
+Written while building the first topic. Every entry is a real failure or near miss. The rules are
+copied into the skill files so that any agent, including a less capable one, keeps the same quality.
+Read this file before running any skill.
+
+Format: what happened -> why -> the rule.
+
+## Knowledge (ingest)
+
+1. **A fact sat above the first heading of a page and was dropped.** The locator rule required a
+   heading. -> Rule: text above the first heading is cited with the heading `(page introduction)`.
+   Never drop a fact because the locator rule is awkward; report it.
+2. **A statement turned one example into a general rule** ("the function is called just after
+   `run_sync`"). The source only showed it in one example. -> Rule: if the source shows a fact only
+   inside an example, the statement must start with "In the example".
+3. **A statement added a reason the source did not give** ("when it has what it needs, the model
+   ..."). It read naturally and was wrong to add. -> Rule: never add a cause, a purpose or a
+   condition the quote does not contain. If the sentence sounds smoother with an extra clause,
+   that clause is probably invented.
+4. **A statement was verbatim and still misleading**, because the next sentence of the source
+   qualified it. -> Rule: read the whole paragraph around a quote. If a nearby sentence limits or
+   contradicts the fact, put both in the statement or flag a conflict. Do not pick one.
+5. **The first bundle missed a quarter of what an independent test asked** (coverage 74%). The
+   builder had extracted what seemed important. -> Rule: for every section in scope, extract every
+   default, limit, count, exact name, "considered the default" remark and "is just a wrapper
+   around" remark. Short side remarks are where the testable facts are.
+6. **Quotes copied from the source contain characters the house style forbids** (long dashes).
+   -> Rule: quotes are verbatim, always. Style rules apply to our own text only.
+
+## Evaluation
+
+7. **A reference answer needed a count the source never states** (three docstring styles were
+   listed, never counted). -> Rule for question writers: the answer must appear in the quote. If
+   you had to count, add or infer to get the answer, do not ask that question.
+8. **The test-taker counted items to answer a "how many" question.** -> Rule for the answering
+   agent: do not derive a count by counting statements. Abstain unless a statement gives the count.
+9. **A first answering agent stopped reading early and abstained on facts that were present.**
+   -> Rule: read every knowledge file fully before answering the first question.
+10. **Planted checks must change every occurrence**, including the quote, or the agent sees two
+    values. -> The script replaces all occurrences in the concept file. Check with a search.
+
+## Scripts (lessons)
+
+11. **The word "one" in a step title failed the number check**, because number words count as
+    numbers. -> Rule: do not write number words (one to ten) or digits unless the cited statement
+    contains that number. Use "a", "a single", "another".
+12. **A term was used in step 1 and explained in step 2.** -> Rule: list every new term with the
+    step that explains it, and run the check before asking for review.
+13. **A lesson step cited a statement that the checker later rejected.** The exact check caught it
+    because only Verified and Current statements may be cited. -> Rule: never work around this
+    check by citing a different statement that "also sort of says it". Fix the statement first.
+
+16. **The first scripts failed the grounding judgement 12 times across 3 lessons.** Typical causes:
+    a friendly consequence added to a fact ("the dice game does not change when the model does");
+    a "key idea" that overstated ("a run is a conversation, not a single reply"); a guarantee the
+    source gives for one example presented as general; a fact cited to a statement about a
+    different thing (a tool rule cited for an output validator). -> Rule: after writing a step,
+    read each sentence and point to the words in the cited statement that say it. If you cannot
+    point, delete the sentence or find the statement.
+17. **A step left out a case and became misleading.** It said what happens when the retry budget
+    runs out for text output, while the lesson's own example used structured output, where the
+    source says something else. -> Rule: when the source splits a fact by case, find which case
+    the lesson's example is in and state that case first.
+18. **The first-time reader could answer every question and still could not follow some steps.**
+    Unexplained words: Pydantic, validate, schema, docstring, provider, synchronous, stochastic.
+    -> Rule: before the reader test, list every technical word in the script and mark each as
+    assumed (stated in the prerequisite line), explained in a step, or explained in a one-line
+    background passage. A word in none of the three is a defect.
+19. **A word changed meaning without warning** ("model" for a language model, then for a Pydantic
+    data model). -> Rule: one word, one meaning per course. When the source reuses a word, say so
+    in a background line.
+20. **The carried example vanished from two steps.** -> Rule: name the example in every step.
+
+## Scenes and pages
+
+21. **"Lesson 2 of 3" on screen failed the scene check**, because every number on screen is
+    treated as a claim. -> Rule: no numbering on the page itself. The site shows the order.
+22. **A code panel line used a name the lesson never cites** (`run_sync` in a lesson about
+    output). -> Rule: code shown on screen is a claim. Use only names cited in that lesson.
+23. **A scene showed an exception for a case the text did not cover.** -> Rule: when the script
+    changes, re-read the scene plan for that step. A picture can keep saying what the text
+    stopped saying.
+24. **A builder added an unlabelled packet "to keep the step alive".** -> Rule: every packet is a
+    claim that something travels. Use status and notes to give a quiet step life.
+25. **Side column taller than the screen** when code panel, table and checklist are all present.
+    Known limit of the current engine; check the first screen of every step.
+26. **The snapshot tool cannot take phone-width pictures** (browser minimum width). Phone layout
+    must be checked in a real mobile viewport. Do not report it as checked.
+
+33. **The owner tapped Replay and saw nothing happen.** Replay only restarted packets that were
+    already looping, and there was no way to play a lesson from start to end. The agent had tested
+    Next and Back and never tapped the other buttons. -> Rule: tap every control on the page once
+    and check that each gives a visible result. The engine now has "Play all" (walks the steps by
+    itself, stops at the last step or on any tap) and Replay re-enters the step.
+
+34. **Every kit shape rendered solid black.** The kit's face colours had been scoped under the page
+    root, but the faces live inside SVG `<use>` copies, where a selector cannot see the page root.
+    -> Rule: rules for the kit's own `pl-` classes stay unscoped; only shared state names
+    (`is-active`, `is-dim`...) get the root. Look at one rendered node before checking the rest.
+
+35. **Importing the kit broke three classic lessons.** Kit ids `service`, `queue` and `crowd` had
+    replaced the classic kinds of the same name. -> Rule: after any engine change, refresh and
+    check every existing lesson and example, not only the one being built. The kit now has its own
+    table of kinds, chosen by `theme: 'kit'`.
+
+## Video
+
+30. **The video renderer downloaded a font from the internet by itself**, although the task said
+    offline. The page and the video template both name web fonts. -> Rule: before rendering inside
+    a restricted network, bundle the fonts and the animation library locally and render with the
+    network switched off. If a render needs the network, stop and report; do not let it through.
+31. **The video template has only one look**, so a coral course got a paper video. -> Known gap.
+    Say so in the report; do not present the video as matching.
+32. **Nobody can hear the result.** An agent can measure loudness and compare text, not judge
+    pronunciation. -> Rule: a person listens once before a video is published.
+
+## Working method
+
+14. **Regular expressions written inside a shell heredoc were silently corrupted** (backslashes
+    eaten twice). -> Rule: edit source files with the file editing tool, never by generating code
+    through a shell string. Run the tests after every change.
+15. **Run the script checks before any model check.** They are free and catch most problems.
+27. **Text written before a check was copied into a page, then the text changed.** Three pages had
+    to be synced again. -> Rule: do not start the page build until the script gate has passed.
+28. **Shell here-documents broke on apostrophes and backslashes.** -> Rule: write files with the
+    file tool, then run them. Do not pass long text through the shell.
+29. **A checker agent that is given its earlier verdicts tends to repeat them.** -> Rule: a new
+    round of checking is a new agent, with the same prompt and no history.

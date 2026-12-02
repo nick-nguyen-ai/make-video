@@ -1,0 +1,29 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "meaning",
+        "sentence": "Instructions you already know when writing the code are static. They go in the `system_prompt` parameter of the `Agent` constructor.",
+        "problem": "The cited statement instructions-002 (and its quote) says static instructions are defined via the `instructions` parameter of the `Agent` constructor. `system_prompt` is a different parameter: the same source paragraph (docs-agent lines 214-223) contrasts the two, says they behave differently when `message_history` is provided, and recommends `instructions` unless there is a specific reason to use `system_prompt`. The sentence teaches the wrong parameter.",
+        "fix": "Instructions you already know when writing the code are static. They go in the `instructions` parameter of the `Agent` constructor."
+      },
+      {
+        "step": 3,
+        "dimension": "story",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. The step opens on a definition of instructions, with nothing showing the gap in the dice game first.",
+        "fix": "Open the step with a dice-game sentence that shows the gap, then define: \"So far nothing tells the model how the dice game judges a guess. Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.\""
+      },
+      {
+        "step": 4,
+        "dimension": "story",
+        "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. The step opens on a definition of the model component, with nothing showing the gap in the dice game first.",
+        "fix": "Open the step with a dice-game sentence that shows the gap, then define: \"The dice game has not yet said which model should answer. An agent can have an optional default LLM model. The model can also be specified when running the agent.\""
+      }
+    ],
+    "notes": "Step 3: `system_prompt` appears in none of step 3's cited statements (instructions-001, instructions-002), so the script's API-name check should have caught it; the caller may want to look at why it passed. Narration is null in every step, so the narration dimension could not be checked. The style rule 'the picture changes first' cannot be checked from the pack. Background passages (LLM, SDK, provider, synchronous function) are general, correct, free of numbers and API names, and contradict nothing. The carried dice-game example is present in every step; step 1 opens on a situation, not a definition; step 8 answers the opening question (a run is a conversation from message to output) and names a limit (the default request limit). Step 5's Key idea turns an annotation on one example run into a general definition and leaves out the next source sentence about multiple messages exchanged as tools are called; this leaves 'conversation' unexplained but creates no false belief, so it is not flagged. Step 8's 'no limit to how many messages' is qualified straight away by the default request limit, and 'might represent' covers the multi-run case, so it is acceptable. The story-rule fixes for steps 3 and 4 are glue about the dice game only and assert nothing about Pydantic AI beyond the cited statements; they push those steps near the 60-word limit, so the script should recheck word counts after the edit."
+  }
+}

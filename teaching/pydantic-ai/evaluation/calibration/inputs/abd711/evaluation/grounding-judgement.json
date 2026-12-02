@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 2,
+        "dimension": "MEANING",
+        "sentence": "The support agent uses a Pydantic model named `SupportOutput`.",
+        "problem": "No cited statement says `SupportOutput` is a Pydantic model. output-validation-001 only says the response is guaranteed to be a `SupportOutput`, the agent's output type. The docs-index paragraph mentions 'This Pydantic model' in note 3, but the code it points to is not in the source, so the link to `SupportOutput` is an inference the lesson adds.",
+        "fix": "The support agent's output type is named `SupportOutput`."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "This sentence cites nothing and gets the source wrong. The docs-output paragraph (lines 86-90) says the LIMIT that applies differs by path (the global budget on the text path, the per-tool limit on the tool path), and that this limit 'will actually stop you'. It does not say that handling differs. Leaving out that the limit stops the run is an OMISSION that misleads a beginner: after step 4's 'guaranteed' and 'can rely on the shape', they will think the support program always gets a `SupportOutput` even when retries run out.",
+        "fix": "So with the default, a single retry uses up the budget, and that limit is what stops the run."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough style says 'A feature is introduced by first showing what goes wrong without it.' Step 7 introduces `request_limit` first and only gives the problem it solves (infinite loops, excessive tool calling) in the last sentence. The problem has to come before the solution.",
+        "fix": "Restricting requests can be useful in preventing infinite loops or excessive tool calling, so a second guard covers the support agent's whole run. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result."
+      }
+    ],
+    "notes": "Every step leaves narration as null, so I could not check NARRATION. If narration is expected at this gate, every step is missing it. The background passages in steps 2, 3 and 5 are general and correct, and they contain no numbers or API names. The bank support agent appears in every step. Step 1 shows a situation rather than a definition. Step 8 answers the opening question and names a cost: a limit can cut a good run short. Step 8 leaves out the custom output validator, but steps 5 and 6 cover it, so I did not flag this. Steps 1-5 and step 8 match their cited statements: no qualifier is dropped and no scope is widened. Step 1 narrows 'no output type, or str among the types' to the no-output-type case, which is acceptable."
+  }
+}

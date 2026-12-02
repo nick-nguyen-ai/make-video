@@ -1,0 +1,49 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "02-using-tools",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "prompts"
+      ],
+      "fix": "Say what a prompt is: the text the agent sends to the model."
+    },
+    {
+      "unit": "step 8",
+      "step": 8,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "compounds"
+      ],
+      "fix": "Say in plain words that small chance errors add up with each round of the loop."
+    }
+  ],
+  "inputs": {
+    "script.json": "45b409b322b83ab44a3b3cf9c8421089dc0b9eadcd3e998465499602a1800aa5",
+    "cited statements": "2007da070d9d3ca04f7666a32ba4b7a41ac2ccb0dbd7f3d1544baf3d36ed6712",
+    "reader/1-intro.txt": "89a015e6c3fa05d9a8daaea2de15187c3b37fe096cf31b4e9d4c8e47a916739c",
+    "reader/2-01-running-an-agent.txt": "184786aacefd69486c49531e27069dac2f553eb03fe231e7b30cc8307e545e5f",
+    "reader/3-02-using-tools.txt": "7584d9169e42cf12572e70f84a655451b4463947ba131618a3585c49d514d012"
+  },
+  "answers_sha256": {
+    "run-1": "bffb51ceb0a52551ab6dc8e5c4c19a29086b6b25192fec9779f22c5d37b2e7c7"
+  },
+  "wrote": {
+    "reader-report.json": "c46d20cf82241266c250bd63684c635ebed9b386143374708f61efccc9a77e0b"
+  }
+}

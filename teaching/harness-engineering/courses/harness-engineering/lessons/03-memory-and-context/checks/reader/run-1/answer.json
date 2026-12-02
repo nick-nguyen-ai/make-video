@@ -1,0 +1,121 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-memory-and-context",
+  "run": 1,
+  "reader_file": "4-03-memory-and-context.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Where the failing tests sit",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "What fills the window",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "tool definitions",
+          "fix": "Not named in the lessons; a short note that it means the written descriptions of each tool would help."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Curate what goes in",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Compaction for long sessions",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "reinitiating",
+          "fix": "Rare word; plain 'starting again' would do."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "The failing tests, tomorrow",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "persistent context",
+          "fix": "Does not say persistent means it stays from one session to the next."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Notes Claude writes itself",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "Context, not rules",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "Inside one session everything (prompts, tool outputs, history) piles up in the context window, which does not reset between turns; compaction summarises it when it gets full. Across sessions each one starts with a fresh window, and CLAUDE.md files (written by you) and auto memory (notes Claude writes itself) carry knowledge over.",
+      "check_answers": [
+        "No, the context window does not reset between turns within a session.",
+        "You write CLAUDE.md files, and Claude writes auto memory itself.",
+        "Claude decides based on whether the information would be useful in a future conversation, and it does not save something every session."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session.... Each Claude Code session begins with a fresh context window, and CLAUDE.md files and auto memory carry knowledge across sessions."
+      },
+      "problems": []
+    }
+  ]
+}

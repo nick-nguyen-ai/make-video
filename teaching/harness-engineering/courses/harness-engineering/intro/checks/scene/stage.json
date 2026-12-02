@@ -1,0 +1,22 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "intro",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "462a346b42338ab978daf51efdd1762540da3d01a8710cb08f3e7e1b75662fb6",
+    "cited statements": "dd2e21fb050c1d525825ee0d77953a393ce51456527c6d373d5f3324e544572e",
+    "scene-plan.json": "4360cfe1d64e8aff528d4727220ca29f2c0600569d37aee93f8f8eaab158b57c"
+  },
+  "units": 6,
+  "extra": {},
+  "skeleton_sha256": "990495023fe8bc56d6fb61c85580835a8e2c0962760ec256bf8e554084927ce5",
+  "round": 1,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

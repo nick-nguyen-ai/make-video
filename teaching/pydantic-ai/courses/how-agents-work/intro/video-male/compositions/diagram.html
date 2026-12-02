@@ -1,0 +1,195 @@
+<template>
+  <style>
+    @font-face { font-family: "Lesson Mono"; src: url("assets/fonts/IBMPlexMono-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Lesson Mono"; src: url("assets/fonts/IBMPlexMono-600.woff2") format("woff2"); font-weight: 600; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+      --paper: #f7efe4;
+      --ink: #1d1b18;
+      --muted: #6f6961;
+      --grid: rgba(168, 145, 111, 0.3);
+      --scene-ink: #1d1b18;
+      --blk-line: #211e1b;
+      --blk-shadow: rgba(107, 82, 54, 0.26);
+      --lane: #fffaf2;
+      --lane-dead: #fbebe7;
+      --pad: rgba(127, 194, 120, 0.2);
+      --green-strong: #7fc278;
+      --tag-fill: #fbf6ef;
+      --tag-ink: #211e1b;
+      --tag-drop: #1c1a17;
+      --k-req: #6aa5ea;
+      --k-res: #8fce83;
+      --k-event: #efb041;
+      --k-bad: #e5534b;
+      /* every font ships in assets/fonts, so a render needs no font download */
+      --mono: "Lesson Mono", Consolas, monospace;
+    }
+    #diagram-stage { position: absolute; inset: 0; }
+    #diagram-stage svg.world {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      /* the world fades out under the title band and at the side edges, so parts outside a step's
+         focus never collide with the title or end in a hard crop */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 280px, #000 325px),
+        linear-gradient(to right, transparent 0, #000 110px, #000 1810px, transparent 1920px);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent 0, transparent 280px, #000 325px),
+        linear-gradient(to right, transparent 0, #000 110px, #000 1810px, transparent 1920px);
+      mask-composite: intersect;
+    }
+
+    .grid-line { fill: none; stroke: var(--grid); stroke-width: 0.8; }
+    .pad { fill: var(--pad); stroke: var(--green-strong); stroke-width: 2.4; stroke-linejoin: round; }
+    .kind-req { --k: var(--k-req); }
+    .kind-res { --k: var(--k-res); }
+    .kind-event { --k: var(--k-event); }
+    .kind-error, .kind-dead { --k: var(--k-bad); }
+
+    .link { opacity: 0.45; }
+    .link.hot { opacity: 1; }
+    .link-line { fill: none; stroke: var(--scene-ink); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .link-head { fill: var(--scene-ink); stroke: var(--scene-ink); stroke-width: 1; stroke-linejoin: round; }
+    .link-async .link-line { stroke-dasharray: 7 6; }
+    .link-external .link-line { stroke-dasharray: 11 5 2 5; }
+    .link-dead .link-line { stroke-dasharray: 7 6; stroke: var(--k-bad); }
+    .link-dead .link-head { fill: var(--k-bad); stroke: var(--k-bad); }
+
+    .c-blue { --top: #d6e6f7; --side: #b3cdec; }
+    .c-green { --top: #dbefcf; --side: #bbdca9; }
+    .c-sand { --top: #fdeec9; --side: #f6d893; }
+    .c-orange { --top: #fddfc2; --side: #f5c092; }
+    .c-violet { --top: #e7def6; --side: #cbbbeb; }
+    .c-pink { --top: #f9dde5; --side: #efb9c9; }
+    .c-grey { --top: #f6efe4; --side: #ded3c3; }
+    .c-red { --top: #f9dad4; --side: #eeaea4; }
+    .blk-shadow { fill: var(--blk-shadow); }
+    .blk-side { fill: var(--side); }
+    .blk-shade { fill: #3a2a14; opacity: 0.07; }
+    .blk-top { fill: var(--top); }
+    .blk-rim { fill: none; stroke: #fff; stroke-opacity: 0.7; stroke-width: 1.5; stroke-linecap: round; }
+    .blk-line { fill: none; stroke: var(--blk-line); stroke-width: 2; stroke-linejoin: round; }
+    .k-external .blk-line { stroke-dasharray: 6 3.5; }
+    .icon { fill: none; stroke: var(--blk-line); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .icon .dot { stroke-width: 2.7; }
+    .icon .teeth { stroke-width: 3.4; stroke-linecap: butt; }
+    .icon-x { display: none; stroke: var(--k-bad); stroke-width: 3.2; }
+    .name text { font-family: var(--mono); font-weight: 600; fill: var(--tag-ink); }
+    /* trays and cubes */
+    .hatch-line { stroke: #6fb868; stroke-width: 3; }
+    .tray-left { fill: #211e1b; }
+    .tray-right, .cube-right { fill: #fffaf2; }
+    .tray-top, .cube-left, .cube-top { fill: #fffaf2; }
+    .tray-edge { fill: none; stroke: var(--blk-line); stroke-width: 1.1; stroke-dasharray: 3 3; }
+    .cube-line { fill: none; stroke: var(--blk-line); stroke-width: 1.3; stroke-linejoin: round; }
+    .k-tray .name text { fill: #fffaf2; }
+    .lane { fill: var(--lane); stroke: var(--blk-line); stroke-width: 1.6; stroke-dasharray: 6 5; stroke-linejoin: round; }
+    .k-dlq .lane { fill: var(--lane-dead); stroke: var(--k-bad); }
+    .msg { fill: var(--k-event); stroke: var(--blk-line); stroke-width: 1.5; }
+    .k-dlq .msg { fill: var(--k-bad); }
+    .lane-name { font: 600 9.5px var(--mono); letter-spacing: 1.2px; fill: var(--muted); }
+    .screen-frame { fill: #3b3630; stroke: var(--blk-line); stroke-width: 2; stroke-linejoin: round; }
+    .screen { fill: #fbf6ef; }
+    .screen-line { fill: #cbbbeb; }
+    .screen-btn { fill: #8fce83; }
+    .fig-shadow { fill: var(--blk-shadow); opacity: 0.7; }
+    .fig-body { fill: var(--side); stroke: var(--blk-line); stroke-width: 1.6; stroke-linejoin: round; }
+    .fig-head { fill: #fffaf2; stroke: var(--blk-line); stroke-width: 1.6; }
+    .is-active .blk-line { stroke-width: 2.5; }
+    .node.is-error { --top: #ebe5dc; --side: #cfc6b9; }
+    .is-error .icon { display: none; }
+    .is-error .icon-x { display: block; }
+    .is-error .name text { fill: #6f6961; }
+
+    .tag-shadow { fill: var(--tag-drop); }
+    .tag-box { fill: var(--tag-fill); stroke: var(--blk-line); stroke-width: 1.4; }
+    .chip text { font: 600 13px var(--mono); fill: var(--tag-ink); }
+    .is-active .label .tag-box { fill: #dcefd2; }
+    .is-error .label .tag-box { fill: #f8d5cf; }
+    .badge circle { stroke: var(--blk-line); stroke-width: 1.6; }
+    .badge path { fill: none; stroke: var(--blk-line); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .badge-ok circle { fill: var(--k-res); }
+    .badge-error circle { fill: var(--k-bad); }
+    .badge-error path { stroke: #fff; }
+
+    .packet .dot, .pill .dot { fill: var(--k); stroke: var(--blk-line); stroke-width: 1.6; }
+    .burst { fill: none; stroke: var(--k); stroke-width: 3; }
+    .leader { stroke: var(--scene-ink); stroke-opacity: 0.55; stroke-width: 1.2; stroke-dasharray: 2 3; }
+    .leader-dot { fill: var(--scene-ink); }
+
+    .note text { font: 500 13px var(--mono); fill: var(--tag-ink); }
+    .note.tone-ok .tag-box { fill: #dcefd2; }
+    .note.tone-bad .tag-box { fill: #f8d5cf; }
+    .note.tone-event .tag-box { fill: #fde3a7; }
+    .note.tone-accent .tag-box { fill: #e7ddf5; }
+
+    .texts { position: absolute; inset: 0; pointer-events: none; }
+    .step-text { position: absolute; left: 192px; top: 108px; width: 1536px; }
+    .step-text h1 {
+      margin: 0;
+      font: 600 56px/1.12 var(--mono);
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .step-text .w { display: inline-block; }
+    .step-text .key {
+      margin: 18px 0 0;
+      max-width: 1180px;
+      font: 500 27px/1.35 var(--mono);
+      color: var(--muted);
+    }
+
+    /* ---------- player skin: the same film in the new design (white, grey, yellow, black; system sans) ---------- */
+    #root {
+      --paper: #f7f7f4; --ink: #111111; --muted: #4a4a47;
+      --grid: transparent; --scene-ink: #111111; --blk-line: #111111; --blk-shadow: rgba(0, 0, 0, 0.16);
+      --lane: #ffffff; --pad: rgba(255, 204, 0, 0.32); --green-strong: #111111;
+      --tag-fill: #ffffff; --tag-ink: #111111; --tag-drop: #111111;
+      --k-req: #111111; --k-res: #ffcc00; --k-event: #ffffff; --k-bad: #d92d20;
+      --mono: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: #f7f7f4;
+      background-image: radial-gradient(#cfcfca 2px, transparent 2px);
+      background-size: 36px 36px;
+    }
+    #root::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 18px; background: #ffcc00; z-index: 3; }
+    .node.k-client, .node.k-person, .node.k-crowd { --top: #f4f4f1; --side: #cfcfca; }
+    .node.k-service, .node.k-db, .node.k-cache { --top: #ffffff; --side: #cfcfca; }
+    .node.k-worker { --top: #ededea; --side: #bdbdb7; }
+    .node.k-external { --top: #ffcc00; --side: #d6a800; }
+    .node.k-cube, .node.k-tray { --top: #ffffff; --side: #cfcfca; }
+    .node.is-error { --top: #ededea; --side: #c4c4bf; }
+    .blk-shade { fill: #000; opacity: 0.06; }
+    .name text { font-weight: 700; }
+    .hatch-line { stroke: #111111; }
+    .tray-left { fill: #111111; }
+    .tray-right, .cube-right, .tray-top, .cube-left, .cube-top { fill: #ffffff; }
+    .msg { fill: #ffcc00; }
+    .screen-frame { fill: #111111; }
+    .screen { fill: #ffffff; }
+    .screen-line { fill: #bdbdb7; }
+    .screen-btn { fill: #ffcc00; }
+    .fig-head { fill: #ffffff; }
+    .is-active .label .tag-box { fill: #ffcc00; }
+    .is-error .label .tag-box { fill: #f6c9c5; }
+    .note text { font-weight: 600; }
+    .note.tone-accent .tag-box, .note.tone-event .tag-box { fill: #111111; }
+    .note.tone-accent text, .note.tone-event text { fill: #ffffff; }
+    .note.tone-ok .tag-box { fill: #0b7a3b; stroke: #0b7a3b; }
+    .note.tone-ok text { fill: #ffffff; }
+    .note.tone-bad .tag-box { fill: #d92d20; stroke: #d92d20; }
+    .note.tone-bad text { fill: #ffffff; }
+    .step-text h1 { font-weight: 700; font-size: 62px; letter-spacing: -0.028em; }
+    .step-text .key { font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="diagram" data-width="1920" data-height="1080">
+    <div id="diagram-stage" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["diagram"] = window.Film.build(document.querySelector("#diagram-stage"), window.PLAN, window.LESSON);
+  </script>
+</template>

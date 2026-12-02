@@ -1,0 +1,22 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "CONDITIONS",
+        "sentence": "Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+        "problem": "Both cited statements are qualified as defaults: 'By default, Pydantic AI leverages the model's tool calling capability' and 'In the default Tool Output mode, ...'. The sentence drops both qualifiers and so states it as the only behaviour. The source paragraph (docs-output lines 36-77) says an output mode marker class can switch to the model's native structured output or to passing the schema in the instructions.",
+        "fix": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: in the default Tool Output mode, the output schema is provided to the model as the parameters schema of a special output tool."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement says that the handling of an exhausted budget differs by kind of output. The source paragraph (docs-output lines 803-837 and 331-363) says something else: the limit is counted differently on the two paths. The text path uses a global budget, and on the tool path each output tool gets its own counter. It does not say that exhaustion is handled differently. The claim is an unsupported inference about the subject.",
+        "fix": "What happens when the budget runs out is beyond this lesson; see the documentation."
+      }
+    ],
+    "notes": "Steps 1, 2, 4, 5, 7 and 8 match their cited statements, and no qualifier is dropped. The background passages (steps 2, 3 and 5) are general, correct and free of numbers and API names. Narration is null for every step, so there was nothing to check against the body; it must be checked once it is written. Story (walkthrough): step 1 opens on a concrete situation, not a definition. The bank support agent appears in every step. Problems are shown before solutions (plain text is hard to use, then the output type; checks Pydantic cannot do, then the output validator; runaway runs, then request_limit). Step 8 answers the opening question (the program gets a SupportOutput, and the request limit stops long runs) and names a cost (a limit can cut a good run short). Step 2's claim that SupportOutput is a Pydantic model rests on the source paragraph (docs-index note 3) rather than on a cited statement; this is accepted. Step 4's 'So the support program can rely on the shape' restates the cited 'guaranteed to be a SupportOutput'; steps 6 to 8 then cover the retry budget and the run raising at its limit, so it is not flagged."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "CONDITIONS",
+        "sentence": "Tools are registered with the `@agent.tool_plain` decorator.",
+        "problem": "The cited statement (function-tools-003) limits `@agent.tool_plain` to tools that do not need access to the agent context. The sentence drops that qualifier and reads as if it were the one way to register tools, while the source paragraph (docs-tools lines 13-17) lists three ways, including `@agent.tool` for tools that do need the context. A beginner would wrongly conclude every tool uses `tool_plain`.",
+        "fix": "One way to register a tool is the `@agent.tool_plain` decorator, for tools that do not need access to the agent context."
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "That is how the model learns what the dice function is for.",
+        "problem": "Added inference. The cited statement (function-tools-007) only says the docstring is passed to the LLM as the tool's description. It says nothing about this being how (or the only way) the model learns the tool's purpose, and the source says the docstring is 'also' passed, next to the tool schema built from the signature. The dice function's docstring is not shown in any source either.",
+        "fix": "So the dice function's docstring reaches the model as the tool's description."
+      },
+      {
+        "step": 8,
+        "dimension": "OMISSIONS",
+        "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+        "problem": "This is the step that must name the limit, but as written a beginner cannot tell what the limit is: 'compounds through the loop' states no consequence. The source paragraph (docs-agent lines 67-69) gives the consequence: with agents it is much harder to predict behaviour by reading the code, so you need to see what happened. The cited statement tool-call-loop-008 does not carry that consequence, so the fix needs that source sentence cited as a statement too. Keep the fix a swap: step 8 body is about 59 words against the 60-word limit.",
+        "fix": "The model's decisions are stochastic, so a run is hard to predict from the code. (Cite the docs-agent 'Debugging and Monitoring' sentence that predicting agent behaviour by reading the code is much harder; trim 'with bad arguments' from the first sentence if needed to stay within 60 words.)"
+      }
+    ],
+    "notes": "Steps 2, 4, 5, 6 and 7 match their cited statements with no dropped conditions; step 7's output sentence is supported by agent-run-009 and scoped to the dice game. 'The default retry count is 1' keeps the word 'default', so it does not imply the count is fixed. Step 1 has no citations; its sentence 'The model can only write a reply.' asserts no more than its background passage, which is general and correct. All background passages (steps 1, 3, 8) are general, correct, free of numbers and API names, and contradict nothing. Narration is null in every step, so the narration check had nothing to compare. Story: step 1 opens on a concrete situation, the dice game appears in every step, the problem (no real roll) is shown before tools are introduced, and step 8 answers the opening question ('the model asks, the agent runs the tool'). The rule that the picture changes first cannot be checked from the pack."
+  }
+}

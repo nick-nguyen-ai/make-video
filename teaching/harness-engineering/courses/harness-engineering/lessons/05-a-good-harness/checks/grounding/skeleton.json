@@ -1,0 +1,573 @@
+[
+  {
+    "id": "1.1",
+    "scope": "sentence",
+    "step": 1,
+    "text": "More of everything?",
+    "cites": [
+      "repo-knowledge-008",
+      "what-is-an-agent-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.2",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The agent now works on the failing tests.",
+    "cites": [
+      "repo-knowledge-008",
+      "what-is-an-agent-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.3",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Your team wants to give it more tools, more rules and a longer instruction file.",
+    "cites": [
+      "repo-knowledge-008",
+      "what-is-an-agent-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.4",
+    "scope": "sentence",
+    "step": 1,
+    "text": "A giant instruction file crowds out the task, the code, and the relevant docs.",
+    "cites": [
+      "repo-knowledge-008",
+      "what-is-an-agent-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.5",
+    "scope": "sentence",
+    "step": 1,
+    "text": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+    "cites": [
+      "repo-knowledge-008",
+      "what-is-an-agent-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.1",
+    "scope": "sentence",
+    "step": 2,
+    "text": "A map for the failing tests",
+    "cites": [
+      "repo-knowledge-001",
+      "repo-knowledge-007"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.2",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Picture the agent opening your project to find the failing tests.",
+    "cites": [
+      "repo-knowledge-001",
+      "repo-knowledge-007"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.3",
+    "scope": "sentence",
+    "step": 2,
+    "text": "The team built and shipped an internal beta of a software product with 0 lines of manually-written code.",
+    "cites": [
+      "repo-knowledge-001",
+      "repo-knowledge-007"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.4",
+    "scope": "sentence",
+    "step": 2,
+    "text": "The lesson was to give Codex a map, not a 1,000-page instruction manual.",
+    "cites": [
+      "repo-knowledge-001",
+      "repo-knowledge-007"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.1",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Promote rules into code",
+    "cites": [
+      "architecture-enforcement-011",
+      "architecture-enforcement-003",
+      "architecture-enforcement-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.2",
+    "scope": "sentence",
+    "step": 3,
+    "text": "When documentation falls short, the team promotes the rule into code.",
+    "cites": [
+      "architecture-enforcement-011",
+      "architecture-enforcement-003",
+      "architecture-enforcement-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.3",
+    "scope": "sentence",
+    "step": 3,
+    "text": "The architectural constraints are enforced mechanically via custom linters and structural tests.",
+    "cites": [
+      "architecture-enforcement-011",
+      "architecture-enforcement-003",
+      "architecture-enforcement-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.4",
+    "scope": "sentence",
+    "step": 3,
+    "text": "With agents, rules become multipliers: once encoded, they apply everywhere at once.",
+    "cites": [
+      "architecture-enforcement-011",
+      "architecture-enforcement-003",
+      "architecture-enforcement-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.5",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Picture a rule the agent forgets while it fixes the failing tests.",
+    "cites": [
+      "architecture-enforcement-011",
+      "architecture-enforcement-003",
+      "architecture-enforcement-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.1",
+    "scope": "sentence",
+    "step": 4,
+    "text": "A budget for the failing tests",
+    "cites": [
+      "run-limits-004",
+      "run-limits-003",
+      "run-limits-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.2",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Without limits, the loop runs until Claude finishes on its own, which is fine for well-scoped tasks but can run long on open-ended prompts.",
+    "cites": [
+      "run-limits-004",
+      "run-limits-003",
+      "run-limits-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.3",
+    "scope": "sentence",
+    "step": 4,
+    "text": "You can also use `max_budget_usd` / `maxBudgetUsd` to cap turns based on a spend threshold.",
+    "cites": [
+      "run-limits-004",
+      "run-limits-003",
+      "run-limits-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.4",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Setting a budget is a good default for production agents.",
+    "cites": [
+      "run-limits-004",
+      "run-limits-003",
+      "run-limits-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.5",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Picture such a budget on the failing tests.",
+    "cites": [
+      "run-limits-004",
+      "run-limits-003",
+      "run-limits-005"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.1",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Measure it with evals",
+    "cites": [
+      "evals-and-harness-008",
+      "evals-and-harness-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.2",
+    "scope": "sentence",
+    "step": 5,
+    "text": "An eval is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success.",
+    "cites": [
+      "evals-and-harness-008",
+      "evals-and-harness-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.3",
+    "scope": "sentence",
+    "step": 5,
+    "text": "A task, also called a problem or test case, is a single test with defined inputs and success criteria.",
+    "cites": [
+      "evals-and-harness-008",
+      "evals-and-harness-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.4",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Fixing the failing tests could be such a task.",
+    "cites": [
+      "evals-and-harness-008",
+      "evals-and-harness-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.1",
+    "scope": "sentence",
+    "step": 6,
+    "text": "A good harness for failing tests",
+    "cites": [
+      "what-is-an-agent-019"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.2",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.",
+    "cites": [
+      "what-is-an-agent-019"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.3",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Picture that path for the agent that fixes the failing tests.",
+    "cites": [
+      "what-is-an-agent-019"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "quotes": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "problems": []
+  }
+]

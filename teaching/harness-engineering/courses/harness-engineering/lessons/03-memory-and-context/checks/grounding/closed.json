@@ -1,0 +1,443 @@
+{
+  "1.1": {
+    "unit": "1.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.2": {
+    "unit": "1.2",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.3": {
+    "unit": "1.3",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.4": {
+    "unit": "1.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.5": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-window-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.1": {
+    "unit": "2.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-window-002",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-window-009",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.4": {
+    "unit": "2.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "step 2": {
+    "unit": "step 2",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.1": {
+    "unit": "3.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-engineering-004",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-engineering-011",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.4": {
+    "unit": "3.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.1": {
+    "unit": "4.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-engineering-030",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "4.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "context-engineering-034",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "4.4": {
+    "unit": "4.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.1": {
+    "unit": "5.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.2": {
+    "unit": "5.2",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "claude-md-memory-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "5.4": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "claude-md-memory-002",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "6.1": {
+    "unit": "6.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "6.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "claude-md-memory-003",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "6.3": {
+    "unit": "6.3",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "6.4": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "auto-memory-008",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "7.1": {
+    "unit": "7.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "7.2": {
+    "unit": "7.2",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "no"
+    },
+    "statement": "context-window-001",
+    "quotes": {},
+    "problems": [
+      {
+        "q": "G12",
+        "quote": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "fix": ""
+      }
+    ],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "7.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "claude-md-memory-010",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  }
+}

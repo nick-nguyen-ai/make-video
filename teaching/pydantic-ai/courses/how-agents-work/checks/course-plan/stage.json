@@ -1,0 +1,15 @@
+{
+  "form": "course-plan",
+  "version": 2,
+  "target": "how-agents-work",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "course-plan.md": "27691fe0bcc003dd1ff05f650e78f0bc4d697c63a94c0ef9e9fa4697e22d8631",
+    "course.json": "906c54f9cf5aaea6e081243eafa5f508ecabe962bcd5cf099c4996f2f6c60a65"
+  },
+  "units": 1,
+  "extra": {},
+  "skeleton_sha256": "bd3250b724cabcd20705a484e1b7ce315ce9f7d310e6ea1fa313521a5eef9ff3"
+}

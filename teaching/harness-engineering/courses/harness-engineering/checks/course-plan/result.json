@@ -1,0 +1,23 @@
+{
+  "form": "course-plan",
+  "version": 2,
+  "target": "harness-engineering",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "course-plan.md": "53f42f8088f57fefd4afe885dd7d1ccf7b093ae1c50ef4150c878b868e3d196b",
+    "course.json": "125ca8a00e0f86f2aeefdece274581333c23e31056110d4d4ec1dd47ffe37ff8"
+  },
+  "round": 2,
+  "units": 1,
+  "closed": 0,
+  "sent": 1,
+  "answers_sha256": {
+    "run-1": "8dd6e898a5923ff2e3086f6dfe062983052cdc294bf3ee54e0b5a9edf6572f22"
+  },
+  "wrote": {}
+}

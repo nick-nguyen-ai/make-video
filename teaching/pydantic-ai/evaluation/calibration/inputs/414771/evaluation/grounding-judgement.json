@@ -1,0 +1,64 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 2,
+        "dimension": "MEANING",
+        "sentence": "The support agent uses a Pydantic model named `SupportOutput`.",
+        "problem": "The only cited statement about `SupportOutput` (output-validation-001) says it is the agent's output type; no cited statement says it is a Pydantic model. The visible docs-index excerpt (lines 360-400) does not show the class definition either, so the 'Pydantic model' claim is not grounded in what was cited.",
+        "fix": "The support agent's output type is `SupportOutput`."
+      },
+      {
+        "step": 3,
+        "dimension": "CONDITIONS",
+        "sentence": "The model is forced to return structured data or call an output function, which this course leaves out.",
+        "problem": "The cited statement (structured-output-004) holds only 'If `str` is not among the output types'. Dropping that condition states the rule as universal; step 1 already showed that without an output type the model returns plain text, and the source says the same when `str` is among the output types.",
+        "fix": "Since `str` is not among the support agent's output types, the model is forced to return structured data or call an output function, which this course leaves out."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+        "problem": "The walkthrough style requires the carried example in every step. Neither body sentence of step 3 mentions the support agent or `SupportOutput`, although output-validation-001 is cited for this step.",
+        "fix": "Use the corrected first sentence above, which names the support agent, and write the second as: \"By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the support agent's output schema is provided to the model as the parameters schema of a special output tool.\""
+      },
+      {
+        "step": 4,
+        "dimension": "CONDITIONS",
+        "sentence": "Pydantic validates the data returned by the model.",
+        "problem": "The cited statement (structured-output-008) is scoped to structured outputs: 'Structured outputs (like tools) use Pydantic ... to validate the data returned by the model.' Without the qualifier, a beginner could read it as covering every reply, including the plain text output from step 1.",
+        "fix": "For structured outputs like the support agent's, Pydantic validates the data returned by the model."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising `ModelRetry` does. The source paragraph says 'Raise `ModelRetry` to ask the model for another output', and the step's background ('signals a problem to the code that called it') could lead a beginner to think the run simply fails. The second sentence also repeats step 6's first sentence word for word, which breaks the one-new-idea-per-step rule.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output 'Output validators' sentence 'Raise `ModelRetry` to ask the model for another output.' and leave the budget sentence to step 6.)"
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement supports this. The source paragraph says only that the limit that stops you differs between the text path (global budget) and the tool path (per-tool limit). It does not say that handling of an exhausted budget differs by kind of output, so the sentence adds an unsupported claim.",
+        "fix": "The documentation explains how output retries are enforced; this course leaves that out."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough style requires that 'A feature is introduced by first showing what goes wrong without it.' Step 7 defines `request_limit` first and mentions what it prevents (infinite loops, excessive tool calling) only in its last sentence.",
+        "fix": "Open with the problem: \"Restricting requests can be useful in preventing infinite loops or excessive tool calling, so a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns.\" Then give the default and the `UsageLimitExceeded` sentence."
+      },
+      {
+        "step": 7,
+        "dimension": "OMISSIONS",
+        "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+        "problem": "`usage_limits` appears here for the first time and is never explained, so a beginner cannot tell what it is or how to set a different limit. The source paragraph (docs-agent 'Usage Limits') says it is an argument passed to the run functions.",
+        "fix": "If no `usage_limits` argument is passed when running the support agent, the run gets the default, whose `request_limit` is 50. (Also cite 'You can apply these settings by passing the `usage_limits` argument to the `run{_sync,_stream}` functions.')"
+      }
+    ],
+    "notes": "Background passages (steps 2, 3, 5) are general, correct, contain no numbers or API names and contradict nothing. Narration is null for every step, so there was nothing to compare for dimension 5; it must be rechecked once narration is written. Story shape is otherwise sound: step 1 opens on a situation, steps 1 and 5 show the problem before the feature, and step 8 answers the opening question (a trusted `SupportOutput` plus a request limit) and names the cost (a limit can cut a good run short). The rule 'the picture changes first' cannot be checked from the pack because it has no visual data. Step 6's 'can be set on the agent' names only one of the three places the budget can be set (agent, single run, per output tool). That narrows the scope without misleading, so it is not flagged."
+  }
+}

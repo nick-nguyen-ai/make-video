@@ -1,0 +1,98 @@
+[
+  {
+    "id": "context-window-001",
+    "text": "The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "The context window",
+    "quote": "The context window is the total amount of information available to Claude during a session. It does not reset between turns within a session."
+  },
+  {
+    "id": "context-window-002",
+    "text": "Everything accumulates in the context window: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "The context window",
+    "quote": "Everything accumulates: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs."
+  },
+  {
+    "id": "context-window-009",
+    "text": "Large tool outputs consume significant context, and reading a big file or running a command with verbose output can use thousands of tokens in a single turn.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "What consumes context",
+    "quote": "Large tool outputs consume significant context. Reading a big file or running a command with verbose output can use thousands of tokens in a single turn."
+  },
+  {
+    "id": "context-engineering-004",
+    "text": "Context engineering is the art and science of curating what will go into the limited context window from a constantly evolving universe of possible information.",
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "heading": "Context engineering vs. prompt engineering",
+    "quote": "Context engineering is the art and science of curating what will go into the limited context window from that constantly evolving universe of possible information."
+  },
+  {
+    "id": "context-engineering-011",
+    "text": "Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome.",
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "heading": "The anatomy of effective context",
+    "quote": "good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome."
+  },
+  {
+    "id": "context-engineering-030",
+    "text": "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.",
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "heading": "Compaction",
+    "quote": "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary."
+  },
+  {
+    "id": "context-engineering-034",
+    "text": "Overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later.",
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "heading": "Compaction",
+    "quote": "overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later."
+  },
+  {
+    "id": "claude-md-memory-001",
+    "text": "Each Claude Code session begins with a fresh context window, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "heading": "How Claude remembers your project",
+    "quote": "Each Claude Code session begins with a fresh context window. CLAUDE.md files and auto memory carry knowledge across sessions:"
+  },
+  {
+    "id": "claude-md-memory-002",
+    "text": "CLAUDE.md files are instructions you write to give Claude persistent context.",
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "heading": "How Claude remembers your project",
+    "quote": "instructions you write to give Claude persistent context."
+  },
+  {
+    "id": "claude-md-memory-003",
+    "text": "Auto memory is notes Claude writes itself based on your corrections and preferences.",
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "heading": "How Claude remembers your project",
+    "quote": "notes Claude writes itself based on your corrections and preferences"
+  },
+  {
+    "id": "auto-memory-008",
+    "text": "Claude does not save something every session, and it decides what is worth remembering based on whether the information would be useful in a future conversation.",
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "heading": "Auto memory",
+    "quote": "Claude doesn't save something every session. It decides what's worth remembering based on whether the information would be useful in a future conversation."
+  },
+  {
+    "id": "claude-md-memory-010",
+    "text": "Claude treats CLAUDE.md files and auto memory as context, and they are not enforced configuration.",
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "heading": "CLAUDE.md vs auto memory",
+    "quote": "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration."
+  }
+]

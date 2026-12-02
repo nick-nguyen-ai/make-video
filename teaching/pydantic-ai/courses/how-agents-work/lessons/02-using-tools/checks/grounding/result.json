@@ -1,0 +1,103 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "02-using-tools",
+  "checked": "2026-12-01",
+  "passed": false,
+  "runs": 3,
+  "agree": 2,
+  "blocking": [
+    {
+      "unit": "lesson",
+      "step": null,
+      "question": "G8",
+      "title": "Answers the question",
+      "text": "",
+      "flagged_by": "3 of 3",
+      "quotes": [
+        "How does an agent get something done that a model cannot do by itself?"
+      ],
+      "fix": "Close on the loop: the model asks for the tool, the agent runs it and sends the result back, and this repeats until the model sends its final response."
+    }
+  ],
+  "advisory": [
+    {
+      "unit": "2.2",
+      "step": 2,
+      "question": "G12",
+      "title": "One statement",
+      "text": "Function tools are the answer.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "Function tools are the answer."
+      ],
+      "fix": ""
+    },
+    {
+      "unit": "4.4",
+      "step": 4,
+      "question": "G12",
+      "title": "One statement",
+      "text": "It does not answer yet.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "It does not answer yet."
+      ],
+      "fix": ""
+    },
+    {
+      "unit": "6.5",
+      "step": 6,
+      "question": "G12",
+      "title": "One statement",
+      "text": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "The same loop turns again: the model asks, the agent runs, the result goes back."
+      ],
+      "fix": ""
+    },
+    {
+      "unit": "8.3",
+      "step": 8,
+      "question": "G12",
+      "title": "One statement",
+      "text": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "The default retry count is 1, but it can be changed for the whole agent or for a specific tool."
+      ],
+      "fix": ""
+    },
+    {
+      "unit": "lesson",
+      "step": null,
+      "question": "G9",
+      "title": "Story style",
+      "text": "",
+      "flagged_by": "1 of 3",
+      "quotes": [
+        "The last step answers the opening question and names a limit or cost."
+      ],
+      "fix": "Make the last step answer the opening question (register a tool; the model asks, the agent runs it, the result goes back until the final response) and then name the retry limit."
+    }
+  ],
+  "inputs": {
+    "script.json": "45b409b322b83ab44a3b3cf9c8421089dc0b9eadcd3e998465499602a1800aa5",
+    "cited statements": "2007da070d9d3ca04f7666a32ba4b7a41ac2ccb0dbd7f3d1544baf3d36ed6712",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "27691fe0bcc003dd1ff05f650e78f0bc4d697c63a94c0ef9e9fa4697e22d8631"
+  },
+  "round": 1,
+  "units": 39,
+  "closed": 4,
+  "sent": 35,
+  "answers_sha256": {
+    "run-1": "b7a6120d8499a6a1d909057c7e1e96a2cf691f06e41bfeaa94a2cbc13c450afb",
+    "run-2": "3e7a4d97faa5842c1e0af94c96b470b9193cfbabceff8e4a1dbf3a62dd0c2df1",
+    "run-3": "c7e06d529834d508d89f471c96124cec08eaa6b96d3a6ff76201691593cfe064"
+  },
+  "wrote": {
+    "grounding-judgement.json": "0cc5e0f713e31443bea1cc47b6bb69bd0016d5f5574082efb2a577e607465431"
+  }
+}

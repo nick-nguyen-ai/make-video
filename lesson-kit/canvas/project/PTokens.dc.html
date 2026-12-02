@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player foundations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/a23938a3b0df80f1e0ccacf68e1b255c") format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/85b41bbf803fd8953ab10b3a7150e68e") format("truetype");font-weight:700;font-style:normal}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1440px; min-height: 2480px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+
+<h1 class="ps-h1">Player foundations</h1>
+<p class="ps-lede">An internal learning product: plain, confident, high contrast. Grey and white surfaces, black ink, and one yellow accent that always means "this is happening now". Every value here is a token in player.css, and both fonts ship as files with the lesson.</p>
+
+<section class="ps-sec">
+<h2 class="ps-h2">Colour tokens - light and dark</h2>
+<div class="ps-cols" style="grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)">
+<div>
+<div class="ps-tok ps-thead"><span>Token</span><span></span><span>Light</span><span></span><span>Dark</span><span>Use</span></div>
+<sc-for list="{{ui}}" as="t" hint-placeholder-count="24">
+<div class="ps-tok"><code class="ps-mono">{{t.n}}</code><i data-theme="light" style="background: var({{t.n}})"></i><code class="ps-mono">{{t.l}}</code><i data-theme="dark" style="background: var({{t.n}})"></i><code class="ps-mono">{{t.d}}</code><span>{{t.u}}</span></div>
+</sc-for>
+</div>
+<div>
+<div class="ps-tok ps-thead"><span>Block faces</span><span></span><span>Light</span><span></span><span>Dark</span><span>Use</span></div>
+<sc-for list="{{faces}}" as="t" hint-placeholder-count="14">
+<div class="ps-tok"><code class="ps-mono">{{t.n}}</code><i data-theme="light" style="background: var({{t.n}})"></i><code class="ps-mono">{{t.l}}</code><i data-theme="dark" style="background: var({{t.n}})"></i><code class="ps-mono">{{t.d}}</code><span>{{t.u}}</span></div>
+</sc-for>
+<p class="ps-note">A block has a lit top face and a side colour. The left face is mixed from the two, so it needs no token of its own. In dark the faces are re-chosen as warm greys and the outline turns light, so the silhouette is still the strongest edge. The yellow block keeps its yellow in both themes, with black glyphs on it.</p>
+
+<h3 class="ps-h3">Both themes in use</h3>
+<div class="ps-cols" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="pp-theme" data-theme="{{th.id}}" style="padding: 18px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--line)">
+<p class="pp-label">{{th.name}}</p>
+<div class="pp-stage" style="height: 170px; position: relative; border: 1px solid var(--line)">
+<div class="nd is-active" style="--nw: 96px; left: 30%; top: 62%"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Agent, active"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+<div class="nd" style="--nw: 96px; left: 74%; top: 62%"><svg class="pl pl-f-yellow pl-outside" viewBox="-20 -28 168 176" role="img" aria-label="Language model, outside our control"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-neural-nodes" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Model</span></div>
+</div>
+<div class="pp-key" style="margin-top: 0"><p class="pp-label">Key idea</p><p>The model decides. The agent does the work.</p></div>
+<div style="display: flex; gap: 8px"><button class="pp-btn" type="button">Back</button><button class="pp-btn pp-btn-next" type="button">Next<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ps-sec">
+<div class="ps-cols" style="grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr)">
+<div>
+<h2 class="ps-h2">Type - two bundled families</h2>
+<div class="ps-cols" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div class="ps-panel">
+<p class="pp-label">Every word</p>
+<p style="margin: 8px 0 0; font: 700 34px/1.1 var(--font); letter-spacing: -0.02em">Instrument Sans</p>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--body)">Aa Bb Cc 0123456789 - a plain neo-grotesque that holds up at 11 px on a block.</p>
+<table class="ps-table" style="margin-top: 12px">
+<tr><td>Licence</td><td>SIL Open Font Licence 1.1, no Reserved Font Name</td></tr>
+<tr><td>Files</td><td>Regular 400, Bold 700, Italic 400 (TrueType)</td></tr>
+<tr><td>Source</td><td>The Instrument Sans Project Authors</td></tr>
+</table>
+</div>
+<div class="ps-panel">
+<p class="pp-label">Code only</p>
+<p style="margin: 8px 0 0; font: 700 28px/1.2 var(--mono)">JetBrains Mono</p>
+<p style="margin: 6px 0 0; font: 14px/1.5 var(--mono); color: var(--body)">def check(call): 0O 1lI</p>
+<table class="ps-table" style="margin-top: 12px">
+<tr><td>Licence</td><td>SIL Open Font Licence 1.1, no Reserved Font Name</td></tr>
+<tr><td>Files</td><td>Regular 400, Bold 700 (TrueType)</td></tr>
+<tr><td>Source</td><td>The JetBrains Mono Project Authors</td></tr>
+</table>
+</div>
+</div>
+<p class="ps-note">Why these two: both are open licence with no Reserved Font Name, so the offline build may subset them for pages and videos without renaming. Only two weights are used, 400 and 700, so nothing is ever synthesised. The licence files sit next to the fonts in lesson-kit/fonts.</p>
+<table class="ps-table" style="margin-top: 16px">
+<tr><th>Role</th><th>Sample</th><th>Size / line / weight</th></tr>
+<tr><td>Step title</td><td><span style="font: 700 27px/1.12 var(--font); letter-spacing: -0.02em">The guardrail checks the call</span></td><td class="ps-mono">27 / 1.12 / 700</td></tr>
+<tr><td>Body</td><td><span style="font-size: 16px; color: var(--body)">The call goes to the guardrail first.</span></td><td class="ps-mono">16 / 1.55 / 400</td></tr>
+<tr><td>Label</td><td><span class="pp-label">Facts so far</span></td><td class="ps-mono">12 / 1.3 / 700, +0.1em, caps</td></tr>
+<tr><td>Block name</td><td><span class="tag" style="display: inline-block">Guardrail</span></td><td class="ps-mono">12 / 1.25 / 700 (11 to 13)</td></tr>
+<tr><td>Small</td><td><span style="font-size: 14px">Tool calls proposed</span></td><td class="ps-mono">14 / 1.5 / 400</td></tr>
+<tr><td>Code</td><td><span style="font: 12.5px/1.65 var(--mono)">return Allowed()</span></td><td class="ps-mono">12.5 / 1.65 / 400 mono</td></tr>
+</table>
+</div>
+<div>
+<h2 class="ps-h2">Shape language</h2>
+<table class="ps-table">
+<tr><th>Thing</th><th>Corner</th><th>Edge</th></tr>
+<tr><td>Panels, cards, columns</td><td>Square</td><td>1 px line, no shadow</td></tr>
+<tr><td>Chips, level and step tags</td><td>4 px</td><td>Filled, no border</td></tr>
+<tr><td>Buttons</td><td>6 px</td><td>1.5 px line; Next is solid ink</td></tr>
+<tr><td>Code panel</td><td>6 px</td><td>Solid ink panel</td></tr>
+<tr><td>Name tags and notes</td><td>Pill</td><td>Tag: 1.5 px ink. Note: solid fill</td></tr>
+<tr><td>Key idea box</td><td>8 px</td><td>2 px ink, hard 4 px yellow offset - the one shadow</td></tr>
+</table>
+<p class="ps-note">Emphasis is a black fill or a yellow fill, never a tint of another colour. Green and red appear only as solid signals: an ok badge, a failure cross, a success or failure note.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px">
+<span class="pp-tagk">How it works</span><span class="pp-tagk is-fail">Failure</span><span class="pp-chip" style="background: var(--bar-chip)">Beginner</span>
+<span class="note lead-none" style="position: static">decides to use a tool</span><span class="note note-ok lead-none" style="position: static">allowed</span><span class="note note-fail lead-none" style="position: static">blocked</span>
+</div>
+<div class="pp-key"><p class="pp-label">Key idea</p><p>Check before acting, not after.</p></div>
+
+<h2 class="ps-h2" style="margin-top: 32px">Canvas and drawing grid</h2>
+<div class="ps-cols" style="grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start">
+<div class="pp-stage" style="height: 200px; border: 1px solid var(--line); position: relative">
+<div class="nd" style="--nw: 120px; left: 50%; top: 68%"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="A block standing on the dot canvas"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg></div>
+</div>
+<table class="ps-table">
+<tr><td>Canvas</td><td>Dots of --dot, 1.2 px, every 22 px. No line grid.</td></tr>
+<tr><td>Projection</td><td>2 to 1 isometric: ground lines rise 1 for every 2 across.</td></tr>
+<tr><td>Footprint</td><td>Every part stands on a 2 by 2 cell footprint in a 168 by 176 unit drawing.</td></tr>
+<tr><td>Height</td><td>Block 40, tall block 64, cube 38, slabs 5 to 14 units.</td></tr>
+<tr><td>Outline</td><td>3.2 units, about 2 px at lesson size, rounded joins and corners.</td></tr>
+<tr><td>Glyph</td><td>Stands upright on the face it names, 18 to 22 px at lesson size.</td></tr>
+<tr><td>Spacing</td><td>Neighbours at least 190 px apart on the desktop diagram, 130 px on a phone.</td></tr>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ps-sec">
+<h2 class="ps-h2">Motion</h2>
+<div class="ps-cols" style="grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr)">
+<table class="ps-table">
+<tr><th>Event</th><th>What moves</th><th>Time</th><th>Easing</th></tr>
+<tr><td>Part enters</td><td>Rises 12 px and fades in. Its lines appear with it.</td><td class="ps-mono">320 ms</td><td class="ps-mono">ease-out</td></tr>
+<tr><td>Part leaves</td><td>Fades and sinks 8 px. Never slides sideways.</td><td class="ps-mono">220 ms</td><td class="ps-mono">ease-out</td></tr>
+<tr><td>Part goes idle</td><td>Faces and outline switch to the ghost greys. Position does not change.</td><td class="ps-mono">180 ms</td><td class="ps-mono">ease-out</td></tr>
+<tr><td>Part becomes active</td><td>The yellow pad and the yellow name tag appear together.</td><td class="ps-mono">180 ms</td><td class="ps-mono">ease-out</td></tr>
+<tr><td>Packet travels</td><td>Fades in at the sender, runs the line, fades out at the receiver.</td><td class="ps-mono">220 ms a cell</td><td class="ps-mono">ease-move</td></tr>
+<tr><td>Ok</td><td>The tick badge pops in once.</td><td class="ps-mono">320 ms</td><td class="ps-mono">ease-out</td></tr>
+<tr><td>Failure</td><td>The part shakes 4 px once, turns grey and shows the red cross.</td><td class="ps-mono">320 ms</td><td class="ps-mono">ease-out</td></tr>
+</table>
+<div>
+<p style="margin: 0"><b>One thing moves at a time.</b> A step either brings parts in or sends packets, never both at once.</p>
+<p style="margin: 10px 0 0"><b>Yellow follows the action.</b> When a packet arrives, the pad moves to the receiver. Only one pad shows at any moment.</p>
+<p style="margin: 10px 0 0"><b>Reduced motion.</b> Packets appear at the receiver and parts switch state with no travel, rise or shake.</p>
+<p class="ps-mono" style="margin: 14px 0 0; color: var(--muted)">ease-out cubic-bezier(.2, .7, .2, 1)<br>ease-move cubic-bezier(.45, 0, .25, 1)</p>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2480}}'>
+class Component extends DCLogic {
+renderVals() {
+var row = function (s) { var p = s.split('|'); return { n: p[0], l: p[1], d: p[2], u: p[3] }; };
+var ui = [
+'--yellow|#ffcc00|#ffcc00|The accent: what is happening now',
+'--yellow-tint|#fff7cf|#3a3214|Current step row, changed fact row',
+'--yellow-edge|#d6a800|#d6a800|Side of the yellow block',
+'--ink|#111111|#f2f2ef|Titles, outlines, Next button',
+'--body|#333333|#d6d6d1|Body text',
+'--muted|#6d6d6d|#a3a39d|Labels, secondary text',
+'--quiet|#8b8b88|#86867f|Steps not reached yet',
+'--page|#efefec|#121211|Page behind the columns',
+'--canvas|#f7f7f4|#1a1a19|Diagram canvas',
+'--panel|#ffffff|#1f1f1e|Columns, cards, tags',
+'--line|#e1e1df|#2f2f2d|Hairlines',
+'--line-2|#c9c9c6|#474743|Borders, label pills',
+'--dot|#cfcfca|#363632|Canvas dots',
+'--ok|#0b7a3b|#3ec46d|Ok badge, success note',
+'--fail|#d92d20|#ff5a4d|Failure cross, failure note, failed line',
+'--code-bg|#111111|#0b0b0b|Code panel, play dock',
+'--code-ink|#f1f1f1|#f1f1f1|Code text',
+'--code-kw|#ffcc00|#ffcc00|Keywords, highlighted line edge',
+'--bar-bg|#ffcc00|#0b0b0a|Top bar',
+'--bar-muted|#3a3200|#a3a39d|Lesson question in the top bar',
+'--link-on|#111111|#f2f2ef|Active connection',
+'--link-idle|#9a9a96|#6f6f69|Idle connection'
+].map(row);
+var faces = [
+'--blk-white-top|#ffffff|#3d3d3a|White block, top',
+'--blk-white-side|#cfcfca|#262624|White block, side',
+'--blk-light-top|#ededea|#30302e|Light grey block, top',
+'--blk-light-side|#bdbdb7|#1d1d1c|Light grey block, side',
+'--blk-pale-top|#f4f4f1|#363633|Pale grey block, top',
+'--blk-pale-side|#cfcfca|#232321|Pale grey block, side',
+'--blk-yellow-top|#ffcc00|#ffcc00|Outside our control, top',
+'--blk-yellow-side|#d6a800|#a88400|Outside our control, side',
+'--ghost-top|#ededea|#2c2c2a|Idle part, top',
+'--ghost-right|#d2d2cd|#212120|Idle part, side',
+'--ghost-line|#a9a9a4|#62625d|Idle part, outline',
+'--err-top|#ededea|#2a2a28|Failed part, top',
+'--blk-line|#111111|#f2f2ef|Block outline and glyph',
+'--pad-line|#111111|#f2f2ef|Active pad outline'
+].map(row);
+return { ui: ui, faces: faces, themes: [{ id: 'light', name: 'Light' }, { id: 'dark', name: 'Dark' }] };
+}
+}
+</script>
+</body>
+</html>

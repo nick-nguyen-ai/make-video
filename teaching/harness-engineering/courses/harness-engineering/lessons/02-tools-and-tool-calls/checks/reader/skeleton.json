@@ -1,0 +1,96 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "title": "Text is not enough",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "title": "Built-in tools for failing tests",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "title": "Claude asks, the SDK runs",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "title": "Descriptions steer the calls",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "title": "Clear, distinct tools",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "title": "Return what matters",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "title": "How the failing tests get fixed",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "opening_answer": "",
+    "check_answers": [
+      "",
+      "",
+      ""
+    ],
+    "answers": {
+      "R1": ""
+    },
+    "quotes": {
+      "R1": ""
+    },
+    "problems": []
+  }
+]

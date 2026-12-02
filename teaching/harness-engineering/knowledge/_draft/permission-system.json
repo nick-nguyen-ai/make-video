@@ -1,0 +1,139 @@
+{
+  "id": "permission-system",
+  "title": "The permission system",
+  "description": "Tiered approval by tool type, allow and deny options, and prompts.",
+  "understand_before": [
+    "permission-modes",
+    "hooks"
+  ],
+  "statements": [
+    {
+      "id": "permission-system-001",
+      "text": "`allowed_tools` / `allowedTools` auto-approves listed tools, so an agent with `[\"Read\", \"Glob\", \"Grep\"]` in its allowed tools list runs those tools without prompting, with exceptions such as reads from network paths.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "`allowed_tools` / `allowedTools`** auto-approves listed tools. An agent with `[\"Read\", \"Glob\", \"Grep\"]` in its allowed tools list runs those tools without prompting, with exceptions such as reads from",
+      "critical": true
+    },
+    {
+      "id": "permission-system-002",
+      "text": "Tools not listed in the allow list are still available, and calls to them that need approval fall through to the permission mode and `canUseTool`.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "Tools not listed are still available, and calls to them that need approval fall through to the permission mode and `canUseTool`.",
+      "critical": true
+    },
+    {
+      "id": "permission-system-003",
+      "text": "`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "`disallowed_tools` / `disallowedTools`** blocks listed tools, regardless of other settings.",
+      "critical": true
+    },
+    {
+      "id": "permission-system-004",
+      "text": "`permission_mode` / `permissionMode` controls how much human oversight you want.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "`permission_mode` / `permissionMode`** controls how much human oversight you want.",
+      "critical": true
+    },
+    {
+      "id": "permission-system-005",
+      "text": "Claude Code supports fine-grained permissions so that you can specify exactly what the agent is allowed to do and what it can't.",
+      "source_id": "docs-permissions",
+      "heading": "Configure permissions",
+      "quote": "Claude Code supports fine-grained permissions so that you can specify exactly what the agent is allowed to do and what it can't.",
+      "critical": false
+    },
+    {
+      "id": "permission-system-006",
+      "text": "Permission settings can be checked into version control to share with every developer in an organization, and each developer can customize their own.",
+      "source_id": "docs-permissions",
+      "heading": "Configure permissions",
+      "quote": "You can check permission settings into version control to share them with every developer in your organization, and each developer can customize their own.",
+      "critical": false
+    },
+    {
+      "id": "permission-system-007",
+      "text": "Claude Code uses a tiered permission system to balance power and safety.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "Claude Code uses a tiered permission system to balance power and safety.",
+      "critical": false
+    },
+    {
+      "id": "permission-system-008",
+      "text": "Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "Read-only | File reads, Grep | No, within the [working directory and additional directories](#working-directories) | N/A",
+      "critical": true
+    },
+    {
+      "id": "permission-system-009",
+      "text": "Bash commands need approval except a built-in set of read-only commands, and \"Yes, and don't ask again\" lasts permanently per repository and command.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "Bash commands | Shell execution | Yes, except a built-in set of [read-only commands](#read-only-commands) | Permanently per repository and command",
+      "critical": true
+    },
+    {
+      "id": "permission-system-010",
+      "text": "File modification needs approval except files such as Claude Code's own plan and auto memory files, and \"Yes, and don't ask again\" lasts until session end.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "File modification | Edit/write files | Yes, except files such as Claude Code's own plan and [auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) files | Until session end",
+      "critical": true
+    },
+    {
+      "id": "permission-system-011",
+      "text": "`WebFetch` needs approval except a built-in set of preapproved documentation domains, and \"Yes, and don't ask again\" lasts permanently per repository and domain.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "Web fetch | WebFetch | Yes, except a built-in set of [preapproved documentation domains](https://code.claude.com/docs/en/tools-reference.md#webfetch-tool-behavior) | Permanently per repository and domain",
+      "critical": true
+    },
+    {
+      "id": "permission-system-012",
+      "text": "`WebSearch` needs approval, and \"Yes, and don't ask again\" lasts permanently per repository.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "Web search | WebSearch | Yes | Permanently per repository",
+      "critical": true
+    },
+    {
+      "id": "permission-system-013",
+      "text": "The table of tool types shows whether Manual mode asks before the action runs.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "The table shows, for each tool type, whether Manual mode asks before the action runs.",
+      "critical": false
+    },
+    {
+      "id": "permission-system-014",
+      "text": "In auto mode a classifier reviews actions instead of the user.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "in auto mode a classifier reviews actions instead of you",
+      "critical": false
+    },
+    {
+      "id": "permission-system-016",
+      "text": "A file-modification approval is not saved to the settings file and lasts until the session ends.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "A file-modification approval isn't saved to the file: as the table shows, it lasts until the session ends.",
+      "critical": false
+    },
+    {
+      "id": "permission-system-017",
+      "text": "Claude Code offers the \"don't ask again\" and rest-of-session options only when the prompt can show everything they would allow, so a saved rule covers only what its option named.",
+      "source_id": "docs-permissions",
+      "heading": "Permission system",
+      "quote": "Claude Code offers those options only when the prompt can show you everything they would allow, so a rule you save from a prompt covers only what its option named.",
+      "critical": true
+    }
+  ]
+}

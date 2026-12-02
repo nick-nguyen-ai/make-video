@@ -1,0 +1,3 @@
+file 'D:/Project/make-video/teaching/harness-engineering/courses/harness-engineering/intro/video/assets/voice/parts/d1a9a05f3d2cca57.wav'
+file 'D:/Project/make-video/teaching/harness-engineering/courses/harness-engineering/intro/video/assets/voice/parts/gap-0.3.wav'
+file 'D:/Project/make-video/teaching/harness-engineering/courses/harness-engineering/intro/video/assets/voice/parts/74ff4e29c1468f28.wav'

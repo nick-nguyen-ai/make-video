@@ -1,0 +1,180 @@
+{
+  "id": "01-running-an-agent",
+  "title": "What happens when you run an agent",
+  "question": "What happens between asking an agent a question and reading its answer?",
+  "answer": "The agent sends your message to a model, holds a conversation with it until a final response arrives, and hands you a result whose output is the answer.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "You can read simple Python: functions, classes and decorators.",
+  "assumed_terms": [
+    "Python",
+    "function",
+    "class",
+    "constructor",
+    "parameter",
+    "attribute"
+  ],
+  "carried_example": [
+    "dice game"
+  ],
+  "terms": [
+    {
+      "term": "instructions",
+      "step": 3
+    },
+    {
+      "term": "output type",
+      "step": 6
+    }
+  ],
+  "steps": [
+    {
+      "title": "A question for a model",
+      "body": [
+        "Your Python program is running a dice game. A player has made a guess, and you want a language model to tell them how it went.",
+        "Something has to carry that question to the model and bring an answer back."
+      ],
+      "background": "A language model, often shortened to LLM, is a program that reads text and writes text in reply.",
+      "cites": []
+    },
+    {
+      "title": "Meet the agent",
+      "body": [
+        "Pydantic AI is the Python AI SDK this course is about. In it, agents are the primary interface for interacting with LLMs.",
+        "You can think of an agent, the `Agent` class, as a container for a set of components. The dice game will fill that container in the next steps."
+      ],
+      "background": "An SDK is a library: code written by others that your program can use.",
+      "cites": [
+        "agent-008",
+        "agent-001",
+        "agent-002"
+      ]
+    },
+    {
+      "title": "Instructions set the rules",
+      "body": [
+        "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "Instructions you already know when writing the code are static. They go in the `instructions` parameter of the `Agent` constructor."
+      ],
+      "cites": [
+        "instructions-001",
+        "instructions-002"
+      ]
+    },
+    {
+      "title": "Choose a model",
+      "body": [
+        "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "Virtually every model and provider can be used, and they are swappable with a string. The dice game names its model with such a string."
+      ],
+      "background": "A provider is a company or service that runs language models.",
+      "cites": [
+        "agent-005",
+        "agent-006"
+      ]
+    },
+    {
+      "title": "Run the agent",
+      "body": [
+        "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
+        "The agent sends the prompts to the LLM, including the user's message. Running the agent means conducting a conversation with the LLM until a final response is reached."
+      ],
+      "note": {
+        "title": "Key idea",
+        "text": "Running an agent means conducting a conversation with the LLM until a final response is reached."
+      },
+      "background": "A synchronous function finishes its work before your program moves on to the next line.",
+      "cites": [
+        "agent-run-003",
+        "agent-run-005",
+        "tool-call-loop-001"
+      ]
+    },
+    {
+      "title": "The run ends",
+      "body": [
+        "Output is the final value returned from running an agent. An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "The dice game agent specifies none. Any plain text response from the model is then used as the output, and the run ends when it arrives."
+      ],
+      "cites": [
+        "agent-run-009",
+        "agent-004",
+        "structured-output-003",
+        "agent-run-010"
+      ]
+    },
+    {
+      "title": "Read the answer",
+      "body": [
+        "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
+        "The output is wrapped in a result so that you can access other data about the run as well. The result also records the run's duration."
+      ],
+      "cites": [
+        "agent-run-004",
+        "agent-run-011"
+      ]
+    },
+    {
+      "title": "How long can a run be?",
+      "body": [
+        "The dice game's run was a conversation the agent held for it, from message to output.",
+        "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run. A separate guard does exist by default: a limit on requests to the model. The last lesson shows it."
+      ],
+      "cites": [
+        "agent-run-006",
+        "usage-limits-004",
+        "usage-limits-006"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "Where do static instructions go?",
+      "a": "In the `instructions` parameter of the `Agent` constructor.",
+      "cites": [
+        "instructions-002"
+      ]
+    },
+    {
+      "q": "The agent specifies no output type. What is used as the output?",
+      "a": "Any plain text response from the model.",
+      "cites": [
+        "structured-output-003"
+      ]
+    },
+    {
+      "q": "Where does your program read the final answer of a run?",
+      "a": "From the result's `output` attribute.",
+      "cites": [
+        "agent-run-004"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "agent-008": 1,
+      "agent-001": 1,
+      "agent-002": 1,
+      "instructions-001": 1,
+      "instructions-002": 1,
+      "agent-005": 1,
+      "agent-006": 1,
+      "agent-run-003": 1,
+      "agent-run-005": 1,
+      "tool-call-loop-001": 1,
+      "agent-run-009": 1,
+      "agent-004": 1,
+      "structured-output-003": 1,
+      "agent-run-010": 1,
+      "agent-run-004": 1,
+      "agent-run-011": 1,
+      "agent-run-006": 1,
+      "usage-limits-004": 1,
+      "usage-limits-006": 1
+    },
+    "source_versions": [
+      "v2.70.0"
+    ],
+    "checked": "2026-11-28"
+  }
+}

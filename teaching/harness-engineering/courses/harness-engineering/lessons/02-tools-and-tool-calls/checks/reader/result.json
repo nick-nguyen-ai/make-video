@@ -1,0 +1,51 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "02-tools-and-tool-calls",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "npm test"
+      ],
+      "fix": "Never said what npm is or that npm test runs the project's tests."
+    },
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "Avoid ambiguity"
+      ],
+      "fix": "The word ambiguity is not explained; plain wording such as unclear meaning would help."
+    }
+  ],
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420",
+    "reader/3-02-tools-and-tool-calls.txt": "6a092c67daefc944d4f816a89e449be9d1d7df6227e0c94641b823e2719565f8"
+  },
+  "round": 2,
+  "units": 8,
+  "closed": 0,
+  "sent": 8,
+  "answers_sha256": {
+    "run-1": "6cfdcfd988ebf96940a2f2a3303053881d790fd6c8a47754db181b37848fd867"
+  },
+  "wrote": {
+    "reader-report.json": "3b5af8018c6c489ca6de13b909a7d5162f21d9ca11d5c0efbf79c9fe625c1639"
+  }
+}

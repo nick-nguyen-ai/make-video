@@ -1,0 +1,7 @@
+# Copy this folder into your workspace as <workspace>/<topic>/ and change every value.
+title: Your topic
+description: One sentence on what a learner will understand by the end.
+source_name: the team's documentation
+# Where a reader can open a source passage. {version} and {file} are filled in per passage. It is only
+# written as a link on the built site; nothing is fetched from it. An internal wiki or file share works.
+source_url: "https://docs.internal.example/{version}/{file}"

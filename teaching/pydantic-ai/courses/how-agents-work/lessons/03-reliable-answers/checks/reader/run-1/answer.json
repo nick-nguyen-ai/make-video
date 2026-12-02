@@ -1,0 +1,178 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-reliable-answers",
+  "run": 1,
+  "reader_file": "4-03-reliable-answers.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Text is hard to use",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "Ask for a shape",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "type unions",
+          "fix": "Never explained what a type union is."
+        },
+        {
+          "q": "R2",
+          "quote": "dataclasses",
+          "fix": "Not explained; the lessons only say what a Pydantic model is."
+        },
+        {
+          "q": "R2",
+          "quote": "simple scalar types",
+          "fix": "Not said which types count as scalar."
+        },
+        {
+          "q": "R3",
+          "quote": "`SupportOutput`",
+          "fix": "Not shown what fields SupportOutput has."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "The model must comply",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "parameters schema",
+          "fix": "Not explained what a parameters schema of a tool is."
+        },
+        {
+          "q": "R2",
+          "quote": "output function",
+          "fix": "Said to be left out, so I cannot tell what it is."
+        },
+        {
+          "q": "R2",
+          "quote": "special output tool",
+          "fix": "Not explained how an output tool differs from the dice tool."
+        },
+        {
+          "q": "R3",
+          "quote": "tool calling capability",
+          "fix": "Lesson 2 shows tools but not this phrase."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Checked on arrival",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Add your own check",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "`ModelRetry`",
+          "fix": "Unclear what raising it does beyond using a retry."
+        },
+        {
+          "q": "R3",
+          "quote": "output validator",
+          "fix": "Hard to tell it from Pydantic validation in step 4."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Retries are a budget",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "A ceiling on the run",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "model turns",
+          "fix": "Not defined; guessed as one request to the model."
+        },
+        {
+          "q": "R3",
+          "quote": "`usage_limits`",
+          "fix": "Not shown how it is set."
+        }
+      ]
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "What reliability costs",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "Give the agent an output type so the model's reply is checked and shaped as structured data, with retries when a check fails, and use a request limit (default 50) so a run cannot go on forever.",
+      "check_answers": [
+        "It defaults to 1.",
+        "The default request_limit is 50.",
+        "The run raises UsageLimitExceeded instead of returning a result."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "Pydantic validates the data returned by the model."
+      },
+      "problems": []
+    }
+  ]
+}

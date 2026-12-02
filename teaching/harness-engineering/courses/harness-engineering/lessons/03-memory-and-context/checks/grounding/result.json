@@ -1,0 +1,42 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "03-memory-and-context",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "7.2",
+      "step": 7,
+      "question": "G12",
+      "title": "One statement",
+      "text": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions."
+      ],
+      "fix": "",
+      "by": "kept: checker, 1 run(s), 2026-12-01"
+    }
+  ],
+  "inputs": {
+    "script.json": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
+    "cited statements": "7f1134d54e5004ec0a51444008328b8bd772479b99d872a6647386db23d70673",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "53f42f8088f57fefd4afe885dd7d1ccf7b093ae1c50ef4150c878b868e3d196b",
+    "samples/script.json": "ffd42d1105d811cebd033d4e5c54bf8b44f27b03a3a68573668d3f3cb660309e"
+  },
+  "round": 1,
+  "units": 30,
+  "closed": 29,
+  "sent": 1,
+  "answers_sha256": {
+    "run-1": "19124ac70d6bcfd3e97e13347684c94c4bccd2df76846af11584df890d07bfb9"
+  },
+  "wrote": {
+    "grounding-judgement.json": "e9b35806791b72e35aa175e30be71410260394422e9b5d2121a60ee8a74fff60"
+  }
+}

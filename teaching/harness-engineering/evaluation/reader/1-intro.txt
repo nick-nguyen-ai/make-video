@@ -1,0 +1,22 @@
+LESSON: Harness engineering
+
+Before you start: You can read simple code, and you know what files, tests, shell commands and git are. You know that a language model (LLM) is a program that reads text and writes text in reply, and that an agent is a program that uses a language model to act. Plain English used here: orchestrates tool calls means coordinates the calls to tools, and a scaffold is a supporting frame. The lessons explain the harness, memory and context, and guardrails, permissions and hooks.
+
+Opening question: What will this course teach you?
+
+Step 1. Fix the failing tests
+You ask an agent to fix the failing tests in your project. Tools give your agent the ability to take action, and without tools Claude can only respond with text. This course shows what a model needs around it to work as an agent.
+[General background, not from the documentation] Claude is a language model made by Anthropic.
+
+Step 2. The harness around the model
+An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. The first lesson follows the failing tests through that harness and its loop.
+
+Step 3. Tools, memory, guardrails
+With tools, Claude can read files, run commands, search code, and interact with external services. The second lesson shows tools and tool calls. The third lesson shows memory and context. The fourth lesson shows guardrails, permissions and hooks.
+
+Step 4. What makes a good harness
+For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed. The last lesson shows what makes a good harness.
+
+Step 5. Built from the sources
+Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI. Each lesson shows the version it was built from and lists its sources. This course teaches what a model needs around it to work as an agent.
+

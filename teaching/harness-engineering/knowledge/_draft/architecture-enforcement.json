@@ -1,0 +1,104 @@
+{
+  "id": "architecture-enforcement",
+  "title": "Enforcing architecture and taste",
+  "description": "Mechanical rules, linters and layers that keep agent-written code coherent.",
+  "understand_before": [],
+  "statements": [
+    {
+      "id": "architecture-enforcement-001",
+      "text": "Documentation alone does not keep a fully agent-generated codebase coherent, and by enforcing invariants rather than micromanaging implementations the team lets agents ship fast without undermining the foundation.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "Documentation alone doesn’t keep a fully agent-generated codebase coherent. By enforcing invariants, not micromanaging implementations, we let agents ship fast without undermining the foundation.",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-002",
+      "text": "Each business domain is divided into a fixed set of layers, with strictly validated dependency directions and a limited set of permissible edges.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "Each business domain is divided into a fixed set of layers, with strictly validated dependency directions and a limited set of permissible edges.",
+      "critical": true
+    },
+    {
+      "id": "architecture-enforcement-003",
+      "text": "The architectural constraints are enforced mechanically via custom linters and structural tests.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "These constraints are enforced mechanically via custom linters (Codex-generated, of course!) and structural tests.",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-004",
+      "text": "Cross-cutting concerns such as auth, connectors, telemetry, and feature flags enter through a single explicit interface: Providers.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "Cross-cutting concerns (auth, connectors, telemetry, feature flags) enter through a single explicit interface: Providers.",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-005",
+      "text": "This kind of architecture is usually postponed until there are hundreds of engineers, but with coding agents it is an early prerequisite.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "This is the kind of architecture you usually postpone until you have hundreds of engineers. With coding agents, it’s an early prerequisite",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-006",
+      "text": "The team statically enforces structured logging, naming conventions for schemas and types, file size limits, and platform-specific reliability requirements with custom lints.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "we statically enforce structured logging, naming conventions for schemas and types, file size limits, and platform-specific reliability requirements with custom lints.",
+      "critical": true
+    },
+    {
+      "id": "architecture-enforcement-007",
+      "text": "Because the lints are custom, the team writes the error messages to inject remediation instructions into agent context.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "Because the lints are custom, we write the error messages to inject remediation instructions into agent context.",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-008",
+      "text": "With agents, rules become multipliers: once encoded, they apply everywhere at once.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "With agents, they become multipliers: once encoded, they apply everywhere at once.",
+      "critical": true
+    },
+    {
+      "id": "architecture-enforcement-009",
+      "text": "The team enforces boundaries centrally and allows autonomy locally.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "enforce boundaries centrally, allow autonomy locally.",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-010",
+      "text": "Human taste is fed back into the system continuously.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "Human taste is fed back into the system continuously.",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-011",
+      "text": "When documentation falls short, the team promotes the rule into code.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "When documentation falls short, we promote the rule into code",
+      "critical": false
+    },
+    {
+      "id": "architecture-enforcement-012",
+      "text": "The output meets the bar as long as it is correct, maintainable, and legible to future agent runs.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Enforcing architecture and taste",
+      "quote": "As long as the output is correct, maintainable, and legible to future agent runs, it meets the bar.",
+      "critical": false
+    }
+  ]
+}

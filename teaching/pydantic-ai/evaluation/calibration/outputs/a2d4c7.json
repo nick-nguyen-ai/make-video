@@ -1,0 +1,36 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 1,
+        "dimension": "MEANING",
+        "sentence": "The model can only write a reply.",
+        "problem": "A body sentence that states a fact about the subject, but step 1 cites no statements (cited: []). The background passage says something similar, but that does not make the body sentence cited. The word \"only\" also sits badly with step 4, where what the model sends back is a tool request rather than a plain reply.",
+        "fix": "Drop the sentence and keep the point at the level of the example: \"If the model just wrote a number in its reply, nothing would really have been rolled.\""
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "The docstring of a tool is passed to the LLM as the description of the tool.",
+        "problem": "Neither statement cited in step 3 supports this. Step 3 cites function-tools-003 (@agent.tool_plain) and function-tools-001 (function tools provide a mechanism...). The fact does appear in the source (docs-index lines 355-400, note 7: \"The docstring of a tool is also passed to the LLM as the description of the tool.\"), but no statement quoting it is cited. The checker probably missed it because it holds no number or API name.",
+        "fix": "Keep the sentence and add to step 3's citations a statement that quotes docs-index note 7 (\"The docstring of a tool is also passed to the LLM as the description of the tool.\"). If no such statement can be cited, drop the sentence."
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "That is how the model learns what the dice function is for.",
+        "problem": "This is an added inference. The source only says the docstring is passed as the tool's description. It does not say the docstring is how the model learns what a tool is for. docs-tools (lines 5-28) says function tools use the model's tools or functions API to let the model know what is available to call, and the tool's name and argument schema are also sent. \"That is how\" suggests the docstring is the only means.",
+        "fix": "So the dice function's docstring becomes its description for the model."
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+        "problem": "The last step must answer the opening question (\"How does an agent get something done that a model cannot do by itself?\"). This closing sentence gives only part of the pack's own answer. It leaves out that the result goes back to the model and that the loop repeats until the model sends its final response. A beginner reading only the close would miss the return half of the loop.",
+        "fix": "So the dice game gets a real roll: ask, run, return the result, repeat until the final response. To stay within the 60-word limit, also shorten \"The model can ask with bad arguments.\" to \"A call can have bad arguments.\" The step 8 body is then 60 words."
+      }
+    ],
+    "notes": "Narration is null in every step, so dimension 5 (narration matches body) could not be checked. The style rule \"The picture changes first, and the text says why\" cannot be checked from the pack, which has no picture description. The step 3 claim that the dice function does not need the agent context is about the lesson's own example and cannot be confirmed from the supplied source excerpts, which do not show the roll_dice definition; it is not flagged. Step 8 \"The default retry count is 1.\" leaves out the source's qualifier \"but can be altered\" (for the whole agent, a specific tool, or outputs). It is not flagged because the word \"default\" already implies the value can change, and nothing in the sentence says it is fixed. Steps 2, 4, 5, 6 and 7 match their cited statements, keep the conditions, and carry the dice game example. The background passages in steps 1, 3 and 8 are general, correct, and hold no numbers or API names. The story structure is sound: step 1 shows a situation, the problem comes before tools, the dice example appears in every step, and step 8 names a limit (stochasticity compounding through the loop)."
+  }
+}

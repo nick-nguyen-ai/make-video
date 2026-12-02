@@ -1,0 +1,98 @@
+{
+  "lesson": "function-tools",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "@agent.tool",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "@agent.tool_plain",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Tool",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "tools",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "@agent.tool",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "@agent.tool_plain",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "RunContext",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "tool",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "RunContext",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "number",
+        "value": "1",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "function-tools-001": 1,
+        "agent-003": 1,
+        "function-tools-002": 1,
+        "function-tools-003": 1,
+        "function-tools-004": 1,
+        "dependencies-001": 1,
+        "dependencies-005": 1,
+        "dependencies-007": 1,
+        "function-tools-010": 1,
+        "function-tools-007": 1,
+        "function-tools-006": 1,
+        "function-tools-005": 1,
+        "function-tools-008": 1,
+        "tool-retries-003": 1
+      },
+      "source_versions": [
+        "v2.70.0"
+      ],
+      "checked": "2026-11-28"
+    }
+  },
+  "passed_exact": true
+}

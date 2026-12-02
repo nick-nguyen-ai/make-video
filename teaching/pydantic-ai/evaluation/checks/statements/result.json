@@ -1,0 +1,22 @@
+{
+  "form": "statements",
+  "version": 2,
+  "target": "pydantic-ai",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 3,
+  "agree": 2,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "statement instructions-008": "477093bbf672211af3c0db1af5443aa5c445b27574b40f0693aa880f88b37ddc"
+  },
+  "answers_sha256": {
+    "run-1": "b4d684160e7112f9837ea7e918de77d8de92dd6a24003c8820f0e0d803dea7a3",
+    "run-2": "4073cfb154250afae128c0aba5efcd635ca5971aed852e648ced6b2cab196bf5",
+    "run-3": "f6e3553bde9297e721b6713d6bcbfa5237d69a2e8d8946a5ee206a16f95faafb"
+  },
+  "wrote": {
+    "verdicts.json": "6398f06c8d133e7400c707d9b505c04eeaa5c7e4c0e7b14ae672ee11cf7b17b1"
+  }
+}

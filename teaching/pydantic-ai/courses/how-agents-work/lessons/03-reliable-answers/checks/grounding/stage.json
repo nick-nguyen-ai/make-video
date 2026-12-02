@@ -1,0 +1,17 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "03-reliable-answers",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "8bbe80a75f2193c9f1de52db37657f5cda740fdbe25ebd3398ee17bbd49dddcc",
+    "cited statements": "a4bea95a15e2f3e4c484f934b96173068f6e119489a2536928066b8a48c96d9e",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "27691fe0bcc003dd1ff05f650e78f0bc4d697c63a94c0ef9e9fa4697e22d8631"
+  },
+  "units": 44,
+  "extra": {},
+  "skeleton_sha256": "c5a5ab2f38c3965e4ad80e228018b6e706a0b79fae785f8775946135b9cd4e89"
+}

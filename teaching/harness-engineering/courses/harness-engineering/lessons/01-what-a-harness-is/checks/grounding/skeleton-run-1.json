@@ -1,0 +1,61 @@
+[
+  {
+    "id": "8.1",
+    "scope": "sentence",
+    "step": 8,
+    "text": "Failing tests: the loop ends",
+    "cites": [
+      "agent-loop-006",
+      "agent-loop-010",
+      "evals-and-harness-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "8.4",
+    "scope": "sentence",
+    "step": 8,
+    "text": "An agent harness orchestrates those tool calls.",
+    "cites": [
+      "agent-loop-006",
+      "agent-loop-010",
+      "evals-and-harness-004"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "quotes": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "problems": []
+  }
+]

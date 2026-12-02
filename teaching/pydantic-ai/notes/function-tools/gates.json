@@ -1,0 +1,11 @@
+{
+  "script": {
+    "passed": true,
+    "exact_checks": "passed",
+    "grounding_judgement": "0 problems",
+    "first_time_reader": "answered opening question: True; blocking items: 0",
+    "reader_blocking_items": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-11-28"
+  }
+}

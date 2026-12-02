@@ -1,0 +1,22 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "The output is wrapped in a result so that you can access other data about the run as well.",
+        "problem": "Neither statement cited by step 7 (agent-run-004, agent-run-010) says this. It states a purpose (why the output is wrapped) that comes from an uncited source sentence (docs-output, lines 1-72: \"The output is wrapped in AgentRunResult or StreamedRunResult so that you can access other data, like usage of the run and message history.\"). The script cannot catch it because the sentence has no number or API name.",
+        "fix": "Add a statement for the docs-output sentence to step 7's citations and keep the sentence close to it: \"The output is wrapped in a result so that you can access other data too, like the run's usage and its message history.\" If no statement is added, delete the sentence."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "The walkthrough style requires that a feature is introduced by first showing what goes wrong without it. Step 3 opens with the definition of instructions and never shows the gap they fill in the dice game.",
+        "fix": "Open the step with the problem, told only through the example: \"On its own, the player's message does not say what game is being played or how a guess should be judged.\" Then: \"Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.\""
+      }
+    ],
+    "notes": "All other factual sentences match their cited statements, and no qualifier is dropped in a way that widens scope. In step 5, the source sentence describes the async run ('Run the agent asynchronously...'). Leaving out 'asynchronously' is correct here, because the source (docs-agent, Running Agents) says run_sync internally calls run. In step 6, the 'or str is one of the allowed options' branch is left out, but the sentence is limited to the dice game, which specifies no output type, so its scope is not widened. Step 8 puts the source's 'no limit to how many messages' next to the default request limit and calls that limit a guard, so a beginner is not misled. The background passages (LLM, SDK, provider, synchronous function) are general, correct, and contain no numbers or API names. Narration is null in every step, so there was nothing to compare with the body. The dice game example appears in all 8 steps. Step 1 shows a situation, not a definition. Step 8 sums up the opening question ('a conversation the agent held for it, from message to output') and names a limit (the default request limit). Steps 4 and 6 also introduce features without a separate failure beat. They were not flagged: step 4's model follows from the need set up in step 1, and step 6 explains a default the example relies on rather than a feature the example adopts. Whether the picture changes before the text could not be checked from the packs."
+  }
+}

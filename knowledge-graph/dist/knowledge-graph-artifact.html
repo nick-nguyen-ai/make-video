@@ -1,0 +1,2670 @@
+<title>Common Room Note Graph</title>
+<style>/* The only place colours, fonts and sizes are defined. Restyle the page here.
+   Night is the default look. Day is the same page under :root[data-look="light"], set only by the DAY button
+   or ?theme=light. It is our own attribute on purpose: a host page may set data-theme, and must not flip the look. */
+:root {
+  color-scheme: dark;
+  --page-bg: #05060b;
+  --card-bg: #0b0c14;
+  --ink: #eeedf7;
+  --ink-2: #a5a6bd;
+  --ink-3: #62647d;
+  --hair: #1c1e2e;
+  --hair-2: #2a2c40;
+  --pill-bg: #161827;
+  --field-bg: #10121d;
+  --accent: #a08bff;
+  --btn-bg: #ecebf5;
+  --btn-ink: #0b0c14;
+  --btn-hover: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 40px rgba(0, 0, 0, .45);
+
+  /* Graph. --blend is how light adds up on the canvas: "lighter" makes overlapping glows brighter. */
+  --blend: lighter;
+  --lavender: #7d78e8;
+  --glow: #3b30b8;
+  --dot-dark: #9aa0cf;
+  --dot-pale: #5b6090;
+
+  --f-people: #ff8f52;
+  --f-sources: #2ee6ad;
+  --f-projects: #5c9dff;
+  --f-ideas: #b085ff;
+  --f-daily: #ffcf4a;
+  --f-decisions: #ff5f72;
+
+  /* Coding agents: our own colours, not the products' brand colours. */
+  --agent-claude: #7c6cf2;
+  --agent-pi: #16b3a3;
+  --agent-codex: #7486a0;
+  --agent-gemini: #e04e8c;
+  --agent-cursor: #d39a2c;
+  --agent-aider: #27a3c7;
+  --agent-ring: #a08bff;
+  --ghost: #4a4d68;
+
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: Consolas, 'Courier New', monospace;
+}
+
+:root[data-look="light"] {
+  color-scheme: light;
+  --page-bg: #ececef;
+  --card-bg: #ffffff;
+  --ink: #18181b;
+  --ink-2: #52525b;
+  --ink-3: #a1a1aa;
+  --hair: #e7e7ea;
+  --hair-2: #dcdce0;
+  --pill-bg: #f2f1f6;
+  --field-bg: #fafafb;
+  --accent: #6d4ae0;
+  --btn-bg: #111114;
+  --btn-ink: #ffffff;
+  --btn-hover: #2a2a31;
+  --shadow: 0 1px 2px rgba(24, 24, 27, .06), 0 8px 30px rgba(24, 24, 27, .07);
+
+  --blend: source-over;
+  --lavender: #a69ce6;
+  --glow: #e3dcff;
+  --dot-dark: #3d3d46;
+  --dot-pale: #a9a9b4;
+
+  --f-people: #e8590c;
+  --f-sources: #12a87b;
+  --f-projects: #2f6fde;
+  --f-ideas: #7c3aed;
+  --f-daily: #c9971c;
+  --f-decisions: #e03131;
+
+  --agent-claude: #3d348b;
+  --agent-pi: #0f766e;
+  --agent-codex: #334155;
+  --agent-gemini: #9d174d;
+  --agent-cursor: #8a5a12;
+  --agent-aider: #155e75;
+  --agent-ring: #7c5cff;
+  --ghost: #8e8e99;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; background: var(--page-bg); overflow: hidden; }
+body { font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* Fixed 1080 x 1348 stage, scaled as one unit to fit the window. */
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1348px; transform-origin: 0 0; }
+.card {
+  position: absolute; left: 23px; top: 23px; width: 1034px; height: 1303px;
+  background: var(--card-bg); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+#graph {
+  position: absolute; left: 23px; top: 163px; width: 1034px; height: 774px; z-index: 1; cursor: grab; touch-action: none;
+  /* Zoomed in, the ball reaches the caption line: fade it out there so no dot sits under the text. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 22px, #000 50px); mask-image: linear-gradient(to bottom, transparent 22px, #000 50px);
+}
+#graph.dragging { cursor: grabbing; }
+#graph.hovering { cursor: pointer; }
+#overlay { position: absolute; left: 0; top: 0; width: 1080px; height: 1348px; z-index: 3; pointer-events: none; }
+
+.titlebar { height: 43px; display: flex; align-items: center; justify-content: center; position: relative; }
+.dots { position: absolute; left: 16px; display: flex; gap: 8px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--hair-2); }
+.theme-toggle {
+  position: absolute; right: 14px; top: 10px; font: 10px var(--font-mono); letter-spacing: .08em; color: var(--ink-2);
+  background: none; border: 1px solid var(--hair-2); border-radius: 999px; padding: 4px 10px; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.title { font: 12px var(--font-mono); color: var(--ink-2); letter-spacing: .06em; }
+.rule { height: 3px; background: linear-gradient(90deg, var(--f-sources), var(--f-daily) 45%, var(--f-people) 60%, var(--accent)); }
+
+.header { height: 94px; display: flex; border-bottom: 1px solid var(--hair); }
+.brand { width: 314px; display: flex; align-items: center; gap: 12px; padding-left: 16px; border-right: 1px solid var(--hair); }
+.mark { width: 40px; height: 40px; flex: none; }
+.brand-name { font: 23px/1.1 var(--font-serif); letter-spacing: -.01em; }
+.brand-sub { margin-top: 5px; font: 10px var(--font-mono); color: var(--accent); letter-spacing: .04em; }
+.stat { width: 180px; padding: 17px 16px 0; border-right: 1px solid var(--hair); }
+.stat:last-child { border-right: 0; }
+.stat-label { font: 9.5px var(--font-mono); letter-spacing: .14em; color: var(--ink-2); }
+.stat-num { font: 31px/1.15 var(--font-serif); margin-top: 3px; font-variant-numeric: tabular-nums lining-nums; }
+.stat-cap { font: 9.5px var(--font-mono); color: var(--ink-3); letter-spacing: .04em; }
+
+.graph-panel { position: relative; height: 774px; border-bottom: 1px solid var(--hair); }
+.graph-caption, .graph-status { position: absolute; top: 16px; z-index: 2; font: 10px var(--font-mono); letter-spacing: .12em; }
+.graph-caption { left: 16px; color: var(--ink-2); }
+.graph-status { right: 16px; color: var(--accent); }
+
+.bottom { display: flex; height: 389px; }
+.feed-panel, .vault-panel { position: relative; width: 50%; }
+.feed-panel { border-right: 1px solid var(--hair); }
+.panel-head { display: flex; justify-content: space-between; padding: 15px 16px 0; font: 10px var(--font-mono); letter-spacing: .1em; color: var(--ink-2); }
+.panel-head span:last-child { letter-spacing: .02em; color: var(--ink-3); }
+
+.feed {
+  position: absolute; left: 0; right: 0; top: 34px; bottom: 62px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%);
+}
+.feed-inner { position: absolute; left: 16px; right: 16px; bottom: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.pill { font-size: 13.5px; line-height: 1.25; color: var(--ink-2); background: var(--pill-bg); padding: 7px 13px; border-radius: 14px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill b { color: var(--ink); font-weight: 600; }
+.pill.ask { background: var(--btn-bg); color: var(--btn-ink); }
+.pill[data-note], .log-line[data-note] { cursor: pointer; }
+.pill[data-note]:hover { color: var(--ink); }
+.log-line[data-note]:hover .txt { text-decoration: underline; text-decoration-color: var(--ink-3); }
+.pill.you { background: color-mix(in srgb, var(--accent) 14%, var(--card-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--card-bg)); }
+.answer { align-self: stretch; padding: 2px 0 0; }
+.answer-cap { display: flex; align-items: center; gap: 8px; font: 9.5px var(--font-mono); color: var(--ink-3); letter-spacing: .03em; }
+.answer-cap i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink-3); }
+.answer-text { margin: 4px 0 0 22px; font: 15px/1.45 var(--font-serif); color: var(--ink); }
+.chips { margin: 5px 0 0 22px; display: flex; gap: 5px; }
+.chip { font: 600 10px var(--font-sans); color: var(--card-bg); border-radius: 3px; padding: 1px 6px; }
+
+.composer { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 38px; display: flex; gap: 8px; }
+.composer input {
+  flex: 1; min-width: 0; height: 38px; padding: 0 13px; border: 1px solid var(--hair); border-radius: 10px;
+  font: 13.5px var(--font-sans); color: var(--ink); background: var(--field-bg); outline: none;
+}
+.composer input::placeholder { color: var(--ink-3); }
+.composer input:focus { border-color: color-mix(in srgb, var(--accent) 60%, var(--card-bg)); background: var(--card-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.composer button {
+  height: 38px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--btn-bg); color: var(--btn-ink);
+  font: 600 13px var(--font-sans); cursor: pointer;
+}
+.composer button:hover { background: var(--btn-hover); }
+.composer button:disabled { background: var(--ink-3); cursor: default; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px 0; }
+.fcard { border: 1px solid var(--hair); border-radius: 8px; padding: 9px 11px 8px; min-width: 0; }
+.fcard-top { display: flex; justify-content: space-between; font: 11px var(--font-mono); }
+.fname { font-weight: 600; }
+.fcount { color: var(--ink-3); font-size: 10px; }
+.ffile { margin-top: 4px; font: 12.5px var(--font-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-head { padding: 14px 16px 6px; font: 9.5px var(--font-mono); letter-spacing: .08em; color: var(--ink-2); }
+.log { position: absolute; left: 0; right: 0; top: 182px; bottom: 6px; overflow: hidden; }
+.log-inner { padding: 0 16px; }
+.log-line { display: flex; align-items: center; height: 19px; font: 10.5px var(--font-mono); color: var(--ink); white-space: nowrap; overflow: hidden; }
+.log-line i { width: 7px; height: 7px; transform: rotate(45deg); margin: 0 10px 0 2px; flex: none; }
+.log-line .clock { color: var(--ink-3); margin-right: 8px; }
+.log-line .txt { overflow: hidden; text-overflow: ellipsis; }
+
+.brand-sub .demo { color: var(--ink-3); }
+
+/* Note detail: replaces the folders and log while a note is selected. */
+.detail { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: var(--card-bg); }
+.detail-close {
+  font: 10px var(--font-mono); letter-spacing: .06em; color: var(--ink-2); background: none; border: 1px solid var(--hair);
+  border-radius: 6px; padding: 3px 8px; margin-top: -4px; cursor: pointer;
+}
+.detail-close:hover { color: var(--ink); border-color: var(--ink-3); }
+.detail-close:focus-visible, .d-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.detail-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+.d-path { display: flex; gap: 10px; align-items: baseline; font: 10.5px var(--font-mono); min-width: 0; }
+.d-folder { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; flex: none; }
+.d-file { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d-title { font: 22px/1.2 var(--font-serif); font-weight: normal; color: var(--ink); text-wrap: balance; }
+.d-meta { display: flex; align-items: center; gap: 8px; font: 12.5px var(--font-sans); color: var(--ink-2); }
+.d-meta i { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.d-summary { font: 14px/1.45 var(--font-serif); color: var(--ink); }
+.d-quote { font: 13px/1.4 var(--font-sans); color: var(--ink-2); border-left: 2px solid var(--hair); padding-left: 10px; }
+.d-linked-head { margin-top: 4px; font: 9.5px var(--font-mono); letter-spacing: .08em; color: var(--ink-2); }
+.d-linked { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.d-link {
+  display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left; cursor: pointer;
+  border: 1px solid var(--hair); border-radius: 8px; background: var(--card-bg); padding: 6px 9px;
+}
+.d-link:hover { border-color: var(--ink-3); background: var(--field-bg); }
+.d-link i { width: 7px; height: 7px; transform: rotate(45deg); flex: none; }
+.d-link span { min-width: 0; display: flex; flex-direction: column; }
+.d-link b { font: 600 12px var(--font-sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d-link small { font: 9.5px var(--font-mono); color: var(--ink-3); }
+</style>
+<div id="stage">
+  <div class="card">
+    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="title">notes · Common Room · live graph</span><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between night and day look">DAY</button></div>
+    <div class="rule"></div>
+    <header class="header">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#111114" stroke="#2a2c40"/>
+          <circle cx="14" cy="15" r="3.4" fill="#7c5cff"/><circle cx="27" cy="13" r="2.6" fill="#12a87b"/>
+          <circle cx="25" cy="27" r="3.8" fill="#e8590c"/><circle cx="12" cy="27" r="2.2" fill="#2f6fde"/>
+          <path d="M14 15 27 13 25 27 12 27 14 15 25 27" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"/>
+        </svg>
+        <div>
+          <div class="brand-name">Common Room</div>
+          <div class="brand-sub"><span class="live">● LIVE</span> · <span id="day">day 3</span> · <span class="demo">demo data</span></div>
+        </div>
+      </div>
+      <div class="stat"><div class="stat-label">NOTES</div><div class="stat-num" id="stat-notes">0</div><div class="stat-cap">in the room</div></div>
+      <div class="stat"><div class="stat-label">LINKS</div><div class="stat-num" id="stat-links">0</div><div class="stat-cap">between notes</div></div>
+      <div class="stat"><div class="stat-label">AGENTS</div><div class="stat-num">6</div><div class="stat-cap">one room</div></div>
+      <div class="stat"><div class="stat-label">ASKED TWICE</div><div class="stat-num">0</div><div class="stat-cap">times, ever</div></div>
+    </header>
+    <section class="graph-panel">
+      <div class="graph-caption">‹ NOTE GRAPH · LIVE · DRAG · SCROLL TO ZOOM · CLICK A NOTE</div>
+      <div class="graph-status" id="status">AGENTS SAVING NOTES</div>
+    </section>
+    <section class="bottom">
+      <div class="feed-panel">
+        <div class="panel-head"><span>AGENTS → NOTES</span><span>live</span></div>
+        <div class="feed"><div class="feed-inner" id="feed-inner"></div></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="composer-input" type="text" maxlength="80" placeholder="Type an update, e.g. “We decided the price is $59”" aria-label="Update to save">
+          <button type="submit" id="composer-send">Update</button>
+        </form>
+      </div>
+      <div class="vault-panel">
+        <div class="panel-head"><span>ROOM · FOLDERS</span><span>shared by every agent</span></div>
+        <div class="cards" id="cards"></div>
+        <div class="log-head">LIVE LOG · links, searches, saves</div>
+        <div class="log"><div class="log-inner" id="log-inner"></div></div>
+        <div class="detail" id="detail" hidden>
+          <div class="panel-head"><span>NOTE · DETAIL</span><button type="button" class="detail-close" id="detail-close" aria-label="Close note detail">Close ×</button></div>
+          <div class="detail-body" id="detail-body"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <canvas id="graph"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+<script>(() => {
+'use strict';
+// ---- prng.js ----
+// Seeded random numbers. Same seed, same sequence.
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Stateless hash of two integers to [0, 1). Used where a value must depend only on an index.
+function hash01(a, b) {
+  let h = (Math.imul(a | 0, 0x27d4eb2d) ^ Math.imul((b | 0) + 0x9e3779b9, 0x85ebca6b)) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0;
+  h = (h ^ (h >>> 15)) >>> 0;
+  return h / 4294967296;
+}
+
+// ---- layout.js ----
+// Geometry: stage constants, links between neighbours, regions, projection, agent orbits.
+
+const LOOP = 40; // seconds in one scripted loop
+
+const STAGE = { W: 1080, H: 1348 };
+const GRAPH = { x: 23, y: 163, w: 1034, h: 774 }; // graph panel, stage pixels
+const SPHERE = { cx: 540, cy: 553, r: 318 };
+const LABEL_BOUNDS = { x0: GRAPH.x + 10, y0: GRAPH.y + 34, x1: GRAPH.x + GRAPH.w - 10, y1: GRAPH.y + GRAPH.h - 8 };
+// Where an agent's centre may be, so its disc, ring and name stay inside the panel and below the caption band.
+const AGENT_BOUNDS = { x0: GRAPH.x + 58, y0: GRAPH.y + 52, x1: GRAPH.x + GRAPH.w - 58, y1: GRAPH.y + GRAPH.h - 36 };
+
+// Perspective: the viewer sits VIEW_D sphere radii from the centre. Points at depth 0 keep scale 1.
+const VIEW_D = 5;
+const persp = (z) => VIEW_D / (VIEW_D - z);
+// Radius of the sphere's outline on screen (slightly larger than r because of perspective).
+const SILHOUETTE = SPHERE.r * VIEW_D / Math.sqrt(VIEW_D * VIEW_D - 1);
+// Agent orbit radii, in sphere radii. Any orbit of radius rho projects to at most rho*D/sqrt(D^2-rho^2) radii,
+// which for these values keeps every agent inside AGENT_BOUNDS from every viewing angle.
+const ORBIT_RHO = [1.0, 1.03];
+
+// ---------- quaternions [w, x, y, z] ----------
+function qMul(a, b) {
+  return [
+    a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+    a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+    a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+    a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0],
+  ];
+}
+const qConj = (q) => [q[0], -q[1], -q[2], -q[3]];
+function qNorm(q) {
+  const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
+}
+function qAxisAngle(axis, ang) {
+  const s = Math.sin(ang / 2);
+  return [Math.cos(ang / 2), axis[0] * s, axis[1] * s, axis[2] * s];
+}
+function qRotate(q, v) {
+  const [w, x, y, z] = q;
+  const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+}
+// Rotation vector (axis * angle, shortest way round) of a quaternion, and back.
+function qToRotVec(q) {
+  let [w, x, y, z] = q;
+  if (w < 0) { w = -w; x = -x; y = -y; z = -z; }
+  const s = Math.hypot(x, y, z);
+  if (s < 1e-9) return [2 * x, 2 * y, 2 * z];
+  const ang = 2 * Math.atan2(s, w);
+  return [(x / s) * ang, (y / s) * ang, (z / s) * ang];
+}
+function qFromRotVec(v) {
+  const a = Math.hypot(v[0], v[1], v[2]);
+  if (a < 1e-12) return qNorm([1, v[0] / 2, v[1] / 2, v[2] / 2]);
+  return qAxisAngle([v[0] / a, v[1] / a, v[2] / a], a);
+}
+function qSlerp(a, b, t) {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  if (d < 0) { b = [-b[0], -b[1], -b[2], -b[3]]; d = -d; }
+  if (d > 0.9995) return qNorm([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]);
+  const th = Math.acos(d), s = Math.sin(th);
+  const wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
+  return [a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb];
+}
+// Angle between two orientations, in radians.
+function qAngle(a, b) {
+  const d = Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]);
+  return 2 * Math.acos(Math.min(1, d));
+}
+
+// Resting view: tipped forward a little so the top of the ball shows.
+const HOME = qAxisAngle([1, 0, 0], 0.16);
+
+function dist2(p, q) {
+  const dx = p[0] - q[0], dy = p[1] - q[1], dz = p[2] - q[2];
+  return dx * dx + dy * dy + dz * dz;
+}
+
+// k nearest neighbours in 3D plus a few long links. Returns a flat Int32Array [a0, b0, a1, b1, ...] with a < b.
+function nearestLinks(positions, k, longLinks, rng) {
+  const n = positions.length;
+  const seen = new Set();
+  const out = [];
+  const add = (a, b) => {
+    if (a === b) return;
+    if (a > b) { const t = a; a = b; b = t; }
+    const key = a * 100000 + b;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(a, b);
+  };
+  const best = new Array(k);
+  const bestD = new Float64Array(k);
+  for (let i = 0; i < n; i++) {
+    bestD.fill(Infinity);
+    for (let j = 0; j < n; j++) {
+      if (j === i) continue;
+      const d = dist2(positions[i], positions[j]);
+      if (d < bestD[k - 1]) {
+        let m = k - 1;
+        while (m > 0 && bestD[m - 1] > d) { bestD[m] = bestD[m - 1]; best[m] = best[m - 1]; m--; }
+        bestD[m] = d; best[m] = j;
+      }
+    }
+    for (let m = 0; m < k; m++) add(i, best[m]);
+  }
+  let made = 0, guard = 0;
+  while (made < longLinks && guard++ < longLinks * 20) {
+    const a = Math.floor(rng() * n), b = Math.floor(rng() * n);
+    if (dist2(positions[a], positions[b]) < 0.5) continue; // long ones only
+    const before = out.length;
+    add(a, b);
+    if (out.length > before) made++;
+  }
+  return Int32Array.from(out);
+}
+
+// The area that lights up around a note. Hop = distance ring, so the wave spreads evenly outward.
+const FLY = 0.5; // seconds a signal takes from the feed to its note
+
+// The area that lights up around a note, and how the pulse travels through it.
+// arrive[i] (0..1) is when the pulse reaches member i: the length of the shortest path along real links from the
+// centre, so the wave runs link by link at constant speed. parent[i] is the note it arrives from (-1: no path,
+// the note just lights by distance). grow lists nearby notes not yet linked to the centre: new links grow to them.
+function buildRegion(positions, links, center, target) {
+  const n = positions.length;
+  const d = new Float64Array(n);
+  for (let i = 0; i < n; i++) d[i] = Math.sqrt(dist2(positions[center], positions[i]));
+  const sorted = Array.from(d).sort((a, b) => a - b);
+  const radius = Math.min(0.62, Math.max(0.3, sorted[Math.min(target, n - 1)]));
+  const members = [];
+  const local = new Int32Array(n).fill(-1);
+  for (let i = 0; i < n; i++) if (d[i] <= radius) { local[i] = members.length; members.push(i); }
+  const m = members.length;
+  const nb = members.map(() => []);
+  const inLinks = [];
+  const nextToCenter = new Set();
+  for (let l = 0; l < links.length; l += 2) {
+    const A = links[l], B = links[l + 1], a = local[A], b = local[B];
+    if (A === center) nextToCenter.add(B);
+    if (B === center) nextToCenter.add(A);
+    if (a < 0 || b < 0) continue;
+    inLinks.push(l >> 1);
+    const w = Math.sqrt(dist2(positions[A], positions[B]));
+    nb[a].push([b, w]); nb[b].push([a, w]);
+  }
+  const path = new Float64Array(m).fill(Infinity);
+  const parent = new Int32Array(m).fill(-1);
+  const done = new Uint8Array(m);
+  path[local[center]] = 0;
+  for (let it = 0; it < m; it++) {
+    let u = -1, best = Infinity;
+    for (let i = 0; i < m; i++) if (!done[i] && path[i] < best) { best = path[i]; u = i; }
+    if (u < 0) break;
+    done[u] = 1;
+    for (const [v, w] of nb[u]) if (path[u] + w < path[v]) { path[v] = path[u] + w; parent[v] = members[u]; }
+  }
+  // Scale so that 9 notes in 10 are reached within the spread; the few at the end of long winding paths arrive last.
+  const finite = Array.from(path).filter(Number.isFinite).sort((a, b) => a - b);
+  const span = Math.max(radius * 0.8, finite[Math.floor(finite.length * 0.9)] || radius);
+  const arrive = new Float32Array(m), parentArrive = new Float32Array(m);
+  for (let i = 0; i < m; i++) {
+    arrive[i] = Number.isFinite(path[i]) ? Math.min(1, path[i] / span) : Math.min(1, d[members[i]] / radius);
+  }
+  for (let i = 0; i < m; i++) parentArrive[i] = parent[i] >= 0 ? arrive[local[parent[i]]] : 0;
+  const near = members.filter((i) => i !== center && !nextToCenter.has(i)).sort((a, b) => d[a] - d[b]);
+  const grow = [];
+  for (let k = 2; k < near.length && grow.length < 16; k += 3) grow.push(near[k]);
+  return {
+    center, radius, members: Int32Array.from(members), arrive, parent, parentArrive,
+    links: Int32Array.from(inLinks), grow: Int32Array.from(grow),
+  };
+}
+
+// Project every note for the camera orientation q (world -> view, +z faces the viewer).
+// out[i*3] = x, out[i*3+1] = y (stage pixels), out[i*3+2] = view depth (-1 back .. +1 front).
+function projectAll(positions, q, out, zoom = 1) {
+  const [w, x, y, z] = q;
+  const m00 = 1 - 2 * (y * y + z * z), m01 = 2 * (x * y - w * z), m02 = 2 * (x * z + w * y);
+  const m10 = 2 * (x * y + w * z), m11 = 1 - 2 * (x * x + z * z), m12 = 2 * (y * z - w * x);
+  const m20 = 2 * (x * z - w * y), m21 = 2 * (y * z + w * x), m22 = 1 - 2 * (x * x + y * y);
+  const { cx, cy } = SPHERE;
+  const r = SPHERE.r * zoom;
+  for (let i = 0; i < positions.length; i++) {
+    const p = positions[i];
+    const vx = m00 * p[0] + m01 * p[1] + m02 * p[2];
+    const vy = m10 * p[0] + m11 * p[1] + m12 * p[2];
+    const vz = m20 * p[0] + m21 * p[1] + m22 * p[2];
+    const f = VIEW_D / (VIEW_D - vz);
+    out[i * 3] = cx + vx * r * f;
+    out[i * 3 + 1] = cy - vy * r * f;
+    out[i * 3 + 2] = vz;
+  }
+  return out;
+}
+
+function projectPoint(q, p, zoom = 1) {
+  const v = qRotate(q, p);
+  const f = persp(v[2]) * zoom;
+  return [SPHERE.cx + v[0] * SPHERE.r * f, SPHERE.cy - v[1] * SPHERE.r * f, v[2]];
+}
+
+// An agent's position in world space at absolute time: a circle of radius rho around the ball.
+function orbitPoint(orbit, tAbs, reduced) {
+  const th = orbit.phase + (reduced ? 0 : (2 * Math.PI * tAbs) / orbit.period);
+  const c = Math.cos(th) * orbit.rho, s = Math.sin(th) * orbit.rho;
+  return [orbit.u[0] * c + orbit.w[0] * s, orbit.u[1] * c + orbit.w[1] * s, orbit.u[2] * c + orbit.w[2] * s];
+}
+
+// ---- mock.js ----
+// Mock data: notes, links, agents, the scripted loop, and matching typed text to a note.
+
+
+
+
+const FOLDERS = [
+  { id: 'people', name: 'People', lon: 35, lat: 10, share: 0.06,
+    words: ['joined', 'editor', 'hire', 'hired', 'team', 'designer', 'manager', 'owns', 'covers', 'person', 'colleague', 'contact', 'meet', 'met'] },
+  { id: 'sources', name: 'Sources', lon: 0, lat: 68, share: 0.06,
+    words: ['article', 'report', 'rival', 'competitor', 'survey', 'source', 'paper', 'read', 'link', 'blog', 'study', 'research', 'news', 'launched', 'reviews'] },
+  { id: 'projects', name: 'Projects', lon: -72, lat: 25, share: 0.055,
+    words: ['launch', 'project', 'deadline', 'beta', 'api', 'site', 'ship', 'release', 'milestone', 'sprint', 'scope', 'moved', 'roadmap', 'build'] },
+  { id: 'ideas', name: 'Ideas', lon: 4, lat: -14, share: 0.08, spread: true,
+    words: ['idea', 'maybe', 'could', 'what', 'course', 'newsletter', 'podcast', 'try', 'experiment', 'brainstorm', 'referral', 'concept'] },
+  { id: 'daily', name: 'Daily', lon: -48, lat: -45, share: 0.045,
+    words: ['today', 'standup', 'daily', 'retro', 'meeting', 'yesterday', 'tomorrow', 'morning', 'notes', 'journal', 'week'] },
+  { id: 'decisions', name: 'Decisions', lon: 62, lat: -35, share: 0.05,
+    words: ['decided', 'decide', 'decision', 'price', 'pricing', 'agreed', 'approve', 'approved', 'discount', 'discounts', 'budget', 'policy'] },
+];
+const UNFILED_DARK = 6;
+const UNFILED_PALE = 7;
+const CARD_FOLDERS = ['people', 'projects', 'decisions', 'ideas'];
+const CARD_BASE = { people: 42, projects: 18, decisions: 27, ideas: 33 };
+
+// [label on the graph, what the feed says was saved, file]
+const NAMED_CONTENT = {
+  people: [['Mira · editor', 'Mira is our editor', 'People/Mira.md'], ['Leo · design', 'Leo joined, does design', 'People/Leo.md'],
+    ['Ana · support', 'Ana covers support', 'People/Ana.md'], ['Tom · sales', 'Tom owns sales calls', 'People/Tom.md']],
+  sources: [['rival +20% · source', 'rival raised prices 20%', 'Sources/rival-prices.md'], ['survey · source', 'user survey results in', 'Sources/survey.md'],
+    ['framework · source', 'new agent framework launched', 'Sources/framework.md'], ['reviews · source', 'reviews summary saved', 'Sources/reviews.md']],
+  projects: [['launch → March 3', 'launch moved to March 3', 'Projects/Launch.md'], ['beta · 40 users', 'beta reached 40 users', 'Projects/Beta.md'],
+    ['site · redesign', 'site redesign started', 'Projects/Site.md'], ['API · v2', 'API v2 scoped', 'Projects/API-v2.md']],
+  ideas: [['idea · onboarding course', 'idea, an onboarding course', 'Ideas/course.md'], ['idea · newsletter', 'idea, a weekly newsletter', 'Ideas/newsletter.md'],
+    ['idea · referral', 'idea, referral credits', 'Ideas/referral.md'], ['idea · podcast', 'idea, a short podcast', 'Ideas/podcast.md']],
+  daily: [['daily · Nov 28', 'daily note written', 'Daily/Nov 28.md'], ['standup · Nov 29', 'standup notes saved', 'Daily/standup.md'],
+    ['daily · Nov 29', 'daily note written', 'Daily/Nov 29.md'], ['retro · Nov 30', 'retro notes saved', 'Daily/retro.md']],
+  decisions: [['decided: $49', 'price set at $49', 'Decisions/price-49.md'], ['decided: no discounts', 'no discounts after launch', 'Decisions/no-discounts.md'],
+    ['decided: EU first', 'EU launches first', 'Decisions/eu-first.md'], ['decided: hire designer', 'hire a designer', 'Decisions/hire-designer.md']],
+};
+
+// Coding agents that write to the shared notes. Names are plain text; avatars are our own initials and colours
+// (tokens.css, --agent-<id>), not the products' logos. All actions on the page are demo data.
+const AGENTS = [
+  { id: 'claude', name: 'Claude Code', mono: 'CC' },
+  { id: 'pi', name: 'Pi', mono: 'Pi' },
+  { id: 'codex', name: 'Codex', mono: 'Cx' },
+  { id: 'gemini', name: 'Gemini CLI', mono: 'Gm' },
+  { id: 'cursor', name: 'Cursor', mono: 'Cu' },
+  { id: 'aider', name: 'Aider', mono: 'Ai' },
+];
+const AGENT_NAMES = AGENTS.map((a) => a.name);
+const QUESTIONS = [
+  { agent: 'Claude Code', q: 'draft the launch email', closer: 'Draft ready for your yes.' },
+  { agent: 'Pi', q: 'what am I working on?', closer: 'Next: pick one to finish today.' },
+  { agent: 'Codex', q: 'sum up pricing so far', closer: 'Summary pinned to Decisions.' },
+  { agent: 'Gemini CLI', q: 'brief the new hire', closer: 'Brief ready to share.' },
+];
+
+// Titles for the notes that are not part of the script, built from two word lists so they read like real
+// note names. The first names of each folder are the ones the live log uses, so a file named in the log is also
+// a note you can click.
+const FIRST = ['Sam', 'Kai', 'Priya', 'Jonas', 'Elena', 'Omar', 'Lina', 'Theo', 'Nora', 'Ravi', 'Ines', 'Felix', 'Maya', 'Hugo', 'Sofia', 'Ken',
+  'Aiko', 'Bruno', 'Clara', 'Dev', 'Esra', 'Finn', 'Greta', 'Ivan'];
+const LAST = ['Berg', 'Okafor', 'Silva', 'Novak', 'Haddad', 'Lund', 'Moreau', 'Tanaka', 'Weber', 'Costa', 'Reyes', 'Kim'];
+const TOPICS = ['pricing', 'onboarding', 'billing', 'search', 'mobile', 'support', 'security', 'docs', 'growth', 'churn', 'API', 'data export',
+  'SSO', 'reporting', 'integrations', 'trials', 'hiring', 'brand', 'partners', 'performance', 'roadmap', 'retention', 'webhooks', 'analytics'];
+const TITLE_PARTS = {
+  people: { plain: FIRST, a: FIRST, b: LAST, join: (a, b) => `${a} ${b}` },
+  sources: { plain: ['g2-reviews', 'market-map'], a: TOPICS, b: ['survey', 'analyst note', 'teardown', 'interview', 'report', 'forum thread'], join: (a, b) => `${a} ${b}` },
+  projects: { plain: ['Q1 plan', 'hiring'], a: TOPICS, b: ['revamp', 'v2', 'pilot', 'migration', 'cleanup'], join: (a, b) => `${a} ${b}` },
+  ideas: { plain: ['bot-course', 'webinar'], a: TOPICS, b: ['experiment', 'workshop', 'newsletter', 'template', 'challenge', 'guide'], join: (a, b) => `${a} ${b}` },
+  decisions: { plain: ['vendor'], a: TOPICS, b: ['policy', 'owner', 'budget', 'timeline', 'scope'], join: (a, b) => `${a} ${b}` },
+  inbox: { plain: [], a: ['meeting notes', 'call notes', 'todo', 'draft', 'reading list', 'open questions', 'follow-ups', 'scratch', 'links', 'review'],
+    b: TOPICS, join: (a, b) => `${a}, ${b}` },
+};
+// Daily notes are dated, counting back from Nov 27.
+function dailyTitle(k) {
+  const d = new Date(Date.UTC(2026, 10, 27 - k));
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+function noteTitle(key, k) {
+  if (key === 'daily') return dailyTitle(k);
+  const t = TITLE_PARTS[key];
+  if (k < t.plain.length) return t.plain[k];
+  const j = k - t.plain.length, n = t.a.length * t.b.length;
+  const base = t.join(t.a[j % t.a.length], t.b[Math.floor(j / t.a.length) % t.b.length]);
+  const round = Math.floor(j / n);
+  const MONTHS = ['', ' · Oct', ' · Sep', ' · Aug', ' · Jul', ' · Jun', ' · May'];
+  return round < MONTHS.length ? base + MONTHS[round] : `${base} (${round + 1})`;
+}
+const SUMMARY = {
+  people: (t) => `Contact note for ${t}: role, what they own, how to reach them.`,
+  sources: (t) => `Reference material saved from ${t}, with the passages agents cite.`,
+  projects: (t) => `Working notes for the ${t} project: scope, owners, open tasks.`,
+  ideas: (t) => `Idea under discussion: ${t}. Not decided yet.`,
+  daily: (t) => `Daily log for ${t}: what changed and what is blocked.`,
+  decisions: (t) => `Record of the decision on ${t}, with who agreed and why.`,
+  inbox: (t) => `Unsorted note (${t}), waiting to be filed into a folder.`,
+};
+const ASK_TIMES = [8.5, 17.5, 26.5, 35.0];
+const SAVE_ORDER = ['people', 'projects', 'sources', 'decisions', 'daily', 'ideas'];
+const GENERIC_WORDS = new Set(['idea', 'daily', 'decided', 'source', 'md', 'people', 'projects', 'sources', 'ideas', 'decisions', 'notes', 'saved', 'written']);
+
+const N_NOTES = 1250;
+const SPARES = 48; // empty slots that typed updates turn into new notes
+const REGION_TARGET = 150;
+
+function dirFromLonLat(lon, lat) {
+  const a = (lon * Math.PI) / 180, b = (lat * Math.PI) / 180;
+  return [Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)];
+}
+function randomDir(rng) {
+  const z = 2 * rng() - 1, ph = 2 * Math.PI * rng(), s = Math.sqrt(1 - z * z);
+  return [s * Math.cos(ph), z, s * Math.sin(ph)];
+}
+function coneDir(rng, axis, maxDeg) {
+  const cosMax = Math.cos((maxDeg * Math.PI) / 180);
+  const ct = 1 - rng() * (1 - cosMax), st = Math.sqrt(1 - ct * ct), ph = 2 * Math.PI * rng();
+  const helper = Math.abs(axis[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  let u = [axis[1] * helper[2] - axis[2] * helper[1], axis[2] * helper[0] - axis[0] * helper[2], axis[0] * helper[1] - axis[1] * helper[0]];
+  const ul = Math.hypot(u[0], u[1], u[2]);
+  u = u.map((v) => v / ul);
+  const w = [axis[1] * u[2] - axis[2] * u[1], axis[2] * u[0] - axis[0] * u[2], axis[0] * u[1] - axis[1] * u[0]];
+  return [0, 1, 2].map((k) => axis[k] * ct + (u[k] * Math.cos(ph) + w[k] * Math.sin(ph)) * st);
+}
+const scale3 = (v, s) => [v[0] * s, v[1] * s, v[2] * s];
+
+// Mostly a shell near the surface (that is what gives the dense rim), some notes inside.
+function shellPoint(rng, interiorShare) {
+  const d = randomDir(rng);
+  const r = rng() < interiorShare ? 0.85 * Math.cbrt(rng()) : 1 - 0.13 * rng() * rng();
+  return scale3(d, r);
+}
+
+function noteSize(rng) {
+  const u = rng();
+  if (u < 0.55) return 2 + rng();
+  if (u < 0.93) return 3.4 + 1.6 * rng();
+  return 5.2 + 1.8 * rng();
+}
+
+function tokens(text) {
+  return String(text).toLowerCase().replace(/[^a-z0-9$+ ]+/g, ' ').split(/\s+/).filter((w) => w.length > 1 || w === '$');
+}
+
+function generate(seed = 7) {
+  const rng = mulberry32(seed);
+  const notes = [];
+  const counts = FOLDERS.map((f) => Math.round(f.share * N_NOTES));
+  FOLDERS.forEach((f, fi) => {
+    const axis = dirFromLonLat(f.lon, f.lat);
+    for (let i = 0; i < counts[fi]; i++) {
+      const pos = f.spread ? shellPoint(rng, 0.45) : scale3(coneDir(rng, axis, 38), 0.55 + 0.45 * Math.sqrt(rng()));
+      notes.push({ folder: fi, pos, size: noteSize(rng) });
+    }
+  });
+  while (notes.length < N_NOTES) {
+    notes.push({ folder: rng() < 0.84 ? UNFILED_DARK : UNFILED_PALE, pos: shellPoint(rng, 0.16), size: noteSize(rng) });
+  }
+  // Shuffle so draw order does not stack one folder on top.
+  for (let i = notes.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = notes[i]; notes[i] = notes[j]; notes[j] = t; }
+  // Every note gets a readable title and file. Repeated words get a number, so titles stay unique.
+  const used = {};
+  notes.forEach((n, i) => {
+    n.id = i;
+    const key = n.folder < FOLDERS.length ? FOLDERS[n.folder].id : 'inbox';
+    const k = (used[key] = (used[key] ?? -1) + 1);
+    n.title = noteTitle(key, k);
+    n.file = `${key === 'inbox' ? 'Inbox' : FOLDERS[n.folder].name}/${n.title}.md`;
+    n.summary = SUMMARY[key](n.title);
+  });
+
+  const positions = notes.map((n) => n.pos);
+  const links = nearestLinks(positions, 4, 60, rng);
+
+  // Named notes: four per folder, spread inside the folder's area, medium or large.
+  const named = [];
+  FOLDERS.forEach((f, fi) => {
+    const axis = dirFromLonLat(f.lon, f.lat);
+    const inArea = (n, minSize, deg) => {
+      if (n.folder !== fi || n.size < minSize) return false;
+      const r = Math.hypot(...n.pos);
+      const cosA = (n.pos[0] * axis[0] + n.pos[1] * axis[1] + n.pos[2] * axis[2]) / r;
+      if (f.spread) return n.pos[2] > 0.15 && r > 0.4 && r < 0.92 && cosA > Math.cos(((deg + 25) * Math.PI) / 180);
+      return cosA > Math.cos((deg * Math.PI) / 180);
+    };
+    let pool = [];
+    for (const [minSize, deg] of [[2.5, 30], [2, 36], [0, 60]]) {
+      pool = notes.filter((n) => inArea(n, minSize, deg));
+      if (pool.length >= 8) break;
+    }
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    const picks = [];
+    for (const minSep of [0.42, 0.3, 0.2, 0]) {
+      for (const n of pool) {
+        if (picks.length >= 4) break;
+        if (picks.includes(n)) continue;
+        if (picks.every((p) => Math.hypot(p.pos[0] - n.pos[0], p.pos[1] - n.pos[1], p.pos[2] - n.pos[2]) >= minSep)) picks.push(n);
+      }
+    }
+    picks.forEach((n, k) => {
+      const [label, feed, file] = NAMED_CONTENT[f.id][k];
+      Object.assign(n, { named: true, label, feed, file, title: label, summary: feed.charAt(0).toUpperCase() + feed.slice(1) + '.',
+        size: Math.max(n.size, 4), words: tokens(label + ' ' + feed) });
+      named.push(n.id);
+    });
+  });
+
+  // Linked notes of every note, for the detail view.
+  const adj = notes.map(() => []);
+  for (let l = 0; l < links.length; l += 2) { adj[links[l]].push(links[l + 1]); adj[links[l + 1]].push(links[l]); }
+
+  const regions = new Map();
+  for (const id of named) regions.set(id, buildRegion(positions, links, id, REGION_TARGET));
+
+  // Agents travel tilted circles around the ball, each in its own plane.
+  const agents = AGENT_NAMES.map((name, i) => {
+    const n = randomDir(rng);
+    const helper = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    let u = [n[1] * helper[2] - n[2] * helper[1], n[2] * helper[0] - n[0] * helper[2], n[0] * helper[1] - n[1] * helper[0]];
+    const ul = Math.hypot(u[0], u[1], u[2]);
+    u = u.map((v) => v / ul);
+    const w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+    return {
+      id: i, name,
+      orbit: {
+        u, w, rho: ORBIT_RHO[0] + (ORBIT_RHO[1] - ORBIT_RHO[0]) * rng(),
+        phase: rng() * 2 * Math.PI, period: (50 + 30 * rng()) * (rng() < 0.5 ? 1 : -1),
+      },
+    };
+  });
+  const agentId = (name) => AGENT_NAMES.indexOf(name);
+
+  // The scripted loop.
+  const script = [];
+  const perFolder = {};
+  let t = 0.6, oi = 0, lastAgent = -1, evId = 0;
+  while (t <= LOOP - 1.5 - 2.4) {
+    const ask = ASK_TIMES.find((a) => t >= a - 0.3 && t < a + 2.6);
+    if (ask !== undefined) { t = ask + 2.6; continue; }
+    const fid = SAVE_ORDER[oi++ % SAVE_ORDER.length];
+    const fi = FOLDERS.findIndex((f) => f.id === fid);
+    const k = (perFolder[fid] = (perFolder[fid] ?? -1) + 1);
+    const noteId = named.filter((id) => notes[id].folder === fi)[k % 4];
+    let agent;
+    do { agent = Math.floor(rng() * agents.length); } while (agent === lastAgent);
+    lastAgent = agent;
+    // Each save also links its note to a few nearby notes it was not linked to before.
+    const linksAdded = 3 + Math.floor(rng() * 6);
+    const pool = regions.get(noteId).grow, off = (Math.floor(k / 4) * 8) % Math.max(1, pool.length);
+    const grow = Array.from({ length: Math.min(linksAdded, pool.length) }, (_, j) => pool[(off + j) % pool.length]);
+    script.push({ id: 's' + evId++, kind: 'save', t: +t.toFixed(3), agent, note: noteId, folder: fi, linksAdded: grow.length, grow });
+    t += 1.2 + 0.4 * rng();
+  }
+  ASK_TIMES.forEach((at, qi) => {
+    const before = script.filter((e) => e.kind === 'save' && e.t + 0.5 < at).sort((a, b) => b.t - a.t);
+    const reads = [], folders = new Set();
+    for (const e of before) {
+      if (!folders.has(e.folder) && !reads.includes(e.note)) { reads.push(e.note); folders.add(e.folder); }
+      if (reads.length === 3) break;
+    }
+    const q = QUESTIONS[qi % QUESTIONS.length];
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const answer = `Opened 3 notes. ${reads.map((id) => cap(notes[id].feed)).join('. ')}. ${q.closer}`;
+    script.push({ id: 'a' + evId++, kind: 'ask', t: at, agent: agentId(q.agent), question: q.q, answer, reads });
+  });
+  script.sort((a, b) => a.t - b.t);
+
+  const saves = script.filter((e) => e.kind === 'save');
+  const perLoopFolder = {};
+  for (const e of saves) perLoopFolder[FOLDERS[e.folder].id] = (perLoopFolder[FOLDERS[e.folder].id] || 0) + 1;
+
+  // Specks just outside the rim: [angle, radius factor, size].
+  const dust = [];
+  for (let i = 0; i < 40; i++) dust.push([rng() * 2 * Math.PI, 1.02 + 0.1 * rng(), 0.6 + rng()]);
+
+  // Empty slots at the end: a typed update turns one into a new note (see makeUserEvent).
+  for (let i = 0; i < SPARES; i++) {
+    const pos = [0, 0, 0];
+    notes.push({ id: N_NOTES + i, folder: UNFILED_DARK, pos, size: 4.6, spare: true, bornT: Infinity, title: '', file: '', summary: '' });
+    positions.push(pos);
+    adj.push([]);
+  }
+
+  return {
+    seed, notes, positions, links, adj, named, regions, agents, script, saves, dust,
+    perLoop: { saves: saves.length, links: saves.reduce((s, e) => s + e.linksAdded, 0), folder: perLoopFolder },
+    base: { notes: 1240, links: 1190, noteRate: 0.9, linkRate: 38, day: 3 },
+  };
+}
+
+// Pick the note an update belongs to. Words of a named note count most, then folder words.
+function matchNote(data, text) {
+  const words = tokens(text);
+  const folderScore = FOLDERS.map((f) => words.reduce((s, w) => s + (f.words.includes(w) ? 1 : 0), 0));
+  let best = -1, bestScore = 0;
+  for (const id of data.named) {
+    const n = data.notes[id];
+    const own = words.reduce((s, w) => s + (n.words.includes(w) && !GENERIC_WORDS.has(w) ? 2 : 0), 0);
+    const score = own + folderScore[n.folder] * 1.5;
+    if (score > bestScore) { bestScore = score; best = id; }
+  }
+  if (best < 0) {
+    // Nothing matched: file it under Ideas, choosing the note from the text so the same text always lands in the same place.
+    const fi = FOLDERS.findIndex((f) => f.id === 'ideas');
+    const pool = data.named.filter((id) => data.notes[id].folder === fi);
+    let h = 0;
+    for (const ch of String(text)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    best = pool[h % pool.length];
+  }
+  return { note: best, folder: data.notes[best].folder, matched: bestScore > 0 };
+}
+
+// A save typed by the person at the keyboard. It becomes a NEW note: a spare slot is placed just beside the
+// note it relates to (the hub) and linked to the hub and its three nearest notes. The event carries its
+// absolute time, so render(t) stays a function of time.
+function makeUserEvent(data, text, tAbs, seq) {
+  const clean = String(text).trim().replace(/\s+/g, ' ').slice(0, 80);
+  const m = matchNote(data, clean);
+  const short = clean.length > 30 ? clean.slice(0, 29) + '…' : clean;
+  const slot = N_NOTES + ((seq - 1) % SPARES);
+  const hub = data.positions[m.note];
+  const hr = Math.hypot(hub[0], hub[1], hub[2]) || 1;
+  const dir = [hub[0] / hr, hub[1] / hr, hub[2] / hr];
+  // A point about 12 degrees away from the hub, in a direction taken from the text.
+  const helper = Math.abs(dir[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  let u = [dir[1] * helper[2] - dir[2] * helper[1], dir[2] * helper[0] - dir[0] * helper[2], dir[0] * helper[1] - dir[1] * helper[0]];
+  const ul = Math.hypot(u[0], u[1], u[2]);
+  u = u.map((v) => v / ul);
+  const w = [dir[1] * u[2] - dir[2] * u[1], dir[2] * u[0] - dir[0] * u[2], dir[0] * u[1] - dir[1] * u[0]];
+  const ang = 2 * Math.PI * hash01(clean.length * 131 + seq, clean.charCodeAt(0) | 0);
+  let p = [0, 1, 2].map((k) => dir[k] + 0.21 * (u[k] * Math.cos(ang) + w[k] * Math.sin(ang)));
+  const pl = Math.hypot(p[0], p[1], p[2]), r = Math.min(0.98, Math.max(0.8, hr + 0.03));
+  p = p.map((v) => (v / pl) * r);
+  const near = [];
+  for (let i = 0; i < N_NOTES; i++) {
+    if (i === m.note) continue;
+    const q = data.positions[i];
+    near.push([(q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 + (q[2] - p[2]) ** 2, i]);
+  }
+  near.sort((a, b) => a[0] - b[0]);
+  const links = [m.note, near[0][1], near[1][1], near[2][1]];
+  // Fill the slot (clearing what an older update left there).
+  for (const j of data.adj[slot]) data.adj[j] = data.adj[j].filter((x) => x !== slot);
+  data.adj[slot] = links.slice();
+  for (const j of links) data.adj[j].push(slot);
+  const note = data.notes[slot];
+  const pos = data.positions[slot];
+  pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
+  Object.assign(note, {
+    folder: m.folder, bornT: tAbs + FLY, title: short, file: `${FOLDERS[m.folder].name}/${short.replace(/[\\/:*?"<>|]/g, ' ')}.md`,
+    summary: 'A new note, created from an update typed on this page and linked to the notes nearest to it.',
+  });
+  return {
+    id: 'u' + seq, kind: 'save', user: true, t: tAbs, agent: -1, note: slot, hub: m.note, folder: m.folder,
+    text: clean, label: short, links, linksAdded: links.length, matched: m.matched,
+  };
+}
+
+// ---- timeline.js ----
+// Pure functions of time. Nothing here keeps state between frames.
+// Two kinds of time:
+//   tAbs  absolute seconds since the page started (or the seek value). Feed, log, counters, agents, typed updates.
+//   lt    time inside the scripted loop (tAbs mod LOOP). Scripted signals, regions, hubs, labels.
+
+
+
+
+const SAVE = { fly: FLY, spreadEnd: 1.3, hold: 1.7, end: 2.9 };
+const ASK = { reach: 0.4, reachEnd: 0.9, read: 2.6, end: 3.2 };
+const LABEL = { delay: 0.15, fadeIn: 0.25, stay: 3.2, userStay: 6.0, fadeOut: 0.5 };
+const USER_HUB_STAY = 30; // a typed note keeps its hub look this long
+const MAX_LABELS = 4;
+
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const loopTime = (tAbs) => ((tAbs % LOOP) + LOOP) % LOOP;
+const loopIndex = (tAbs) => Math.floor(tAbs / LOOP);
+
+// ---------- phases ----------
+
+function savePhase(ev, t) {
+  const l = t - ev.t;
+  if (l < 0 || l >= SAVE.end) return null;
+  return {
+    local: l,
+    flying: l < SAVE.fly,
+    fly: easeInOutCubic(clamp01(l / SAVE.fly)),
+    spread: easeOutCubic(clamp01((l - SAVE.fly) / (SAVE.spreadEnd - SAVE.fly))),
+    wave: Math.max(0, (l - SAVE.fly) / (SAVE.spreadEnd - SAVE.fly)), // linear and unclamped: where the pulse front is
+    waveSec: SAVE.spreadEnd - SAVE.fly,
+    landed: Math.max(0, l - SAVE.fly),
+    strength: l < SAVE.hold ? 1 : 1 - easeInOutCubic(clamp01((l - SAVE.hold) / (SAVE.end - SAVE.hold))),
+    ring: clamp01((l - SAVE.fly) / 0.3),
+  };
+}
+
+function askPhase(ev, t) {
+  const l = t - ev.t;
+  if (l < 0 || l >= ASK.end) return null;
+  const alpha = l < ASK.read ? 1 : 1 - easeInOutCubic(clamp01((l - ASK.read) / (ASK.end - ASK.read)));
+  return {
+    local: l,
+    searching: l < ASK.reach,
+    reach: easeOutCubic(clamp01((l - ASK.reach) / (ASK.reachEnd - ASK.reach))),
+    presence: easeInOutCubic(clamp01((l - ASK.reach) / 0.25)) * alpha,
+    alpha,
+  };
+}
+
+// Hubs and labels of the loop fade out in its last 1.5 s so the loop restarts cleanly.
+function closingFade(lt) {
+  return 1 - easeInOutCubic(clamp01((lt - (LOOP - 1.5)) / 1.5));
+}
+
+// ---------- events in absolute time ----------
+
+// Scripted events repeated every loop, plus typed events, with absolute time in [t0, t1].
+function eventsAbs(data, live, t0, t1) {
+  const out = [];
+  for (let k = Math.floor(t0 / LOOP); k <= Math.floor(t1 / LOOP); k++) {
+    for (const ev of data.script) {
+      const te = ev.t + k * LOOP;
+      if (te >= t0 && te <= t1) out.push({ ev, t: te, key: k + ':' + ev.id });
+    }
+  }
+  for (const ev of live) if (ev.t >= t0 && ev.t <= t1) out.push({ ev, t: ev.t, key: ev.id });
+  out.sort((a, b) => a.t - b.t);
+  return out;
+}
+
+// Saves whose signal or region is on screen now: scripted ones from this loop, typed ones by absolute time.
+function activeSaves(data, live, tAbs) {
+  const lt = loopTime(tAbs), k = loopIndex(tAbs);
+  const out = [];
+  for (const ev of data.saves) {
+    const ph = savePhase(ev, lt);
+    if (ph) out.push({ ev, ph, start: ev.t + k * LOOP, key: k + ':' + ev.id });
+  }
+  for (const ev of live) {
+    const ph = savePhase(ev, tAbs);
+    if (ph) out.push({ ev, ph, start: ev.t, key: ev.id });
+  }
+  out.sort((a, b) => a.start - b.start);
+  return out;
+}
+
+function activeAsk(data, tAbs) {
+  const lt = loopTime(tAbs), k = loopIndex(tAbs);
+  for (const ev of data.script) {
+    if (ev.kind !== 'ask') continue;
+    const ph = askPhase(ev, lt);
+    if (ph) return { ev, ph, key: k + ':' + ev.id };
+  }
+  return null;
+}
+
+// ---------- counters, feed, log, cards ----------
+
+function counters(data, live, tAbs) {
+  const lt = loopTime(tAbs), k = loopIndex(tAbs);
+  let notes = k * data.perLoop.saves, links = k * data.perLoop.links;
+  for (const ev of data.saves) if (ev.t + SAVE.fly <= lt) { notes++; links += ev.linksAdded; }
+  for (const ev of live) if (ev.t + SAVE.fly <= tAbs) { notes++; links += ev.linksAdded; }
+  return {
+    notes: data.base.notes + Math.floor(tAbs * data.base.noteRate) + notes,
+    links: data.base.links + Math.floor(tAbs * data.base.linkRate) + links,
+    day: data.base.day + Math.floor(tAbs / 20),
+  };
+}
+
+// The note whose region lights up: for a typed update that is the hub it was filed beside.
+const regionNote = (ev) => (ev.hub !== undefined ? ev.hub : ev.note);
+
+// New links growing out of saved notes. Scripted ones last until the loop closes; typed ones stay.
+function grownLinks(data, live, tAbs) {
+  const lt = loopTime(tAbs), cf = closingFade(lt);
+  const out = [];
+  const add = (ev, targets, l, alpha) => {
+    targets.forEach((b, j) => {
+      const k = easeOutCubic(clamp01((l - j * 0.06) / 0.45));
+      if (k > 0) out.push({ a: ev.note, b, folder: ev.folder, k, alpha, fresh: clamp01(1 - (l - j * 0.06) / 1.2) });
+    });
+  };
+  for (const ev of data.saves) { const l = lt - (ev.t + SAVE.fly); if (l >= 0) add(ev, ev.grow, l, cf); }
+  for (const ev of live) { const l = tAbs - (ev.t + SAVE.fly); if (l >= 0) add(ev, ev.links, l, 1); }
+  return out;
+}
+
+// The camera pushes in a little on each save (more on a typed one) and eases back.
+function autoZoom(data, live, tAbs) {
+  let z = 0;
+  for (const s of activeSaves(data, live, tAbs)) {
+    const l = s.ph.local;
+    const env = l < SAVE.hold ? easeInOutCubic(clamp01((l - 0.1) / 0.7)) : 1 - easeInOutCubic(clamp01((l - SAVE.hold) / (SAVE.end - SAVE.hold)));
+    z = Math.max(z, env * (s.ev.user ? 0.16 : 0.06));
+  }
+  return 1 + z;
+}
+
+function agentName(ev) {
+  return ev.agent >= 0 ? AGENT_NAMES[ev.agent] : 'You';
+}
+
+// Feed items, oldest first. Each has a key, a start time and p (0..1, its entry animation).
+function feedItems(data, live, tAbs, n = 7) {
+  const items = [];
+  for (const e of eventsAbs(data, live, tAbs - LOOP, tAbs)) {
+    const ev = e.ev;
+    if (ev.kind === 'save') {
+      const text = ev.user ? ev.text : data.notes[ev.note].feed;
+      items.push({ key: e.key, kind: 'save', t: e.t, who: agentName(ev), text, user: !!ev.user, note: ev.note });
+    } else {
+      items.push({ key: e.key, kind: 'ask', t: e.t, who: agentName(ev), text: ev.question });
+      if (e.t + ASK.reach <= tAbs) {
+        items.push({ key: e.key + ':a', kind: 'answer', t: e.t + ASK.reach, text: ev.answer, who: agentName(ev), agent: ev.agent,
+          chips: ev.reads.map((id) => data.notes[id].folder) });
+      }
+    }
+  }
+  return items.slice(-n).map((it) => ({ ...it, p: clamp01((tAbs - it.t) / 0.25) }));
+}
+
+const SEARCH_WORDS = ['pricing', 'Leo', 'deadline', 'Mira', 'launch', 'survey', 'beta', 'refunds', 'EU', 'design'];
+
+function clockLabel(i, seed) {
+  const h = 8 + Math.floor(hash01(i, seed + 11) * 11), m = Math.floor(hash01(i, seed + 12) * 60);
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+// Background activity, one small event every LOG_STEP seconds. Every event names real notes, so the log line and
+// the spark in the graph are the same thing: { kind, notes, folder, text }.
+const N_REAL = (data) => data.notes.length - data.notes.filter((n) => n.spare).length;
+const ambientCache = new Map();
+function ambientLine(data, i) {
+  const key = data.seed + ':' + i;
+  const hit = ambientCache.get(key);
+  if (hit) return hit;
+  const r = (s) => hash01(i, data.seed * 97 + s);
+  const n = data.nReal || (data.nReal = N_REAL(data));
+  const nLinks = data.links.length / 2;
+  const colourOf = (ids) => { for (const id of ids) if (data.notes[id].folder < FOLDERS.length) return data.notes[id].folder; return data.notes[ids[0]].folder; };
+  const base = (f) => f.split('/').pop();
+  const anyFiled = (s) => { for (let k = 0; k < 6; k++) { const id = Math.floor(r(s + k) * n); if (data.notes[id].folder < FOLDERS.length && !data.notes[id].named) return id; } return Math.floor(r(s) * n); };
+  const kind = r(1);
+  let out;
+  if (kind < 0.5) {
+    // A link between two notes that really are linked; prefer one with a coloured end.
+    let li = Math.floor(r(2) * nLinks);
+    for (let k = 0; k < 4; k++) {
+      const c = Math.floor(r(20 + k) * nLinks);
+      if (data.notes[data.links[c * 2]].folder < FOLDERS.length || data.notes[data.links[c * 2 + 1]].folder < FOLDERS.length) { li = c; break; }
+    }
+    const a = data.links[li * 2], b = data.links[li * 2 + 1];
+    out = { kind: 'link', notes: [a, b], text: `link: ${base(data.notes[a].file)} ↔ ${base(data.notes[b].file)}` };
+  } else if (kind < 0.72) {
+    const a = anyFiled(30);
+    const found = [a, ...data.adj[a].filter((j) => j < n).slice(0, 1 + Math.floor(r(5) * 3))];
+    out = { kind: 'search', notes: found, text: `search: "${SEARCH_WORDS[Math.floor(r(4) * SEARCH_WORDS.length)]}" → ${found.length} notes` };
+  } else if (kind < 0.86) {
+    const a = anyFiled(40);
+    out = { kind: 'saved', notes: [a], text: `saved: ${data.notes[a].file}` };
+  } else if (kind < 0.94) {
+    const a = anyFiled(50);
+    out = { kind: 'fix', notes: [a], text: `fixed broken link: [[${data.notes[a].title}]]` };
+  } else {
+    const a = anyFiled(60);
+    out = { kind: 'merge', notes: [a], text: `merged duplicate: ${data.notes[a].title} v2` };
+  }
+  out.folder = colourOf(out.notes);
+  if (ambientCache.size > 400) ambientCache.clear();
+  ambientCache.set(key, out);
+  return out;
+}
+
+const LOG_STEP = 0.4;
+
+// Background events of the last moments, for the sparks in the graph: [{ kind, notes, age }].
+function ambientSparks(data, tAbs, span = 1.4) {
+  const out = [];
+  const i1 = Math.floor(tAbs / LOG_STEP);
+  for (let i = i1; i >= 0 && i * LOG_STEP > tAbs - span; i--) {
+    const a = ambientLine(data, i);
+    out.push({ kind: a.kind, notes: a.notes, folder: a.folder, age: tAbs - i * LOG_STEP, span });
+  }
+  return out;
+}
+
+// Log lines, newest first.
+function logLines(data, live, tAbs, n = 10) {
+  const lines = [];
+  const i1 = Math.floor(tAbs / LOG_STEP);
+  for (let i = i1; i > i1 - n - 1; i--) {
+    const a = ambientLine(data, i);
+    lines.push({ key: 'l' + i, t: i * LOG_STEP, folder: a.folder, clock: clockLabel(i, data.seed), text: a.text, note: a.notes[0] });
+  }
+  for (const e of eventsAbs(data, live, tAbs - 10, tAbs)) {
+    const ev = e.ev;
+    const land = e.t + SAVE.fly;
+    if (ev.kind !== 'save' || land > tAbs) continue;
+    lines.push({ key: 's' + e.key, t: land, folder: ev.folder, clock: clockLabel(Math.round(land * 10), data.seed + 1),
+      text: `saved: ${data.notes[ev.note].file}`, save: true, note: ev.note });
+  }
+  lines.sort((a, b) => b.t - a.t);
+  return lines.slice(0, n).map((l) => ({ ...l, p: clamp01((tAbs - l.t) / 0.25) }));
+}
+
+function folderCards(data, live, tAbs) {
+  const k = loopIndex(tAbs), lt = loopTime(tAbs);
+  const recent = eventsAbs(data, live, tAbs - LOOP, tAbs).filter((e) => e.ev.kind === 'save' && e.t + SAVE.fly <= tAbs);
+  return CARD_FOLDERS.map((fid) => {
+    const fi = FOLDERS.findIndex((f) => f.id === fid);
+    let count = CARD_BASE[fid] + k * (data.perLoop.folder[fid] || 0);
+    for (const ev of data.saves) if (ev.folder === fi && ev.t + SAVE.fly <= lt) count++;
+    for (const ev of live) if (ev.folder === fi && ev.t + SAVE.fly <= tAbs) count++;
+    const last = recent.filter((e) => e.ev.folder === fi).pop();
+    let file = { people: 'Mira.md', projects: 'Q1 plan.md', decisions: 'hire-designer.md', ideas: 'podcast.md' }[fid];
+    let tint = 0;
+    if (last) {
+      file = last.ev.user ? last.ev.label : data.notes[last.ev.note].file.split('/').pop();
+      const d = tAbs - (last.t + SAVE.fly);
+      tint = d < 1.2 ? 1 : 1 - easeInOutCubic(clamp01((d - 1.2) / 0.6));
+    }
+    return { id: fid, folder: fi, name: FOLDERS[fi].name, count, file, tint };
+  });
+}
+
+function statusText(data, tAbs) {
+  const a = activeAsk(data, tAbs);
+  if (!a) return 'AGENTS SAVING NOTES';
+  return a.ph.searching ? 'SEARCHING' : 'READING 3 NOTES';
+}
+
+// ---------- hubs ----------
+
+// Notes that were saved and keep their bigger, coloured look.
+function hubs(data, live, tAbs) {
+  const lt = loopTime(tAbs);
+  const cf = closingFade(lt);
+  const out = new Map();
+  const put = (note, folder, alpha) => {
+    const prev = out.get(note);
+    if (!prev || prev.alpha < alpha) out.set(note, { note, folder, alpha });
+  };
+  for (const ev of data.saves) {
+    const l = lt - (ev.t + SAVE.fly);
+    if (l >= 0) put(ev.note, ev.folder, clamp01(l / 0.2) * cf);
+  }
+  for (const ev of live) {
+    const l = tAbs - (ev.t + SAVE.fly);
+    if (l >= 0 && l < USER_HUB_STAY + 1) put(ev.note, ev.folder, clamp01(l / 0.2) * (1 - clamp01((l - USER_HUB_STAY) / 1)));
+  }
+  return [...out.values()].filter((h) => h.alpha > 0.01);
+}
+
+// ---------- agents ----------
+
+function envelope(s) {
+  if (s < 0) return 0;
+  if (s < 0.3) return s / 0.3;
+  if (s < 6) return 1;
+  if (s < 6.5) return 1 - (s - 6) / 0.5;
+  return 0;
+}
+
+// Position, how active (0 ghost .. 1 named), how visible (behind the ball = faint), and the ask move.
+// q is the camera orientation, zoom the camera zoom. Zoomed in, agents fade out as they leave the panel.
+function agentStates(data, live, tAbs, proj, reduced, q, zoom = 1) {
+  const recent = eventsAbs(data, live, tAbs - 7, tAbs);
+  const ask = activeAsk(data, tAbs);
+  return data.agents.map((a) => {
+    let w = 0;
+    for (const e of recent) if (e.ev.agent === a.id) w = Math.max(w, envelope(tAbs - e.t));
+    let parked = false;
+    let [x, y, z] = projectPoint(q, orbitPoint(a.orbit, tAbs, reduced), zoom);
+    let vis = 0.35 + 0.65 * clamp01((z + 0.25) / 0.35);
+    if (zoom > 1.001) {
+      const out = Math.max(AGENT_BOUNDS.x0 - x, x - AGENT_BOUNDS.x1, AGENT_BOUNDS.y0 - y, y - AGENT_BOUNDS.y1);
+      vis *= 1 - clamp01((out + 24) / 24);
+    }
+    if (ask && ask.ev.agent === a.id) {
+      const l = ask.ph.local;
+      const b = l < ASK.reach ? 0 : l < ASK.reachEnd ? easeInOutCubic((l - ASK.reach) / (ASK.reachEnd - ASK.reach))
+        : l < ASK.read ? 1 : 1 - easeInOutCubic(clamp01((l - ASK.read) / (ASK.end - ASK.read)));
+      const id = ask.ev.reads[0];
+      const nx = proj[id * 3], ny = proj[id * 3 + 1];
+      // Park beside the note, on the side away from the sphere's centre.
+      let dx = nx - SPHERE.cx, dy = ny - SPHERE.cy;
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len; dy /= len;
+      const clampX = (v) => Math.min(AGENT_BOUNDS.x1, Math.max(AGENT_BOUNDS.x0, v));
+      const clampY = (v) => Math.min(AGENT_BOUNDS.y1, Math.max(AGENT_BOUNDS.y0, v));
+      const tx = clampX(nx + dx * 34 + 6), ty = clampY(ny + dy * 34 - 22);
+      x = x + (tx - x) * b; y = y + (ty - y) * b;
+      w = Math.max(w, b);
+      vis = vis + (1 - vis) * b;
+      parked = b > 0.02;
+      if (parked) z = Math.max(z, 0); // beside the note it is reading, it is drawn in front
+    }
+    return { id: a.id, name: a.name, x, y, z, w, vis, parked };
+  });
+}
+
+const AGENT_R = { ghost: 7, full: 13 };
+
+// Boxes that labels must not cover: each agent's disc and, when shown, its name.
+function agentObstacles(agents, measureName) {
+  const boxes = [];
+  for (const a of agents) {
+    const r = AGENT_R.ghost + (AGENT_R.full - AGENT_R.ghost) * a.w;
+    boxes.push({ x: a.x - r - 3, y: a.y - r - 3, w: 2 * r + 6, h: 2 * r + 6 });
+    if (a.w > 0.02) {
+      const nw = measureName(a.name);
+      boxes.push({ x: a.x - nw / 2 - 3, y: a.y + r + 2, w: nw + 6, h: 16 });
+    }
+  }
+  return boxes;
+}
+
+// ---------- labels ----------
+
+function labelAlpha(l, stay) {
+  if (l < LABEL.delay) return 0;
+  if (l < LABEL.delay + LABEL.fadeIn) return (l - LABEL.delay) / LABEL.fadeIn;
+  const end = LABEL.delay + LABEL.fadeIn + stay;
+  if (l < end) return 1;
+  return 1 - clamp01((l - end) / LABEL.fadeOut);
+}
+
+// Which labels want to be shown now, highest priority first. Ask labels > typed > scripted (oldest first).
+function labelCandidates(data, live, tAbs) {
+  const lt = loopTime(tAbs);
+  const cf = closingFade(lt);
+  const ask = activeAsk(data, tAbs);
+  const askP = ask ? ask.ph.presence : 0;
+  const c = [];
+  if (ask && askP > 0.01) {
+    const since = loopIndex(tAbs) * LOOP + ask.ev.t + ASK.reach;
+    ask.ev.reads.forEach((id, i) => c.push({ note: id, folder: data.notes[id].folder, text: data.notes[id].label, alpha: askP * cf, pri: 0, order: i, since }));
+  }
+  for (const ev of live) {
+    const a = labelAlpha(tAbs - (ev.t + SAVE.fly), LABEL.userStay);
+    if (a > 0.01) c.push({ note: ev.note, folder: ev.folder, text: ev.label, alpha: a, pri: 1, order: ev.t, since: ev.t + SAVE.fly });
+  }
+  for (const ev of data.saves) {
+    const a = labelAlpha(lt - (ev.t + SAVE.fly), LABEL.stay) * (1 - askP) * cf;
+    if (a > 0.01) c.push({ note: ev.note, folder: ev.folder, text: data.notes[ev.note].label, alpha: a, pri: 2, order: ev.t, since: loopIndex(tAbs) * LOOP + ev.t + SAVE.fly });
+  }
+  c.sort((p, q) => p.pri - q.pri || p.order - q.order);
+  const seen = new Set();
+  return c.filter((x) => (seen.has(x.note) ? false : (seen.add(x.note), true))).slice(0, MAX_LABELS);
+}
+
+const LABEL_BOX = { pillH: 22, capH: 12, gap: 12, padX: 8 };
+
+const overlap = (a, b, m = 0) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
+
+// Place each label beside its note. Fixed order, so the result depends only on the inputs.
+// The first choice is the side facing away from the ball's centre, which only changes when the note crosses
+// the middle, so labels do not flip sides while the ball turns. Labels of notes turning to the back fade out.
+// measure(text) -> width of the label text, measureCap(text) -> width of the folder caption.
+function placeLabels(cands, proj, measure, measureCap, obstacles, bounds) {
+  const placed = [];
+  for (const c0 of cands) {
+    const x = proj[c0.note * 3], y = proj[c0.note * 3 + 1], z = proj[c0.note * 3 + 2];
+    const c = { ...c0, alpha: c0.alpha * clamp01((z + 0.1) / 0.3) };
+    if (c.alpha < 0.01) continue;
+    const pillW = measure(c.text) + 2 * LABEL_BOX.padX;
+    const w = Math.max(pillW, measureCap(folderName(c.folder).toUpperCase()) + 4);
+    const h = LABEL_BOX.pillH + LABEL_BOX.capH;
+    const g = LABEL_BOX.gap;
+    const right = c.pref ? c.pref === 'right' : x >= SPHERE.cx;
+    const ax = right ? x + g : x - g - w, ay = y - LABEL_BOX.pillH / 2;
+    const fits = (b) => !(b.x < bounds.x0 || b.y < bounds.y0 || b.x + b.w > bounds.x1 || b.y + b.h > bounds.y1)
+      && !placed.some((p) => overlap(b, p.box, 4)) && !obstacles.some((o) => overlap(b, o, 0));
+    // First choice: beside the note on its own side. If something is in the way, slide up or down just past it
+    // (nearest first, at most 70 px), so the label glides out of the way instead of jumping to another side.
+    const ys = [ay];
+    for (const o of [...placed.map((p) => p.box), ...obstacles]) {
+      if (o.x < ax + w + 4 && ax < o.x + o.w + 4) ys.push(o.y + o.h + 5, o.y - h - 5);
+    }
+    ys.sort((a, b) => Math.abs(a - ay) - Math.abs(b - ay));
+    let box = null, side = null;
+    for (const yy of ys) {
+      if (Math.abs(yy - ay) > 70) break;
+      const b = { x: ax, y: yy, w, h };
+      if (fits(b)) { box = b; side = 'away'; break; }
+    }
+    if (!box) {
+      const others = [
+        { x: x - w / 2, y: y - g - h, side: 'above' },
+        { x: x - w / 2, y: y + g, side: 'below' },
+        { x: right ? x - g - w : x + g, y: ay, side: 'toward' },
+      ];
+      for (const s of others) {
+        const b = { x: s.x, y: s.y, w, h };
+        if (fits(b)) { box = b; side = s.side; break; }
+      }
+    }
+    if (box) placed.push({ ...c, box, side, pillW, anchor: [x, y] });
+  }
+  return placed;
+}
+
+// ---------- picking and details ----------
+
+// Which note is under the pointer (stage coordinates). Labels count first, then dots: front-facing dots win over
+// ones on the far side, and among those the nearest. tol is the minimum hit radius in stage pixels.
+function pickNote(proj, notes, x, y, tol, labels) {
+  for (let i = (labels || []).length - 1; i >= 0; i--) {
+    const b = labels[i].box;
+    if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return labels[i].note;
+  }
+  let front = -1, frontD = Infinity, any = -1, anyD = Infinity;
+  for (let i = 0; i < notes.length; i++) {
+    const dx = proj[i * 3] - x, dy = proj[i * 3 + 1] - y, d = Math.hypot(dx, dy);
+    if (d > Math.max(tol, notes[i].size * 0.65 + 2)) continue;
+    if (proj[i * 3 + 2] > -0.2 && d < frontD) { front = i; frontD = d; }
+    if (d < anyD) { any = i; anyD = d; }
+  }
+  return front >= 0 ? front : any;
+}
+
+const folderName = (f) => (f < FOLDERS.length ? FOLDERS[f].name : 'Inbox');
+
+// Everything the detail view shows about one note at time tAbs. Who saved it and when come from the same events
+// as the feed and the log, so they agree at any time.
+function noteDetail(data, live, tAbs, id) {
+  const n = data.notes[id];
+  let last = null;
+  for (const e of eventsAbs(data, live, tAbs - 2 * LOOP, tAbs)) {
+    if (e.ev.kind === 'save' && e.ev.note === id && e.t + SAVE.fly <= tAbs) last = e;
+  }
+  const linked = data.adj[id].map((j) => ({ id: j, title: data.notes[j].title, folder: data.notes[j].folder, folderName: folderName(data.notes[j].folder), named: !!data.notes[j].named }))
+    .sort((a, b) => (b.named - a.named) || a.title.localeCompare(b.title));
+  return {
+    id, title: n.title, file: n.file, folder: n.folder, folderName: folderName(n.folder), summary: n.summary, named: !!n.named,
+    saved: last ? { who: agentName(last.ev), agent: last.ev.agent, ago: Math.max(0, Math.floor(tAbs - (last.t + SAVE.fly))), text: last.ev.user ? last.ev.text : null } : null,
+    linked,
+  };
+}
+
+// ---- camera.js ----
+// The automatic camera: a pure function of time.
+// Each save turns the ball so its note comes near the front; each question turns it so the three notes it read
+// all face the viewer. A critically damped spring follows the latest target, so a new turn that starts in the
+// middle of the last one carries its speed on instead of jerking. Steps are on a fixed grid from the start of
+// the loop, so the same time always gives the same view.
+
+
+
+const CAM = {
+  step: 1 / 120,          // simulation step, seconds
+  k: 20,                   // spring stiffness; settles in about 0.9 s
+  cutoff: (34 * Math.PI) / 180, // scripted saves turn only until the note is this close to the front
+  closing: 1.5,            // last seconds of the loop: ease back to HOME so the loop restarts cleanly
+  userHold: 3.5,           // after a typed update, scripted saves leave the camera alone this long
+  askAfterUser: 1.2,       // a question right after a typed update turns this long after it, not never
+};
+const DAMP = 2 * Math.sqrt(CAM.k);
+
+function unit(p) {
+  const n = Math.hypot(p[0], p[1], p[2]) || 1;
+  return [p[0] / n, p[1] / n, p[2] / n];
+}
+
+// Turn q (pre-multiplying, in view space) until world direction dir is within `cutoff` of the front (+z).
+function turnToward(q, dir, cutoff) {
+  const d = qRotate(q, dir);
+  const th = Math.acos(Math.max(-1, Math.min(1, d[2])));
+  if (th <= cutoff) return q;
+  let ax = [d[1], -d[0], 0]; // d x z
+  const al = Math.hypot(ax[0], ax[1]);
+  ax = al < 1e-9 ? [0, 1, 0] : [ax[0] / al, ax[1] / al, 0];
+  return qNorm(qMul(qAxisAngle(ax, th - cutoff), q));
+}
+
+// Directions spread evenly over the sphere (Fibonacci), used to search for the best view of several notes.
+let fib = null;
+function fibDirs() {
+  if (fib) return fib;
+  fib = [];
+  const N = 500, ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y);
+    fib.push([Math.cos(ga * i) * r, y, Math.sin(ga * i) * r]);
+  }
+  return fib;
+}
+
+// The direction that keeps the least visible of these notes as front-facing as possible.
+function bestViewDir(dirs) {
+  let best = null, bestMin = -Infinity;
+  for (const c of fibDirs()) {
+    let m = Infinity;
+    for (const d of dirs) m = Math.min(m, c[0] * d[0] + c[1] * d[1] + c[2] * d[2]);
+    if (m > bestMin) { bestMin = m; best = c; }
+  }
+  return best;
+}
+
+function targetFor(data, ev, q) {
+  if (ev.kind === 'ask') return turnToward(q, bestViewDir(ev.reads.map((id) => unit(data.positions[id]))), 0);
+  // Typed updates turn all the way: it is the person's own action, so show it to them head on.
+  return turnToward(q, unit(data.positions[ev.note]), ev.user ? 0 : CAM.cutoff);
+}
+
+// Small breathing sway on top of everything, so the ball never stands quite still.
+function sway(tAbs) {
+  return qMul(qAxisAngle([0, 1, 0], 0.07 * Math.sin((2 * Math.PI * tAbs) / 23)),
+    qAxisAngle([1, 0, 0], 0.045 * Math.sin((2 * Math.PI * tAbs) / 31)));
+}
+
+// A typed update always turns the camera. A scripted save does not, if the person typed something in the last
+// few seconds: their update stays in view. (Questions are postponed instead, in cameraEvents.)
+function applyEvent(data, evs, st) {
+  const e = evs[st.i];
+  if (!e.ev.user && e.ev.kind === 'save') {
+    for (let j = st.i - 1; j >= 0 && e.t - evs[j].t < CAM.userHold; j--) if (evs[j].ev.user) return;
+  }
+  st.target = targetFor(data, e.ev, st.q);
+}
+
+function springStep(st, dt) {
+  const e = qToRotVec(qMul(st.target, qConj(st.q)));
+  st.w = [
+    st.w[0] + (CAM.k * e[0] - DAMP * st.w[0]) * dt,
+    st.w[1] + (CAM.k * e[1] - DAMP * st.w[1]) * dt,
+    st.w[2] + (CAM.k * e[2] - DAMP * st.w[2]) * dt,
+  ];
+  st.q = qNorm(qMul(qFromRotVec([st.w[0] * dt, st.w[1] * dt, st.w[2] * dt]), st.q));
+}
+
+// Identifies the typed updates (not just how many), so a cache never mixes up two different lists.
+const liveKey = (live) => live.map((e) => e.id + '@' + e.t + '@' + e.note).join('|');
+
+// Cache of the last grid state, so playing forward costs a few steps per frame. Results are identical with or
+// without it, because the grid and the order of events are the same either way.
+let memo = null;
+
+function autoCamera(data, live, tAbs, reduced) {
+  if (reduced) {
+    // No sweeping: rest at HOME, but cut straight to a typed update's note so it is never hidden on the back.
+    let last = null;
+    for (const ev of live) if (ev.t <= tAbs && tAbs - ev.t < 6 && (!last || ev.t > last.t)) last = ev;
+    return last ? turnToward(HOME, unit(data.positions[last.note]), 0) : HOME;
+  }
+  const k = Math.floor(tAbs / LOOP), A = k * LOOP;
+  const nTarget = Math.floor((tAbs - A) / CAM.step + 1e-9);
+  const key = data.seed + ':' + k + ':' + liveKey(live);
+
+  let st;
+  if (memo && memo.key === key && memo.data === data && memo.n <= nTarget) {
+    st = { n: memo.n, q: memo.q, w: memo.w, target: memo.target, i: memo.i };
+  } else {
+    st = { n: 0, q: HOME, w: [0, 0, 0], target: HOME, i: 0 };
+  }
+  const evs = memo && memo.key === key && memo.data === data ? memo.evs : cameraEvents(data, live, A);
+
+  const apply = (time) => {
+    while (st.i < evs.length && evs[st.i].t <= time) { applyEvent(data, evs, st); st.i++; }
+  };
+  while (st.n < nTarget) {
+    apply(A + st.n * CAM.step);
+    springStep(st, CAM.step);
+    st.n++;
+  }
+  memo = { key, data, evs, n: st.n, q: st.q, w: st.w, target: st.target, i: st.i };
+
+  // Partial step to the exact time (not cached).
+  const fin = { q: st.q, w: st.w, target: st.target, i: st.i };
+  const rest = tAbs - (A + st.n * CAM.step);
+  if (rest > 1e-9) {
+    const tmp = { ...fin };
+    while (tmp.i < evs.length && evs[tmp.i].t <= A + st.n * CAM.step) { applyEvent(data, evs, tmp); tmp.i++; }
+    springStep(tmp, rest);
+    fin.q = tmp.q;
+  }
+
+  let q = fin.q;
+  const lt = tAbs - A;
+  if (lt > LOOP - CAM.closing) q = qSlerp(q, HOME, easeInOutCubic(clamp01((lt - (LOOP - CAM.closing)) / CAM.closing)));
+  return qNorm(qMul(sway(tAbs), q));
+}
+
+// Camera at another moment (when a label appeared), without disturbing the playback cache.
+const pastCache = new Map();
+function cameraAtPast(data, live, tAbs, reduced) {
+  const key = data.seed + ':' + liveKey(live) + ':' + tAbs.toFixed(4) + ':' + reduced;
+  let q = pastCache.get(key);
+  if (q) return q;
+  const saved = memo;
+  memo = null;
+  q = autoCamera(data, live, tAbs, reduced);
+  memo = saved;
+  if (pastCache.size > 256) pastCache.clear();
+  pastCache.set(key, q);
+  return q;
+}
+
+// Each label keeps the side it got when it appeared: the side of the ball its note was on at that moment.
+// So a label does not flip from side to side while the ball turns under it.
+function withSides(data, live, cands, reduced) {
+  return cands.map((c) => {
+    const q = cameraAtPast(data, live, c.since, reduced);
+    return { ...c, pref: projectPoint(q, data.positions[c.note])[0] >= SPHERE.cx ? 'right' : 'left' };
+  });
+}
+
+// Events that move the camera in loop k: the scripted saves and questions, and typed updates since the loop began.
+function cameraEvents(data, live, A) {
+  const typed = live.filter((ev) => ev.t >= A && ev.t < A + LOOP);
+  const out = data.script.map((ev) => {
+    let t = A + ev.t;
+    if (ev.kind === 'ask') {
+      // Typed just before the question: let the person see their update briefly, then turn to the question.
+      for (const u of typed) if (u.t <= t && t - u.t < CAM.userHold) t = Math.max(t, u.t + CAM.askAfterUser);
+    }
+    return { ev, t };
+  });
+  for (const ev of typed) out.push({ ev, t: ev.t });
+  out.sort((a, b) => a.t - b.t);
+  return out;
+}
+
+// ---- draw-graph.js ----
+// Draws the ball of notes on the graph canvas (stage coordinates).
+// Every dot is a small pre-rendered sprite (a core with a soft halo). Near dots are sharp, far ones soft and dim,
+// which gives depth of field. On the night theme light is additive, so overlapping glows get brighter.
+
+
+
+
+function hexToRgb(hex) {
+  const h = hex.trim().replace('#', '');
+  const v = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const mixRgb = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const TAU = Math.PI * 2;
+
+const SPRITE = 64;       // sprite size in pixels
+const CORE = 0.3;        // core radius as a share of the sprite's half size
+const DOT_SCALE = 1.15;  // note size -> core radius at depth 0
+
+// One sprite per colour and focus level: 0 sharp, 1 soft, 2 softer. Plus a pure glow per colour.
+function makeSprites(theme) {
+  const make = (c, focus) => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = SPRITE;
+    const g = cv.getContext('2d');
+    const h = SPRITE / 2;
+    const gr = g.createRadialGradient(h, h, 0, h, h, h);
+    const halo = theme.additive ? 0.34 : 0.14;
+    if (focus === 0) {
+      gr.addColorStop(0, rgba(mixRgb(c, [255, 255, 255], theme.additive ? 0.35 : 0), 1));
+      gr.addColorStop(CORE * 0.8, rgba(c, 1));
+      gr.addColorStop(CORE, rgba(c, 0.95));
+      gr.addColorStop(CORE + 0.05, rgba(c, halo));
+      gr.addColorStop(0.62, rgba(c, halo * 0.3));
+      gr.addColorStop(1, rgba(c, 0));
+    } else if (focus === 1) {
+      gr.addColorStop(0, rgba(c, 0.95));
+      gr.addColorStop(CORE * 0.7, rgba(c, 0.8));
+      gr.addColorStop(CORE * 1.25, rgba(c, 0.28));
+      gr.addColorStop(0.75, rgba(c, 0.05));
+      gr.addColorStop(1, rgba(c, 0));
+    } else if (focus === 2) {
+      gr.addColorStop(0, rgba(c, 0.7));
+      gr.addColorStop(CORE, rgba(c, 0.4));
+      gr.addColorStop(CORE * 2, rgba(c, 0.1));
+      gr.addColorStop(1, rgba(c, 0));
+    } else { // glow only
+      gr.addColorStop(0, rgba(c, theme.additive ? 0.55 : 0.3));
+      gr.addColorStop(0.35, rgba(c, theme.additive ? 0.2 : 0.11));
+      gr.addColorStop(1, rgba(c, 0));
+    }
+    g.fillStyle = gr;
+    g.fillRect(0, 0, SPRITE, SPRITE);
+    return cv;
+  };
+  const cols = theme.dots.map((d) => d.c);
+  return {
+    dot: cols.map((c) => [make(c, 0), make(c, 1), make(c, 2)]),
+    glow: cols.map((c) => make(c, 3)),
+    white: make(theme.additive ? [255, 255, 255] : theme.ink, 3),
+  };
+}
+
+// Draw a sprite so that its core has radius r.
+function spr(ctx, img, x, y, r) {
+  const s = r / CORE;
+  ctx.drawImage(img, x - s, y - s, s * 2, s * 2);
+}
+
+const depthAlpha = (z) => 0.2 + 0.78 * Math.min(1, Math.max(0, (z + 0.75) / 1.5));
+const focusOf = (z) => (z > 0.3 ? 0 : z > -0.3 ? 1 : 2);
+const dotRadius = (size, z, zoom) => size * DOT_SCALE * 0.5 * persp(z) * (0.72 + 0.28 * (z + 1)) * (0.55 + 0.45 * zoom);
+
+function drawGraph(ctx, f) {
+  const { data, proj, theme, sprites, lit, litFolder, flash, act, saves, hubList, agents, labels, zoom, t, grown, sparks, sel, hover, reduced } = f;
+  const { cx, cy } = SPHERE;
+  const R = SILHOUETTE * zoom;
+  const notes = data.notes, L = data.links;
+  const dim = sel ? 1 - 0.74 * sel.k : 1; // everything unrelated fades while a note is selected
+  const sharp = theme.additive ? 0 : 1;    // on the day theme soft dots look washed out, so use one level sharper
+  const blend = theme.additive ? 'lighter' : 'source-over';
+
+  // 1. The orb: a soft inner glow, a faint outer halo, and a rim that catches light at the top left.
+  let g = ctx.createRadialGradient(cx - R * 0.18, cy - R * 0.22, 0, cx, cy, R * 1.02);
+  g.addColorStop(0, rgba(theme.glow, theme.additive ? 0.34 : 0.85));
+  g.addColorStop(0.55, rgba(theme.glow, theme.additive ? 0.13 : 0.4));
+  g.addColorStop(1, rgba(theme.glow, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.02, 0, TAU); ctx.fill();
+  g = ctx.createRadialGradient(cx, cy, R * 0.93, cx, cy, R * 1.16);
+  g.addColorStop(0, rgba(theme.lavender, 0));
+  g.addColorStop(0.3, rgba(theme.lavender, theme.additive ? 0.13 : 0.1));
+  g.addColorStop(1, rgba(theme.lavender, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, TAU); ctx.fill();
+  g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  g.addColorStop(0, rgba(theme.lavender, 0.75));
+  g.addColorStop(0.5, rgba(theme.lavender, 0.22));
+  g.addColorStop(1, rgba(theme.lavender, 0.1));
+  ctx.strokeStyle = g; ctx.lineWidth = 1.1;
+  ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, TAU); ctx.stroke();
+  ctx.fillStyle = rgba(theme.dots[6].c, 0.3);
+  ctx.beginPath();
+  for (const [a, k, s] of data.dust) { const x = cx + Math.cos(a) * R * k, y = cy + Math.sin(a) * R * k; ctx.moveTo(x + s, y); ctx.arc(x, y, s, 0, TAU); }
+  ctx.fill();
+
+  ctx.globalCompositeOperation = blend;
+
+  // 2. Links at rest: back half faint, front half a little stronger.
+  ctx.lineWidth = 0.6;
+  for (const front of [false, true]) {
+    ctx.strokeStyle = rgba(theme.lavender, (front ? (theme.additive ? 0.2 : 0.3) : (theme.additive ? 0.07 : 0.12)) * dim);
+    ctx.beginPath();
+    for (let l = 0; l < L.length; l += 2) {
+      const a = L[l] * 3, b = L[l + 1] * 3;
+      if ((proj[a + 2] + proj[b + 2] >= 0) !== front) continue;
+      ctx.moveTo(proj[a], proj[a + 1]); ctx.lineTo(proj[b], proj[b + 1]);
+    }
+    ctx.stroke();
+  }
+
+  // 3. Agents on the far side, then every dot, far to near in three passes so near dots cover far ones.
+  for (const a of agents) if (a.z < 0) drawAgent(ctx, a, f);
+  ctx.globalCompositeOperation = blend;
+  for (let pass = 2; pass >= 0; pass--) {
+    for (let i = 0; i < notes.length; i++) {
+      const n = notes[i];
+      if (n.spare && !(n.bornT <= t)) continue;
+      const z = proj[i * 3 + 2];
+      if (focusOf(z) !== pass) continue;
+      const st = theme.dots[n.folder];
+      const v = act[i], lv = litFolder[i] >= 0 ? lit[i] : 0;
+      let r = dotRadius(n.size, z, zoom);
+      if (n.spare) r *= 1 + 1.6 * Math.exp(-(t - n.bornT) / 0.22); // a new note pops in
+      const base = depthAlpha(z) * st.a * dim;
+      const alpha = Math.min(1, base + (1 - base) * v) * (1 - 0.85 * lv);
+      if (alpha < 0.01) continue;
+      ctx.globalAlpha = alpha;
+      spr(ctx, sprites.dot[n.folder][v > 0.5 ? 0 : Math.max(0, pass - sharp)], proj[i * 3], proj[i * 3 + 1], r * (1 + 0.25 * v));
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // 4. New links growing out of saved notes.
+  ctx.lineCap = 'round';
+  for (const gl of grown) {
+    const a = gl.a * 3, b = gl.b * 3;
+    const zf = depthAlpha((proj[a + 2] + proj[b + 2]) / 2);
+    const x = proj[a] + (proj[b] - proj[a]) * gl.k, y = proj[a + 1] + (proj[b + 1] - proj[a + 1]) * gl.k;
+    const col = theme.folders[gl.folder];
+    ctx.strokeStyle = rgba(col, (0.3 + 0.6 * gl.fresh) * gl.alpha * zf * dim);
+    ctx.lineWidth = 0.9 + 1.1 * gl.fresh;
+    ctx.beginPath(); ctx.moveTo(proj[a], proj[a + 1]); ctx.lineTo(x, y); ctx.stroke();
+    if (gl.k < 1) { ctx.globalAlpha = gl.alpha * zf; spr(ctx, sprites.glow[gl.folder], x, y, 2.2); ctx.globalAlpha = 1; }
+  }
+
+  // 5. The pulse: it runs outward from the saved note along real links. Each link lights as the pulse passes,
+  //    a bright packet rides the front, and every note flashes when it is reached.
+  for (const s of saves) {
+    const reg = s.region, fo = s.ev.folder, col = theme.folders[fo];
+    const cid = reg.center;
+    const ga = (theme.additive ? 0.3 : 0.2) * s.ph.strength * s.ph.spread * depthAlpha(proj[cid * 3 + 2]) * dim;
+    if (ga > 0.003) {
+      ctx.globalAlpha = ga;
+      spr(ctx, sprites.glow[fo], proj[cid * 3], proj[cid * 3 + 1], SPHERE.r * zoom * 0.5 * CORE);
+      ctx.globalAlpha = 1;
+    }
+    // Links inside the region, lit once both ends are.
+    for (let k = 0; k < reg.links.length; k++) {
+      const li = reg.links[k] * 2, a = L[li], b = L[li + 1];
+      if (litFolder[a] !== fo || litFolder[b] !== fo) continue;
+      const v = Math.min(lit[a], lit[b]);
+      if (v < 0.03) continue;
+      const fl = Math.max(flash[a], flash[b]);
+      ctx.strokeStyle = rgba(col, (0.22 + 0.5 * v + 0.28 * fl) * v * depthAlpha((proj[a * 3 + 2] + proj[b * 3 + 2]) / 2) * dim);
+      ctx.lineWidth = 0.7 + 0.9 * v + 1.2 * fl;
+      ctx.beginPath(); ctx.moveTo(proj[a * 3], proj[a * 3 + 1]); ctx.lineTo(proj[b * 3], proj[b * 3 + 1]); ctx.stroke();
+    }
+    // Packets riding the front of the wave.
+    if (s.ph.wave < 1.05 && s.ph.landed > 0 && !reduced) {
+      for (let k = 0; k < reg.members.length; k++) {
+        const p = reg.parent[k];
+        if (p < 0) continue;
+        const a0 = reg.parentArrive[k], a1 = reg.arrive[k];
+        if (s.ph.wave <= a0 || s.ph.wave >= a1 || a1 - a0 < 1e-4) continue;
+        const u = (s.ph.wave - a0) / (a1 - a0);
+        const i = reg.members[k];
+        const x0 = proj[p * 3], y0 = proj[p * 3 + 1];
+        const x = x0 + (proj[i * 3] - x0) * u, y = y0 + (proj[i * 3 + 1] - y0) * u;
+        const zf = depthAlpha(proj[i * 3 + 2]) * s.ph.strength * dim;
+        ctx.strokeStyle = rgba(col, 0.9 * zf);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
+        ctx.globalAlpha = zf;
+        spr(ctx, sprites.glow[fo], x, y, 2.6);
+        spr(ctx, sprites.white, x, y, 0.9);
+        ctx.globalAlpha = 1;
+      }
+    }
+    // The notes themselves, in the pulse's colour.
+    for (let k = 0; k < reg.members.length; k++) {
+      const i = reg.members[k];
+      if (litFolder[i] !== fo) continue;
+      const v = lit[i];
+      if (v < 0.02) continue;
+      const z = proj[i * 3 + 2], zf = depthAlpha(z) * dim, fl = flash[i];
+      const r = dotRadius(notes[i].size, z, zoom) * (1 + 0.3 * v + 0.9 * fl);
+      const x = proj[i * 3], y = proj[i * 3 + 1];
+      if (fl > 0.05) { ctx.globalAlpha = Math.min(1, fl * zf); spr(ctx, sprites.glow[fo], x, y, r * 2.4); }
+      ctx.globalAlpha = Math.min(1, v * zf * 1.15);
+      spr(ctx, sprites.dot[fo][z > -0.3 ? 0 : 1], x, y, r);
+      if (fl > 0.25) { ctx.globalAlpha = Math.min(1, (fl - 0.25) * zf); spr(ctx, sprites.white, x, y, r * 0.55); }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // 6. Background activity from the log: a spark along a link, a ring where a search found a note.
+  for (const sp of sparks) {
+    const col = theme.dots[sp.folder].c;
+    const fade = 1 - sp.age / sp.span;
+    if (sp.kind === 'link') {
+      const a = sp.notes[0] * 3, b = sp.notes[1] * 3;
+      const zf = depthAlpha((proj[a + 2] + proj[b + 2]) / 2) * dim;
+      const u = Math.min(1, sp.age / 0.55);
+      const x = proj[a] + (proj[b] - proj[a]) * u, y = proj[a + 1] + (proj[b + 1] - proj[a + 1]) * u;
+      ctx.strokeStyle = rgba(col, 0.85 * fade * zf);
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(proj[a], proj[a + 1]); ctx.lineTo(x, y); ctx.stroke();
+      if (u < 1) { ctx.globalAlpha = zf; spr(ctx, sprites.glow[sp.folder], x, y, 2.4); ctx.globalAlpha = 1; }
+    } else {
+      sp.notes.forEach((id, j) => {
+        const age = sp.age - j * 0.12;
+        if (age < 0 || age > 0.9) return;
+        ctx.strokeStyle = rgba(col, 0.8 * (1 - age / 0.9) * depthAlpha(proj[id * 3 + 2]) * dim);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(proj[id * 3], proj[id * 3 + 1], 4 + 16 * (age / 0.9), 0, TAU); ctx.stroke();
+      });
+    }
+  }
+
+  // 7. A selected note: its links and linked notes at full strength.
+  if (sel) {
+    const sx = proj[sel.id * 3], sy = proj[sel.id * 3 + 1];
+    ctx.strokeStyle = rgba(theme.ring, 0.75 * sel.k);
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    for (const j of sel.nbrs) { ctx.moveTo(sx, sy); ctx.lineTo(proj[j * 3], proj[j * 3 + 1]); }
+    ctx.stroke();
+    // A packet runs out and back along each link, so the links read as live connections.
+    if (!reduced) {
+      sel.nbrs.forEach((j, n) => {
+        const u = 0.5 - 0.5 * Math.cos(t * 1.6 + n * 1.3);
+        ctx.globalAlpha = 0.9 * sel.k;
+        spr(ctx, sprites.glow[notes[j].folder], sx + (proj[j * 3] - sx) * u, sy + (proj[j * 3 + 1] - sy) * u, 1.8);
+      });
+    }
+    for (const j of sel.nbrs) {
+      ctx.globalAlpha = sel.k;
+      spr(ctx, sprites.dot[notes[j].folder][0], proj[j * 3], proj[j * 3 + 1], Math.max(3.4, dotRadius(notes[j].size, proj[j * 3 + 2], zoom) * 1.1));
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+
+  // 8. Saved notes: bigger, in their folder colour, with a ring.
+  for (const h of hubList) {
+    const x = proj[h.note * 3], y = proj[h.note * 3 + 1], z = proj[h.note * 3 + 2];
+    const a = h.alpha * depthAlpha(z) * (sel && sel.id !== h.note ? dim : 1);
+    const r = 5.2 * persp(z) * (0.6 + 0.4 * zoom);
+    ctx.globalAlpha = a;
+    ctx.globalCompositeOperation = blend;
+    spr(ctx, sprites.glow[h.folder], x, y, r * 1.7);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = rgba(theme.folders[h.folder], 1);
+    ctx.strokeStyle = rgba(theme.additive ? [255, 255, 255] : theme.card, 0.95);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // 9. Selected and hovered notes.
+  if (sel) {
+    const x = proj[sel.id * 3], y = proj[sel.id * 3 + 1];
+    const fo = notes[sel.id].folder;
+    const pulse = reduced ? 0.3 : 0.5 + 0.5 * Math.sin(t * 3);
+    ctx.strokeStyle = rgba(theme.ring, 0.45 * (1 - pulse) * sel.k);
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 12 + 8 * pulse, 0, TAU); ctx.stroke();
+    ctx.globalCompositeOperation = blend;
+    ctx.globalAlpha = sel.k; spr(ctx, sprites.glow[fo], x, y, 14); ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = rgba(theme.dots[fo].c, 1);
+    ctx.strokeStyle = rgba(theme.additive ? [255, 255, 255] : theme.ring, 1); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 7, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  if (hover >= 0 && !(sel && sel.id === hover)) {
+    ctx.strokeStyle = rgba(theme.ink, 0.85);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(proj[hover * 3], proj[hover * 3 + 1], Math.max(6, dotRadius(notes[hover].size, proj[hover * 3 + 2], zoom) + 4), 0, TAU);
+    ctx.stroke();
+  }
+
+  // 10. Agents on the near side, then labels.
+  for (const a of agents) if (a.z >= 0) drawAgent(ctx, a, f);
+  for (const lb of labels) drawLabel(ctx, lb, theme);
+}
+
+// An agent: a disc in its own colour with its initials, trailing a short arc of its orbit. Idle agents are small.
+function drawAgent(ctx, a, f) {
+  const { theme, data, q, zoom, t, reduced } = f;
+  if (a.vis < 0.02) return;
+  const w = a.w;
+  const col = theme.agentCols[a.id];
+  const r = AGENT_R.ghost + (AGENT_R.full - AGENT_R.ghost) * w;
+  ctx.globalCompositeOperation = 'source-over';
+  if (w > 0.02 && !a.parked && !reduced) {
+    const orbit = data.agents[a.id].orbit;
+    const step = ((0.9 / 26) * Math.abs(orbit.period)) / TAU; // the trail covers 0.9 rad of the orbit
+    let px = a.x, py = a.y;
+    ctx.lineCap = 'round';
+    for (let k = 1; k <= 26; k++) {
+      const p = projectPoint(q, orbitPoint(orbit, t - k * step, false), zoom);
+      ctx.strokeStyle = rgba(col, 0.6 * w * a.vis * (1 - k / 27) * (p[2] < 0 ? 0.35 : 1));
+      ctx.lineWidth = 2.2 * (1 - k / 30);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p[0], p[1]); ctx.stroke();
+      px = p[0]; py = p[1];
+    }
+  }
+  ctx.globalAlpha = a.vis;
+  ctx.fillStyle = rgba(mixRgb(theme.ghost, col, w), 0.85 + 0.15 * w);
+  ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, TAU); ctx.fill();
+  if (w > 0.02) {
+    ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.5), w);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(a.x, a.y, r + 2, 0, TAU); ctx.stroke();
+  }
+  ctx.font = `700 ${(6.5 + 3.5 * w).toFixed(1)}px ` + theme.sans;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = rgba([255, 255, 255], 0.8 + 0.2 * w);
+  ctx.fillText(AGENTS[a.id].mono, a.x, a.y + 0.5);
+  // Behind the ball the name fades out, so it never lies across the dots in front.
+  const nameA = w * Math.max(0, Math.min(1, (a.vis - 0.55) / 0.4));
+  if (nameA > 0.02) {
+    ctx.font = '600 11.5px ' + theme.sans;
+    ctx.textBaseline = 'top';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = rgba(theme.card, 0.9 * nameA);
+    ctx.strokeText(a.name, a.x, a.y + r + 4);
+    ctx.fillStyle = rgba(theme.ink, nameA);
+    ctx.fillText(a.name, a.x, a.y + r + 4);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawLabel(ctx, lb, theme) {
+  const col = theme.dots[lb.folder].c;
+  const { x, y } = lb.box;
+  ctx.globalAlpha = lb.alpha;
+  ctx.shadowColor = theme.additive ? rgba(col, 0.45) : 'rgba(24,24,27,0.12)';
+  ctx.shadowBlur = theme.additive ? 10 : 6; ctx.shadowOffsetY = theme.additive ? 0 : 1;
+  roundRect(ctx, x + 0.5, y + 0.5, lb.pillW, LABEL_BOX.pillH, 6);
+  ctx.fillStyle = rgba(theme.card, 0.94); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = rgba(col, 0.9); ctx.lineWidth = 1; ctx.stroke();
+  ctx.font = theme.labelFont;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = rgba(theme.ink, 1);
+  ctx.fillText(lb.text, x + LABEL_BOX.padX, y + LABEL_BOX.pillH / 2 + 1);
+  ctx.font = theme.capFont;
+  ctx.letterSpacing = '1px';
+  ctx.textBaseline = 'top';
+  const cap = (lb.folder < FOLDERS.length ? FOLDERS[lb.folder].name : 'Inbox').toUpperCase();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = rgba(theme.card, 0.92);
+  ctx.strokeText(cap, x + 2, y + LABEL_BOX.pillH + 3);
+  ctx.fillStyle = rgba(col, 1);
+  ctx.fillText(cap, x + 2, y + LABEL_BOX.pillH + 3);
+  ctx.letterSpacing = '0px';
+  ctx.globalAlpha = 1;
+}
+
+// ---- draw-signals.js ----
+// Signals on the overlay canvas, which covers the whole card: an update flying from the feed into the graph as a
+// comet, its impact, and the lines an answer draws to the notes it read.
+
+
+
+
+
+// Length of the straight segment p0-p1 that lies inside the ball's circle.
+function chordInside(p0, p1, O, R) {
+  const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+  const fx = p0[0] - O[0], fy = p0[1] - O[1];
+  const a = dx * dx + dy * dy, b = 2 * (fx * dx + fy * dy), c = fx * fx + fy * fy - R * R;
+  const disc = b * b - 4 * a * c;
+  if (disc <= 0 || a === 0) return 0;
+  const s = Math.sqrt(disc);
+  const t1 = Math.max(0, (-b - s) / (2 * a)), t2 = Math.min(1, (-b + s) / (2 * a));
+  return t2 > t1 ? (t2 - t1) * Math.sqrt(a) : 0;
+}
+
+// Control point of the curved path. Bends away from the centre; sweeps around the rim for far targets.
+function signalControl(p0, p1, zoom = 1) {
+  const O = [SPHERE.cx, SPHERE.cy], R = SILHOUETTE * zoom;
+  const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+  const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+  const len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len, ny = dx / len;
+  if (nx * (mx - O[0]) + ny * (my - O[1]) < 0) { nx = -nx; ny = -ny; }
+  if (chordInside(p0, p1, O, R) > 1.2 * R) {
+    let ox = mx - O[0], oy = my - O[1];
+    let ol = Math.hypot(ox, oy);
+    if (ol < 1) { ox = nx; oy = ny; ol = 1; }
+    return [O[0] + (ox / ol) * R * 1.35, O[1] + (oy / ol) * R * 1.35];
+  }
+  return [mx + nx * 0.25 * len, my + ny * 0.25 * len];
+}
+
+const quad = (p0, c, p1, u) => {
+  const v = 1 - u;
+  return [v * v * p0[0] + 2 * v * u * c[0] + u * u * p1[0], v * v * p0[1] + 2 * v * u * c[1] + u * u * p1[1]];
+};
+
+function glowDot(ctx, x, y, r, col, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, rgba(col, a));
+  g.addColorStop(0.4, rgba(col, a * 0.35));
+  g.addColorStop(1, rgba(col, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+}
+
+// seed: any number that differs per event, so each comet sheds its sparks differently.
+function drawSignal(ctx, p0, p1, ph, col, zoom, seed) {
+  const c = signalControl(p0, p1, zoom);
+  const hot = mixRgb(col, [255, 255, 255], 0.65);
+  ctx.lineCap = 'round';
+  if (ph.flying) {
+    const u = ph.fly;
+    // The message lets go of the feed.
+    if (ph.local < 0.3) {
+      const k = ph.local / 0.3;
+      ctx.strokeStyle = rgba(col, 0.8 * (1 - k));
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(p0[0], p0[1], 3 + 16 * k, 0, TAU); ctx.stroke();
+    }
+    // Tail: wide and bright at the head, thinning to nothing.
+    const u0 = Math.max(0, u - 0.42), SEG = 22;
+    let prev = quad(p0, c, p1, u0);
+    for (let s = 1; s <= SEG; s++) {
+      const k = s / SEG;
+      const pt = quad(p0, c, p1, u0 + (u - u0) * k);
+      ctx.strokeStyle = rgba(col, 0.16 * k);
+      ctx.lineWidth = 2 + 9 * k * k;
+      ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+      ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.5 * k), Math.pow(k, 1.3) * 0.95);
+      ctx.lineWidth = 0.5 + 3 * Math.pow(k, 1.6);
+      ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke();
+      prev = pt;
+    }
+    // Sparks shed along the way.
+    for (let j = 0; j < 9; j++) {
+      const born = 0.08 + j * 0.09 + 0.05 * hash01(j, seed);
+      if (u < born) continue;
+      const age = u - born;
+      if (age > 0.3) continue;
+      const at = quad(p0, c, p1, born), nx = quad(p0, c, p1, born + 0.01);
+      const tx = nx[0] - at[0], ty = nx[1] - at[1], tl = Math.hypot(tx, ty) || 1;
+      const side = (hash01(j, seed + 7) - 0.5) * 2;
+      const x = at[0] + (-ty / tl) * side * 46 * age + tx / tl * 10 * age;
+      const y = at[1] + (tx / tl) * side * 46 * age + ty / tl * 10 * age + 30 * age * age;
+      ctx.fillStyle = rgba(hot, 0.9 * (1 - age / 0.3));
+      ctx.beginPath(); ctx.arc(x, y, 1.3 * (1 - age / 0.4), 0, TAU); ctx.fill();
+    }
+    const h = quad(p0, c, p1, u);
+    glowDot(ctx, h[0], h[1], 20, col, 0.55);
+    ctx.fillStyle = rgba(hot, 1);
+    ctx.beginPath(); ctx.arc(h[0], h[1], 3.6, 0, TAU); ctx.fill();
+  } else if (ph.landed < 0.7) {
+    // Impact: a flash and two rings.
+    const k = ph.landed / 0.7;
+    glowDot(ctx, p1[0], p1[1], 34 * (1 - k * 0.5), hot, 0.8 * (1 - k) * (1 - k));
+    for (const d of [0, 0.18]) {
+      const e = (k - d) / (1 - d);
+      if (e <= 0) continue;
+      const eo = 1 - Math.pow(1 - e, 3);
+      ctx.strokeStyle = rgba(col, 0.9 * (1 - e));
+      ctx.lineWidth = 2.2 * (1 - e) + 0.4;
+      ctx.beginPath(); ctx.arc(p1[0], p1[1], 6 + 40 * eo, 0, TAU); ctx.stroke();
+    }
+  }
+}
+
+// Lines from the answering agent to each note it read: they grow, then packets run along them.
+function drawAskLines(ctx, p0, targets, ph) {
+  const run = (ph.local - ASK.reach) / 1.2;
+  ctx.lineCap = 'round';
+  for (const t of targets) {
+    const a = ph.alpha * (t.vis === undefined ? 1 : t.vis);
+    if (a < 0.01) continue;
+    const ex = p0[0] + (t.p[0] - p0[0]) * ph.reach, ey = p0[1] + (t.p[1] - p0[1]) * ph.reach;
+    ctx.strokeStyle = rgba(t.col, 0.1 * a);
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(ex, ey); ctx.stroke();
+    const g = ctx.createLinearGradient(p0[0], p0[1], t.p[0], t.p[1]);
+    g.addColorStop(0, rgba(t.col, 0.25 * a));
+    g.addColorStop(1, rgba(t.col, 0.95 * a));
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(ex, ey); ctx.stroke();
+    if (run >= 0) {
+      for (let j = 0; j < 3; j++) {
+        const u = (((run + j / 3) % 1) + 1) % 1;
+        if (u > ph.reach) continue;
+        const x = p0[0] + (t.p[0] - p0[0]) * u, y = p0[1] + (t.p[1] - p0[1]) * u;
+        glowDot(ctx, x, y, 7, t.col, 0.6 * a);
+        ctx.fillStyle = rgba(mixRgb(t.col, [255, 255, 255], 0.6), a);
+        ctx.beginPath(); ctx.arc(x, y, 1.7, 0, TAU); ctx.fill();
+      }
+    }
+    if (ph.reach > 0.98) glowDot(ctx, t.p[0], t.p[1], 12, t.col, 0.7 * a);
+  }
+}
+
+// ---- panels.js ----
+// Writes header numbers, feed, folder cards and log into the page.
+// The content comes from timeline.js for a time t; this file only touches the page where something changed.
+
+
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const fmt = (n) => n.toLocaleString('en-US');
+const FEED_GAP = 8;
+const LOG_LINE = 19;
+const AGE_OPACITY = [1, 1, 0.8, 0.6, 0.4, 0.2, 0.12];
+
+function createPanels(doc) {
+  const $ = (id) => doc.getElementById(id);
+  const el = {
+    notes: $('stat-notes'), links: $('stat-links'), day: $('day'), status: $('status'),
+    feed: $('feed-inner'), log: $('log-inner'), cards: $('cards'),
+  };
+  const last = { notes: null, links: null, day: null, status: null, feedKeys: '', logKeys: '', cards: '', detail: '' };
+  let feedNodes = [], logNodes = [], newestFeedH = 0;
+
+  // Cards are built once; only their text and tint change.
+  const cardNodes = new Map();
+
+  function renderFeed(items) {
+    el.feed.innerHTML = items.map((it) => {
+      if (it.kind === 'save') return `<div class="pill${it.user ? ' you' : ''}" data-key="${esc(it.key)}" data-note="${it.note}"><b>${esc(it.who)}</b> saved → ${esc(it.text)}</div>`;
+      if (it.kind === 'ask') return `<div class="pill ask" data-key="${esc(it.key)}">${esc(it.who)} · ${esc(it.text)}</div>`;
+      const chips = it.chips.map((f) => `<span class="chip" style="background:var(--f-${FOLDERS[f].id})">${esc(FOLDERS[f].name)}</span>`).join('');
+      const ag = AGENTS[it.agent];
+      return `<div class="answer" data-key="${esc(it.key)}"><div class="answer-cap"><i style="background:var(--agent-${ag.id})"></i>${esc(ag.name)} · searched, didn't ask you</div>`
+        + `<div class="answer-text">${esc(it.text)}</div><div class="chips">${chips}</div></div>`;
+    }).join('');
+    feedNodes = [...el.feed.children];
+    const nl = feedNodes[feedNodes.length - 1];
+    newestFeedH = nl ? nl.offsetHeight + FEED_GAP : 0;
+  }
+
+  function renderLog(lines) {
+    el.log.innerHTML = lines.map((l) =>
+      `<div class="log-line${l.save ? ' save' : ''}" data-note="${l.note}"><i style="background:${l.folder < FOLDERS.length ? `var(--f-${FOLDERS[l.folder].id})` : 'var(--dot-pale)'}"></i>`
+      + `<span class="clock">${esc(l.clock)}</span><span class="txt">${esc(l.text)}</span></div>`).join('');
+    logNodes = [...el.log.children];
+  }
+
+  function renderCards(cards) {
+    for (const c of cards) {
+      let node = cardNodes.get(c.id);
+      if (!node) {
+        node = doc.createElement('div');
+        node.className = 'fcard';
+        node.innerHTML = `<div class="fcard-top"><span class="fname" style="color:var(--f-${c.id})">${esc(c.name)}/</span><span class="fcount"></span></div><div class="ffile"></div>`;
+        el.cards.appendChild(node);
+        cardNodes.set(c.id, node);
+      }
+      const cnt = node.querySelector('.fcount'), file = node.querySelector('.ffile');
+      const ct = `${c.count} notes`, ft = `+ ${c.file}`;
+      if (cnt.textContent !== ct) cnt.textContent = ct;
+      if (file.textContent !== ft) file.textContent = ft;
+      const t = Math.round(c.tint * 100) / 100;
+      if (node.dataset.tint !== String(t)) {
+        node.dataset.tint = String(t);
+        node.style.borderColor = t > 0 ? `color-mix(in srgb, var(--f-${c.id}) ${Math.round(t * 85)}%, var(--hair))` : '';
+        node.style.background = t > 0 ? `color-mix(in srgb, var(--f-${c.id}) ${Math.round(t * 10)}%, var(--card-bg))` : '';
+      }
+    }
+  }
+
+  // A message in the feed or a line in the log opens the note it is about.
+  let pick = null;
+  const onClick = (e) => {
+    const node = e.target.closest('[data-note]');
+    if (node && pick) pick(parseInt(node.dataset.note, 10));
+  };
+  el.feed.addEventListener('click', onClick);
+  el.log.addEventListener('click', onClick);
+
+  return {
+    onPick(fn) { pick = fn; },
+    update(s) {
+      if (s.counters.notes !== last.notes) { last.notes = s.counters.notes; el.notes.textContent = fmt(s.counters.notes); }
+      if (s.counters.links !== last.links) { last.links = s.counters.links; el.links.textContent = fmt(s.counters.links); }
+      if (s.counters.day !== last.day) { last.day = s.counters.day; el.day.textContent = `day ${s.counters.day}`; }
+      if (s.status !== last.status) { last.status = s.status; el.status.textContent = s.status; }
+
+      const fk = s.feed.map((i) => i.key).join('|');
+      if (fk !== last.feedKeys) { last.feedKeys = fk; renderFeed(s.feed); }
+      // Newest item slides up and fades in; the whole list moves with it so nothing jumps.
+      const newest = s.feed[s.feed.length - 1];
+      const p = newest ? easeOutCubic(newest.p) : 1;
+      el.feed.style.transform = `translateY(${((1 - p) * newestFeedH).toFixed(2)}px)`;
+      const n = feedNodes.length;
+      feedNodes.forEach((node, i) => {
+        const age = n - 1 - i;
+        const base = s.feed[i].kind === 'answer' ? 1 : AGE_OPACITY[Math.min(age, AGE_OPACITY.length - 1)];
+        node.style.opacity = String(age === 0 ? base * p : base);
+      });
+
+      const lk = s.log.map((l) => l.key).join('|');
+      if (lk !== last.logKeys) { last.logKeys = lk; renderLog(s.log); }
+      const lp = s.log[0] ? easeOutCubic(s.log[0].p) : 1;
+      el.log.style.transform = `translateY(${((lp - 1) * LOG_LINE).toFixed(2)}px)`;
+      logNodes.forEach((node, i) => {
+        const base = 1 - (i / Math.max(1, logNodes.length - 1)) * 0.85;
+        node.style.opacity = String(i === 0 ? base * lp : base);
+      });
+
+      const ck = JSON.stringify(s.cards);
+      if (ck !== last.cards) { last.cards = ck; renderCards(s.cards); }
+    },
+    // Show the detail of one note (or close it with null). Built with textContent only: titles and quotes
+    // can contain text someone typed.
+    detail(d, onPick) {
+      const box = doc.getElementById('detail'), body = doc.getElementById('detail-body');
+      if (!d) { if (!box.hidden) { box.hidden = true; last.detail = ''; } return; }
+      const sig = JSON.stringify(d);
+      if (sig === last.detail) return;
+      const reopened = box.hidden || !last.detail.startsWith('{"id":' + d.id + ',');
+      last.detail = sig;
+      box.hidden = false;
+      const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+      const folderVar = (f) => (f < FOLDERS.length ? `var(--f-${FOLDERS[f].id})` : 'var(--dot-dark)');
+      body.textContent = '';
+      const path = el('div', 'd-path');
+      const fo = el('span', 'd-folder', d.folderName); fo.style.color = folderVar(d.folder);
+      path.append(fo, el('span', 'd-file', d.file));
+      body.append(path, el('h3', 'd-title', d.title));
+      const meta = el('div', 'd-meta');
+      if (d.saved) {
+        const dot = el('i');
+        dot.style.background = d.saved.agent >= 0 ? `var(--agent-${AGENTS[d.saved.agent].id})` : 'var(--accent)';
+        const ago = d.saved.ago < 60 ? `${d.saved.ago} s ago` : `${Math.floor(d.saved.ago / 60)} min ago`;
+        meta.append(dot, doc.createTextNode(`Saved by ${d.saved.who} · ${ago}`));
+      } else {
+        meta.append(doc.createTextNode(`No changes since the page opened · ${d.linked.length} links`));
+      }
+      body.append(meta, el('p', 'd-summary', d.summary));
+      if (d.saved && d.saved.text) body.append(el('div', 'd-quote', `“${d.saved.text}”`));
+      body.append(el('div', 'd-linked-head', `LINKED NOTES · ${d.linked.length}`));
+      const grid = el('div', 'd-linked');
+      for (const l of d.linked) {
+        const b = el('button', 'd-link'); b.type = 'button';
+        const i = el('i'); i.style.background = folderVar(l.folder);
+        const t = el('span'); t.append(el('b', '', l.title), el('small', '', l.folderName));
+        b.append(i, t);
+        b.addEventListener('click', () => onPick(l.id));
+        grid.append(b);
+      }
+      body.append(grid);
+      if (reopened) body.scrollTop = 0;
+    },
+    // Element whose left edge a signal starts from, or null.
+    feedElement(key) {
+      return feedNodes.find((node) => node.dataset.key === key) || null;
+    },
+  };
+}
+
+// ---- main.js ----
+// Clock, controls and the one render(t) that draws the whole page for a time t.
+
+
+
+
+
+
+
+
+function startApp() {
+  const params = new URLSearchParams(location.search);
+  const seed = parseInt(params.get('seed') || '7', 10) || 7;
+  const data = generate(seed);
+  const live = []; // updates typed on this page, each with its absolute time
+  let liveSeq = 0;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // ---- theme: night by default, day on request. All colours come from tokens.css. ----
+  const FOLDER_IDS = ['people', 'sources', 'projects', 'ideas', 'daily', 'decisions'];
+  function readTheme() {
+    const css = getComputedStyle(root);
+    const v = (name) => css.getPropertyValue(name).trim();
+    const folders = FOLDER_IDS.map((id) => hexToRgb(v('--f-' + id)));
+    const additive = v('--blend') === 'lighter';
+    const th = {
+      additive, folders,
+      dots: [...folders.map((c) => ({ c, a: 1 })), { c: hexToRgb(v('--dot-dark')), a: additive ? 0.8 : 0.95 }, { c: hexToRgb(v('--dot-pale')), a: additive ? 0.7 : 0.8 }],
+      lavender: hexToRgb(v('--lavender')), glow: hexToRgb(v('--glow')), ink: hexToRgb(v('--ink')), card: hexToRgb(v('--card-bg')),
+      ring: hexToRgb(v('--agent-ring')), ghost: hexToRgb(v('--ghost')),
+      agentCols: AGENTS.map((a) => hexToRgb(v('--agent-' + a.id))),
+      sans: v('--font-sans'), mono: v('--font-mono'),
+    };
+    th.labelFont = '600 11px ' + th.sans;
+    th.capFont = '8px ' + th.mono;
+    return th;
+  }
+  try { const saved = localStorage.getItem('kg-theme'); if (saved === 'light' || saved === 'dark') root.dataset.look = saved; } catch { /* storage blocked: fine */ }
+  if (params.get('theme') === 'light' || params.get('theme') === 'dark') root.dataset.look = params.get('theme');
+  let theme = readTheme();
+  let sprites = makeSprites(theme);
+  const themeBtn = document.getElementById('theme-toggle');
+  function setTheme(name) {
+    root.dataset.look = name;
+    try { localStorage.setItem('kg-theme', name); } catch { /* storage blocked: fine */ }
+    theme = readTheme();
+    sprites = makeSprites(theme);
+    themeBtn.textContent = name === 'light' ? 'NIGHT' : 'DAY';
+    needsDraw = true;
+  }
+  themeBtn.textContent = root.dataset.look === 'light' ? 'NIGHT' : 'DAY';
+  themeBtn.addEventListener('click', () => setTheme(root.dataset.look === 'light' ? 'dark' : 'light'));
+
+  // ---- stage, canvases ----
+  const stage = document.getElementById('stage');
+  const gCanvas = document.getElementById('graph');
+  const oCanvas = document.getElementById('overlay');
+  const gctx = gCanvas.getContext('2d');
+  const octx = oCanvas.getContext('2d');
+  let fit = 1, dpr = 1;
+
+  function resize() {
+    fit = Math.min(window.innerWidth / STAGE.W, window.innerHeight / STAGE.H);
+    dpr = window.devicePixelRatio || 1;
+    const ox = (window.innerWidth - STAGE.W * fit) / 2, oy = (window.innerHeight - STAGE.H * fit) / 2;
+    stage.style.transform = `translate(${ox}px, ${oy}px) scale(${fit})`;
+    const k = fit * dpr;
+    gCanvas.width = Math.round(GRAPH.w * k); gCanvas.height = Math.round(GRAPH.h * k);
+    oCanvas.width = Math.round(STAGE.W * k); oCanvas.height = Math.round(STAGE.H * k);
+    needsDraw = true;
+  }
+
+  // Page element -> stage pixels (the stage is scaled with a CSS transform).
+  function toStage(node) {
+    const r = node.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return { x: (r.left - s.left) / fit, y: (r.top - s.top) / fit, w: r.width / fit, h: r.height / fit };
+  }
+
+  // ---- text measuring for labels and agent names ----
+  const mctx = document.createElement('canvas').getContext('2d');
+  const cache = new Map();
+  const measureWith = (font, extra) => (text) => {
+    const key = font + '|' + text;
+    let w = cache.get(key);
+    if (w === undefined) { mctx.font = font; w = mctx.measureText(text).width + extra * text.length; cache.set(key, w); }
+    return w;
+  };
+  const measure = measureWith(theme.labelFont, 0);
+  const measureCap = measureWith(theme.capFont, 1);
+  const measureName = measureWith('600 11.5px ' + theme.sans, 0);
+
+  const panels = createPanels(document);
+  const nAll = data.notes.length;
+  const proj = new Float64Array(nAll * 3);
+  const lit = new Float32Array(nAll), flash = new Float32Array(nAll), act = new Float32Array(nAll);
+  const litFolder = new Int8Array(nAll);
+  let lastLabels = [];
+  let hover = -1;
+
+  // ---- view: the automatic camera, with the person's drag, zoom and selection on top ----
+  // While dragging, and for a few seconds after, the person's view wins; then it eases back to the automatic one.
+  // A selected note puts the camera in 'focus': it turns and zooms from the view on screen to the note and its
+  // linked notes, and stays there until the note is closed.
+  const VIEW = { hold: 3.5, back: 1.6, sens: 0.0065, friction: 3.5, focusTurn: 0.9, zMin: 0.6, zMax: 3.2 };
+  const view = { mode: 'auto', q: HOME, zoom: 1, vel: [0, 0, 0], released: 0, shown: HOME, shownZoom: 1, last: null, moved: 0 };
+  let sel = null; // { id, nbrs, pref, ms }
+  function userWeight(ms) {
+    if (view.mode === 'auto') return 0;
+    if (view.mode === 'drag' || view.mode === 'focus') return 1;
+    if (sel) return 1; // after moving around a selected note, keep the person's view
+    const s = (ms - view.released) / 1000;
+    if (s < VIEW.hold) return 1;
+    const w = 1 - easeInOutCubic(clamp01((s - VIEW.hold) / VIEW.back));
+    if (w <= 0) view.mode = 'auto';
+    return Math.max(0, w);
+  }
+  function camera(tAbs) {
+    if (view.mode === 'focus') {
+      const k = reduced ? 1 : easeInOutCubic(clamp01((performance.now() - view.start) / (VIEW.focusTurn * 1000)));
+      view.q = qSlerp(view.from, view.to, k);
+      view.zoom = Math.exp(Math.log(view.zFrom) + (Math.log(view.zTo) - Math.log(view.zFrom)) * k);
+    }
+    const auto = autoCamera(data, live, tAbs, reduced);
+    const az = reduced ? 1 : autoZoom(data, live, tAbs);
+    const w = userWeight(performance.now());
+    view.shown = w > 0 ? qSlerp(auto, view.q, w) : auto;
+    view.shownZoom = w > 0 ? Math.exp(Math.log(az) * (1 - w) + Math.log(view.zoom) * w) : az;
+    return view;
+  }
+  const isBorn = (j) => j < N_NOTES || data.notes[j].bornT <= now();
+  const unitPos = (id) => { const p = data.positions[id], n = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / n, p[1] / n, p[2] / n]; };
+  // Zoom so that the note's linked notes spread out around it.
+  function focusZoom(id, nbrs) {
+    const p = data.positions[id];
+    let far = 0.06;
+    for (const j of nbrs) { const o = data.positions[j]; far = Math.max(far, Math.hypot(o[0] - p[0], o[1] - p[1], o[2] - p[2])); }
+    return Math.min(3.2, Math.max(1.4, 0.62 / far));
+  }
+  function select(id) {
+    if (!(id >= 0 && id < nAll) || !isBorn(id)) return;
+    const nbrs = data.adj[id].filter(isBorn);
+    const to = turnToward(view.shown, unitPos(id), 0);
+    sel = { id, nbrs, ms: performance.now() };
+    view.from = view.shown; view.to = to; view.zFrom = view.shownZoom; view.zTo = focusZoom(id, nbrs);
+    view.start = performance.now();
+    view.mode = 'focus'; view.vel = [0, 0, 0];
+    setHash('#note-' + id);
+    needsDraw = true;
+  }
+  function deselect() {
+    if (!sel) return;
+    sel = null;
+    panels.detail(null);
+    setHash('');
+    handBack();
+  }
+  // The selected note is kept in the address (#note-123), so a link can open the page on one note.
+  function setHash(h) {
+    try { if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); } catch { /* sandboxed: fine */ }
+  }
+  function selectFromHash() {
+    const m = /^#note-(\d+)$/.exec(location.hash);
+    const id = m ? parseInt(m[1], 10) : -1;
+    if (id >= 0 && id < nAll && isBorn(id)) { if (!sel || sel.id !== id) select(id); } else if (sel) deselect();
+  }
+  function handBack() { // start easing back to the automatic camera now
+    if (view.mode === 'auto') return;
+    view.q = view.shown; view.zoom = view.shownZoom;
+    view.mode = 'hold';
+    view.vel = [0, 0, 0];
+    view.released = performance.now() - VIEW.hold * 1000;
+    needsDraw = true;
+  }
+
+  function render(tAbs) {
+    if (!(tAbs >= 0)) tAbs = 0;
+
+    // 1. Panels first, so a signal can start from where the newest message really is.
+    panels.update({
+      counters: counters(data, live, tAbs),
+      feed: feedItems(data, live, tAbs),
+      log: logLines(data, live, tAbs),
+      cards: folderCards(data, live, tAbs),
+      status: statusText(data, tAbs),
+    });
+
+    // 2. Where every note is now. Notes drift a little so the ball never looks frozen; notes not yet created
+    //    are parked off screen.
+    camera(tAbs);
+    const q = view.shown, zoom = view.shownZoom;
+    projectAll(data.positions, q, proj, zoom);
+    const br = reduced ? 0 : 1.1 * zoom;
+    for (let i = 0; i < nAll; i++) {
+      if (i >= N_NOTES && !(data.notes[i].bornT <= tAbs)) { proj[i * 3] = -1e5; proj[i * 3 + 1] = -1e5; proj[i * 3 + 2] = -9; continue; }
+      if (br) { proj[i * 3] += Math.sin(tAbs * 0.8 + i * 1.7) * br; proj[i * 3 + 1] += Math.cos(tAbs * 0.67 + i * 2.3) * br; }
+    }
+
+    // 3. The pulse of each save: a note lights when the wave, travelling along links, reaches it, with a flash
+    //    that dies away. A later save wins on shared notes once its wave gets there.
+    lit.fill(0); flash.fill(0); litFolder.fill(-1);
+    const saves = activeSaves(data, live, tAbs);
+    for (const s of saves) {
+      const reg = s.region = data.regions.get(regionNote(s.ev));
+      for (let k = 0; k < reg.members.length; k++) {
+        const since = reduced ? s.ph.landed : (s.ph.wave - reg.arrive[k]) * s.ph.waveSec;
+        if (since <= 0) continue;
+        const i = reg.members[k];
+        lit[i] = clamp01(since / (reduced ? 0.3 : 0.08)) * s.ph.strength;
+        flash[i] = reduced ? 0 : Math.exp(-since / 0.22) * s.ph.strength;
+        litFolder[i] = s.ev.folder;
+      }
+    }
+
+    // 4. How active each note is otherwise: just saved, being read by a question, or touched by the log.
+    act.fill(0);
+    const hubList = hubs(data, live, tAbs);
+    for (const h of hubList) act[h.note] = Math.max(act[h.note], h.alpha);
+    const ask = activeAsk(data, tAbs);
+    if (ask) for (const id of ask.ev.reads) act[id] = Math.max(act[id], ask.ph.presence);
+    const sparks = reduced ? [] : ambientSparks(data, tAbs);
+    for (const sp of sparks) for (const id of sp.notes) act[id] = Math.max(act[id], 1 - sp.age / sp.span);
+
+    // 5. Agents and labels. With a note selected, only it and its named linked notes are labelled.
+    const agents = agentStates(data, live, tAbs, proj, reduced, q, zoom);
+    let cands;
+    if (sel) {
+      const n = data.notes[sel.id];
+      cands = [{ note: sel.id, folder: n.folder, text: n.title, alpha: 1, pref: 'right' }];
+      for (const j of sel.nbrs) {
+        const m = data.notes[j];
+        if (cands.length < 6) cands.push({ note: j, folder: m.folder, text: m.title, alpha: 1, pref: proj[j * 3] < SPHERE.cx ? 'left' : 'right' });
+      }
+    } else {
+      cands = withSides(data, live, labelCandidates(data, live, tAbs), reduced);
+    }
+    if (hover >= 0 && !cands.some((c) => c.note === hover)) {
+      const n = data.notes[hover];
+      cands.unshift({ note: hover, folder: n.folder, text: n.title, alpha: 1, pref: proj[hover * 3] < SPHERE.cx ? 'left' : 'right', front: true });
+    }
+    const labels = placeLabels(cands, proj, measure, measureCap, agentObstacles(agents, measureName), LABEL_BOUNDS);
+    lastLabels = labels;
+    panels.detail(sel ? noteDetail(data, live, tAbs, sel.id) : null, select);
+
+    // 6. Graph canvas, drawn in stage coordinates.
+    const k = fit * dpr;
+    gctx.setTransform(1, 0, 0, 1, 0, 0);
+    gctx.globalCompositeOperation = 'source-over';
+    gctx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+    gctx.setTransform(k, 0, 0, k, -GRAPH.x * k, -GRAPH.y * k);
+    drawGraph(gctx, {
+      data, proj, theme, sprites, lit, litFolder, flash, act, saves, hubList, agents, labels, q, zoom, t: tAbs, reduced,
+      grown: grownLinks(data, live, tAbs), sparks, hover,
+      sel: sel ? { id: sel.id, nbrs: sel.nbrs, k: reduced ? 1 : easeInOutCubic(clamp01((performance.now() - sel.ms) / 500)) } : null,
+    });
+
+    // 7. Overlay: signals that cross from the panels into the graph.
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.clearRect(0, 0, oCanvas.width, oCanvas.height);
+    octx.setTransform(k, 0, 0, k, 0, 0);
+    if (!reduced) {
+      for (const s of saves) {
+        if (s.ph.landed > 0.7) continue;
+        const node = panels.feedElement(s.key);
+        let p0;
+        if (node) { const r = toStage(node); p0 = [r.x, r.y + r.h / 2]; } else p0 = [GRAPH.x + GRAPH.w / 4, GRAPH.y + GRAPH.h];
+        const id = s.ev.note;
+        const tx = proj[id * 3], ty = proj[id * 3 + 1];
+        // Zoomed in, a note can lie outside the panel: no signal is drawn to it. With a note open, signals are faint.
+        if (tx < GRAPH.x || tx > GRAPH.x + GRAPH.w || ty < GRAPH.y + 30 || ty > GRAPH.y + GRAPH.h) continue;
+        octx.globalAlpha = (0.25 + 0.75 * clamp01((proj[id * 3 + 2] + 0.1) / 0.3)) * (sel ? 0.2 : 1); // into the far side it dims
+        drawSignal(octx, p0, [proj[id * 3], proj[id * 3 + 1]], s.ph, theme.folders[s.ev.folder], zoom, Math.round(s.start * 10));
+        octx.globalAlpha = 1;
+      }
+    }
+    if (ask && !ask.ph.searching) {
+      const node = panels.feedElement(ask.key + ':a');
+      const avatar = node && node.querySelector('.answer-cap i');
+      if (avatar) {
+        // The lines leave from the answering agent's avatar. A line to a note on the far side fades out.
+        const r = toStage(avatar);
+        const targets = ask.ev.reads.map((id) => ({ p: [proj[id * 3], proj[id * 3 + 1]], col: theme.folders[data.notes[id].folder],
+          vis: clamp01((proj[id * 3 + 2] + 0.1) / 0.3) }));
+        drawAskLines(octx, [r.x + r.w / 2, r.y + r.h / 2], targets, ask.ph);
+      }
+    }
+    lastT = tAbs;
+  }
+
+  // ---- clock ----
+  const frozen = params.has('t') ? parseFloat(params.get('t')) : null;
+  let paused = frozen !== null;
+  let pausedAt = frozen !== null ? frozen : 0;
+  let origin = performance.now();
+  let lastT = 0, needsDraw = true;
+  const now = () => (paused ? pausedAt : (performance.now() - origin) / 1000);
+  const seek = (t) => { pausedAt = Math.max(0, t); origin = performance.now() - pausedAt * 1000; needsDraw = true; };
+  const setPaused = (p) => { if (p === paused) return; if (p) pausedAt = now(); else origin = performance.now() - pausedAt * 1000; paused = p; needsDraw = true; };
+
+  let lastFrameMs = performance.now();
+  function frame() {
+    const ms = performance.now(), dt = Math.min(0.05, (ms - lastFrameMs) / 1000);
+    lastFrameMs = ms;
+    // Momentum after a flick: keep turning, slowing down.
+    if (view.mode === 'hold' && (view.vel[0] || view.vel[1])) {
+      view.q = qNorm(qMul(qFromRotVec([view.vel[0] * dt, view.vel[1] * dt, 0]), view.q));
+      const k = Math.exp(-VIEW.friction * dt);
+      view.vel = [view.vel[0] * k, view.vel[1] * k, 0];
+      if (Math.hypot(view.vel[0], view.vel[1]) < 0.01) view.vel = [0, 0, 0];
+    }
+    if (view.mode !== 'auto' || sel) needsDraw = true;
+    if (!paused || needsDraw) { needsDraw = false; render(now()); }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- pointer: drag to rotate, wheel to zoom, hover to see a name, click to open a note ----
+  const stageXY = (e) => { const s = stage.getBoundingClientRect(); return [(e.clientX - s.left) / fit, (e.clientY - s.top) / fit]; };
+  const pickAt = (e) => {
+    const [x, y] = stageXY(e);
+    const tol = (e.pointerType === 'touch' ? 18 : 8) / fit; // at least this many screen pixels
+    return pickNote(proj, data.notes, x, y, tol, lastLabels);
+  };
+  const takeOver = () => { view.q = view.shown; view.zoom = view.shownZoom; }; // start from what is on screen, so nothing jumps
+  gCanvas.addEventListener('pointerdown', (e) => {
+    try { gCanvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone: drag still works inside the canvas */ }
+    takeOver();
+    view.mode = 'drag';
+    view.vel = [0, 0, 0];
+    view.last = { x: e.clientX, y: e.clientY, ms: performance.now() };
+    view.moved = 0;
+    gCanvas.classList.add('dragging');
+    needsDraw = true;
+  });
+  gCanvas.addEventListener('pointermove', (e) => {
+    if (view.mode !== 'drag' || !view.last) {
+      const id = e.pointerType === 'touch' ? -1 : pickAt(e);
+      if (id !== hover) { hover = id; gCanvas.classList.toggle('hovering', id >= 0); needsDraw = true; }
+      return;
+    }
+    const ms = performance.now();
+    const dx = (e.clientX - view.last.x) / fit, dy = (e.clientY - view.last.y) / fit;
+    view.moved += Math.hypot(dx, dy);
+    const sens = VIEW.sens / Math.max(1, view.zoom); // zoomed in, the same drag turns the ball less
+    const ax = dy * sens, ay = dx * sens; // vertical drag tips the ball, horizontal drag spins it
+    view.q = qNorm(qMul(qMul(qAxisAngle([1, 0, 0], ax), qAxisAngle([0, 1, 0], ay)), view.q));
+    const dts = Math.max(0.008, (ms - view.last.ms) / 1000);
+    view.vel = [view.vel[0] * 0.5 + (ax / dts) * 0.5, view.vel[1] * 0.5 + (ay / dts) * 0.5, 0];
+    view.last = { x: e.clientX, y: e.clientY, ms };
+    if (hover >= 0) { hover = -1; gCanvas.classList.remove('hovering'); }
+    needsDraw = true;
+  });
+  const endDrag = (e) => {
+    if (view.mode !== 'drag') return;
+    gCanvas.classList.remove('dragging');
+    if (view.moved < 4) { // a click, not a drag: open the note under it, or close the open one
+      const id = e && e.type === 'pointerup' ? pickAt(e) : -1;
+      if (id >= 0) { select(id); return; }
+      view.mode = 'hold';
+      if (sel) deselect(); else handBack();
+      return;
+    }
+    view.mode = 'hold';
+    view.released = performance.now();
+    // No momentum if the pointer had stopped before it was let go, or if motion is reduced.
+    if (reduced || !view.last || performance.now() - view.last.ms > 90) view.vel = [0, 0, 0];
+    needsDraw = true;
+  };
+  gCanvas.addEventListener('pointerup', endDrag);
+  gCanvas.addEventListener('pointercancel', endDrag);
+  gCanvas.addEventListener('pointerleave', () => { if (hover >= 0) { hover = -1; gCanvas.classList.remove('hovering'); needsDraw = true; } });
+  gCanvas.addEventListener('dblclick', (e) => { if (pickAt(e) < 0) { if (sel) deselect(); else handBack(); } });
+  gCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (view.mode !== 'drag') { takeOver(); view.mode = 'hold'; view.vel = [0, 0, 0]; }
+    view.released = performance.now();
+    view.zoom = Math.min(VIEW.zMax, Math.max(VIEW.zMin, view.zoom * Math.exp(-e.deltaY * 0.0015)));
+    needsDraw = true;
+  }, { passive: false });
+  document.getElementById('detail-close').addEventListener('click', deselect);
+  panels.onPick(select);
+
+  // ---- typing an update ----
+  const form = document.getElementById('composer');
+  const input = document.getElementById('composer-input');
+  function submitUpdate(text) {
+    if (!String(text).trim()) return null;
+    setPaused(false);
+    const ev = makeUserEvent(data, text, now(), ++liveSeq);
+    live.push(ev);
+    if (sel) { sel = null; panels.detail(null); setHash(''); }
+    handBack(); // let the camera turn to the new note
+    needsDraw = true;
+    return ev;
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitUpdate(input.value)) input.value = '';
+    input.focus(); // keep typing; also keeps Space from reaching the pause shortcut
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { deselect(); return; }
+    // Keys typed into a field or pressed on a button belong to that control, not to the page shortcuts.
+    if (e.target.closest && e.target.closest('input, textarea, select, button, a, form')) return;
+    if (e.code === 'Space') { e.preventDefault(); setPaused(!paused); }
+    else if (paused && e.code === 'ArrowRight') seek(pausedAt + 0.1);
+    else if (paused && e.code === 'ArrowLeft') seek(pausedAt - 0.1);
+  });
+  window.addEventListener('resize', resize);
+
+  window.kg = {
+    seek: (t) => { setPaused(true); seek(t); },
+    play: () => setPaused(false),
+    pause: () => setPaused(true),
+    update: (text) => submitUpdate(text),
+    renderAt: (t) => { setPaused(true); seek(t); render(t); needsDraw = false; }, // draw one frame now (frame checks, recording)
+    select, deselect, setTheme,
+    get t() { return lastT; },
+    get viewMode() { return view.mode; },
+    get zoom() { return view.shownZoom; },
+    get selected() { return sel ? sel.id : -1; },
+    data, live,
+  };
+
+  // ?say=some text opens the page with that update already typed (handy for a link, and for checking frames).
+  const say = params.get('say');
+  if (say && say.trim()) live.push(makeUserEvent(data, say, frozen !== null ? Math.max(0, frozen - parseFloat(params.get('ago') || '1.2')) : 0.4, ++liveSeq));
+
+  resize();
+  window.addEventListener('hashchange', selectFromHash);
+  selectFromHash();
+  document.fonts && document.fonts.ready.then(() => { cache.clear(); needsDraw = true; });
+  requestAnimationFrame(frame);
+}
+
+startApp();
+})();</script>

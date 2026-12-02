@@ -1,0 +1,114 @@
+[
+  {
+    "id": "what-is-an-agent-018",
+    "text": "The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails.",
+    "source_id": "docs-building-effective-agents",
+    "source_version": "2026-12-01",
+    "heading": "Agents",
+    "quote": "The autonomous nature of agents means higher costs, and the potential for compounding errors. We recommend extensive testing in sandboxed environments, along with the appropriate guardrails."
+  },
+  {
+    "id": "tool-calling-014",
+    "text": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Tool permissions",
+    "quote": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute."
+  },
+  {
+    "id": "permission-system-007",
+    "text": "Claude Code uses a tiered permission system to balance power and safety.",
+    "source_id": "docs-permissions",
+    "source_version": "2026-12-01",
+    "heading": "Permission system",
+    "quote": "Claude Code uses a tiered permission system to balance power and safety."
+  },
+  {
+    "id": "permission-system-008",
+    "text": "Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.",
+    "source_id": "docs-permissions",
+    "source_version": "2026-12-01",
+    "heading": "Permission system",
+    "quote": "Read-only | File reads, Grep | No, within the [working directory and additional directories](#working-directories) | N/A"
+  },
+  {
+    "id": "permission-system-010",
+    "text": "File modification needs approval except files such as Claude Code's own plan and auto memory files, and \"Yes, and don't ask again\" lasts until session end.",
+    "source_id": "docs-permissions",
+    "source_version": "2026-12-01",
+    "heading": "Permission system",
+    "quote": "File modification | Edit/write files | Yes, except files such as Claude Code's own plan and [auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) files | Until session end"
+  },
+  {
+    "id": "tool-calling-017",
+    "text": "You can scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Tool permissions",
+    "quote": "You can also scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands."
+  },
+  {
+    "id": "agent-loop-009",
+    "text": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Turns and messages",
+    "quote": "Turn 1:** Claude calls `Bash` to run `npm test`. The SDK yields an"
+  },
+  {
+    "id": "permission-system-003",
+    "text": "`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Tool permissions",
+    "quote": "`disallowed_tools` / `disallowedTools`** blocks listed tools, regardless of other settings."
+  },
+  {
+    "id": "permission-modes-016",
+    "text": "Claude Code supports several permission modes that control how it approves tool calls.",
+    "source_id": "docs-permissions",
+    "source_version": "2026-12-01",
+    "heading": "Permission modes",
+    "quote": "Claude Code supports several permission modes that control how it approves tool calls."
+  },
+  {
+    "id": "permission-modes-020",
+    "text": "In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files.",
+    "source_id": "docs-permissions",
+    "source_version": "2026-12-01",
+    "heading": "Permission modes",
+    "quote": "`plan` | Claude reads files and runs read-only shell commands to explore but doesn't edit your source files"
+  },
+  {
+    "id": "hooks-010",
+    "text": "Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.",
+    "source_id": "docs-hooks-guide",
+    "source_version": "2026-12-01",
+    "heading": "Automate actions with hooks",
+    "quote": "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle"
+  },
+  {
+    "id": "hooks-017",
+    "text": "The `PreToolUse` event fires before a tool call executes and can block it.",
+    "source_id": "docs-hooks-guide",
+    "source_version": "2026-12-01",
+    "heading": "How hooks work",
+    "quote": "| `PreToolUse` | Before a tool call executes. Can block it |"
+  },
+  {
+    "id": "claude-md-memory-011",
+    "text": "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.",
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "heading": "CLAUDE.md vs auto memory",
+    "quote": "To block an action regardless of what Claude decides, use a [PreToolUse hook](https://code.claude.com/docs/en/hooks-guide.md) instead."
+  },
+  {
+    "id": "hooks-042",
+    "text": "`PreToolUse` hooks fire before any permission-mode check, in every permission mode, including `dontAsk`.",
+    "source_id": "docs-hooks-guide",
+    "source_version": "2026-12-01",
+    "heading": "Hooks and permission modes",
+    "quote": "`PreToolUse` hooks fire before any permission-mode check, in every [permission mode](https://code.claude.com/docs/en/permission-modes.md), including `dontAsk`."
+  }
+]

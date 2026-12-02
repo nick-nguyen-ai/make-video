@@ -1,0 +1,27 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "intro",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "script.json": "462a346b42338ab978daf51efdd1762540da3d01a8710cb08f3e7e1b75662fb6",
+    "cited statements": "dd2e21fb050c1d525825ee0d77953a393ce51456527c6d373d5f3324e544572e",
+    "style.yaml": "447cf5f70b335c46c82f29daa64feb833302e378f5df48af869a7ab8816a499a",
+    "samples/script.json": "185e32f9506c600fc5cbff636f92a2569b9bff52d59345b6b4773ff727d168b1"
+  },
+  "round": 1,
+  "units": 25,
+  "closed": 24,
+  "sent": 1,
+  "answers_sha256": {
+    "run-1": "46c32a53c30ce5d26f02a51555353aac7e19f12b341b23890e7aa0854ddc23d5"
+  },
+  "wrote": {
+    "grounding-judgement.json": "ac2fb06bdbda8cfda5aa527fe4e39715ca6d611e92724e163196f25c8fc5a908"
+  }
+}

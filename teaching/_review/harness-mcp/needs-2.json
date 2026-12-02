@@ -1,0 +1,11 @@
+[
+ {"key": "02/harness (re-asked)", "tool": "rank_components", "arguments": {"need": "the agent harness: a program around the language model that runs its loop and executes the tools it requests", "k": 3, "level": "beginner"}},
+ {"key": "04/harness (re-asked)", "tool": "rank_components", "arguments": {"need": "the agent harness: a program around the language model that runs the agent loop and its tool calls", "k": 3, "level": "beginner"}},
+ {"key": "05/rules-in-code (re-asked)", "tool": "rank_components", "arguments": {"need": "a guardrail in code: custom linters and structural tests that block code which breaks the rules", "k": 3, "level": "beginner"}},
+ {"key": "get/agent", "tool": "get_component", "arguments": {"id": "agent"}},
+ {"key": "get/context-window", "tool": "get_component", "arguments": {"id": "context-window"}},
+ {"key": "get/token-budget", "tool": "get_component", "arguments": {"id": "token-budget"}},
+ {"key": "get/guardrail", "tool": "get_component", "arguments": {"id": "guardrail"}},
+ {"key": "get/memory", "tool": "get_component", "arguments": {"id": "memory"}},
+ {"key": "get/test-suite", "tool": "get_component", "arguments": {"id": "test-suite"}}
+]

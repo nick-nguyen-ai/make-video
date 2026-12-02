@@ -1,0 +1,255 @@
+[
+  {
+    "id": "q01",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q02",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q04",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q05",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q07",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q08",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q09",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q10",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q11",
+    "correct": false,
+    "cause": "extraction",
+    "note": "not stated",
+    "answers": {
+      "J1": "no",
+      "J2": "n/a",
+      "J3": "n/a"
+    }
+  },
+  {
+    "id": "q13",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q14",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q15",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q16",
+    "correct": false,
+    "cause": "extraction",
+    "note": "Prompt engineering refers to methods for writing and organizing LLM instructions for optimal outcomes, while context engineering is the set of strategies for curating and maintaining the optimal set of tokens during LLM inference",
+    "answers": {
+      "J1": "no",
+      "J2": "n/a",
+      "J3": "n/a"
+    }
+  },
+  {
+    "id": "q17",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q18",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q19",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q20",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q21",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q22",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q23",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q24",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q25",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  },
+  {
+    "id": "q26",
+    "correct": true,
+    "cause": "",
+    "note": "",
+    "answers": {
+      "J1": "yes",
+      "J2": "yes",
+      "J3": "yes"
+    }
+  }
+]

@@ -1,0 +1,173 @@
+{
+  "id": "02-using-tools",
+  "title": "How an agent uses a tool",
+  "question": "How does an agent get something done that a model cannot do by itself?",
+  "answer": "You register a function as a tool. The model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "Lesson 1 of this course.",
+  "assumed_terms": [
+    "Python",
+    "function",
+    "decorator",
+    "language model",
+    "agent",
+    "instructions",
+    "run",
+    "output"
+  ],
+  "carried_example": [
+    "dice"
+  ],
+  "terms": [
+    {
+      "term": "tool return",
+      "step": 5
+    },
+    {
+      "term": "docstring",
+      "step": 3
+    }
+  ],
+  "steps": [
+    {
+      "title": "The model has no dice",
+      "body": [
+        "The dice game from the last lesson has a problem. The player guessed a number, and now a die must be rolled.",
+        "The model can only write a reply. If it wrote a roll itself, nothing would really have been rolled."
+      ],
+      "background": "A language model produces text. It cannot run your code or look anything up unless something does that for it.",
+      "cites": []
+    },
+    {
+      "title": "A tool is a function",
+      "body": [
+        "Function tools are the answer. They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+        "They are functions that the LLM may call. For the dice game, a small Python function rolls the die."
+      ],
+      "cites": [
+        "function-tools-001",
+        "agent-003"
+      ]
+    },
+    {
+      "title": "Register the tool",
+      "body": [
+        "The dice function does not need access to the agent context, so it is registered with the `@agent.tool_plain` decorator.",
+        "The docstring of a tool is passed to the LLM as the description of the tool. That is how the model learns what the dice function is for."
+      ],
+      "background": "A docstring is the short description written as text at the top of a Python function.",
+      "cites": [
+        "function-tools-003",
+        "function-tools-007"
+      ]
+    },
+    {
+      "title": "The model asks",
+      "body": [
+        "The run starts as before: the agent sends the prompts to the LLM, including the user's message.",
+        "This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call `roll_dice()`."
+      ],
+      "note": {
+        "title": "Key idea",
+        "text": "The model decides. The agent does the work."
+      },
+      "cites": [
+        "tool-call-loop-001",
+        "tool-call-loop-002"
+      ]
+    },
+    {
+      "title": "The agent rolls",
+      "body": [
+        "The agent runs the tool. The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+        "In the dice game the tool return is \"4\". Now the model knows a real roll."
+      ],
+      "cites": [
+        "tool-call-loop-003"
+      ]
+    },
+    {
+      "title": "Round again",
+      "body": [
+        "After receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for a second tool the game has, `get_player_name()`.",
+        "The agent runs that tool as well and returns its result. The same loop turns again: the model asks, the agent runs, the result goes back."
+      ],
+      "cites": [
+        "tool-call-loop-004",
+        "tool-call-loop-003"
+      ]
+    },
+    {
+      "title": "The final response",
+      "body": [
+        "In the dice game, after the tool results are returned, the agent constructs the final response and sends it to the LLM.",
+        "The dice game reads it as the output of the run, as in the last lesson. The player sees a reply built on a real roll."
+      ],
+      "cites": [
+        "tool-call-loop-005",
+        "agent-run-009"
+      ]
+    },
+    {
+      "title": "When a call goes wrong",
+      "body": [
+        "The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1.",
+        "So the dice game gets a real roll: the model asks, the agent runs the tool. The model's decisions are stochastic, which compounds through the loop."
+      ],
+      "background": "To validate data is to check that it has the expected form before it is used. Stochastic means involving chance.",
+      "cites": [
+        "function-tools-008",
+        "tool-retries-003",
+        "tool-call-loop-008",
+        "tool-call-loop-002",
+        "tool-call-loop-003"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "Which decorator registers a tool that does not need access to the agent context?",
+      "a": "`@agent.tool_plain`.",
+      "cites": [
+        "function-tools-003"
+      ]
+    },
+    {
+      "q": "Who runs a tool: the model or the agent?",
+      "a": "The agent. The LLM decides to use a tool and asks the agent to call it; the agent runs it and sends the result back as a tool return.",
+      "cites": [
+        "tool-call-loop-002",
+        "tool-call-loop-003"
+      ]
+    },
+    {
+      "q": "What is the default retry count?",
+      "a": "1.",
+      "cites": [
+        "tool-retries-003"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "function-tools-001": 1,
+      "agent-003": 1,
+      "function-tools-003": 1,
+      "function-tools-007": 1,
+      "tool-call-loop-001": 1,
+      "tool-call-loop-002": 1,
+      "tool-call-loop-003": 1,
+      "tool-call-loop-004": 1,
+      "tool-call-loop-005": 2,
+      "agent-run-009": 1,
+      "function-tools-008": 1,
+      "tool-retries-003": 1,
+      "tool-call-loop-008": 1
+    },
+    "source_versions": [
+      "v2.70.0"
+    ],
+    "checked": "2026-11-28"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "lesson": "04-guardrails-and-hooks",
+  "story_style": "walkthrough",
+  "question": "How do you stop the agent that fixes the failing tests from doing what you did not want?",
+  "answer": "Claude Code uses a tiered permission system, allow and deny rules, and permission modes; to block an action regardless of what Claude decides, use a `PreToolUse` hook, which fires before any permission-mode check, in every permission mode.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "More than the failing tests",
+      "body": [
+        "While it fixes the failing tests, the agent could also edit a file you never meant it to touch.",
+        "The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails."
+      ],
+      "note": null,
+      "background": "A sandbox is a sealed-off place to run code, where it cannot harm the rest of your computer.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "what-is-an-agent-018",
+          "text": "The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails.",
+          "source_id": "docs-building-effective-agents",
+          "heading": "Agents",
+          "quote": "The autonomous nature of agents means higher costs, and the potential for compounding errors. We recommend extensive testing in sandboxed environments, along with the appropriate guardrails."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "You decide what may run",
+      "body": [
+        "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+        "Claude Code uses a tiered permission system to balance power and safety. The calls for the failing tests pass through it."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-calling-014",
+          "text": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool permissions",
+          "quote": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute."
+        },
+        {
+          "id": "permission-system-007",
+          "text": "Claude Code uses a tiered permission system to balance power and safety.",
+          "source_id": "docs-permissions",
+          "heading": "Permission system",
+          "quote": "Claude Code uses a tiered permission system to balance power and safety."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Reading and editing the tests",
+      "body": [
+        "Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.",
+        "File modification needs approval except files such as Claude Code's own plan and auto memory files. Reading the failing tests and changing the code fall in different tiers."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "permission-system-008",
+          "text": "Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.",
+          "source_id": "docs-permissions",
+          "heading": "Permission system",
+          "quote": "Read-only | File reads, Grep | No, within the [working directory and additional directories](#working-directories) | N/A"
+        },
+        {
+          "id": "permission-system-010",
+          "text": "File modification needs approval except files such as Claude Code's own plan and auto memory files, and \"Yes, and don't ask again\" lasts until session end.",
+          "source_id": "docs-permissions",
+          "heading": "Permission system",
+          "quote": "File modification | Edit/write files | Yes, except files such as Claude Code's own plan and [auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) files | Until session end"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Allow rules",
+      "body": [
+        "You can scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+        "Such a rule lets the agent run `npm test` for the failing tests without asking."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-calling-017",
+          "text": "You can scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool permissions",
+          "quote": "You can also scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands."
+        },
+        {
+          "id": "agent-loop-009",
+          "text": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+          "source_id": "docs-agent-loop",
+          "heading": "Turns and messages",
+          "quote": "Turn 1:** Claude calls `Bash` to run `npm test`. The SDK yields an"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Deny rules",
+      "body": [
+        "`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.",
+        "Picture a tool you never want near the failing tests."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "permission-system-003",
+          "text": "`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool permissions",
+          "quote": "`disallowed_tools` / `disallowedTools`** blocks listed tools, regardless of other settings."
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Permission modes",
+      "body": [
+        "Claude Code supports several permission modes that control how it approves tool calls.",
+        "In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files. Picture the agent studying the failing tests in that mode."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "permission-modes-016",
+          "text": "Claude Code supports several permission modes that control how it approves tool calls.",
+          "source_id": "docs-permissions",
+          "heading": "Permission modes",
+          "quote": "Claude Code supports several permission modes that control how it approves tool calls."
+        },
+        {
+          "id": "permission-modes-020",
+          "text": "In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files.",
+          "source_id": "docs-permissions",
+          "heading": "Permission modes",
+          "quote": "`plan` | Claude reads files and runs read-only shell commands to explore but doesn't edit your source files"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "title": "Hooks around the failing tests",
+      "body": [
+        "Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.",
+        "The `PreToolUse` event fires before a tool call executes and can block it. That includes a call made for the failing tests."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "hooks-010",
+          "text": "Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.",
+          "source_id": "docs-hooks-guide",
+          "heading": "Automate actions with hooks",
+          "quote": "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle"
+        },
+        {
+          "id": "hooks-017",
+          "text": "The `PreToolUse` event fires before a tool call executes and can block it.",
+          "source_id": "docs-hooks-guide",
+          "heading": "How hooks work",
+          "quote": "| `PreToolUse` | Before a tool call executes. Can block it |"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "title": "PreToolUse hooks fire in every mode",
+      "body": [
+        "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.",
+        "`PreToolUse` hooks fire before any permission-mode check, in every permission mode. Picture such a hook guarding the failing tests."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "claude-md-memory-011",
+          "text": "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.",
+          "source_id": "docs-memory",
+          "heading": "CLAUDE.md vs auto memory",
+          "quote": "To block an action regardless of what Claude decides, use a [PreToolUse hook](https://code.claude.com/docs/en/hooks-guide.md) instead."
+        },
+        {
+          "id": "hooks-042",
+          "text": "`PreToolUse` hooks fire before any permission-mode check, in every permission mode, including `dontAsk`.",
+          "source_id": "docs-hooks-guide",
+          "heading": "Hooks and permission modes",
+          "quote": "`PreToolUse` hooks fire before any permission-mode check, in every [permission mode](https://code.claude.com/docs/en/permission-modes.md), including `dontAsk`."
+        }
+      ]
+    }
+  ]
+}

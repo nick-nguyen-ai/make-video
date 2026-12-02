@@ -1,0 +1,139 @@
+{
+  "id": "tool-calling",
+  "title": "Tools and tool calling",
+  "description": "Built-in tools, how tool calls run, and how denied calls come back to Claude.",
+  "understand_before": [
+    "tool-design",
+    "permission-system"
+  ],
+  "statements": [
+    {
+      "id": "tool-calling-001",
+      "text": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool execution",
+      "quote": "Tools give your agent the ability to take action. Without tools, Claude can only respond with text.",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-002",
+      "text": "With tools, Claude can read files, run commands, search code, and interact with external services.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool execution",
+      "quote": "With tools, Claude can read files, run commands, search code, and interact with external services.",
+      "critical": false
+    },
+    {
+      "id": "tool-calling-003",
+      "text": "The SDK includes the same built-in tools that power Claude Code.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "The SDK includes the same tools that power Claude Code:",
+      "critical": false
+    },
+    {
+      "id": "tool-calling-004",
+      "text": "The file operation tools `Read`, `Edit`, and `Write` read, modify, and create files.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "`Read`, `Edit`, `Write` | Read, modify, and create files",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-005",
+      "text": "The search tools `Glob` and `Grep` find files by pattern and search content with regex.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "`Glob`, `Grep` | Find files by pattern, search content with regex",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-006",
+      "text": "The execution tool `Bash` runs shell commands, scripts, and git operations.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "`Bash` | Run shell commands, scripts, git operations",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-007",
+      "text": "The web tools `WebSearch` and `WebFetch` search the web and fetch and parse pages.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "`WebSearch`, `WebFetch` | Search the web, fetch and parse pages",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-008",
+      "text": "The discovery tool `ToolSearch` dynamically finds and loads tools on demand instead of preloading all of them.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "`ToolSearch` | Dynamically find and load tools on-demand instead of preloading all of them",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-009",
+      "text": "The orchestration tools `Agent`, `Skill`, `AskUserQuestion`, `TaskCreate`, and `TaskUpdate` spawn subagents, invoke skills, ask the user, and track tasks.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "`Agent`, `Skill`, `AskUserQuestion`, `TaskCreate`, `TaskUpdate` | Spawn subagents, invoke skills, ask the user, track tasks",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-010",
+      "text": "On models that do not get the task-tracking tools, Claude Code provides `TaskCreate` and `TaskUpdate` only when you opt in.",
+      "source_id": "docs-agent-loop",
+      "heading": "Built-in tools",
+      "quote": "models that don't get the task-tracking tools](https://code.claude.com/docs/en/agent-sdk/todo-tracking.md#model-availability), Claude Code provides `TaskCreate` and `TaskUpdate` only when you opt in.",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-011",
+      "text": "When Claude requests multiple tool calls in a single turn, both SDKs can run them concurrently or sequentially depending on the tool.",
+      "source_id": "docs-agent-loop",
+      "heading": "Parallel tool execution",
+      "quote": "When Claude requests multiple tool calls in a single turn, both SDKs can run them concurrently or sequentially depending on the tool.",
+      "critical": false
+    },
+    {
+      "id": "tool-calling-012",
+      "text": "Read-only tools such as `Read`, `Glob`, `Grep`, and MCP tools marked as read-only can run concurrently, while tools that modify state such as `Edit`, `Write`, and `Bash` run sequentially to avoid conflicts.",
+      "source_id": "docs-agent-loop",
+      "heading": "Parallel tool execution",
+      "quote": "Read-only tools (like `Read`, `Glob`, `Grep`, and MCP tools marked as read-only) can run concurrently. Tools that modify state (like `Edit`, `Write`, and `Bash`) run sequentially to avoid conflicts.",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-013",
+      "text": "Custom tools default to sequential execution, and to enable parallel execution for a custom tool you set `readOnlyHint` in its annotations.",
+      "source_id": "docs-agent-loop",
+      "heading": "Parallel tool execution",
+      "quote": "Custom tools default to sequential execution. To enable parallel execution for a custom tool, set `readOnlyHint` in its annotations.",
+      "critical": true
+    },
+    {
+      "id": "tool-calling-014",
+      "text": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+      "critical": false
+    },
+    {
+      "id": "tool-calling-015",
+      "text": "When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it could not proceed.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it couldn't proceed.",
+      "critical": false
+    },
+    {
+      "id": "tool-calling-017",
+      "text": "You can scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+      "source_id": "docs-agent-loop",
+      "heading": "Tool permissions",
+      "quote": "You can also scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+      "critical": true
+    }
+  ]
+}

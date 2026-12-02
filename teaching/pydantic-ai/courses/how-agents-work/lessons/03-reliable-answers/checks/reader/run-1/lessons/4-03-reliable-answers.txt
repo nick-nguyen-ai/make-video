@@ -1,0 +1,46 @@
+LESSON: Getting an answer you can rely on
+
+Before you start: Lessons 1 and 2 of this course.
+
+Opening question: How do you make an agent return data your program can trust, without letting a run go on forever?
+
+Step 1. Text is hard to use
+A bank support agent answers a customer. Your program must then decide what to do next.
+So far the support agent has specified no type for its output. In that case any plain text response from the model will be used as the output data. The support program would have to guess what the text means.
+
+Step 2. Ask for a shape
+The support agent is given an output type: the structured datatype the LLM must return at the end of a run. The `Agent` class constructor takes an `output_type` argument.
+It supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions. The support agent's output type is `SupportOutput`.
+[General background, not from the documentation] In Pydantic, a model is a description of the fields a piece of data must have. It is not a language model.
+
+Step 3. The model must comply
+The support agent's output types do not include `str`. Then the model is forced to return structured data or call an output function, which this course leaves out.
+By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.
+[General background, not from the documentation] Structured data is data with named fields, as opposed to free text. A schema is a precise description of those fields.
+
+Step 4. Checked on arrival
+Pydantic validates the data returned by the model. In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.
+If validation of the output fails, the agent is prompted to try again. So the support program can rely on the shape.
+Key idea: In the bank support example, the response is guaranteed to be a `SupportOutput`.
+
+Step 5. Add your own check
+Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous. For the support agent, validation functions can be added with the `agent.output_validator` decorator.
+A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.
+[General background, not from the documentation] To raise an exception is how Python code signals a problem to the code that called it. A validator is code that checks data, IO means reading or writing outside the program, such as files or a network, and asynchronous code can wait for such work without stopping everything else.
+
+Step 6. Retries are a budget
+For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.
+This course does not cover what happens when the output retry budget runs out.
+
+Step 7. A ceiling on the run
+By default, the support agent's run has a request limit. `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50.
+A run that hits a limit raises `UsageLimitExceeded` instead of returning a result. Restricting requests can be useful in preventing infinite loops or excessive tool calling.
+
+Step 8. What reliability costs
+The support program now gets a `SupportOutput`, not text it must guess at. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.
+The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs. A limit can cut a good run short.
+
+Check questions:
+- What does the output retry budget default to?
+- With no `usage_limits`, what is the default `request_limit`?
+- What happens when a run hits a usage limit?

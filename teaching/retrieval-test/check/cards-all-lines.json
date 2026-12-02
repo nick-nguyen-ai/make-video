@@ -1,0 +1,967 @@
+[
+ {
+  "case": "l19",
+  "kind": "connection",
+  "need": "The agent sends the prompts to the model and waits for its reply.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "l20",
+  "kind": "connection",
+  "need": "The agent calls a tool, a Python function in our own program, and gets the result back.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "l21",
+  "kind": "connection",
+  "need": "Your program calls the agent and waits for the result.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "l22",
+  "kind": "packet",
+  "need": "The prompts and the user's message travelling to the model.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l23",
+  "kind": "packet",
+  "need": "The model's plain text answer coming back to the agent.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l24",
+  "kind": "packet",
+  "need": "The validator rejects the reply and the error goes back to the model.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "b36",
+  "kind": "connection",
+  "need": "The backend calls the model and waits for the full answer before doing anything else.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b37",
+  "kind": "connection",
+  "need": "The order service drops an event on the topic and moves on without waiting.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b38",
+  "kind": "connection",
+  "need": "Tokens flow back from the model to the browser as they are written.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b39",
+  "kind": "connection",
+  "need": "Our agent calls the weather API, which someone else runs outside our network.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b40",
+  "kind": "connection",
+  "need": "The API cannot start unless the database is up, it depends on it.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b41",
+  "kind": "connection",
+  "need": "Every night the warehouse gets a copy of the production tables.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b42",
+  "kind": "connection",
+  "need": "The node pulls the new image from the registry when the pod is scheduled.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b43",
+  "kind": "connection",
+  "need": "Logs from every pod get shipped off to the log store.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b44",
+  "kind": "connection",
+  "need": "The primary database keeps the read replica in the other region up to date, change by change.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b45",
+  "kind": "connection",
+  "need": "GitHub pings our deploy service with a webhook whenever a commit lands on main.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "b46",
+  "kind": "packet",
+  "need": "The user's question, travelling from the browser to the API.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "b47",
+  "kind": "packet",
+  "need": "The answer coming back, with the sources it cited.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "b48",
+  "kind": "packet",
+  "need": "An order-placed event.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "b49",
+  "kind": "packet",
+  "need": "A 500 error coming back from the payment service.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "b50",
+  "kind": "packet",
+  "need": "The same request sent a second time because the first one timed out.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-program-agent",
+  "kind": "connection",
+  "need": "Your program calls the agent and waits for the output.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "l02-agent-model",
+  "kind": "connection",
+  "need": "The agent sends the messages to the hosted language model and waits for its reply.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "l02-agent-tool",
+  "kind": "connection",
+  "need": "The agent runs a tool, a function inside our own program, and gets its result back.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer."
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting."
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another."
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model."
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through."
+   },
+   {
+    "id": "conditional-route",
+    "summary": "A route taken only when a condition holds."
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-prompt",
+  "kind": "packet",
+  "need": "The prompts and the user's message travelling from the agent to the model.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-description",
+  "kind": "packet",
+  "need": "The tool's description, sent to the model so it knows what the tool is for.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-call",
+  "kind": "packet",
+  "need": "The model asking the agent to call roll_dice().",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-result",
+  "kind": "packet",
+  "need": "The tool's result, the number 4, coming back to the agent.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-return",
+  "kind": "packet",
+  "need": "The tool return, the result passed from the agent back to the model.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-final",
+  "kind": "packet",
+  "need": "The model's final response coming back to the agent.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ },
+ {
+  "case": "l02-p-retry",
+  "kind": "packet",
+  "need": "The agent tells the model the arguments were invalid so it retries.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it."
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked."
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected."
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked."
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment."
+   }
+  ]
+ }
+]

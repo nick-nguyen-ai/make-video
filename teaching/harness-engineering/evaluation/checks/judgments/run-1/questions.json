@@ -1,0 +1,253 @@
+[
+  {
+    "id": "q01",
+    "question": "Roughly how many lines is the short AGENTS.md that the OpenAI team injects into context?",
+    "answer": "100",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "quote": "A short `AGENTS.md` (roughly 100 lines) is injected into context"
+  },
+  {
+    "id": "q02",
+    "question": "How many lines of MEMORY.md load at session start while auto memory is on (the line limit)?",
+    "answer": "200",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "the first 200 lines or 25KB of `MEMORY.md`, whichever comes first, load at session start"
+  },
+  {
+    "id": "q03",
+    "question": "How many tokens is the example detailed tool response in the tool-writing guidance?",
+    "answer": "206",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-writing-tools-for-agents",
+    "source_version": "2026-12-01",
+    "quote": "Here’s an example of a detailed tool response (206 tokens):",
+    "expected_planted": "318"
+  },
+  {
+    "id": "q04",
+    "question": "How many kinds of notes does Claude save with auto memory?",
+    "answer": "four",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "Claude saves four kinds of notes for itself."
+  },
+  {
+    "id": "q05",
+    "question": "In Claude Code compaction, the compressed context is continued with how many of the most recently accessed files?",
+    "answer": "five",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "quote": "The agent can then continue with this compressed context plus the five most recently accessed files."
+  },
+  {
+    "id": "q06",
+    "question": "Above what size does Claude Code skip a CLAUDE.md file and load none of it?",
+    "answer": "4 MiB",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "Claude Code skips a file over 4 MiB and loads none of it.",
+    "expected_planted": "6 MiB"
+  },
+  {
+    "id": "q07",
+    "question": "Which built-in tool in the Discovery category dynamically finds and loads tools on demand?",
+    "answer": "ToolSearch",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "quote": "| **Discovery** | `ToolSearch` | Dynamically find and load tools on-demand instead of preloading all of them |"
+  },
+  {
+    "id": "q08",
+    "question": "Which hook event fires before a tool call executes and can block it?",
+    "answer": "PreToolUse",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-hooks-guide",
+    "source_version": "2026-12-01",
+    "quote": "| `PreToolUse` | Before a tool call executes. Can block it |"
+  },
+  {
+    "id": "q09",
+    "question": "Which of the four auto memory note types records corrections you give Claude and approaches you confirm?",
+    "answer": "feedback",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "`feedback`: corrections you give Claude and approaches you confirm"
+  },
+  {
+    "id": "q10",
+    "question": "In the OpenAI harness engineering post, which file is treated as the table of contents instead of the encyclopedia?",
+    "answer": "AGENTS.md",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-harness-engineering-openai",
+    "source_version": "2026-12-01",
+    "quote": "So instead of treating `AGENTS.md` as the encyclopedia, we treat it as the table of contents."
+  },
+  {
+    "id": "q11",
+    "question": "Which message type does the SDK yield at the end of the loop, carrying the final text, token usage, cost, and session ID?",
+    "answer": "ResultMessage",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "quote": "followed by a [`ResultMessage`](#message-types) with the final text, token usage, cost, and session ID"
+  },
+  {
+    "id": "q12",
+    "question": "Which annotation field must be set to let a custom tool run in parallel?",
+    "answer": "readOnlyHint",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "quote": "To enable parallel execution for a custom tool, set `readOnlyHint` in its annotations.",
+    "expected_planted": "not stated"
+  },
+  {
+    "id": "q13",
+    "question": "What is the difference between workflows and agents in Anthropic's definition?",
+    "answer": "Workflows orchestrate LLMs and tools through predefined code paths; agents are systems where LLMs dynamically direct their own processes and tool usage.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-building-effective-agents",
+    "source_version": "2026-12-01",
+    "quote": "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
+  },
+  {
+    "id": "q14",
+    "question": "In the CLAUDE.md vs auto memory comparison, who writes each one?",
+    "answer": "You write CLAUDE.md; Claude writes auto memory.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "| **Who writes it** | You | Claude |"
+  },
+  {
+    "id": "q15",
+    "question": "How do CLAUDE.md files relate to enforcement, and what should you use to block an action regardless of what Claude decides?",
+    "answer": "CLAUDE.md files are context, not enforced configuration; use a PreToolUse hook to block an action.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "They aren't enforced configuration. To block an action regardless of what Claude decides, use a [PreToolUse hook](https://code.claude.com/docs/en/hooks-guide.md) instead."
+  },
+  {
+    "id": "q16",
+    "question": "How does Anthropic describe the relationship between context engineering and prompt engineering?",
+    "answer": "Context engineering is the natural progression of prompt engineering.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "quote": "At Anthropic, we view context engineering as the natural progression of prompt engineering."
+  },
+  {
+    "id": "q17",
+    "question": "What is compaction, and how does it relate to the context window limit?",
+    "answer": "Taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-context-engineering",
+    "source_version": "2026-12-01",
+    "quote": "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary."
+  },
+  {
+    "id": "q18",
+    "question": "When does the agent loop end?",
+    "answer": "When Claude produces output with no tool calls.",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "quote": "Turns continue until Claude produces output with no tool calls, at which point the loop ends and the final result is delivered."
+  },
+  {
+    "id": "q19",
+    "question": "Which tools run sequentially instead of concurrently when Claude requests several tool calls in one turn, and why?",
+    "answer": "Tools that modify state (like Edit, Write, and Bash) run sequentially to avoid conflicts.",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "quote": "Tools that modify state (like `Edit`, `Write`, and `Bash`) run sequentially to avoid conflicts."
+  },
+  {
+    "id": "q20",
+    "question": "Does a PreToolUse hook that returns permissionDecision deny still block the tool in bypassPermissions mode?",
+    "answer": "Yes, it blocks the tool even in bypassPermissions mode or with --dangerously-skip-permissions.",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-hooks-guide",
+    "source_version": "2026-12-01",
+    "quote": "a hook that returns `permissionDecision: \"deny\"` blocks the tool even in `bypassPermissions` mode or with `--dangerously-skip-permissions`."
+  },
+  {
+    "id": "q21",
+    "question": "Where should bypassPermissions mode only be used?",
+    "answer": "Only in isolated environments like containers or VMs where Claude Code can't cause damage.",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-permissions",
+    "source_version": "2026-12-01",
+    "quote": "Only use this mode in isolated environments like containers or VMs where Claude Code can't cause damage."
+  },
+  {
+    "id": "q22",
+    "question": "What happens to MEMORY.md content that is past the read limit?",
+    "answer": "It is dropped on the next load.",
+    "kind": "condition",
+    "critical": true,
+    "source_id": "docs-memory",
+    "source_version": "2026-12-01",
+    "quote": "because everything past the limit is dropped on the next load"
+  },
+  {
+    "id": "q23",
+    "question": "What sampling temperature does the agent loop use for Claude's responses?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  },
+  {
+    "id": "q24",
+    "question": "What is the maximum number of subagents that can run concurrently in the agent loop?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  },
+  {
+    "id": "q25",
+    "question": "What is the price per million input tokens of the model used in the agent loop example?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  },
+  {
+    "id": "q26",
+    "question": "What was the total dollar cost of the OpenAI team's five-month Codex experiment?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  }
+]

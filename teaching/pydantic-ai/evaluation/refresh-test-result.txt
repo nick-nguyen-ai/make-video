@@ -1,0 +1,17 @@
+registered 4 sources at fixture-1
+{"current": 75, "outdated": 2, "withdrawn": 2, "unchecked": 9} | flagged lessons: 4
+edited critical fact is outdated                                      PASS
+lessons citing it are quarantine-pending                              PASS
+removed fact is outdated                                              PASS
+removed section makes its statement withdrawn                         PASS
+unreachable source makes its statements unchecked                     PASS
+every other statement stays current                                   PASS
+unchanged statements moved to the new version without a new revision  PASS
+exactly the lessons citing a planted statement are flagged            PASS
+the changelog recorded the check                                      PASS
+
+lesson states:
+  courses/how-agents-work/lessons/01-running-an-agent: quarantine-pending  (usage-limits-004)
+  courses/how-agents-work/lessons/02-using-tools: quarantine-pending  (function-tools-007, tool-retries-003)
+  courses/how-agents-work/lessons/03-reliable-answers: quarantine-pending  (usage-limits-004)
+  notes/function-tools: quarantine-pending  (function-tools-007, tool-retries-003, dependencies-001, dependencies-005, dependencies-007)

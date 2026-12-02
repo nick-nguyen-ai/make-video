@@ -1,0 +1,85 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "title": "More of everything?",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "title": "A map for the failing tests",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "title": "Promote rules into code",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "title": "A budget for the failing tests",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "title": "Measure it with evals",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "title": "A good harness for failing tests",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "opening_answer": "",
+    "check_answers": [
+      "",
+      "",
+      ""
+    ],
+    "answers": {
+      "R1": ""
+    },
+    "quotes": {
+      "R1": ""
+    },
+    "problems": []
+  }
+]

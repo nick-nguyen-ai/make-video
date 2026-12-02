@@ -1,0 +1,59 @@
+{
+  "lesson": "03-memory-and-context",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [],
+    "built_from": {
+      "statements": {
+        "context-window-001": 1,
+        "context-window-002": 1,
+        "context-window-009": 1,
+        "context-engineering-004": 1,
+        "context-engineering-011": 1,
+        "context-engineering-030": 1,
+        "context-engineering-034": 1,
+        "claude-md-memory-001": 1,
+        "claude-md-memory-002": 1,
+        "claude-md-memory-003": 1,
+        "auto-memory-008": 1,
+        "claude-md-memory-010": 1
+      },
+      "source_versions": [
+        "2026-12-01"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "7e66ccb8a04520ad6d5430ae795ef20ae6ca90ae4afa81ff61a89f91f5e119db",
+    "statements": "42ce5d5b3458857f726df4a42ef5ae3e9a787bf21ba781a0c8cf65233e346a8d",
+    "common words": "000e64887e507ef40d381d23481de8176eba8dafe0455a6553ba4a339210eeda",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "90e49da864b644f984b1e8f0253305b2d02f4aafc07fac8e195290efcc223d2d",
+    "qualifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "check code": "c2f62b7bd22b80eb9c35467d1aec2af4e35bb774e05132d616d8654a08e4b0bb"
+  },
+  "sentences": {
+    "settled": 12,
+    "course-meta": 0,
+    "judge": 16
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "4c04d99e1c931bfd65bd6980594d1236213e39041a72cf9d90638e3cd3ca5091",
+      "support": "318d1e1298c99e7ac1e59c407cb019a3bdd3c091a71fda38941c41d0995f6fe6",
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+    }
+  },
+  "scene_plan_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "kit_entries": 170
+  }
+}

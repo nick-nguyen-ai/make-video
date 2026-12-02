@@ -1,0 +1,36 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "The walkthrough style requires a feature to be introduced by first showing what goes wrong without it. Step 3 introduces instructions straight away and never shows the dice game missing them.",
+        "fix": "Open the step with the gap in the example, then introduce the feature: \"So far the agent has not been told anything about the dice game. Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.\""
+      },
+      {
+        "step": 4,
+        "dimension": "STORY",
+        "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "problem": "Same style rule. The model is introduced without first showing the gap in the example, namely that the dice game has not yet said which model should answer.",
+        "fix": "\"The dice game's agent still does not say which model should answer. An agent can have an optional default LLM model. The model can also be specified when running the agent.\""
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+        "problem": "The source paragraph for this statement (docs-index, note 14) goes straight on to say that even in a simple case the agent exchanges multiple messages with the LLM as tools are called. The source dice game also works this way: the LLM calls roll_dice() and get_player_name() before its final response. Without this, a beginner reads 'conversation' as one prompt and one reply and cannot see why a run is a conversation. Step 8's 'no limit to how many messages' then has nothing to refer back to.",
+        "fix": "\"Running the agent means conducting a conversation with the LLM until a final response is reached. Along the way the agent may exchange multiple messages with the LLM, for example as tools are called.\" Cite the docs-index note 14 sentence for the second half."
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "problem": "The style requires the last step to answer the opening question ('What happens between asking an agent a question and reading its answer?'). Step 8 names a limit, but its only recap sentence is vague. It leaves out sending the message to the model, running until a final response, and the result that carries the output, so the lesson's stated answer never appears in the closing step.",
+        "fix": "\"Between the player's message and the answer, the agent sent the message to the model, held a conversation with it until a final response arrived, and handed back a result whose output is the answer.\""
+      }
+    ],
+    "notes": "All cited statements match their quotes and source paragraphs. The MEANING and CONDITIONS checks found no issues. Step 6 keeps the no-output-type condition, and step 8 correctly calls the request limit a default. Background passages (steps 1, 2, 4, 5) are general, correct, and free of numbers and API names. Narration is null in every step, so there was nothing to compare against the body. The dice game example appears in every step, and step 1 opens on a situation, not a definition. The rule 'the picture changes first' could not be checked because the pack contains no visuals."
+  }
+}

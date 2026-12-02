@@ -1,0 +1,42 @@
+{
+ "agent-run-012": {
+  "verdict": "verified",
+  "note": "Matches the note in docs-dependencies (line 118) word for word; nothing added."
+ },
+ "dependencies-008": {
+  "verdict": "verified",
+  "note": "Annotation 2 in docs-dependencies (line 51) says the deps_type parameter is not actually used at runtime and exists for full type checking of the agent."
+ },
+ "function-tools-009": {
+  "verdict": "verified",
+  "note": "docs-tools line 271 names exactly google, numpy and sphinx; the Tool Schema section makes these tool parameter descriptions."
+ },
+ "function-tools-010": {
+  "verdict": "verified",
+  "note": "Matches docs-tools line 31, including the 'in the majority of cases' qualifier."
+ },
+ "instructions-006": {
+  "verdict": "verified",
+  "note": "Matches annotation 3 of the instructions.py example (docs-agent lines 1732-1734); scoped with 'In the example' and the example does call run_sync."
+ },
+ "instructions-008": {
+  "verdict": "rejected",
+  "note": "Misleading when read alone: the same paragraph (docs-agent line 1699) goes on to say instructions are always sorted by kind, so definition order is not the whole ordering rule. Corrected text: All three types of instructions (static, dynamic and runtime) can be added to a single agent. The source says they are appended in the order they are defined at runtime, and also that instructions are always sorted by how much they can change the prompt prefix: static instructions first, then dynamic ones that append their changes to the history, then the dynamic instructions that rewrite the prefix."
+ },
+ "instructions-009": {
+  "verdict": "verified",
+  "note": "Matches docs-agent lines 1682-1684, keeping the 'when an explicit message_history is provided' condition."
+ },
+ "tool-call-loop-005": {
+  "verdict": "verified",
+  "note": "The dice game sequence diagram (docs-tools lines 195-200) shows the final response constructed after the last ToolReturn and sent LLM to Agent as ModelResponse; scoped to the example."
+ },
+ "usage-limits-009": {
+  "verdict": "verified",
+  "note": "Verbatim from the note under Capping tool calls (docs-agent line 1151)."
+ },
+ "usage-limits-010": {
+  "verdict": "verified",
+  "note": "Matches docs-agent line 1151; 'the limit' there is the tool_calls_limit named in the preceding sentence."
+ }
+}

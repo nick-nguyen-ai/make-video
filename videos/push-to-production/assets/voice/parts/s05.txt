@@ -1,0 +1,5 @@
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s05-1.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/gap.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s05-2.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/gap.wav'
+file 'D:/Project/make-video/videos/push-to-production/assets/voice/parts/s05-3.wav'

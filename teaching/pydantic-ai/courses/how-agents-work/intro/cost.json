@@ -1,0 +1,30 @@
+{
+  "forms": {
+    "grounding": {
+      "rounds": [
+        {
+          "date": "2026-12-01",
+          "round": 0,
+          "kind": "first",
+          "units": 25,
+          "sent": 0,
+          "closed": {
+            "kept": 17,
+            "script: course-meta": 4,
+            "script: settled": 4
+          },
+          "runs": {}
+        }
+      ],
+      "totals": {
+        "rounds": 0,
+        "checker_runs": 0,
+        "units_sent": 0,
+        "closed_by_script_or_kept": 25,
+        "repairs": 0,
+        "tokens": 0,
+        "tokens_known_for": "0 of 0 runs"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 8 states the number 4 in \"The default retry count is 4.\", and no single cited statement has that number and the sentence's words"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

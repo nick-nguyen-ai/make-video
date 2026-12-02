@@ -1,0 +1,26 @@
+# Machine and tool state
+.claude/
+**/.claude/
+**/.hyperframes/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+*.log
+*.err
+.env*
+settings.local.json
+
+# Third-party content not ours to redistribute
+rea-video/
+research/kg-video/
+research/byte-sized-algorithms/shots/
+teaching/harness-engineering/sources/
+teaching/harness-engineering/**/checks/**/sources/
+teaching/harness-engineering/evaluation/**/sources/
+teaching/_review/harness-rejected/
+
+# Duplicates and backups (the dist folder holds the bundle unzipped)
+*.zip
+backups/
+**/mp4-frames/
+**/frames/

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample step: a request passes a gateway, a service, a cache and a database</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/a23938a3b0df80f1e0ccacf68e1b255c") format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/85b41bbf803fd8953ab10b3a7150e68e") format("truetype");font-weight:700;font-style:normal}
+.pp.is-paused .pk{animation-play-state:paused}
+.n-web{left:70px;top:55px;--nw:76px}
+.n-idp{left:330px;top:55px;--nw:76px}
+.n-gw{left:200px;top:120px;--nw:76px}
+.n-svc{left:330px;top:185px;--nw:76px}
+.n-db{left:200px;top:250px;--nw:76px}
+.n-cache{left:330px;top:315px;--nw:76px}
+.pp .nd .tag{font-size:11px;padding:2px 7px}
+.lbl.only-desk,.note.only-desk{display:none}
+@container player (min-width:1000px){
+  .n-web{left:110px;top:250px;--nw:120px}
+  .n-gw{left:300px;top:345px;--nw:120px}
+  .n-idp{left:490px;top:250px;--nw:120px}
+  .n-svc{left:490px;top:440px;--nw:120px}
+  .n-cache{left:680px;top:345px;--nw:120px}
+  .n-db{left:680px;top:535px;--nw:120px}
+  .pp .nd .tag{font-size:12px;padding:3px 9px}
+  .lbl.only-desk{display:inline-flex}
+  .note.only-desk{display:flex}
+  .lbl.only-phone,.note.only-phone{display:none}
+}
+</style>
+</helmet>
+<div class="pp-root pp {{paused}}" data-theme="{{theme}}" style="--pp-h: 900px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<div class="pp-shell">
+
+<header class="pp-bar">
+<span class="pp-mark" aria-hidden="true"></span>
+<span class="pp-course">How web services work</span>
+<span class="pp-sep" aria-hidden="true">/</span>
+<h1 class="pp-lesson">One request, end to end</h1>
+<span class="pp-q">What happens between a click and the answer on the screen?</span>
+<span class="pp-chips"><span class="pp-chip is-wide">Beginner</span><span class="pp-chip is-wide">5 steps</span><span class="pp-chip is-narrow">4 / 5</span></span>
+</header>
+
+<nav class="pp-rail" aria-label="Lesson steps">
+<div class="pp-railhead">
+<div><p class="pp-label">In this lesson</p><p class="pp-count">Step 4 of 5</p></div>
+<button class="pp-btn pp-stepsbtn" type="button" aria-label="Show all steps">Steps</button>
+</div>
+<div class="pp-prog" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-here"></span><span></span></div>
+<ol class="pp-steps">
+<li class="is-done"><button type="button"><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The click</button></li>
+<li class="is-done"><button type="button"><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The gateway</button></li>
+<li class="is-done"><button type="button"><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The cache</button></li>
+<li class="is-here"><button type="button" aria-current="step"><span class="pp-num">4</span>The database</button></li>
+<li><button type="button"><span class="pp-num">5</span>The answer</button></li>
+</ol>
+</nav>
+
+<section class="pp-stage" aria-label="Diagram">
+<div class="pp-scene">
+<svg class="links pp-wide" viewBox="0 0 784 844" aria-hidden="true">
+<g class="ln ln-call"><path class="ln-p" d="M147.9 269L239.1 314.5"></path><use href="#ah" transform="translate(248 319) rotate(26.57)"></use><use href="#ah" transform="translate(139 264.5) rotate(-153.43)"></use></g>
+<g class="ln is-ghost"><path class="ln-p" d="M352 319L461 264.5"></path></g>
+<g class="ln ln-call"><path class="ln-p" d="M337.9 364L429.1 409.5"></path><use href="#ah" transform="translate(438 414) rotate(26.57)"></use><use href="#ah" transform="translate(329 359.5) rotate(-153.43)"></use></g>
+<g class="ln ln-call"><path class="ln-p" d="M550.9 409.5L642.1 364"></path><use href="#ah" transform="translate(651 359.5) rotate(-26.57)"></use><use href="#ah" transform="translate(542 414) rotate(153.43)"></use></g>
+<g class="ln ln-call is-on"><path class="ln-p" d="M527.9 459L619.1 504.5"></path><use href="#ah" transform="translate(628 509) rotate(26.57)"></use><use href="#ah" transform="translate(519 454.5) rotate(-153.43)"></use></g>
+<use href="#pk-req" class="pk" style="--fx: 523px; --fy: 456.5px; --tx: 624px; --ty: 507px"></use>
+<use href="#pk-res" class="pk is-late" style="--fx: 624px; --fy: 507px; --tx: 523px; --ty: 456.5px"></use>
+</svg>
+<svg class="links pp-compact" viewBox="0 0 400 392" aria-hidden="true">
+<g class="ln ln-call"><path class="ln-p" d="M98.4 69.2L157.1 98.5"></path><use href="#ah" transform="translate(166 103) rotate(26.57)"></use><use href="#ah" transform="translate(89.5 64.75) rotate(-153.43)"></use></g>
+<g class="ln is-ghost"><path class="ln-p" d="M234 103L310.5 64.75"></path></g>
+<g class="ln ln-call"><path class="ln-p" d="M228.4 134.2L287.1 163.5"></path><use href="#ah" transform="translate(296 168) rotate(26.57)"></use><use href="#ah" transform="translate(219.5 129.75) rotate(-153.43)"></use></g>
+<g class="ln ln-call"><path class="ln-p" d="M330 242L330 260"></path><use href="#ah" transform="translate(330 270) rotate(90)"></use><use href="#ah" transform="translate(330 232) rotate(-90)"></use></g>
+<g class="ln ln-call is-on"><path class="ln-p" d="M301.6 199.2L242.9 228.5"></path><use href="#ah" transform="translate(234 233) rotate(153.43)"></use><use href="#ah" transform="translate(310.5 194.75) rotate(-26.57)"></use></g>
+<use href="#pk-req" class="pk" style="--fx: 306px; --fy: 197px; --tx: 238px; --ty: 231px"></use>
+<use href="#pk-res" class="pk is-late" style="--fx: 238px; --fy: 231px; --tx: 306px; --ty: 197px"></use>
+</svg>
+
+<div class="nd n-web"><svg class="pl pl-f-pale" viewBox="-20 -28 168 176" role="img" aria-label="Browser: a screen with a window mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-device"></use><use href="#g-window" class="pl-s-device"></use><use href="#pl-xmark" class="pl-s-device"></use><use href="#pl-badge"></use></svg><span class="tag">Browser</span></div>
+<div class="nd n-idp is-dim"><svg class="pl pl-f-white is-dim" viewBox="-20 -28 168 176" role="img" aria-label="Identity provider: a block with a person and shield mark, not in this step"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-person-shield" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Identity provider</span></div>
+<div class="nd n-gw"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="API gateway: a gate with a fan-out mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-gate"></use><use href="#g-fan-out" class="pl-s-gate"></use><use href="#pl-xmark" class="pl-s-gate"></use><use href="#pl-badge"></use></svg><span class="tag">API gateway</span></div>
+<div class="nd n-svc is-active"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Service: a block with a cog mark, active"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Order service</span></div>
+<div class="nd n-cache"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Key-value cache: a drum with a lightning bolt mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-bolt" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Cache</span></div>
+<div class="nd n-db"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Relational database: a drum with a table mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-table" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Database</span></div>
+
+<span class="lbl only-desk" style="left: 612px; top: 452px"><i></i>read order</span>
+<span class="note lead-none only-desk" style="left: 628px; top: 398px">miss: not stored</span>
+<span class="lbl only-phone" style="left: 258px; top: 194px"><i></i>read</span>
+<span class="note lead-none only-phone" style="left: 236px; top: 300px">miss</span>
+</div>
+<div class="pp-controls">
+<div class="pp-dock" role="group" aria-label="Playback">
+<button class="pp-tool is-play" type="button" onClick="{{play}}"><svg class="pp-ic pp-ic-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z"></path></svg>Play all</button>
+<button class="pp-tool" type="button" onClick="{{play}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v3h3"></path></svg>Replay</button>
+<button class="pp-tool" type="button" onClick="{{pause}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"></path></svg>Pause</button>
+</div>
+</div>
+<div class="pp-legend pp-legend-desk"><span><i></i>request</span><span><i class="k-res"></i>response</span><span><i class="k-evt"></i>event</span><span><i class="k-fail"></i>failure</span></div>
+<div class="pp-legend pp-legend-phone"><span><i></i>request</span><span><i class="k-res"></i>response</span><span><i class="k-evt"></i>event</span><span><i class="k-fail"></i>failure</span></div>
+</section>
+
+<aside class="pp-side" aria-label="Explanation">
+<article class="pp-sec pp-guide">
+<div class="pp-guidehead"><p class="pp-label" style="color: var(--ink)">Step 4 / 5</p><span class="pp-tagk">How it works</span></div>
+<h2 class="pp-title">A miss goes to the database</h2>
+<div class="pp-body"><p>The cache did not have the order, so the service asks the database instead.</p><p>The database finds the order and sends it back. The service also stores a copy in the cache, so the next request for it is faster.</p></div>
+<p class="pp-bg"><b>General background, not from the source</b>A cache trades freshness for speed. It holds copies, never the only record.</p>
+<div class="pp-key"><p class="pp-label">Key idea</p><p>The cache is a shortcut. The database is the record.</p></div>
+<div class="pp-nav pp-navdesk">
+<button class="pp-btn" type="button"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button>
+<button class="pp-btn pp-btn-next" type="button">Next: The answer<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</article>
+<section class="pp-sec">
+<p class="pp-label">The order service</p>
+<pre class="pp-code"><span class="pp-cl"><i>1</i><span><span class="pp-kw">def</span> get_order(order_id):</span></span><span class="pp-cl"><i>2</i><span>    order = cache.get(order_id)</span></span><span class="pp-cl"><i>3</i><span>    <span class="pp-kw">if</span> order <span class="pp-kw">is</span> None:</span></span><span class="pp-cl is-on"><i>4</i><span>        order = db.read(order_id)</span></span><span class="pp-cl is-on"><i>5</i><span>        cache.put(order_id, order)</span></span><span class="pp-cl"><i>6</i><span>    <span class="pp-kw">return</span> order</span></span></pre>
+</section>
+<section class="pp-sec">
+<p class="pp-label">Facts so far</p>
+<table class="pp-facts">
+<tr><th>Entry point</th><td><b>the gateway</b></td></tr>
+<tr><th>Handled by</th><td><b>the order service</b></td></tr>
+<tr><th>Cache</th><td><b>miss</b></td></tr>
+<tr class="is-new"><th>Database</th><td><b>found the order</b></td></tr>
+</table>
+</section>
+<section class="pp-sec">
+<p class="pp-label">You'll learn</p>
+<ul class="pp-learn">
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>What the gateway does</li>
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>Why a cache sits beside the service</li>
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>What happens when the cache misses</li>
+</ul>
+</section>
+<section class="pp-sec">
+<div class="pp-stamp"><b>Source</b><span>[SOURCE NAME] - version [VERSION] - checked [DATE]</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px">
+<span class="pp-badge pp-badge-current"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.3 8.2l1.9 1.9 3.5-3.8"></path></svg>Current</span>
+<a class="pp-link" href="#sources" style="font-size: 14px">Show the source</a>
+</div>
+</section>
+</aside>
+
+<div class="pp-bottom">
+<button class="pp-btn" type="button"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button>
+<button class="pp-btn pp-btn-next" type="button">Next: The answer<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var st = this.state || {};
+return {
+theme: this.props.theme ?? 'light',
+paused: st.paused ? 'is-paused' : '',
+play: function () { self.setState({ paused: false }); },
+pause: function () { self.setState({ paused: true }); }
+};
+}
+}
+</script>
+</body>
+</html>

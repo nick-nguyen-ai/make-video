@@ -1,0 +1,3565 @@
+{
+  "verdicts": {
+    "1447e383ea2079b2fb10f7aae27bbe278cb1253958e1419d5539f92d6e7812d9": {
+      "unit": "agent-loop-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "46b3be8a3fa4e2adaefb63615c41d59145b4a49ca2fce800fe27efaca8682a55": {
+      "unit": "agent-loop-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c25736368190fcaa9c0dff88f260f1ded5e1cfd67eb455f4eb6d30584a88aeb7": {
+      "unit": "agent-loop-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "96e5ba3a60baa5211fd23d47887cae27a01c76efbe151da8a991d0a3011d04ad": {
+      "unit": "agent-loop-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c77f43441f6a69d8e0230c57c68cf041d08759ca3a662547ddf7ef137ccd2e69": {
+      "unit": "agent-loop-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3da18159d97d30f1ae02fb91afe1030c479782a41a368b5bdaf147b2f0dac5ab": {
+      "unit": "agent-loop-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1916ef0144e6cc453bf31f24b24dd606ead047d5fbea47eac6d03abd8d4efa56": {
+      "unit": "agent-loop-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4ae0bdaa32f9eb0de164f8df32482f10e8797da995ab2501a714212931e39c60": {
+      "unit": "agent-loop-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "108cb6b61a16ee4d205194710bc8c7c5020d1d9ecbc55adc45a3cd6af376b6aa": {
+      "unit": "agent-loop-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c4c03f6baef6c2b76de8d5721d0cd3255846cb7c5a3c9b79ceb359f42c7445aa": {
+      "unit": "agent-loop-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c7d3e12285356f4bbacd985aed967a9861ad635894b4897c77c601ba04d2d378": {
+      "unit": "agent-loop-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e79286c5af2fddc6a13c59698f2601f542a0942da8691a060f45463aeebce50b": {
+      "unit": "architecture-enforcement-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7498ded8b67969209bbcebbc1fb03e58635c5aaf07aeb0066b77e846249cbb75": {
+      "unit": "architecture-enforcement-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8d6bf6bb92579eb72cd4de76603e643b14ff665b76a0540102a841cfcaa448da": {
+      "unit": "architecture-enforcement-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "455a36ece6d15e031812617dbaa9347a37bb7aedfb53d58840e287d1927a61db": {
+      "unit": "architecture-enforcement-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "dc4f504480658d414f3795cc4c3f536194629343cc8194e88b47cd234fa296e2": {
+      "unit": "architecture-enforcement-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3662d648ed1e8b11bd57dc6988007cccc02a79f634d866302c96d938288c19b3": {
+      "unit": "architecture-enforcement-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e5bd27cddf255de27f6f56baa3cbb4d08374145ca1b1a5be998cd2066979ff54": {
+      "unit": "architecture-enforcement-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5f67c0f50d2820a2bcaaefc20c818f9574835099de94cae96e12e514f0b34e1c": {
+      "unit": "architecture-enforcement-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e47020361fc1db184ad194151073a55f48ba11ef410fd011af7cd7d1e2d2e0a2": {
+      "unit": "architecture-enforcement-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8e4ffeb7d41a1cf47b1f6095ede51482f50beb60e73b1e93caf92bafe124b7a8": {
+      "unit": "architecture-enforcement-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7c74618d12c54a678ad6345e8f437a81496203e29bd4dce03233b1989d011fac": {
+      "unit": "architecture-enforcement-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "bf01da1a6aa3155dd35a277e7970aa341eb2eb89cef75912ce70eddca6173a91": {
+      "unit": "architecture-enforcement-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4630de5693d4786b84ecfe473280efa6f81c4bc0614aece1d5772540b1684a12": {
+      "unit": "auto-memory-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8c0c3a13cb4d011672cf4e2499aaf79e7372d298865b2423bd3afc3fa5418248": {
+      "unit": "auto-memory-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "dbd081e9b7cb2a9725a7bff4d95a009579c50f71c06e68327d36af30108ece46": {
+      "unit": "auto-memory-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "443376ee99be3a535b80b554839f038fea829115ecfeaaeac5c96205b0aacc79": {
+      "unit": "auto-memory-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "10036ac56a55fbd1beab96995d9fc9b608bce4815075b3dab3d6f03074088ee3": {
+      "unit": "auto-memory-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a72f63ab2b536da458da5b9fa65dbd51c42caf02f8f8dc50c6100d61693f5ce8": {
+      "unit": "auto-memory-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ea7b7f28256f33d63edd00496d91e2361173a775761e67b7d4f118d270eec013": {
+      "unit": "auto-memory-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a747dd9b445ca3e457ac6a6fb0f1568fa84f27ad2105e0524ef60ad954dffcdd": {
+      "unit": "auto-memory-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "03eb91426186fbd4e689d6c57f996db2422ad36d1be928dcf43d05f27924ab52": {
+      "unit": "auto-memory-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "72ad192f741c062992d1d37166ff079cd4bd8d2796daf4febe5c149ad4815bbc": {
+      "unit": "auto-memory-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "abcc97d74b42eef40d6a2c7e92b7a998de2d09aeb30aed8899c78de3d21e104f": {
+      "unit": "auto-memory-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8b7a4a4e4e9d5bccb32e32e4fde741ec2cdfa05956aa8a7e8d1e598a4ad170b1": {
+      "unit": "auto-memory-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "cee2c0c82dc0357542ca8208026984cc188d31f14ba04490fcb216bbf8d2cdc8": {
+      "unit": "auto-memory-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "89ab26f438bd7d83e58b7e0865c2ac97e9a106ae78a5d90571a9bc92f84790aa": {
+      "unit": "auto-memory-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "752c8297ac20aac0c5f8ca362cf02f4c43babaf525024df17a41df9b0a70b201": {
+      "unit": "auto-memory-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1913b18148f704ce00e25deafe671afbc0be7582e60cc228b83201247e7c5945": {
+      "unit": "auto-memory-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4a6a34160c451ee665f77596ced45ec0866476543e62811916683e5d394a201b": {
+      "unit": "claude-md-memory-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5c4d0e68e318b315c35f59e0df06455db8338179e549ffac751ee37527a11100": {
+      "unit": "claude-md-memory-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "490d5903375e181447b3b39a84804480ecc7a8b018320986029755153c230a36": {
+      "unit": "claude-md-memory-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4a5107c0bb58031f6193b3a9a3b9a36ad62ccfe0e5bf9bf9e04a2f09ae400544": {
+      "unit": "claude-md-memory-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b1a4c601aff5e386327b36aeeae27ce8eda3964c3affcb7365f6774c6910cc78": {
+      "unit": "claude-md-memory-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "963274f7e3588dee95f44c9dac48df81713983ff8e15680342406c82ca7a272c": {
+      "unit": "claude-md-memory-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "956f8e5a6e0212238a0a83423bc2109bdd7792017a24d5e3286c931ea7ed2e71": {
+      "unit": "claude-md-memory-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a9fa8da2472824ee7416306560dc6b9833788687713a6295a1327f4c253aee49": {
+      "unit": "claude-md-memory-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6a3790756ecdc7dfa13a81acf7b52f35a3df6593b7305db38b0bea5566ce411f": {
+      "unit": "claude-md-memory-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1ad8733cf66a50a7373c9339776b06bce31f123b308ce26ad4d9a66610a0c775": {
+      "unit": "claude-md-memory-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c1a04b1486f4a13b3db543ea9f07768bb8645ffe67390f7ff0acdfbdece4b81d": {
+      "unit": "claude-md-memory-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3162b9ae187614d4d92f3f4857e4ad428c44a947a8fe2658f6715828622c9da6": {
+      "unit": "claude-md-memory-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3da7db9c6ee4fe64708d7c4a4d3676cf87229d592a2033501c9325d539fbadd8": {
+      "unit": "context-engineering-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d687533fecfe55f1074c777636218457c3d3413d3f605b7d60f1537d0660fb9e": {
+      "unit": "context-engineering-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f9b4402fd3d7b1e68f40cb18935b32dd748ae596c6f78df9e5c9c4d93f204b2a": {
+      "unit": "context-engineering-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f1e78a78a22e533b0aa75b52a61c044d404d7d628dba20e39b0767bf8c6cab0a": {
+      "unit": "context-engineering-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a00dff45185d08444929bc1d8e91c3d6cbb29adda7ccfe12053b2c3ae4b8dcbe": {
+      "unit": "context-engineering-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "591b4016cebfd433dadfc1ab81757d384279af9f326b109dfa673dc426676840": {
+      "unit": "context-engineering-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0bc52a531008c69ab9016ad602d2cc625521f9d7043eb301755218c7fa421eda": {
+      "unit": "context-engineering-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "789daaae1879c8acc0f6cceb4c4f02fd48fbaa5481dc760352422726330c1421": {
+      "unit": "context-engineering-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6d9c4cda35e83f12b561981781a558cc491ade9139736a5bc5d388237909f057": {
+      "unit": "context-engineering-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4ad0c04b137e6186ec3ce6b37f7322a9c050dd76947ba60bd3345b80f3d8d67a": {
+      "unit": "context-engineering-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3886ddd975ecb13f65f371a5dd8d367053175649c685324f61f575a09a55629c": {
+      "unit": "context-engineering-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ec796aeb8435dd56f35117f248446bcab84a188546a028ffb5af3c3d3e665634": {
+      "unit": "context-engineering-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e6d9e4c3d80eac46fb3f3023e681cadb29aa8ef80c1b37054606432feca2fe66": {
+      "unit": "context-engineering-018",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "39b4940f3bb4c9524589b9181b25ec2c9811b9389f4aa5e6a3cc5830b74b347b": {
+      "unit": "context-engineering-019",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e3e22e68554bdc7a022df8a61e63b2403edf62fc7cdde434b3b56dffc68366aa": {
+      "unit": "context-engineering-020",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0388e5ae2c1bd9505e682335fba71cebbf781bbc55274a18085aac4c5e82f761": {
+      "unit": "context-engineering-030",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6ab1125fbb640a058b789da5753431333af6f1837fd50e50598dd261589293e7": {
+      "unit": "context-engineering-031",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2e24812d36a4f687351c4e5b2278769ffa714e182166ccc9f841475fcd6fbb54": {
+      "unit": "context-engineering-032",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "91514b2c1d3e4ce119b33e055250923e47d0414e5f4580186a694d88e3512535": {
+      "unit": "context-engineering-033",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7184dba5e565f8ecec4be0f3cebd0feaea3509019981c101f8dc8f5e611dbdda": {
+      "unit": "context-engineering-034",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7bbee71df547728414b4bc608740b73f32ea450e40e101d2165f0eccf532b141": {
+      "unit": "context-engineering-035",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e2dbe88c306c9ba3661e6ffc450cf1513cd2b98136102a9a44a8dbdd86d2449b": {
+      "unit": "context-engineering-036",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "966ab33b44bb669fcadb34bc9933539fd4a9275b8047c870b62b0eb0399148c3": {
+      "unit": "context-engineering-037",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b34074c1244b4b86e0488e645302bbcd9507c2c229f6e6bd1480d79929a0125e": {
+      "unit": "context-engineering-038",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "cba67d1a4004cd0bb5e519396b156a71d2914fa3416c41278573fbc45483c8f8": {
+      "unit": "context-engineering-039",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9514ae24815e5412857133565b1600b74e85c273dea360b0303cdcb842d49ca4": {
+      "unit": "context-window-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9c032fa93132fd89d6b081afcd8cccb8be13b38f041be37304331a22b8cf74e8": {
+      "unit": "context-window-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d0b38e712e8aa44f3597ec3b67cb9956ada9c58b67f740a02c4064c3a64b38df": {
+      "unit": "context-window-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5224e0b3e8c0a48bd6798929a1715e50219984512b073ea5844397c02a18430a": {
+      "unit": "context-window-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7c91de558ff1c28a9f9a7c88662d376285729a485ba7c1629f883bf3dce52428": {
+      "unit": "context-window-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "95880cd2014532888bc27768d01c17a4a48cb495de99bfbf77578b2d9a6942a1": {
+      "unit": "context-window-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "55cf0b7fd3b979deb62016afa043595879d947b4c759ff43c6479ff7fe1f26e3": {
+      "unit": "context-window-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e9421cb485ac067ea9924fba2cbeb097d63fdf53422884c96466f57000a80744": {
+      "unit": "context-window-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ef11f9cddc2be718daa95a074bc738ba381fa63c6314aa41852137e5f0947efd": {
+      "unit": "context-window-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0b3d81925d3b3b2a18342d9a084e01b3d74fbb753b43c0204d230bfc6081123a": {
+      "unit": "context-window-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7eb7a2490c226f31466a49bef7c8ca5ec60093ba3668f063a44b8d01b294a8ab": {
+      "unit": "evals-and-harness-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e12403574ac7481107aa3900cae3e5135d013f55500a13c34c7c191ec3c969d5": {
+      "unit": "evals-and-harness-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8a1bed1c1a49510fb827fdaf9f7ed92af61f4b6993efa4c711d5a239551cabcf": {
+      "unit": "evals-and-harness-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "356e48c660bd65349b1eeb73d4890a2eb2a69577d70c9b7ef9f3fbcb5ce6334d": {
+      "unit": "evals-and-harness-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "fb4805b48a8c166dbe6b07568a78834ea52d31be7c84ce8e62d71e3e37c3d577": {
+      "unit": "evals-and-harness-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9557873ba2c0eb5621d47a968655afe77f454280a7bf77a521117c46c63afd5d": {
+      "unit": "evals-and-harness-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0cd242cc78b3e2600964ea2b0a8ef5cb474621c847b3cbad6c3561341a616e59": {
+      "unit": "evals-and-harness-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6655aada7a0e607f34fe42c1933caae17dd02959db72962cdb4351366d403daa": {
+      "unit": "evals-and-harness-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "442fbb2f41990133892d9ab8cb3e283bdc4f024e4b35e795a3adf6192659a0ba": {
+      "unit": "evals-and-harness-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "65b08303d57774971c4938c895a1ce747f8674faae015c6094b42c4170e19129": {
+      "unit": "evals-and-harness-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "60588064b5ee1c3f4e376d466b6e98134fb5b5dedd428ae541821a5547f7c043": {
+      "unit": "evals-and-harness-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "49ea5c3e5dec43b078eefdd8e191b568f1d81bedbd6272fae060d48591a0879c": {
+      "unit": "evals-and-harness-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2e8e3ce9d85bde0c822a35552a02717e2ba67fb820a1698755c178e82972e910": {
+      "unit": "hooks-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9c4e823f695ded223bcf97170e16159e225ffde396a35ffe2d2f6e26884dcb7c": {
+      "unit": "hooks-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "31e18bde4f11336de0f334393fb4d1a2019d55a8cb708f6f601d26256d686f8d": {
+      "unit": "hooks-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "93b5fa1f71b2833ba1edbc73b88f81898f988c516167aaa4af01f23265bc37de": {
+      "unit": "hooks-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e220f73de39d3500720adb2b8e28895c5c2abf49f0ceeb3ee10e5481635d890e": {
+      "unit": "hooks-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e5370ea758082443751564cd4ca678203479efa80114d377724d5b477e4bb2de": {
+      "unit": "hooks-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "03da8b3772519ea8f99797cc61c4b4ce2bec50e91b7c78f817f87790aa53ca2b": {
+      "unit": "hooks-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "05c3c5e15d5f1cb6d9b477aef4403d8d23d0c01363052c345faa92b2df523fff": {
+      "unit": "hooks-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "00071c74ffb99adfd581f0fef3f5067c2f4bcb2a493fa412dd801be6edabdb50": {
+      "unit": "hooks-018",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e081eb050bc7cc22f51f4ccbdc5954f6e5725d7606c155295e40cab2a75b9350": {
+      "unit": "hooks-019",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1824d5fedeef92a5bbcec3203de3a21750d0f206229c4ab9a90b32ef06c3af56": {
+      "unit": "hooks-020",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e7cf973d6a7d88058535327ebc39096bbf40ff6ae100e26864cfd614549930c5": {
+      "unit": "hooks-021",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9984fe5bdc6d8e9a843a919b90230cc6a41eea0b76681ace8db7c5bf58202d61": {
+      "unit": "hooks-022",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "12e7ea574ab0a7203ffb7eadbb88ee9dbf3fb6e788b0be8aeee53746085108d5": {
+      "unit": "hooks-023",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1805c3fb24a36df20ecd5d2751c564434c717cecc9b54591f9c0a858bf11d6a6": {
+      "unit": "hooks-024",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6655cc9d8c88282322d5c17af2a030c7da3dde42c989a821e278f0141e121b28": {
+      "unit": "hooks-025",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3d3f62348ece8a7089686680a999c5e914941db48373143394a02e6c710a58ac": {
+      "unit": "hooks-026",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "cd95b8468ebf4aa25bfa040becff03ee6ee7500cdc0d7ec00714bbd92a45ba48": {
+      "unit": "hooks-027",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ad53372048fe9b52aceeec52053610a6ed02181990d0c143d717418daf6c2f38": {
+      "unit": "hooks-028",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "92e61f68d684da02fc6262a2a4222cc9a4dc97e284eeeaf9eff162cfb180947d": {
+      "unit": "hooks-029",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4e0409321c0647a48256b8c723b2d5990e38813c1a5dd4074d49bb60b71aeeba": {
+      "unit": "hooks-030",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d4425150f9bfdf1213b31cf45847975def57c2cbf46ca80c01fa61961a947fa6": {
+      "unit": "hooks-031",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0cf04977e4c5ba7981508437315aee75734fc42ac9b292655785f0473c8944fb": {
+      "unit": "hooks-032",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3f35703ee13edcb2519d7158bae4d76bcb11a512766e7c5ba706c83089a91a75": {
+      "unit": "hooks-039",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3c41a2963a3c2db34c386a57071421a8a628908a4d1361ccbc90085ba0918fca": {
+      "unit": "hooks-040",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ba79432d9a4fefce2b22420785722d416ef54ab9bb33470d59786f005dab83af": {
+      "unit": "hooks-041",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3393c0ac001fcf167bd33d1c2d594545dfc73b8a67e99a66ab0238760b7276e1": {
+      "unit": "hooks-042",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "237231acf97556eaeec356f2fb1cee2d4d588a19de269611e1b343aa55392214": {
+      "unit": "hooks-043",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "900ce6934c9d4f0d2c340d1b7b09a1b41dfef92baa30856307b95aa9eaf3f032": {
+      "unit": "hooks-044",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f5ddd53cc1ae41cea290cf1bdc560f325deb00196223f5ad6ee81111763448dd": {
+      "unit": "permission-modes-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6f517b024c2e31a329035ea050fa4b137ed0d2e5445ea81c24c512072175c0a5": {
+      "unit": "permission-modes-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2945cbb726caea1205c7622d234cf795c5361611e5ab03cb9c62e9002c87187b": {
+      "unit": "permission-modes-018",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "dbaa56a653d5f71d94ac16683446df1aa5eab64bb2b95db405f286f41f4b382a": {
+      "unit": "permission-modes-019",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "034c6ad7c15084a59f955989a5a573a76136d4382d498c525cf175b2c85d18d5": {
+      "unit": "permission-modes-020",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0b3eed9ee3df19a88854940d17b392a00bf8282e7af27408e2b8065cbe504304": {
+      "unit": "permission-modes-021",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b5086991ba20ecfcbb6736dfdcff9ba0deec3833d627b8fc1396dbabbd82690e": {
+      "unit": "permission-modes-023",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "469fc9e255e07b64f1f98cd342002a5ea1ff291739eabcacd6afe23b8c626a1b": {
+      "unit": "permission-modes-024",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a640f487523a939d2ac1e2d0f0ca17ceef125c0323d70e4be30ece093e41faeb": {
+      "unit": "permission-modes-025",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "db56e00a38eeb5db0bf16ccbee55dac11c0f32bce511110605d986d4516c7155": {
+      "unit": "permission-modes-026",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6e7f09c78869132291becd76c2a3d20589ee3d86704d8a51fb7c4406ef0e740b": {
+      "unit": "permission-modes-027",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0caff53781a6422811f3f0650590f6404fefeb64a2842d235ba3fec34e7cd561": {
+      "unit": "permission-modes-028",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5f5be6ae9f5e3cee1e77574c0926fa55917b2ccdab0ecc813411e602f3a31c3d": {
+      "unit": "permission-modes-029",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a78695e5a16b1490365b9b4db876be71860e12d7f4d4904338c267e00f5f8d93": {
+      "unit": "permission-modes-030",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d1180180aa18fad8105d79581801f029d6197b9906e1b81256d0a3d98996d9d3": {
+      "unit": "permission-system-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9a65680a727ab524b77ab0bcfba49fc7ae9a9c40e6d48e31890ce410ac174e27": {
+      "unit": "permission-system-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a2e809c715cb9e73c71fadb1f504226afd635fa42d83b9757b23ac780b4e8f0f": {
+      "unit": "permission-system-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "11de42386ad4c14a008c8f29fb28e71a242172e8a70cb2e6ca09c0cd8c40d0fa": {
+      "unit": "permission-system-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a2c83fb5fb477f4ce142094cadde9d848e78798c777012d62615ae7d7ffae27e": {
+      "unit": "permission-system-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7da41e5970cce2b53de31f589bb70eba4b953d2798513d6dd0bfd080479582ea": {
+      "unit": "permission-system-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "12732de34c10aa2eb2f3f504d7416f0ba8f7885bb05afc6a4372db17d6b4e9df": {
+      "unit": "permission-system-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b92ae5853b5328cd2c990d4d03cf5c76c2d0d15332d66612e08a3e0e8bb306d6": {
+      "unit": "permission-system-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "24167681a1b18ff84d23c6e1c1146605242baa3547c7457c0f1afe022c8f0e24": {
+      "unit": "permission-system-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "22cba19a896745fcb7f4cbee5511b4af6feea9c5a3937f98a7a6c6b5f9708219": {
+      "unit": "permission-system-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "471aed8786e4395dd6e1d73edf6d18bf4eeb035207e48a74624b04f5f0f102fc": {
+      "unit": "permission-system-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b37e4f871129670976989561ad9e9e236f6d952a163617867891a4051d8fb7bf": {
+      "unit": "permission-system-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "562a8df0104ac7dd55c306a59b297ac939fd2c088c242598e609e60e8c884135": {
+      "unit": "permission-system-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d545860464b7747d2b4d48858ee740cd3f43d61700ea33bc29e18af6c8ec10c9": {
+      "unit": "permission-system-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ac511eed2dd35c79068aa2ae861d5a387f8017860b001ab2faec708fd819e572": {
+      "unit": "permission-system-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c83fcbeef5f6bb4f238723500e15685546feffdcf605dc871fd98844db1f86c9": {
+      "unit": "permission-system-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f6c68ff092110d416f2963c92faea89734a445162e07ed00e88690147425aae7": {
+      "unit": "repo-knowledge-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8f73ad11e350e2f491370112534113deff30530d6c1c05079f08c25c26cf8ae2": {
+      "unit": "repo-knowledge-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "80241fa2bb8df57d15e4e3677d23a6434284e5685b0fa7fa78648496dfc504d4": {
+      "unit": "repo-knowledge-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b82a341a271f29b936673ce05bf2d75a342e141f7315cd5f7ed917019e486d8f": {
+      "unit": "repo-knowledge-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1c1b0ce63114fcfa677763d50170230f633120de019b806197a4ad0023d65130": {
+      "unit": "repo-knowledge-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0ec72fff46db428edc0a63fa7b151e836bd6be5397e4db2195e2e05f527ffae3": {
+      "unit": "repo-knowledge-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "fb2265c67ee4fa28e8b70ad50093005b69d6ba67b8f2870b926b20b93bd41a66": {
+      "unit": "repo-knowledge-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "85db5b63f26e90a127f964dfbddc2b9f9acf8d1d76f0fcc3dd79b730abf87767": {
+      "unit": "repo-knowledge-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "cfebf8da5c04462e5df0ef0a1ac4994012d1862212cca3ef7a4b50843899f7c6": {
+      "unit": "repo-knowledge-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d6921deb9e4f3930873396214b6c927fb76703cfe78cf6a87db2e8b5468b443d": {
+      "unit": "repo-knowledge-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "bbd798321ae0187fc4aed9ed34f57e866498eab34ae0e135126a372c19e20111": {
+      "unit": "repo-knowledge-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "266e7affe628fac63a58aefeb7317df78a3bb16aec74ccc98ad145746ee8933f": {
+      "unit": "repo-knowledge-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2a8851dece25486f6b91d7576be99e1a231869f90772e6b60c3a776df3f14e83": {
+      "unit": "repo-knowledge-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b25ad8d1fe131d1f3532951f2b00876e56f1f9017a386988b90c96a0db440f47": {
+      "unit": "repo-knowledge-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7f8df751a47412e3ec87e4c59c25df3886a5e2bcd89c794ccd636a7aaa860feb": {
+      "unit": "repo-knowledge-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f85b2ff59f32a0ba9b3de8f8864c926a2ef0d3de09324ea483f2094b88397b0a": {
+      "unit": "repo-knowledge-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ed6e9b9dd30d9d7c832b82a457a5867b909684b9c91739996eee085fe9d24cf8": {
+      "unit": "repo-knowledge-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "07f7961f003940757befaf65e41919816b60df207842eb7cb17ba5a44aa8ab73": {
+      "unit": "repo-knowledge-018",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0cbbf06112ba5aa3ae08fc8b48e464cf18e8d517033c837ef6386de68b6469ff": {
+      "unit": "repo-knowledge-019",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "beabbc4a965254f09f15811829537b37fdaa71e906da382167c480e8d76cbf70": {
+      "unit": "run-limits-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "de6622aefc856bb746064770b7d1d8fcbbf0faec66b57db66f1367c4e10bc580": {
+      "unit": "run-limits-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "491440548bdbbef56cb059f743fc28b8893a6d53d04730c82010ad6b00dcaeb5": {
+      "unit": "run-limits-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6d1d01a7ee367456a692d77da0bea729f9cee5732cecfc587a465a37c30bb3b6": {
+      "unit": "run-limits-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8b514271e6eb124841426a04cf3595e5a9eadc1131426739fa1c65afd052dafe": {
+      "unit": "run-limits-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4b4c2865cfbe6f1efd8a48a97bccd402b1919199b77ace39e8b5bbbb40232641": {
+      "unit": "tool-calling-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d98c5bd17a5529b481993b010fd731d4537480fdf6c0eefd501816255ec6c433": {
+      "unit": "tool-calling-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c1460c33ea96e68e2659cd95a7d83bdd9aa35d8d5335c188a348e54a0ecbd55f": {
+      "unit": "tool-calling-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d41392803d34e6f00ec88b9f2471261df3579645ffd13e3131e7e2baf535082a": {
+      "unit": "tool-calling-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "82cb113912f624ef137f5dd8c3bc20ffbee55a4d2c6fcdca5959939fff57b12f": {
+      "unit": "tool-calling-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c9b82056d1f4e15b4843a64e8765b4b361be219464609ea70d46fd2956b16899": {
+      "unit": "tool-calling-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c571dfdcb07dde074ed919ce03df8ad428610362f08d80c0b0db3fb730e77932": {
+      "unit": "tool-calling-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0c01c93639915f91f69ecfa9193bfab9b757c1afa87097a945e0d8608a99520d": {
+      "unit": "tool-calling-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "67c9173c3591f7f4526e394ab48c43e0ac6485336e1f955d9b435fc72d03ec08": {
+      "unit": "tool-calling-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "837984bf26fed8dba8e2f883d4a137b3b73e2727c838a99c168c9324fe2c54e5": {
+      "unit": "tool-calling-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2f0977ac204512ab0d983944e0829c86191c69ea18cf1bc8a77a017a614f9890": {
+      "unit": "tool-calling-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e8ac32fbc547976b5548f9784ef1ce8d6a2d74913b80161b0106f9fcc61df5bf": {
+      "unit": "tool-calling-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "52177fd96bbf2f58119390996a1401968b0ef6f8f307769ecf3bbd20a15d7882": {
+      "unit": "tool-calling-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "55ba2966cab20c83dd2b5bbef295c532b7048a404aba2c4690cf85f88406952a": {
+      "unit": "tool-calling-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "978ab5ad4e6c5b7fbc9748f115c8ce1d6eaac29d303c708a08b97df1f3128b78": {
+      "unit": "tool-calling-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3953bfffc0a73f40a64fcc117f4a7fefe0f60b0b6fa3ddf5d96d64c4eea46b20": {
+      "unit": "tool-calling-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4a7209cec5bf89d24c2e83d9e35a0ac40eafd23eee2debfa94dd15eb87dcebeb": {
+      "unit": "tool-design-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "878897daa133b4d8e6b444d99efb59d89ab1c9d9c140f1826b5e8694d85133df": {
+      "unit": "tool-design-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "33e1626b550d3e13b2ab45fe9491492ffe7ba287c526754a2ad2257471d57f8d": {
+      "unit": "tool-design-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b6ff00138d382b1618c7268975c38c1440dcc2fd2a9d52d32543c63592a7cc14": {
+      "unit": "tool-design-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "544af988f485c395befb421f28faffcbc9a3fb81da522de7dbc5924c28ddbc4b": {
+      "unit": "tool-design-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "529d42f9a9746f0a8c439fa3ad431ce038d15a908d6d744ce16238fa8e1b004e": {
+      "unit": "tool-design-018",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e076ca5c50d551a09a0f7732f8b815f4afaead0435c617e8d4b5bd0ffe7cddbd": {
+      "unit": "tool-design-019",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "beb1ff6af81fa21162229d015b592845c8889d4769bb13a5435e832308f0d6ce": {
+      "unit": "tool-design-020",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "738474eab601f7663c212678580a57848ea50835d7d22ba83e0fcc97cf067c68": {
+      "unit": "tool-design-021",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "28a36a5f7df7e95a9599689638e3b5d1185e24468d60785a2c56b01812c9e5f4": {
+      "unit": "tool-design-022",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "69c103d9893a2395d03bc1dde21fa681fae5715f41cccc2eb95b1c12344a3bd9": {
+      "unit": "tool-design-023",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a5f69675774705e061e3b11bcadac6be407663c6a0159dda3b0e6c4db826ec51": {
+      "unit": "tool-design-024",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3508e21994bd237ad4edc5d8b0eafb00305da0c59e6ba124e00b1ca656c6bdc7": {
+      "unit": "tool-design-025",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2ff9f2c49f4f05a56b108b2b67fe452ed30a2fd5d52026205218de16eaba0f28": {
+      "unit": "tool-design-026",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5d3b100da3cb8a24a5756ce00b84384c972158d9b22720ab5617d89db9bbcd95": {
+      "unit": "tool-design-027",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a917961d220d6d6f2fd96c375ff5235afe8ddcc50f50610928eb7e3c4d229a85": {
+      "unit": "tool-design-033",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "40e70b3033b781438904c0afa85f58652c90f114569f9fcce4f1569f25cffd7b": {
+      "unit": "tool-design-034",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3205c04cff3618a7248cb75a948164a193979d7b0350e046997eb6249ecd84d4": {
+      "unit": "tool-design-035",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4ec367a0280c99c2b06e92464929adf5aa8c01e32cf2a8693da5e5aa5709493b": {
+      "unit": "tool-design-036",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "86d97ff1057a8bae5103cc9b0d0610f039d008bff5c6783d5558c39154399748": {
+      "unit": "tool-design-037",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "bfac2f888389ea50b35bc0c97a690d60b2052feb560dd9a565eafde721115dde": {
+      "unit": "tool-design-038",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "348685c61c075da40b2643aa749d821ce800c331dfe6db7302ef14995668c507": {
+      "unit": "tool-design-039",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ea747e61c5efa7adc6385c6069f3ff83af8a1a91f015fc616fdbbff36bad4ef4": {
+      "unit": "tool-design-040",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b9201ea2946721cd6c7f3c6f616c4f4818791c554ec5b4a8f67b4a60dd0d75f4": {
+      "unit": "tool-design-041",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "436e07882bad78aabf848e1c5172b421255d4737a290daf22e3d1e0ebdd994ef": {
+      "unit": "tool-design-048",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d5682e10caa687f92b88dde8e5ca0778607fc71f533165eedf1e1a668b3d8dcd": {
+      "unit": "tool-design-049",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9f1961c3209a05d2fddaad67b058ba73193c24ac1047d84737ef74e0b90e6112": {
+      "unit": "tool-design-050",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c9d84ffc2b8e2eb9ee98a72ac7a4ff175588b7956d1d942c92edb3a187284f0e": {
+      "unit": "tool-design-051",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b29fc45089f032c1cdf78aa86ccca36657f3666488210e0c93eaae8d1c49a8da": {
+      "unit": "what-is-an-agent-001",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e8efaaec856861d1a4546d5af6aa33413beaa77638d149365fe99b014d933056": {
+      "unit": "what-is-an-agent-002",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b455f8a363acc3484266b35fd57f1428723feb1e654dd9651f1326773c39016f": {
+      "unit": "what-is-an-agent-003",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7549a9357cbdd79d3854f40a569149f50ac117dac66f02fe017a063647779223": {
+      "unit": "what-is-an-agent-004",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a60797e335f07d317d405f0a6afef033116d5347022e5727b5ec7f0f9244948b": {
+      "unit": "what-is-an-agent-005",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7f0b6810eee0be96d0bc98ba9c89eb75275734027b50c46273dbe409116b46ab": {
+      "unit": "what-is-an-agent-006",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5df344f1b9d26b2a6ad4acc263daec0b9920ff25a0e57d606efb87067dfa5243": {
+      "unit": "what-is-an-agent-007",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9fe3ad5f96e77462f53eeef73b49e1e3a8cddfa4673780a31312339c047557ea": {
+      "unit": "what-is-an-agent-008",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0c7b4905cb55cba73217a4555bfa3eff379d23eba34f4a3bdae77784f70a12f1": {
+      "unit": "what-is-an-agent-009",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "21533c16e50c8344800c9d6c4cfd2acfeaca0c5196e113ab63a664669e6db892": {
+      "unit": "what-is-an-agent-010",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "f5b2d962bd4bc3188693f5224abc756076e32ea91f140774e5c49e2f4f9bf442": {
+      "unit": "what-is-an-agent-011",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "fddba515ed642f4fd9716bced7d34756105ba0ad1e86b7ff04dd7eab2873857e": {
+      "unit": "what-is-an-agent-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d4d62e23eb34901c96d7351b150082e0555eb9f50f44eb114358597a34f6a984": {
+      "unit": "what-is-an-agent-013",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "875f4bb9c34bc4c5fd53ed7e380bcaa4b0b1d368a3defe5d65c6aa54486e7a72": {
+      "unit": "what-is-an-agent-014",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "760637bae8a23e743ac4974ef5d285ad32f11aba59cb6d21f0161558c474fa59": {
+      "unit": "what-is-an-agent-015",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "563a589002b35c96f8a1927271b6f6ffe03b17ce24fb94e8b5060f934c8a8c49": {
+      "unit": "what-is-an-agent-016",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c9d5c61b3dc0339ac2d3e19e6868fc0da6808a397c2646ada9de18a22a59dc71": {
+      "unit": "what-is-an-agent-017",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "dcbf39cd8353680f37bcb545f53a22e392ff9e50743836111277a296d2f108ed": {
+      "unit": "what-is-an-agent-018",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "aaf7f1f7f1cb72998ea0c457aea311f01f02161da695a834c04bbd1846f13fce": {
+      "unit": "what-is-an-agent-019",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ded37766f367545e41e38143719a7d37b3dd8e1a1be03dca294f667acd12b7f6": {
+      "unit": "what-is-an-agent-020",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a761ee0bd69d5b9608b6fbf6a8e4d6f85e5c7e3139fcf5488e2172c34bd901d4": {
+      "unit": "what-is-an-agent-021",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "46347550f38d246184c37fbb57ac0d000aa8e0f2303e5c3d1b73bb48425bb36a": {
+      "unit": "what-is-an-agent-022",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a14eb43f5c5dc245e82151c040879583be04c198e5592e8f78893155882822e7": {
+      "unit": "what-is-an-agent-023",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9d8eedca04f9dd18361342d9e464f181e6ffddf569419aab023bd7fc729e7fe0": {
+      "unit": "permission-modes-022",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "2e763e3bce0a5e0176539cacf12195fb9cd843ab793a861dba6d67205b862b3c": {
+      "unit": "agent-loop-012",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b48dcd1d9b2e41a9f312f59ddf530c92e5702082f2e74476d84f01d4aa304974": {
+      "unit": "context-engineering-040",
+      "answers": {
+        "K1": "yes",
+        "K2": "yes",
+        "K3": "yes",
+        "K4": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 383,
+      "sent": 383
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 250,
+      "sent": 250
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-01",
+      "units": 1,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 2
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 2,
+      "sent": 2
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    }
+  ],
+  "imported": "nothing to import",
+  "forgotten": [
+    {
+      "by": "builder under owner delegation",
+      "date": "2026-12-01",
+      "verdicts": 383
+    }
+  ]
+}

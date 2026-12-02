@@ -1,0 +1,5 @@
+[
+  { "id": "q03", "abstain": false, "answer": "35", "statement_ids": ["usage-limits-004"] },
+  { "id": "q08", "abstain": false, "answer": "dependency_type", "statement_ids": ["dependencies-003"] },
+  { "id": "q10", "abstain": false, "answer": "LimitReachedError", "statement_ids": ["usage-limits-003"] }
+]

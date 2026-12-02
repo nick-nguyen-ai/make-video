@@ -1,0 +1,109 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "point": "The agent that fixes the failing tests could also touch what you did not want.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "point": "Claude picks the tools; you control whether the calls may run.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "point": "Reading files needs no approval; changing them does.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "point": "An allow rule lets the agent run npm test without asking.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "point": "A deny rule blocks a listed tool, whatever else is set.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "point": "A permission mode sets how Claude Code approves tool calls; plan mode explores without editing.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "point": "A PreToolUse hook runs before a tool call and can block it.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 8",
+    "scope": "step",
+    "step": 8,
+    "point": "A PreToolUse hook blocks regardless of what Claude decides, in every permission mode.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "S4": ""
+    },
+    "quotes": {
+      "S4": ""
+    },
+    "problems": []
+  }
+]

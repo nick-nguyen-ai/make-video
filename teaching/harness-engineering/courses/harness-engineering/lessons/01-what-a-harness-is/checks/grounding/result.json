@@ -1,0 +1,28 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "01-what-a-harness-is",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "script.json": "370f1c3a648409727124510be8b4c3d97189bab88fb90ab64b2b9ca92cdc5f1b",
+    "cited statements": "7badf3f70a620a93c6a8737c5527cbefef851dd1439b63da25e3c133a9bb73d4",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "53f42f8088f57fefd4afe885dd7d1ccf7b093ae1c50ef4150c878b868e3d196b",
+    "samples/script.json": "ffd42d1105d811cebd033d4e5c54bf8b44f27b03a3a68573668d3f3cb660309e"
+  },
+  "round": 2,
+  "units": 40,
+  "closed": 37,
+  "sent": 3,
+  "answers_sha256": {
+    "run-1": "fc1372a6a5b2fdcac201f3526911bd0f3bec5cca21f0d764da55adc2de015016"
+  },
+  "wrote": {
+    "grounding-judgement.json": "45c2b0e08f966a0b4434a17bc4d881996a18a5b498a1648b09d8666707ee70bf"
+  }
+}

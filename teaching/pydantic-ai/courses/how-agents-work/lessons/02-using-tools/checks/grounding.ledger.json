@@ -1,0 +1,631 @@
+{
+  "verdicts": {
+    "46c3513c303f21de5bddc12d25eedfda0e17b85c1f76748dbc5c710cb881c50c": {
+      "unit": "1.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "360d5ccfbc8500bc4783a089c720a6b44cd77a7a250d77c21f5ebd1e896f3bae": {
+      "unit": "1.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "03ca804a4785719649e3acb6037402668bea7107b9c690c40c62ca391aa05ed9": {
+      "unit": "1.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "297a0da11d3306acd66be1c03691c993a34fbd916b372613449f0ebb7fa1fa7a": {
+      "unit": "step 1",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4acefce6acad8c4dc8d7c2b6a120416dcae6d9a5d0bd144c6f8142ba9226ec18": {
+      "unit": "2.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-003",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "993174ee46d0113097ce23b599ce85a592cc0a933268903c149d89fc52d3f952": {
+      "unit": "2.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "function-tools-001",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "Function tools are the answer.",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "661f26efdc548fa5afe14a35fedd0b034b0455ed8e78a6e5af975e0b187a54fc": {
+      "unit": "2.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "function-tools-001",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "591a436c126f5d23c4133ec21938e7c684a5f1d747f21d1b2bb64f29474b594f": {
+      "unit": "2.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-003",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "70bf70e6dfc58c765ac1d847ae05ac52250165bd8a8c9d21a1de680c4b4aba2e": {
+      "unit": "2.5",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "59fe96e848e4cd7b77f630f9b99ca4ec5f4777caeef7386d263ecf85fb6b690c": {
+      "unit": "3.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "38abc70ee4faa9196e2d9ce087d4cff4b52bc9f996cbcbbe34dc4573db017a49": {
+      "unit": "3.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "function-tools-003",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "099c2f94edf6ec501f51cbb1c17180803ee064fd805217aaf242bbd23f6568ba": {
+      "unit": "3.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "function-tools-007",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "89af0640e24223a5d4db8da6daade741c9a4e595fe5233f1dd5421ac01240611": {
+      "unit": "3.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "function-tools-007",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "b561faedd8c57532a4ee789211762ce0e77b2343a18894eb04bfc0e2fe9cec57": {
+      "unit": "step 3",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "608d17bc7cc430f25dc5b187e489fae5480ddd0c24298523033aeb4465a775a3": {
+      "unit": "4.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-002",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "3be2e8e953172932d789f4d3f8da250778619fdc3867bc4aad3628cb2c9d33e9": {
+      "unit": "4.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-001",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "17d1447752c7da0cbb411befd0f7fafa33f514d3aca2630531bca4e80873228b": {
+      "unit": "4.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-002",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0c6e3837f946ca21c32bd28ce652ce2ace8d95d4e951c7a24d881c76a283e967": {
+      "unit": "4.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "tool-call-loop-002",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "It does not answer yet.",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a0dc5ff56fe43bbd0b65b66cda4747a7df912bfd5927eb5adaaa88fa4bfb599d": {
+      "unit": "4.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-002",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4e6e1f172bb32e928cf962249d9ec534b281392b922620ed507b13db5ad01243": {
+      "unit": "4.6",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-002",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7526b3e6bb898aada5ed517d3c0345dee714c12b661f3700b68f83f8b15b3d3c": {
+      "unit": "5.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-003",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "cedb5650cbbb45df6bdd6bf1f841e05d6ab6b938a6f7fe75c58d51807d4a13a2": {
+      "unit": "5.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-003",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "466ecd6beea5c04c015d556238e864ef0f1844e61377da7b8a8e63ee27cb0f39": {
+      "unit": "5.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-003",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6a7dff79a0b2248f263b5f2ca830a67b9c3f230bcc82baf554ba1d94c9b37dab": {
+      "unit": "5.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "acad6da8274d22086a5e6aaa97548bb193c9579be7ac275308f9c2b5abcdfc8c": {
+      "unit": "6.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "edd2fde1e512a28a9cd25bf5d6871e8a6179fbada820745b40d67948b755f9ff": {
+      "unit": "6.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-004",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4c618f10cd1e39d80901a8c1505791d21e9d6a0c44eb1ee7a0a7697944766d00": {
+      "unit": "6.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-004",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7d644995e54326f60e2f0aa39d2d3043dac13332d4a1d6e978ac4d078aeea6f2": {
+      "unit": "6.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-003",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5f3cf3111c6ac0c3621aa572f03caf217a13799f9dd7d86db8122aaea2f2c157": {
+      "unit": "6.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "tool-call-loop-004",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d3ddafc4a3744d982b2cbacf7b081760f162789157c5d005e0ab2c5f71a08cc6": {
+      "unit": "7.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "1dc02bc8ac888c5d43fa98e818e1d16e984e73c3b8656edb1c412d6833cbe3f2": {
+      "unit": "7.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-005",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "716f0ee2f63dca2bd0fed3b9dc868ff6040978831c8ce3f4d7f3fb0ba6f92280": {
+      "unit": "7.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-run-009",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "eb31adeba61efded660d520820cea7023c7906815cdbbda08b98e95ae5f95e18": {
+      "unit": "7.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "7482d0b97f62a58f90659fc2e54d5a80bfd538785ee35235e94fee44d655b36e": {
+      "unit": "8.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "ec08a915158d752ee1434245de7c2e9a25cf92e542b57b76a85916d5c403753b": {
+      "unit": "8.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "function-tools-008",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "df063f1d7430c92ce772402c20a616c19743e5276b0bc41fc9d96e50e2a5e74b": {
+      "unit": "8.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "tool-retries-003",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "dc78173c937687d7d6908fc9e4d1dc4feec86d15636db5df224ef89111909f13": {
+      "unit": "8.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-call-loop-008",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "711cc11137e43f29c35a2d14ae5a116c2331b6ad14dbbda3b0dfc221069f99ff": {
+      "unit": "step 8",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 1,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 39,
+      "sent": 35
+    }
+  ],
+  "imported": "nothing to import"
+}

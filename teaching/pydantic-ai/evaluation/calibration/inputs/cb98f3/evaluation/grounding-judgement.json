@@ -1,0 +1,15 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 2,
+        "dimension": "MEANING",
+        "sentence": "In it, LLMs are the primary interface for interacting with agents.",
+        "problem": "The sentence reverses the cited statement. agent-001 (docs-agent, Introduction) says \"Agents are Pydantic AI's primary interface for interacting with LLMs.\" The lesson says the opposite: that LLMs are the interface used to reach agents. A beginner would learn the roles the wrong way round, and step 2 is where the agent is introduced as the thing that carries the question to the model.",
+        "fix": "In it, agents are the primary interface for interacting with LLMs."
+      }
+    ],
+    "notes": "All other subject sentences match their cited statements, with no conditions dropped. Step 3: 'They go in the `instructions` parameter' is a fair reading of 'can be defined via', and calling them 'static' signals that other kinds exist. Step 5: the source sentence for agent-run-005 describes an asynchronous run, but applying it to run_sync is supported by the same source, which says run_sync internally calls run(). Step 6 matches docs-output on the no-output-type case and on when the run ends. Step 8: leaving out the source's 'a conversation might also be composed of multiple runs' does not mislead, because the lesson keeps the hedge 'might represent'. Its line about the default request limit agrees with usage-limits-004 and usage-limits-006, and it states no number. The background passages in steps 1, 2, 4 and 5 are general and correct, with no numbers or API names. Every step has a null narration field, so there was no narration to check. STORY: step 1 opens on a situation (the dice game), not a definition. The dice game appears in all 8 steps. Step 1 shows the problem ('something has to carry that question') before step 2 brings in the agent. Step 8 answers the opening question ('a conversation the agent held for it, from message to output') and names a limit, the default request guard. Steps 3 and 4 add instructions and a model without first showing what goes wrong without them. I did not flag this, because any such failure would be a claim about the subject that the cited statements do not support. The rule that the picture changes first could not be checked, because the pack has no visual description."
+  }
+}

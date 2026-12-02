@@ -1,0 +1,734 @@
+[
+ {
+  "id": "b01",
+  "kind": "component",
+  "need": "The user, a person typing a question into the chat window.",
+  "lesson_topic": "chat assistant basics",
+  "level": "beginner",
+  "answer": [
+   "user"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b02",
+  "kind": "component",
+  "need": "The LLM, the model that reads the prompt and writes the next words.",
+  "lesson_topic": "how LLMs answer",
+  "level": "beginner",
+  "answer": [
+   "language-model"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b03",
+  "kind": "component",
+  "need": "The agent loop that keeps calling the model until it stops asking for tools.",
+  "lesson_topic": "AI agent loop",
+  "level": "intermediate",
+  "answer": [
+   "agent"
+  ],
+  "also": [
+   "retry-loop"
+  ],
+  "note": "an agent loop; no separate 'agent loop' component",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b04",
+  "kind": "component",
+  "need": "The vector store where the chunks of our documents live as embeddings.",
+  "lesson_topic": "RAG retrieval",
+  "level": "intermediate",
+  "answer": [
+   "vector-store"
+  ],
+  "also": [
+   "knowledge-base"
+  ],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b05",
+  "kind": "component",
+  "need": "The embedding model, it turns a piece of text into a list of numbers.",
+  "lesson_topic": "RAG indexing",
+  "level": "intermediate",
+  "answer": [
+   "embedding-model"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b06",
+  "kind": "component",
+  "need": "The reranker that reorders the top twenty hits before they go into the prompt.",
+  "lesson_topic": "RAG quality",
+  "level": "advanced",
+  "answer": [
+   "reranker"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b07",
+  "kind": "component",
+  "need": "Everything the model can see on this call, the window that fills up as the chat goes on.",
+  "lesson_topic": "context limits",
+  "level": "intermediate",
+  "answer": [
+   "context-window"
+  ],
+  "also": [],
+  "note": "tricky",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b08",
+  "kind": "component",
+  "need": "The model server, a GPU box running vLLM that answers completion requests.",
+  "lesson_topic": "model serving",
+  "level": "advanced",
+  "answer": [
+   "model-server"
+  ],
+  "also": [
+   "model-provider"
+  ],
+  "note": "kit revision of 2026-12-01 added model-server for this gap. Before: self-hosted model server; no 'model server' component | answer settled with the independent check",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "language-model",
+   "service"
+  ]
+ },
+ {
+  "id": "b09",
+  "kind": "component",
+  "need": "The eval set, a few hundred questions with the answers we expect.",
+  "lesson_topic": "LLM evaluation",
+  "level": "intermediate",
+  "answer": [
+   "question-set"
+  ],
+  "also": [
+   "dataset"
+  ],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b10",
+  "kind": "component",
+  "need": "A judge model that scores each answer from 1 to 5.",
+  "lesson_topic": "LLM evaluation",
+  "level": "advanced",
+  "answer": [
+   "evaluator"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b11",
+  "kind": "component",
+  "need": "The FastAPI backend that takes the chat request and hands it to the agent.",
+  "lesson_topic": "backend API",
+  "level": "beginner",
+  "answer": [
+   "service"
+  ],
+  "also": [
+   "api-endpoint"
+  ],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b12",
+  "kind": "component",
+  "need": "The Postgres database, it holds users and their orders.",
+  "lesson_topic": "data stores",
+  "level": "beginner",
+  "answer": [
+   "relational-database"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b13",
+  "kind": "component",
+  "need": "Redis, sitting in front of the database so we do not fetch the same thing twice.",
+  "lesson_topic": "caching",
+  "level": "intermediate",
+  "answer": [
+   "key-value-cache"
+  ],
+  "also": [],
+  "note": "tricky",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b14",
+  "kind": "component",
+  "need": "The S3 bucket where uploaded PDFs get dropped.",
+  "lesson_topic": "document ingestion",
+  "level": "beginner",
+  "answer": [
+   "object-storage"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b15",
+  "kind": "component",
+  "need": "The Kafka topic, an ordered log of every order event.",
+  "lesson_topic": "event streaming",
+  "level": "advanced",
+  "answer": [
+   "stream"
+  ],
+  "also": [
+   "topic"
+  ],
+  "note": "a Kafka topic is a kept ordered log, which this catalogue calls stream",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b16",
+  "kind": "component",
+  "need": "The worker that pulls jobs off the queue one at a time.",
+  "lesson_topic": "background jobs",
+  "level": "intermediate",
+  "answer": [
+   "background-worker"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b17",
+  "kind": "component",
+  "need": "The dead letter queue, where messages end up after failing too many times.",
+  "lesson_topic": "messaging failures",
+  "level": "advanced",
+  "answer": [
+   "dead-letter-queue"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b18",
+  "kind": "component",
+  "need": "The browser, running the React app the customer actually sees.",
+  "lesson_topic": "frontend",
+  "level": "beginner",
+  "answer": [
+   "browser"
+  ],
+  "also": [
+   "web-app"
+  ],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b19",
+  "kind": "component",
+  "need": "The CDN edge that serves images from somewhere close to the user.",
+  "lesson_topic": "edge delivery",
+  "level": "intermediate",
+  "answer": [
+   "cdn"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b20",
+  "kind": "component",
+  "need": "The load balancer that spreads traffic across three copies of the API.",
+  "lesson_topic": "scaling web traffic",
+  "level": "intermediate",
+  "answer": [
+   "load-balancer"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b21",
+  "kind": "component",
+  "need": "A Kubernetes pod running two containers side by side.",
+  "lesson_topic": "Kubernetes basics",
+  "level": "intermediate",
+  "answer": [
+   "pod"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b22",
+  "kind": "component",
+  "need": "One trace, the whole path of a single request through every service, stitched together from spans.",
+  "lesson_topic": "distributed tracing",
+  "level": "advanced",
+  "answer": [
+   "trace"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b23",
+  "kind": "component",
+  "need": "The image registry, where each built version of the container is kept.",
+  "lesson_topic": "container delivery",
+  "level": "intermediate",
+  "answer": [
+   "image-registry"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b24",
+  "kind": "component",
+  "need": "The GitHub Actions runner, the machine that actually runs the workflow steps.",
+  "lesson_topic": "CI/CD pipeline",
+  "level": "intermediate",
+  "answer": [
+   "runner"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b25",
+  "kind": "component",
+  "need": "Where the deploy sits and waits until a person says yes.",
+  "lesson_topic": "release approvals",
+  "level": "intermediate",
+  "answer": [
+   "human-approval-step",
+   "approval"
+  ],
+  "also": [
+   "environment"
+  ],
+  "note": "a deploy waiting for a person; human-approval-step is the agent version | answer settled with the independent check",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b26",
+  "kind": "component",
+  "need": "The secrets vault, it holds the API keys so they never sit in the code.",
+  "lesson_topic": "secrets management",
+  "level": "intermediate",
+  "answer": [
+   "secret-store"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b27",
+  "kind": "component",
+  "need": "The access token, a short-lived pass the service shows on every call.",
+  "lesson_topic": "auth tokens",
+  "level": "intermediate",
+  "answer": [
+   "token"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b28",
+  "kind": "component",
+  "need": "The identity provider that checks who you are and hands out the login.",
+  "lesson_topic": "single sign-on",
+  "level": "intermediate",
+  "answer": [
+   "identity-provider"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b29",
+  "kind": "component",
+  "need": "The customer's account record, just a row with their email and plan.",
+  "lesson_topic": "user data model",
+  "level": "beginner",
+  "answer": [
+   "user-identity"
+  ],
+  "also": [],
+  "note": "tricky",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b30",
+  "kind": "component",
+  "need": "The dashboard with the request rate and error rate graphs.",
+  "lesson_topic": "metrics",
+  "level": "beginner",
+  "answer": [
+   "dashboard"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b31",
+  "kind": "component",
+  "need": "The alert that fires when errors go over five percent and pages someone.",
+  "lesson_topic": "alerting",
+  "level": "intermediate",
+  "answer": [
+   "alert"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b32",
+  "kind": "component",
+  "need": "The on-call engineer who gets woken up at 3am.",
+  "lesson_topic": "incident response",
+  "level": "beginner",
+  "answer": [
+   "on-call-person"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b33",
+  "kind": "component",
+  "need": "The circuit breaker, it stops calling the payment service after enough failures in a row.",
+  "lesson_topic": "resilience patterns",
+  "level": "advanced",
+  "answer": [
+   "circuit-breaker"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b34",
+  "kind": "component",
+  "need": "The nightly backup, a copy of the database kept somewhere else in case things go wrong.",
+  "lesson_topic": "disaster recovery",
+  "level": "intermediate",
+  "answer": [
+   "backup"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b35",
+  "kind": "component",
+  "need": "The audit log, an append-only record of who changed what and when.",
+  "lesson_topic": "governance and audit",
+  "level": "intermediate",
+  "answer": [
+   "audit-log"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b36",
+  "kind": "connection",
+  "need": "The backend calls the model and waits for the full answer before doing anything else.",
+  "lesson_topic": "calling an LLM",
+  "level": "beginner",
+  "answer": [
+   "external-call",
+   "call-and-reply"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b37",
+  "kind": "connection",
+  "need": "The order service drops an event on the topic and moves on without waiting.",
+  "lesson_topic": "async messaging",
+  "level": "intermediate",
+  "answer": [
+   "one-way-message"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b38",
+  "kind": "connection",
+  "need": "Tokens flow back from the model to the browser as they are written.",
+  "lesson_topic": "streaming responses",
+  "level": "intermediate",
+  "answer": [
+   "stream-flow"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b39",
+  "kind": "connection",
+  "need": "Our agent calls the weather API, which someone else runs outside our network.",
+  "lesson_topic": "agent tools",
+  "level": "beginner",
+  "answer": [
+   "external-call"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b40",
+  "kind": "connection",
+  "need": "The API cannot start unless the database is up, it depends on it.",
+  "lesson_topic": "service dependencies",
+  "level": "beginner",
+  "answer": [],
+  "also": [],
+  "note": "GAP: no 'depends on' connection in the catalogue",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b41",
+  "kind": "connection",
+  "need": "Every night the warehouse gets a copy of the production tables.",
+  "lesson_topic": "analytics pipeline",
+  "level": "intermediate",
+  "answer": [
+   "copy"
+  ],
+  "also": [
+   "stream-flow"
+  ],
+  "note": "kit revision of 2026-12-01 added copy for this gap. Before: GAP-ish: no 'copy / replicate' connection",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "one-way-message"
+  ]
+ },
+ {
+  "id": "b42",
+  "kind": "connection",
+  "need": "The node pulls the new image from the registry when the pod is scheduled.",
+  "lesson_topic": "Kubernetes deploys",
+  "level": "advanced",
+  "answer": [
+   "call-and-reply"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b43",
+  "kind": "connection",
+  "need": "Logs from every pod get shipped off to the log store.",
+  "lesson_topic": "logging",
+  "level": "intermediate",
+  "answer": [
+   "stream-flow"
+  ],
+  "also": [
+   "one-way-message"
+  ],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b44",
+  "kind": "connection",
+  "need": "The primary database keeps the read replica in the other region up to date, change by change.",
+  "lesson_topic": "database replication",
+  "level": "advanced",
+  "answer": [
+   "copy"
+  ],
+  "also": [
+   "one-way-message"
+  ],
+  "note": "kit revision of 2026-12-01 added copy for this gap. Before: tricky; GAP-ish: no 'replication' connection | answer settled with the independent check",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30; answer moved to the new entry by the builder on 2026-12-01, accepted by the owner on 2026-12-01",
+  "answer_before_revision": [
+   "stream-flow"
+  ]
+ },
+ {
+  "id": "b45",
+  "kind": "connection",
+  "need": "GitHub pings our deploy service with a webhook whenever a commit lands on main.",
+  "lesson_topic": "CI/CD triggers",
+  "level": "intermediate",
+  "answer": [
+   "one-way-message"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b46",
+  "kind": "packet",
+  "need": "The user's question, travelling from the browser to the API.",
+  "lesson_topic": "request path",
+  "level": "beginner",
+  "answer": [
+   "request"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b47",
+  "kind": "packet",
+  "need": "The answer coming back, with the sources it cited.",
+  "lesson_topic": "RAG answers",
+  "level": "beginner",
+  "answer": [
+   "response"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b48",
+  "kind": "packet",
+  "need": "An order-placed event.",
+  "lesson_topic": "event-driven design",
+  "level": "intermediate",
+  "answer": [
+   "event"
+  ],
+  "also": [],
+  "note": "",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b49",
+  "kind": "packet",
+  "need": "A 500 error coming back from the payment service.",
+  "lesson_topic": "handling failures",
+  "level": "intermediate",
+  "answer": [
+   "failure"
+  ],
+  "also": [],
+  "note": "",
+  "split": "tune",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ },
+ {
+  "id": "b50",
+  "kind": "packet",
+  "need": "The same request sent a second time because the first one timed out.",
+  "lesson_topic": "retries",
+  "level": "advanced",
+  "answer": [
+   "request"
+  ],
+  "also": [],
+  "note": "tricky; no 'retried request' packet, retry is a component",
+  "split": "held",
+  "checked": "independent clean-context labeller, 2026-11-30"
+ }
+]

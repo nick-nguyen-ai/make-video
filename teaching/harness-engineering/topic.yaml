@@ -1,0 +1,15 @@
+title: Harness engineering
+description: What an agent harness is - the loop, tools, memory and context, guardrails, permissions and hooks around a model - and what makes a good one.
+source_name: public engineering writing and documentation from Anthropic and OpenAI
+# These sources come from several sites, so each file has its own address (fetched 2026-12-01).
+source_url: "{url}"
+sources:
+  agent-loop.md: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+  memory.md: https://code.claude.com/docs/en/memory.md
+  hooks-guide.md: https://code.claude.com/docs/en/hooks-guide.md
+  permissions.md: https://code.claude.com/docs/en/permissions.md
+  demystifying-evals.md: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  building-effective-agents.md: https://www.anthropic.com/research/building-effective-agents
+  writing-tools-for-agents.md: https://www.anthropic.com/research/writing-tools-for-agents
+  context-engineering.md: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  harness-engineering-openai.md: https://openai.com/index/harness-engineering/

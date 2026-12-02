@@ -1,0 +1,74 @@
+{
+  "id": "dependencies",
+  "title": "Dependencies",
+  "description": "Data and services (such as a database connection) that you pass into a run so instructions, tools and output validators can use them.",
+  "understand_before": [
+    "output-validation"
+  ],
+  "statements": [
+    {
+      "id": "dependencies-001",
+      "text": "Pydantic AI uses a dependency injection system to provide data and services to your agent's instructions, tools and output validators.",
+      "source_id": "docs-dependencies",
+      "heading": "Dependencies",
+      "quote": "Pydantic AI uses a dependency injection system to provide data and services to your agent's [instructions](agent.md#instructions), [tools](tools.md) and [output validators](output.md#output-validator-functions).",
+      "critical": false
+    },
+    {
+      "id": "dependencies-002",
+      "text": "Dependencies can be any python type.",
+      "source_id": "docs-dependencies",
+      "heading": "Defining Dependencies",
+      "quote": "Dependencies can be any python type. While in simple cases you might be able to pass a single object as a dependency",
+      "critical": false
+    },
+    {
+      "id": "dependencies-003",
+      "text": "You pass the dependency type, not an instance, to the `deps_type` argument of the `Agent` constructor.",
+      "source_id": "docs-dependencies",
+      "heading": "Defining Dependencies",
+      "quote": "Pass the dataclass type to the `deps_type` argument of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]. **Note**: we're passing the type here, NOT an instance",
+      "critical": true
+    },
+    {
+      "id": "dependencies-004",
+      "text": "When running the agent, you pass an instance of the dependencies to the `deps` parameter.",
+      "source_id": "docs-dependencies",
+      "heading": "Defining Dependencies",
+      "quote": "When running the agent, pass an instance of the dataclass to the `deps` parameter.",
+      "critical": true
+    },
+    {
+      "id": "dependencies-005",
+      "text": "Dependencies are accessed through the `RunContext` type, which should be the first parameter of instructions functions etc.",
+      "source_id": "docs-dependencies",
+      "heading": "Accessing Dependencies",
+      "quote": "Dependencies are accessed through the [`RunContext`][pydantic_ai.tools.RunContext] type, this should be the first parameter of instructions functions etc.",
+      "critical": true
+    },
+    {
+      "id": "dependencies-006",
+      "text": "Inside a function, the dependencies are read through the `.deps` attribute of `RunContext`.",
+      "source_id": "docs-dependencies",
+      "heading": "Accessing Dependencies",
+      "quote": "Access the HTTP client through the [`.deps`][pydantic_ai.tools.RunContext.deps] attribute.",
+      "critical": true
+    },
+    {
+      "id": "dependencies-007",
+      "text": "To pass `RunContext` to a tool, use the `tool` decorator.",
+      "source_id": "docs-dependencies",
+      "heading": "Full Example",
+      "quote": "To pass `RunContext` to a tool, use the [`tool`][pydantic_ai.agent.Agent.tool] decorator.",
+      "critical": true
+    },
+    {
+      "id": "dependencies-008",
+      "text": "The `deps_type` parameter is not actually used at runtime; it is there so you can get full type checking of the agent.",
+      "source_id": "docs-dependencies",
+      "heading": "Defining Dependencies",
+      "quote": "Pass the dataclass type to the `deps_type` argument of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]. **Note**: we're passing the type here, NOT an instance, this parameter is not actually used at runtime, it's here so we can get full type checking of the agent.",
+      "critical": true
+    }
+  ]
+}

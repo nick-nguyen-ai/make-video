@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample step: a pull request goes through a workflow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/a23938a3b0df80f1e0ccacf68e1b255c") format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/85b41bbf803fd8953ab10b3a7150e68e") format("truetype");font-weight:700;font-style:normal}
+.pp.is-paused .pk{animation-play-state:paused}
+.n-dev{left:70px;top:55px;--nw:76px}
+.n-rev{left:330px;top:55px;--nw:76px}
+.n-pr{left:200px;top:120px;--nw:76px}
+.n-wf{left:330px;top:185px;--nw:76px}
+.n-dep{left:200px;top:250px;--nw:76px}
+.n-prod{left:70px;top:315px;--nw:76px}
+.n-test{left:330px;top:315px;--nw:76px}
+.pp .nd .tag{font-size:11px;padding:2px 7px}
+.lbl.only-desk,.note.only-desk{display:none}
+@container player (min-width:1000px){
+  .n-dev{left:110px;top:250px;--nw:120px}
+  .n-pr{left:300px;top:345px;--nw:120px}
+  .n-rev{left:490px;top:250px;--nw:120px}
+  .n-wf{left:490px;top:440px;--nw:120px}
+  .n-test{left:680px;top:345px;--nw:120px}
+  .n-dep{left:680px;top:535px;--nw:120px}
+  .n-prod{left:490px;top:630px;--nw:120px}
+  .pp .nd .tag{font-size:12px;padding:3px 9px}
+  .lbl.only-desk{display:inline-flex}
+  .note.only-desk{display:flex}
+  .lbl.only-phone,.note.only-phone{display:none}
+}
+</style>
+</helmet>
+<div class="pp-root pp {{paused}}" data-theme="{{theme}}" style="--pp-h: 900px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<div class="pp-shell">
+
+<header class="pp-bar">
+<span class="pp-mark" aria-hidden="true"></span>
+<span class="pp-course">How software ships</span>
+<span class="pp-sep" aria-hidden="true">/</span>
+<h1 class="pp-lesson">From pull request to production</h1>
+<span class="pp-q">How does a code change reach users without breaking anything?</span>
+<span class="pp-chips"><span class="pp-chip is-wide">Intermediate</span><span class="pp-chip is-wide">5 steps</span><span class="pp-chip is-narrow">3 / 5</span></span>
+</header>
+
+<nav class="pp-rail" aria-label="Lesson steps">
+<div class="pp-railhead">
+<div><p class="pp-label">In this lesson</p><p class="pp-count">Step 3 of 5</p></div>
+<button class="pp-btn pp-stepsbtn" type="button" aria-label="Show all steps">Steps</button>
+</div>
+<div class="pp-prog" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="is-here"></span><span></span><span></span></div>
+<ol class="pp-steps">
+<li class="is-done"><button type="button"><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>A change</button></li>
+<li class="is-done"><button type="button"><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The pull request</button></li>
+<li class="is-here"><button type="button" aria-current="step"><span class="pp-num">3</span>Checks run</button></li>
+<li><button type="button"><span class="pp-num">4</span>Review</button></li>
+<li><button type="button"><span class="pp-num">5</span>Deploy</button></li>
+</ol>
+</nav>
+
+<section class="pp-stage" aria-label="Diagram">
+<div class="pp-scene">
+<svg class="links pp-wide" viewBox="0 0 784 844" aria-hidden="true">
+<g class="ln ln-oneway"><path class="ln-p" d="M139 264.5L239.1 314.5"></path><use href="#ah" transform="translate(248 319) rotate(26.57)"></use></g>
+<g class="ln ln-call"><path class="ln-p" d="M360.9 314.5L452.1 269"></path><use href="#ah" transform="translate(461 264.5) rotate(-26.57)"></use><use href="#ah" transform="translate(352 319) rotate(153.43)"></use></g>
+<g class="ln ln-oneway"><path class="ln-p" d="M329 359.5L429.1 409.5"></path><use href="#ah" transform="translate(438 414) rotate(26.57)"></use></g>
+<g class="ln ln-call is-on"><path class="ln-p" d="M550.9 409.5L642.1 364"></path><use href="#ah" transform="translate(651 359.5) rotate(-26.57)"></use><use href="#ah" transform="translate(542 414) rotate(153.43)"></use></g>
+<g class="ln ln-cond"><path class="ln-diamond" transform="translate(527 458.5) rotate(26.57)" d="M-8 0l8-6 8 6-8 6z"></path><path class="ln-p" d="M537 463.5L619.1 504.5"></path><use href="#ah" transform="translate(628 509) rotate(26.57)"></use></g>
+<g class="ln is-ghost"><path class="ln-p" d="M651 549.5L542 604"></path></g>
+<use href="#pk-req" class="pk" style="--fx: 546px; --fy: 412px; --tx: 647px; --ty: 361.5px"></use>
+<use href="#pk-res" class="pk is-late" style="--fx: 647px; --fy: 361.5px; --tx: 546px; --ty: 412px"></use>
+</svg>
+<svg class="links pp-compact" viewBox="0 0 400 392" aria-hidden="true">
+<g class="ln ln-oneway"><path class="ln-p" d="M89.5 64.75L157.1 98.5"></path><use href="#ah" transform="translate(166 103) rotate(26.57)"></use></g>
+<g class="ln ln-call"><path class="ln-p" d="M242.9 98.5L301.6 69.2"></path><use href="#ah" transform="translate(310.5 64.75) rotate(-26.57)"></use><use href="#ah" transform="translate(234 103) rotate(153.43)"></use></g>
+<g class="ln ln-oneway"><path class="ln-p" d="M219.5 129.75L287.1 163.5"></path><use href="#ah" transform="translate(296 168) rotate(26.57)"></use></g>
+<g class="ln ln-cond"><path class="ln-diamond" transform="translate(303.4 198.3) rotate(153.43)" d="M-7 0l7-5 7 5-7 5z"></path><path class="ln-p" d="M295.2 201.9L242.9 228.5"></path><use href="#ah" transform="translate(234 233) rotate(153.43)"></use></g>
+<g class="ln ln-call is-on"><path class="ln-p" d="M330 242L330 281"></path><use href="#ah" transform="translate(330 291) rotate(90)"></use><use href="#ah" transform="translate(330 232) rotate(-90)"></use></g>
+<g class="ln is-ghost"><path class="ln-p" d="M180.5 259.75L104 298"></path></g>
+<use href="#pk-req" class="pk" style="--fx: 330px; --fy: 238px; --tx: 330px; --ty: 285px"></use>
+<use href="#pk-res" class="pk is-late" style="--fx: 330px; --fy: 285px; --tx: 330px; --ty: 238px"></use>
+</svg>
+
+<div class="nd n-dev"><svg class="pl pl-f-pale" viewBox="-20 -28 168 176" role="img" aria-label="Developer: a person with a code brackets mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-person"></use><use href="#g-code-brackets" class="pl-s-person"></use><use href="#pl-xmark" class="pl-s-person"></use><use href="#pl-badge"></use></svg><span class="tag">Developer</span></div>
+<div class="nd n-rev"><svg class="pl pl-f-pale" viewBox="-20 -28 168 176" role="img" aria-label="Reviewer: a person with an eye mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-person"></use><use href="#g-eye" class="pl-s-person"></use><use href="#pl-xmark" class="pl-s-person"></use><use href="#pl-badge"></use></svg><span class="tag">Reviewer</span></div>
+<div class="nd n-pr"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Pull request: a stack of sheets with a merge mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-doc"></use><use href="#g-pull-merge" class="pl-s-doc"></use><use href="#pl-xmark" class="pl-s-doc"></use><use href="#pl-badge"></use></svg><span class="tag">Pull request</span></div>
+<div class="nd n-wf is-active"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Workflow: a pipeline track with a play mark, active"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-pipe"></use><use href="#g-play-circle" class="pl-s-pipe"></use><use href="#pl-xmark" class="pl-s-pipe"></use><use href="#pl-badge"></use></svg><span class="tag">Workflow</span></div>
+<div class="nd n-test"><svg class="pl pl-f-white is-ok" viewBox="-20 -28 168 176" role="img" aria-label="Test suite: a stack of sheets with a list of ticks, passed"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-doc"></use><use href="#g-tests" class="pl-s-doc"></use><use href="#pl-xmark" class="pl-s-doc"></use><use href="#pl-badge"></use></svg><span class="tag">Test suite</span></div>
+<div class="nd n-dep"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Deployment: a block with a rocket mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-rocket" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Deployment</span></div>
+<div class="nd n-prod is-dim"><svg class="pl pl-f-light is-dim" viewBox="-20 -28 168 176" role="img" aria-label="Production environment: a dashed region, not in this step"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-area"></use><use href="#g-env-frame" class="pl-s-area"></use><use href="#pl-xmark" class="pl-s-area"></use><use href="#pl-badge"></use></svg><span class="tag">Production</span></div>
+
+<span class="lbl only-desk" style="left: 565px; top: 360px"><i></i>run tests</span>
+<span class="note note-ok lead-none only-desk" style="left: 640px; top: 400px">tests pass</span>
+<span class="lbl only-phone" style="left: 368px; top: 250px"><i></i>tests</span>
+<span class="note note-ok lead-none only-phone" style="left: 204px; top: 300px">tests pass</span>
+</div>
+<div class="pp-controls">
+<div class="pp-dock" role="group" aria-label="Playback">
+<button class="pp-tool is-play" type="button" onClick="{{play}}"><svg class="pp-ic pp-ic-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z"></path></svg>Play all</button>
+<button class="pp-tool" type="button" onClick="{{play}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v3h3"></path></svg>Replay</button>
+<button class="pp-tool" type="button" onClick="{{pause}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"></path></svg>Pause</button>
+</div>
+</div>
+<div class="pp-legend pp-legend-desk"><span><i></i>request</span><span><i class="k-res"></i>response</span><span><i class="k-evt"></i>event</span><span><i class="k-fail"></i>failure</span></div>
+<div class="pp-legend pp-legend-phone"><span><i></i>request</span><span><i class="k-res"></i>response</span><span><i class="k-evt"></i>event</span><span><i class="k-fail"></i>failure</span></div>
+</section>
+
+<aside class="pp-side" aria-label="Explanation">
+<article class="pp-sec pp-guide">
+<div class="pp-guidehead"><p class="pp-label" style="color: var(--ink)">Step 3 / 5</p><span class="pp-tagk">How it works</span></div>
+<h2 class="pp-title">The workflow runs the checks</h2>
+<div class="pp-body"><p>Opening the pull request started the workflow. Its first stage asks the test suite to run against the proposed change.</p><p>The tests pass. Deploying still waits, because the workflow also needs a reviewer to approve the change.</p></div>
+<p class="pp-bg"><b>General background, not from the source</b>Running automatic checks on every change before it is merged is common practice in teams of any size.</p>
+<div class="pp-key"><p class="pp-label">Key idea</p><p>Nothing reaches production without passing the checks.</p></div>
+<div class="pp-nav pp-navdesk">
+<button class="pp-btn" type="button"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button>
+<button class="pp-btn pp-btn-next" type="button">Next: Review<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</article>
+<section class="pp-sec">
+<p class="pp-label">The workflow file</p>
+<pre class="pp-code"><span class="pp-cl"><i>1</i><span><span class="pp-kw">on</span>: pull_request</span></span><span class="pp-cl"><i>2</i><span><span class="pp-kw">jobs</span>:</span></span><span class="pp-cl"><i>3</i><span>  <span class="pp-kw">test</span>:</span></span><span class="pp-cl is-on"><i>4</i><span>    <span class="pp-kw">run</span>: make test</span></span><span class="pp-cl"><i>5</i><span>  <span class="pp-kw">deploy</span>:</span></span><span class="pp-cl"><i>6</i><span>    <span class="pp-kw">needs</span>: [test, review]</span></span></pre>
+</section>
+<section class="pp-sec">
+<p class="pp-label">Facts so far</p>
+<table class="pp-facts">
+<tr><th>Changed by</th><td><b>the developer</b></td></tr>
+<tr><th>Started by</th><td><b>opening the pull request</b></td></tr>
+<tr class="is-new"><th>Tests</th><td><b>pass</b></td></tr>
+<tr><th>Review</th><td><b class="is-empty">-</b></td></tr>
+</table>
+</section>
+<section class="pp-sec">
+<p class="pp-label">You'll learn</p>
+<ul class="pp-learn">
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>What a pull request is for</li>
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>What starts a workflow</li>
+<li><span class="pp-tick"></span>When a change is allowed to deploy</li>
+</ul>
+</section>
+<section class="pp-sec">
+<div class="pp-stamp"><b>Source</b><span>[SOURCE NAME] - version [VERSION] - checked [DATE]</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px">
+<span class="pp-badge pp-badge-current"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.3 8.2l1.9 1.9 3.5-3.8"></path></svg>Current</span>
+<a class="pp-link" href="#sources" style="font-size: 14px">Show the source</a>
+</div>
+</section>
+</aside>
+
+<div class="pp-bottom">
+<button class="pp-btn" type="button"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button>
+<button class="pp-btn pp-btn-next" type="button">Next: Review<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var st = this.state || {};
+return {
+theme: this.props.theme ?? 'light',
+paused: st.paused ? 'is-paused' : '',
+play: function () { self.setState({ paused: false }); },
+pause: function () { self.setState({ paused: true }); }
+};
+}
+}
+</script>
+</body>
+</html>

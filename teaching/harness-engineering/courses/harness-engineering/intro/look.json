@@ -1,0 +1,271 @@
+{
+  "checked": "2026-12-02T09:23:01",
+  "engine": "D:\\Project\\make-video\\system-lessons\\skills\\system-lessons\\scripts",
+  "audit": {
+    "passed": true,
+    "warnings": 0,
+    "output": "lesson OK: 5 nodes, 5 steps, no overlaps"
+  },
+  "steps": 5,
+  "build": {
+    "passed": true,
+    "output": "lesson OK: 5 nodes, 5 steps, no overlaps\nbuilt D:\\Project\\make-video\\teaching\\harness-engineering\\courses\\harness-engineering\\intro\\page\\dist\\page.html (1612 KB)"
+  },
+  "lesson_js_sha256": "23b03fa1970fb122acf86681fd5dd15618b8f9ad0975afa7a7b61ac90c33b8e3",
+  "dist": [
+    {
+      "file": "page/dist/page.html",
+      "sha256": "859fc2a5961cb965f3555dd89c3f4b88fb120e121825211a44baf0fe5f587a8d"
+    }
+  ],
+  "shots": [
+    {
+      "file": "look/1440x900-light/step-01.png",
+      "step": 1,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "92aa57cca0e88ac8b12835c76268e5f9eb6e8c54387543fc0802e82168755da3",
+      "input_sha256": "2a9002624363c8beaa4edad72faa116565b244d4ade8234b6996e968d6e944a9"
+    },
+    {
+      "file": "look/1440x900-light/step-02.png",
+      "step": 2,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "90f9402473be102cc17c964e334fdf79fb2e0f1f99887058821163fb6821eb8d",
+      "input_sha256": "8862bfe5d89ee46ee951536bc92f005a43f7427935db881efacc18c0fae60e25"
+    },
+    {
+      "file": "look/1440x900-light/step-03.png",
+      "step": 3,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "1da4685b15fc018ae0882ed8b500080756369cfde5a64f4b8cf3a3df87566a5b",
+      "input_sha256": "4bdc879856e00469e66a36fd09869ae882eee8067121a1f9d523db1f88bff1c3"
+    },
+    {
+      "file": "look/1440x900-light/step-04.png",
+      "step": 4,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "daf588e22c9827d43ab9567bb1e4515a9f867117c1cf4047ef56ddefdca918b3",
+      "input_sha256": "cea0bf75f3e3cfa340e48481ab157093147303a5ce1bc8c4a527aae22654a8d8"
+    },
+    {
+      "file": "look/1440x900-light/step-05.png",
+      "step": 5,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "a2e85d45b5c586e346e4aa25ad5a97af778c636d8e40f7a6ad7039c7efbf982d",
+      "input_sha256": "13a6c9aa2633c817cba3e319090d2c207e99a74394b229ac1622e142a52d7169"
+    },
+    {
+      "file": "look/1440x900-dark/step-01-dark.png",
+      "step": 1,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "1d945c02b0ccbec4ddcfb4d0d1616e2238a0a8af09a8d212c2d0a02d4e8cca08",
+      "input_sha256": "557c8939fdb275c17e2706913c05229783fedce941f49b1b6e5f5371c7c24777"
+    },
+    {
+      "file": "look/1440x900-dark/step-02-dark.png",
+      "step": 2,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e54934bcaf005c9013f01f6be002b095257fbf6e0d1c36cb23a89bc6637a5b8b",
+      "input_sha256": "bd0a1cdaf6862fb87770d485cd6ca5244de20ec05793c7400953cf919aee0cb5"
+    },
+    {
+      "file": "look/1440x900-dark/step-03-dark.png",
+      "step": 3,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6f18e85336a839e3e1f455164af0c0432022633be01c9b9f7c7742978abc5ea8",
+      "input_sha256": "a77877d023fc4c91c7aa35e09db14e0e2580c6a9a145aeecf238f919e6cb19a9"
+    },
+    {
+      "file": "look/1440x900-dark/step-04-dark.png",
+      "step": 4,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "f0ebc142a8b21aedd75c2b0a7ed0285b4fa8bf4231755266ef57422f1dffdfb2",
+      "input_sha256": "78ecab14455c331168c9b9564eea871f3485c4afad3b8656ecd74c8f157eb716"
+    },
+    {
+      "file": "look/1440x900-dark/step-05-dark.png",
+      "step": 5,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "b845da06200fd0a08702052c405fa8c31062e965e8e83098d40e4ff16e365450",
+      "input_sha256": "e3296bed1d96a6a12c3083c53b88149a2b282dcbc60546488c32e65f974f821c"
+    },
+    {
+      "file": "look/1280x720-light/step-01.png",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "41b4262dc3e1fc99c9eeaa668ad16397aaaff63ac14cd3ea2d3a3d26cd043bd7",
+      "input_sha256": "f65addc75e0a348d3c9c162dd178a892b5afc8897c1232684c912becca531b28"
+    },
+    {
+      "file": "look/1280x720-light/step-02.png",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e90ebe232b106e33796024db3ff77a43623bf493ce12f646d7cf59999822f161",
+      "input_sha256": "25c6596ae205d98c2ad9b7e22fd71ca8be18065b771b8adb50910ebaab03a170"
+    },
+    {
+      "file": "look/1280x720-light/step-03.png",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9b6b4c5b8fc95becc8f6ecf4a8fa005c8edbccb0266a2551ace5ea8bbd17401c",
+      "input_sha256": "446f1d04b4e03fb5b9db88910f0c538dbdf0ab1f1b39bd45524d2239d360d1fb"
+    },
+    {
+      "file": "look/1280x720-light/step-04.png",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4fd9a8653cd12b7c48494111baf3ef76997bb3b6fe6eaf6118d7857a121c8497",
+      "input_sha256": "d7cc871e1fcfd24698d6b10d8f6e37bd069c19b7fe3928bb94271cc16724f3a6"
+    },
+    {
+      "file": "look/1280x720-light/step-05.png",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "8aefedbe705f6f4a4885a4003df0b400fb9d12c9f8678d5abd6519bfede13753",
+      "input_sha256": "b40ce68194189099b0be86a43a70c1eb624a7d4c0085724d76ad32d7b56e7765"
+    },
+    {
+      "file": "look/1280x720-dark/step-01-dark.png",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "feed9379b5e95714be99bb28a2c36c61e9195dffc12d73c9cf982114ff2d0ef4",
+      "input_sha256": "f6e352a501c1ee77fa8a93350582ae813fee3f0126ad91b30e1adf98bb061243"
+    },
+    {
+      "file": "look/1280x720-dark/step-02-dark.png",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "d9bf334b8fad4ad9e0ade3473fb27a707e5e13572bdab582854eeeebc66ab95e",
+      "input_sha256": "09d27f2c35dc2f1106877dcdc8033b0e62290f6480a7dd5d907ef63d38b0261a"
+    },
+    {
+      "file": "look/1280x720-dark/step-03-dark.png",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ab6a619705185666b52950301f84442b957a88433d9b0ecf68cf22b3ede4e047",
+      "input_sha256": "8c3fb34c74db2f9a5edbb5f4b915dde558bc0a0f25dca2c3979872728e862d18"
+    },
+    {
+      "file": "look/1280x720-dark/step-04-dark.png",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2e0db891e5e736e27b46994d3ccd58e38a4cf5bf2424bdd330b5d58172519d15",
+      "input_sha256": "8b3c2122b85cd91722e0a7d1b36a06b56b17b98be90abbc4516b7b9ef3b1c601"
+    },
+    {
+      "file": "look/1280x720-dark/step-05-dark.png",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2a31a702f8b447ab763a1e9941b864f10be0c3624ea9e8dd20caad48948929a6",
+      "input_sha256": "1b9f7b6a11b1e3259314eabc5a6cdafb2093cac9e4799011a15f33048efe1afe"
+    }
+  ],
+  "missing": [],
+  "lesson_input_sha256": "ce62ee9f5b4131fcce034b29abdcd51514735fcc1e0de346bbbb4b5bc614812b",
+  "page_checks": [
+    {
+      "name": "every part reachable at 1280x720",
+      "passed": true,
+      "detail": "every part of every step is inside the diagram frame"
+    },
+    {
+      "name": "no sideways scroll at 375 px",
+      "passed": true,
+      "detail": "page 375 px and body 375 px wide in a 375 px viewport"
+    },
+    {
+      "name": "every part reachable at 375 px",
+      "passed": true,
+      "detail": "every part of every step can be scrolled to in the frame"
+    },
+    {
+      "name": "next",
+      "passed": true,
+      "detail": "step 1 to step 2"
+    },
+    {
+      "name": "back",
+      "passed": true,
+      "detail": "step 2 to step 1"
+    },
+    {
+      "name": "replay",
+      "passed": true,
+      "detail": "no packets in this lesson: the engine hides Replay"
+    },
+    {
+      "name": "theme toggle",
+      "passed": true,
+      "detail": "the page colours changed"
+    },
+    {
+      "name": "play all",
+      "passed": true,
+      "detail": "pressed: true; walked to step 5 of 5; stopped at the end: true"
+    }
+  ],
+  "same_page_as": [
+    "c9d469595f087dab3274ec8ca0ee17d65181d7407818b4001fd306b4d75b0667",
+    "c7e40955dad2adfd65bf81ad3c28d4cac11cd06ce979f76fa2c56b6f63081f1f"
+  ]
+}

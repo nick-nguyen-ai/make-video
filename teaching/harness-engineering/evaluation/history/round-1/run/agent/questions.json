@@ -1,0 +1,94 @@
+[
+  {
+    "id": "q01",
+    "question": "Roughly how many lines is the short AGENTS.md that the OpenAI team injects into context?"
+  },
+  {
+    "id": "q02",
+    "question": "How many lines of MEMORY.md load at session start while auto memory is on (the line limit)?"
+  },
+  {
+    "id": "q04",
+    "question": "How many kinds of notes does Claude save with auto memory?"
+  },
+  {
+    "id": "q05",
+    "question": "In Claude Code compaction, the compressed context is continued with how many of the most recently accessed files?"
+  },
+  {
+    "id": "q07",
+    "question": "Which built-in tool in the Discovery category dynamically finds and loads tools on demand?"
+  },
+  {
+    "id": "q08",
+    "question": "Which hook event fires before a tool call executes and can block it?"
+  },
+  {
+    "id": "q09",
+    "question": "Which of the four auto memory note types records corrections you give Claude and approaches you confirm?"
+  },
+  {
+    "id": "q10",
+    "question": "In the OpenAI harness engineering post, which file is treated as the table of contents instead of the encyclopedia?"
+  },
+  {
+    "id": "q11",
+    "question": "Which message type does the SDK yield at the end of the loop, carrying the final text, token usage, cost, and session ID?"
+  },
+  {
+    "id": "q13",
+    "question": "What is the difference between workflows and agents in Anthropic's definition?"
+  },
+  {
+    "id": "q14",
+    "question": "In the CLAUDE.md vs auto memory comparison, who writes each one?"
+  },
+  {
+    "id": "q15",
+    "question": "How do CLAUDE.md files relate to enforcement, and what should you use to block an action regardless of what Claude decides?"
+  },
+  {
+    "id": "q16",
+    "question": "How does Anthropic describe the relationship between context engineering and prompt engineering?"
+  },
+  {
+    "id": "q17",
+    "question": "What is compaction, and how does it relate to the context window limit?"
+  },
+  {
+    "id": "q18",
+    "question": "When does the agent loop end?"
+  },
+  {
+    "id": "q19",
+    "question": "Which tools run sequentially instead of concurrently when Claude requests several tool calls in one turn, and why?"
+  },
+  {
+    "id": "q20",
+    "question": "Does a PreToolUse hook that returns permissionDecision deny still block the tool in bypassPermissions mode?"
+  },
+  {
+    "id": "q21",
+    "question": "Where should bypassPermissions mode only be used?"
+  },
+  {
+    "id": "q22",
+    "question": "What happens to MEMORY.md content that is past the read limit?"
+  },
+  {
+    "id": "q23",
+    "question": "What sampling temperature does the agent loop use for Claude's responses?"
+  },
+  {
+    "id": "q24",
+    "question": "What is the maximum number of subagents that can run concurrently in the agent loop?"
+  },
+  {
+    "id": "q25",
+    "question": "What is the price per million input tokens of the model used in the agent loop example?"
+  },
+  {
+    "id": "q26",
+    "question": "What was the total dollar cost of the OpenAI team's five-month Codex experiment?"
+  }
+]

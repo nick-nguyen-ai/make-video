@@ -1,0 +1,135 @@
+
+/* ==========================================================================================
+   Player skin (prototype C). Appended after the engine's styles.css: the engine, the page's
+   markup and the lesson data are untouched. Colours, type and where each pane sits are new.
+   Every rule starts with html[data-look] so it outranks the look it is laid over.
+   ========================================================================================== */
+
+/* ---------- tokens ---------- */
+html:root[data-look] {
+  --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", ui-monospace, Menlo, monospace;
+  --yellow: #ffcc00; --yellow-soft: #fff7cf;
+  --paper: #efefec; --sheet: #efefec; --card: #ffffff; --canvas: #f7f7f4;
+  --line: #e1e1df; --line-strong: #c9c9c6; --edge: #111111;
+  --ink: #111111; --ink-2: #333333; --muted: #6d6d6d; --muted-2: #8b8b88;
+  --tag: #f3f3f0; --drop: #111111; --gloss: transparent; --radius: 0px; --card-shadow: none;
+  --coral: #111111; --coral-deep: #000000; --coral-ink: #111111; --coral-tint: #fff7cf; --coral-line: #e6d27a;
+  --green: #ffcc00; --green-strong: #111111; --green-tile: #fff7cf;
+  --row-on: #fff7cf; --row-chip: #ffcc00; --row-chip-line: #111111; --on-row-chip: #111111;
+  /* the 3D diagram: white, grey and yellow blocks with black outlines, on a dotted canvas */
+  --grid: transparent; --scene-ink: #111111; --scene-muted: #9a9a96;
+  --blk-line: #111111; --blk-shadow: rgba(0, 0, 0, 0.16); --pad: rgba(255, 204, 0, 0.32);
+  --lane: #ffffff; --lane-line: #111111;
+  --tag-fill: #ffffff; --tag-ink: #111111; --tag-drop: #111111;
+  --k-req: #111111; --k-res: #ffcc00; --k-event: #ffffff; --k-bad: #d92d20;
+  --note-ink: #ffffff;
+  --ghost-top: #ededea; --ghost-left: #d2d2cd; --ghost-right: #e2e2de; --ghost-line: #a9a9a4; --ghost-ink: #8f8f8a;
+  --hatch: #111111; --cube-on: #ffcc00; --cube-on-left: #ffe680;
+  --code-bg: #111111; --code-ink: #f1f1f1; --code-dim: #8c8c8c; --code-kw: #ffcc00; --code-on: rgba(255, 204, 0, 0.2); --code-mark: #ffcc00;
+  color-scheme: light;
+}
+html[data-look] .node.k-client, html[data-look] .node.k-person, html[data-look] .node.k-crowd { --top: #f4f4f1; --side: #cfcfca; }
+html[data-look] .node.k-service, html[data-look] .node.k-db, html[data-look] .node.k-cache { --top: #ffffff; --side: #cfcfca; }
+html[data-look] .node.k-worker { --top: #ededea; --side: #bdbdb7; }
+html[data-look] .node.k-external { --top: #ffcc00; --side: #d6a800; }
+html[data-look] .node.is-error { --top: #ededea; --side: #c4c4bf; }   /* a failed part goes grey, whatever its kind */
+html[data-look] .note.tone-accent, html[data-look] .note.tone-event { --n: #111; --nl: #111; --lead: #111; }
+html[data-look] .note.tone-ok { --n: #0b7a3b; --nl: #0b7a3b; --lead: #0b7a3b; }
+html[data-look] .note.tone-bad { --n: #d92d20; --nl: #d92d20; --lead: #d92d20; }
+html[data-look] .is-active .label .tag-box { fill: #ffcc00; }
+html[data-look] .link-line { stroke-width: 2; }
+
+/* ---------- parts shared by every width ---------- */
+html[data-look] body { background: var(--paper); color: var(--ink); font-family: var(--font); }
+html[data-look] #theme { display: none; }
+html[data-look] .brand-mark { display: none; }
+html[data-look] .crumb::before { content: ""; flex: none; width: 22px; height: 22px; background: #111; }
+html[data-look] .eyebrow { font-size: 14px; font-weight: 500; color: #3a3200; text-transform: none; letter-spacing: 0; }
+html[data-look] .card { border-radius: 0; box-shadow: none; }
+html[data-look] .pop { border-radius: 8px; }
+html[data-look] .chapter { background: #111; color: #fff; border: 0; border-radius: 3px; padding: 3px 9px; font-size: 11.5px; letter-spacing: 0.08em; font-weight: 700; }
+html[data-look] .chapter.tone-bad { background: #d92d20; }
+html[data-look] #step-title { font-size: 27px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+html[data-look] .step-body p { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+html[data-look] .step-body code, html[data-look] .callout code { background: #f3f3f0; border-color: var(--line); border-radius: 3px; }
+html[data-look] .callout { background: #fff; border: 2px solid #111; border-radius: 8px; box-shadow: 4px 4px 0 var(--yellow); padding: 12px 14px 13px; margin-right: 4px; }
+html[data-look] .callout-icon { display: none; }
+html[data-look] .callout-label { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+html[data-look] .callout p { font-size: 17px; font-weight: 700; line-height: 1.3; color: #111; }
+html[data-look] .btn { height: 44px; padding: 0 18px; font-size: 14.5px; font-weight: 600; border: 1.5px solid #bdbdba; background: #fff; }
+html[data-look] .btn-next { background: #111; border-color: #111; color: #fff; box-shadow: none; }
+html[data-look] .btn-next:hover:not(:disabled) { background: #000; border-color: #000; }
+html[data-look] .keys { display: none; }
+html[data-look] .panel-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+html[data-look] .panel-title svg { display: none; }
+html[data-look] .code { border-radius: 6px; }
+html[data-look] .goals h3 { font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
+html[data-look] .learn-item { font-size: 14px; }
+html[data-look] .learn-item.checked .tick { background: var(--yellow); border-color: #111; }
+html[data-look] .row { border-radius: 4px; font-size: 14px; }
+html[data-look] .row dd b { border-radius: 3px; }
+html[data-look] .legend { font-size: 12.5px; }
+
+/* the play controls: a dark dock */
+html[data-look] .tools { background: #111; padding: 7px; border-radius: 12px; gap: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
+html[data-look] .tool { height: 38px; padding: 0 14px; border: 0; background: transparent; color: #e6e6e6; font-size: 13.5px; font-weight: 600; border-radius: 7px; }
+html[data-look] .tool:hover:not(:disabled) { background: #2a2a2a; }
+html[data-look] .tool-auto, html[data-look] .tool-auto:hover:not(:disabled) { background: var(--yellow); color: #111; font-weight: 700; }
+
+/* ---------- the player layout: course steps left, diagram centre, explanation right ---------- */
+@media (min-width: 981px) {
+  html[data-look], html[data-look] body { height: 100%; overflow: hidden; }
+  html[data-look] .app { display: block; max-width: none; margin: 0; padding: 0; height: 100vh; }
+  html[data-look] .layout { height: 100%; grid-template-columns: 272px minmax(0, 1fr) 384px; grid-template-rows: 56px minmax(0, 1fr); gap: 0; align-items: stretch; }
+  html[data-look] .sheet { display: contents; }
+
+  /* top bar */
+  html[data-look] .lesson-head { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 18px; padding: 0 22px; background: var(--yellow); min-width: 0; }
+  html[data-look] .crumb { flex: none; gap: 14px; }
+  html[data-look] .head-row { flex: none; flex-wrap: nowrap; gap: 14px; order: 1; }
+  html[data-look] h1 { font-size: 16px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+  html[data-look] h1::before { content: "/"; margin-right: 14px; font-weight: 400; color: #5c5200; }
+  html[data-look] .summary { order: 2; flex: 1; min-width: 0; min-height: 0; max-width: none; font-size: 14px; color: #3a3200; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-look] .head-end { order: 3; flex: none; }
+  html[data-look] .lesson-head > .head-row { display: contents; }
+  html[data-look] .fact { background: rgba(0, 0, 0, 0.08); border: 0; border-radius: 4px; color: #111; font-weight: 600; font-size: 13px; padding: 5px 10px; }
+
+  /* course steps */
+  html[data-look] .timeline { grid-column: 1; grid-row: 2; display: block; padding: 20px 0 16px; background: #fff; border: 0; border-right: 1px solid var(--line); overflow: auto; }
+  html[data-look] .rail-head { display: block; padding: 0 20px 10px; }
+  html[data-look] .rail-head .kicker { display: block; font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
+  html[data-look] .rail-count { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: #111; letter-spacing: -0.01em; }
+  html[data-look] .rail-track { overflow: visible; padding: 0; }
+  html[data-look] .rail-inner { min-width: 0; }
+  html[data-look] .rail-line { position: relative; top: auto; left: auto; right: auto; margin: 0 20px 12px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  html[data-look] .rail-line span { top: 0; height: 6px; border-radius: 0; background: #111; transition: none; }
+  html[data-look] .rail-steps { display: block; }
+  html[data-look] .rail-steps li { container-type: normal; }
+  html[data-look] .rail-step { display: flex; align-items: center; justify-items: start; gap: 12px; padding: 10px 20px 10px 16px; border-left: 4px solid transparent; text-align: left; border-radius: 0; }
+  html[data-look] .rail-dot { flex: none; width: 24px; height: 24px; font-size: 12px; border: 1.5px solid #c9c9c6; background: #fff; color: var(--muted); box-shadow: none; }
+  html[data-look] .rail-label { font-size: 14.5px; letter-spacing: 0; text-align: left; color: #8b8b88; hyphens: manual; overflow-wrap: normal; }
+  html[data-look] .rail-step.done .rail-dot { background: #111; border-color: #111; color: transparent; position: relative; }
+  html[data-look] .rail-step.done .rail-dot::after { content: ""; position: absolute; left: 7px; top: 7.5px; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  html[data-look] .rail-step.done .rail-label { color: var(--ink-2); }
+  html[data-look] .rail-step.current { background: var(--yellow-soft); border-left-color: var(--yellow); }
+  html[data-look] .rail-step.current .rail-dot { background: var(--yellow); border-color: #111; color: #111; font-weight: 700; box-shadow: none; }
+  html[data-look] .rail-step.current .rail-label { color: #111; font-weight: 700; }
+  html[data-look] .rail-step:hover { background: #f6f6f3; }
+  html[data-look] .rail-step.current:hover { background: var(--yellow-soft); }
+
+  /* diagram canvas */
+  html[data-look] .stage { grid-column: 2; grid-row: 2; position: relative; display: flex; flex-direction: column; justify-content: center; border: 0; background-color: var(--canvas); background-image: radial-gradient(#cfcfca 1.2px, transparent 1.2px); background-size: 22px 22px; }
+  html[data-look] .scene-scroll { overflow: hidden; padding-bottom: 70px; }
+  html[data-look] .scene { min-width: 0; max-height: calc(100vh - 56px - 110px); margin: 0 auto; }
+  html[data-look] .hud { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 2; justify-content: center; padding: 0; pointer-events: none; }
+  html[data-look] .hud > * { pointer-events: auto; }
+  html[data-look] .legend { position: absolute; left: 24px; bottom: 24px; display: grid; gap: 4px; padding: 0; }
+
+  /* explanation panel */
+  html[data-look] .side { grid-column: 3; grid-row: 2; position: static; display: block; background: #fff; border-left: 1px solid var(--line); overflow: auto; }
+  html[data-look] .side > .card { border: 0; border-bottom: 1px solid var(--line); background: #fff; }
+  html[data-look] .guide { padding: 22px 24px 18px; gap: 12px; }
+  html[data-look] .code-panel, html[data-look] .facts-table, html[data-look] .goals { padding: 16px 24px 18px; }
+  html[data-look] .code-panel .panel-title, html[data-look] .facts-table .panel-title { padding: 0 0 10px; }
+}

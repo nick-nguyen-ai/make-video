@@ -1,0 +1,46 @@
+[
+ {"key": "all/connections", "tool": "list_connections"},
+ {"key": "all/packets", "tool": "list_packets"},
+
+ {"key": "intro/developer", "tool": "rank_components", "arguments": {"need": "you, the developer who asks the agent to fix the failing tests", "k": 3, "level": "beginner"}},
+ {"key": "intro/harness", "tool": "rank_components", "arguments": {"need": "the agent harness: the system that lets a model act as an agent, processing inputs, orchestrating tool calls and returning results", "k": 3, "level": "beginner"}},
+ {"key": "intro/model", "tool": "rank_components", "arguments": {"need": "the language model Claude that reads the prompt and decides what to do", "k": 3, "level": "beginner"}},
+ {"key": "intro/tool", "tool": "rank_components", "arguments": {"need": "a tool the agent calls to read files, run commands and search code", "k": 3, "level": "beginner"}},
+ {"key": "intro/project", "tool": "rank_components", "arguments": {"need": "your project's code repository with its failing tests, which the agent reads and edits", "k": 3, "level": "beginner"}},
+
+ {"key": "01/developer", "tool": "rank_components", "arguments": {"need": "the developer who gives the agent the task: fix the failing tests", "k": 3, "level": "beginner"}},
+ {"key": "01/project", "tool": "rank_components", "arguments": {"need": "the project repository that holds the code and the failing tests", "k": 3, "level": "beginner"}},
+ {"key": "01/model", "tool": "rank_components", "arguments": {"need": "Claude, the LLM that evaluates the prompt and requests tool calls", "k": 3, "level": "beginner"}},
+ {"key": "01/harness", "tool": "rank_components", "arguments": {"need": "the agent harness or scaffold that runs the agent loop around the model and executes its tool calls", "k": 3, "level": "beginner"}},
+ {"key": "01/tool", "tool": "rank_components", "arguments": {"need": "the Bash tool that runs shell commands such as npm test", "k": 3, "level": "beginner"}},
+
+ {"key": "02/harness", "tool": "rank_components", "arguments": {"need": "the SDK harness that runs each requested tool and collects the results", "k": 3, "level": "beginner"}},
+ {"key": "02/model", "tool": "rank_components", "arguments": {"need": "Claude, the model that decides which tools to call and requests them", "k": 3, "level": "beginner"}},
+ {"key": "02/bash", "tool": "rank_components", "arguments": {"need": "the built-in Bash tool that runs shell commands, scripts and git operations", "k": 3, "level": "beginner"}},
+ {"key": "02/files", "tool": "rank_components", "arguments": {"need": "the built-in file tools Read, Edit and Write that read, modify and create files", "k": 3, "level": "beginner"}},
+ {"key": "02/project", "tool": "rank_components", "arguments": {"need": "the project with the failing tests that the tools act on", "k": 3, "level": "beginner"}},
+ {"key": "02/developer", "tool": "rank_components", "arguments": {"need": "you, the developer who controls whether tool calls may run", "k": 3, "level": "beginner"}},
+
+ {"key": "03/harness", "tool": "rank_components", "arguments": {"need": "the agent harness running a session of the agent loop", "k": 3, "level": "beginner"}},
+ {"key": "03/model", "tool": "rank_components", "arguments": {"need": "Claude, the model that reads everything in its context window", "k": 3, "level": "beginner"}},
+ {"key": "03/context", "tool": "rank_components", "arguments": {"need": "the context window: the total information available to the model during a session, filling with prompt, tool definitions, history and tool outputs", "k": 3, "level": "beginner"}},
+ {"key": "03/tool", "tool": "rank_components", "arguments": {"need": "a tool whose large output, such as a long test report, fills the context", "k": 3, "level": "beginner"}},
+ {"key": "03/claude-md", "tool": "rank_components", "arguments": {"need": "a CLAUDE.md file: instructions you write to give the model persistent context across sessions", "k": 3, "level": "beginner"}},
+ {"key": "03/auto-memory", "tool": "rank_components", "arguments": {"need": "auto memory: notes the model writes itself from your corrections, carried across sessions", "k": 3, "level": "beginner"}},
+
+ {"key": "04/developer", "tool": "rank_components", "arguments": {"need": "you, the developer who decides which tool calls are allowed to run", "k": 3, "level": "beginner"}},
+ {"key": "04/harness", "tool": "rank_components", "arguments": {"need": "Claude Code, the agent harness that asks permission before tool calls run", "k": 3, "level": "beginner"}},
+ {"key": "04/model", "tool": "rank_components", "arguments": {"need": "Claude, the model that determines which tools to call", "k": 3, "level": "beginner"}},
+ {"key": "04/tool", "tool": "rank_components", "arguments": {"need": "the Bash tool that runs npm test and other shell commands", "k": 3, "level": "beginner"}},
+ {"key": "04/project", "tool": "rank_components", "arguments": {"need": "the project files and failing tests the agent reads and edits", "k": 3, "level": "beginner"}},
+ {"key": "04/permission", "tool": "rank_components", "arguments": {"need": "permission rules and permission modes that allow or deny a tool call", "k": 3, "level": "beginner"}},
+ {"key": "04/hook", "tool": "rank_components", "arguments": {"need": "a hook: a guardrail shell command that runs before each tool call and can block it", "k": 3, "level": "beginner"}},
+
+ {"key": "05/harness", "tool": "rank_components", "arguments": {"need": "the agent harness around the model, kept as simple as possible", "k": 3, "level": "beginner"}},
+ {"key": "05/model", "tool": "rank_components", "arguments": {"need": "the language model inside the harness", "k": 3, "level": "beginner"}},
+ {"key": "05/project", "tool": "rank_components", "arguments": {"need": "the repository with the failing tests and its docs, the agent's system of record", "k": 3, "level": "beginner"}},
+ {"key": "05/claude-md", "tool": "rank_components", "arguments": {"need": "a short instruction file that works as a map, not a giant manual", "k": 3, "level": "beginner"}},
+ {"key": "05/hook", "tool": "rank_components", "arguments": {"need": "rules promoted into code: custom linters and structural tests that enforce them mechanically", "k": 3, "level": "beginner"}},
+ {"key": "05/budget", "tool": "rank_components", "arguments": {"need": "a budget that caps the agent loop's turns or spend", "k": 3, "level": "beginner"}},
+ {"key": "05/eval", "tool": "rank_components", "arguments": {"need": "an eval: a set of test tasks with inputs and grading logic that measures the agent's success", "k": 3, "level": "beginner"}}
+]

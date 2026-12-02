@@ -1,0 +1,163 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "03-reliable-answers",
+  "run": 1,
+  "reader_file": "4-03-reliable-answers.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Text is hard to use",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "Ask for a shape",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "type unions",
+          "fix": "Never explained; say a union means 'one of several allowed types'."
+        },
+        {
+          "q": "R2",
+          "quote": "dataclasses",
+          "fix": "Not in the 'Before you start' list and not explained; add a short background line."
+        },
+        {
+          "q": "R3",
+          "quote": "scalar types",
+          "fix": "Say scalar means a single plain value such as a number or string."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "The model must comply",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "output function",
+          "fix": "Mentioned but left out; unclear what it is."
+        },
+        {
+          "q": "R3",
+          "quote": "leverages",
+          "fix": "Plain word 'uses' would do."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Checked on arrival",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Add your own check",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "IO",
+          "fix": "Never explained; say it means reading or writing outside the program, such as files or network."
+        },
+        {
+          "q": "R2",
+          "quote": "asynchronous",
+          "fix": "Only synchronous was explained; say asynchronous is the opposite, not finishing before the next line runs."
+        },
+        {
+          "q": "R3",
+          "quote": "validators",
+          "fix": "Say a validator is a function that checks data."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Retries are a budget",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "A ceiling on the run",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "usage_limits",
+          "fix": "Name appears without saying it is a parameter of run."
+        }
+      ]
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "What reliability costs",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "Give the agent an output_type such as a Pydantic model so the model's reply must be structured data that gets validated and retried on failure, optionally with your own output validator; and bound the run with request_limit (default 50) so it raises UsageLimitExceeded instead of looping forever.",
+      "check_answers": [
+        "It defaults to 1.",
+        "The default request_limit is 50.",
+        "The run raises UsageLimitExceeded instead of returning a result."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "The Agent class constructor takes an output_type argument. ... request_limit bounds the number of model turns. With no usage_limits, a run gets the default, whose request_limit is 50."
+      },
+      "problems": []
+    }
+  ]
+}

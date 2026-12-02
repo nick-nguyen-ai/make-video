@@ -1,0 +1,53 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "02-tools-and-tool-calls",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "3.1",
+      "step": 3,
+      "question": "G12",
+      "title": "One statement",
+      "text": "Claude asks, the SDK runs",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "Claude asks, the SDK runs"
+      ],
+      "fix": "",
+      "by": "kept: checker, 1 run(s), 2026-12-01"
+    },
+    {
+      "unit": "7.2",
+      "step": 7,
+      "question": "G12",
+      "title": "One statement",
+      "text": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude."
+      ],
+      "fix": "",
+      "by": "kept: checker, 1 run(s), 2026-12-01"
+    }
+  ],
+  "inputs": {
+    "script.json": "3408f6c2c62281db5e5388a4947cfee3d9e0d81ef7135e4ce0f25bc44eacf782",
+    "cited statements": "1e8d4faabb0f56a0a0e56f43b023a7f607791f1b98407a305e61fbac60aa9e3c",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "53f42f8088f57fefd4afe885dd7d1ccf7b093ae1c50ef4150c878b868e3d196b",
+    "samples/script.json": "ffd42d1105d811cebd033d4e5c54bf8b44f27b03a3a68573668d3f3cb660309e"
+  },
+  "round": 0,
+  "units": 32,
+  "closed": 32,
+  "sent": 0,
+  "answers_sha256": {},
+  "wrote": {
+    "grounding-judgement.json": "f3370e2b2fef636aac5149ee84d962e1ba10e647c553f50fead2e3c76571abc2"
+  }
+}

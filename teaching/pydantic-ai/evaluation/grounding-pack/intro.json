@@ -1,0 +1,122 @@
+{
+  "lesson": "intro",
+  "story_style": "note",
+  "question": "What will this course teach you?",
+  "answer": "How an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "A question for a model",
+      "body": [
+        "Your program has a question for a language model. Something has to carry it there and bring an answer back. This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "Your program has a question for a language model. Something has to carry it there, and bring an answer back. This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on.",
+      "cited": []
+    },
+    {
+      "step": 2,
+      "title": "The agent holds the conversation",
+      "body": [
+        "Agents are Pydantic AI's primary interface for interacting with LLMs. Running the agent means conducting a conversation with the LLM until a final response is reached."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "Agents are Pydantic AI's primary interface for interacting with language models. Running an agent means conducting a conversation with the model, until a final response is reached. The first lesson follows a run from start to finish.",
+      "cited": [
+        {
+          "id": "agent-001",
+          "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "Agents are Pydantic AI's primary interface for interacting with LLMs."
+        },
+        {
+          "id": "agent-run-005",
+          "text": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+          "source_id": "docs-index",
+          "heading": "Putting it together: a bank support agent",
+          "quote": "[Run the agent](agent.md#running-agents) asynchronously, conducting a conversation with the LLM until a final response is reached."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Tools let the model act",
+      "body": [
+        "Function tools provide a mechanism for models to perform actions and retrieve extra information. The LLM decides to use a tool and asks the agent to call it. The agent runs the tool and sends the result back."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "Function tools provide a mechanism for models to perform actions, and retrieve extra information. The model decides to use a tool, and asks the agent to call it. The agent runs the tool, and sends the result back. The second lesson shows this loop turning.",
+      "cited": [
+        {
+          "id": "function-tools-001",
+          "text": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+          "source_id": "docs-tools",
+          "heading": "Function Tools",
+          "quote": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response."
+        },
+        {
+          "id": "tool-call-loop-002",
+          "text": "The LLM decides to use a tool and asks the agent to call it, in the example `roll_dice()`.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over LLM: LLM decides to use<br>a tool\n\n    LLM ->> Agent: Call tool<br>roll_dice()"
+        },
+        {
+          "id": "tool-call-loop-003",
+          "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over Agent: Rolls a six-sided die\n\n    Agent -->> LLM: ToolReturn<br>\"4\""
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "An answer you can rely on",
+      "body": [
+        "The `Agent` class constructor takes an `output_type` argument. If validation of the output fails, the agent is prompted to try again. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result."
+      ],
+      "note": null,
+      "background": "A constructor is the function that creates an object, and an argument is a value passed to a function. Validation means checking that data has the expected form, and to raise an error is how code signals a problem.",
+      "narration": "You can give the agent an output type. If validation of the output fails, the agent is prompted to try again. And a run that hits a limit raises an error, instead of returning a result. The last lesson shows how these guards work, and what they cost.",
+      "cited": [
+        {
+          "id": "structured-output-001",
+          "text": "The `Agent` class constructor takes an `output_type` argument that takes one or more types or output functions.",
+          "source_id": "docs-output",
+          "heading": "Structured output data {#structured-output}",
+          "quote": "The [`Agent`][pydantic_ai.Agent] class constructor takes an `output_type` argument that takes one or more types or [output functions](#output-functions)."
+        },
+        {
+          "id": "output-validation-002",
+          "text": "If validation of the output fails, the agent is prompted to try again.",
+          "source_id": "docs-index",
+          "heading": "Putting it together: a bank support agent",
+          "quote": "If validation fails, the agent is [prompted to try again](agent.md#reflection-and-self-correction)."
+        },
+        {
+          "id": "usage-limits-003",
+          "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+          "source_id": "docs-agent",
+          "heading": "Usage Limits",
+          "quote": "A run that hits a limit raises [`UsageLimitExceeded`][pydantic_ai.exceptions.UsageLimitExceeded] instead of returning a result."
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Built from the documentation",
+      "body": [
+        "Every fact in this course is tied to an exact passage of the Pydantic AI documentation. Each lesson shows the version it was built from, and lists its sources. This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "Every fact in this course is tied to an exact passage of the Pydantic AI documentation. Each lesson shows the version it was built from, and lists its sources. This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on. Let us begin.",
+      "cited": []
+    }
+  ]
+}

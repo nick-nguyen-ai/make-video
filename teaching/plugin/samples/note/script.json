@@ -1,0 +1,86 @@
+{
+  "id": "intro",
+  "title": "How Pydantic AI agents work",
+  "question": "What will this course teach you?",
+  "answer": "How an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on.",
+  "level": "beginner",
+  "story_style": "note",
+  "prerequisite": "You can read simple Python functions, and you know what a language model is.",
+  "assumed_terms": [
+    "Python",
+    "function",
+    "language model"
+  ],
+  "terms": [],
+  "steps": [
+    {
+      "title": "A question for a model",
+      "body": [
+        "Your program has a question for a language model. Something has to carry it there and bring an answer back. This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on."
+      ],
+      "narration": "Your program has a question for a language model. Something has to carry it there, and bring an answer back. This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on.",
+      "cites": []
+    },
+    {
+      "title": "The agent holds the conversation",
+      "body": [
+        "Agents are Pydantic AI's primary interface for interacting with LLMs. Running the agent means conducting a conversation with the LLM until a final response is reached."
+      ],
+      "narration": "Agents are Pydantic AI's primary interface for interacting with language models. Running an agent means conducting a conversation with the model, until a final response is reached. The first lesson follows a run from start to finish.",
+      "cites": [
+        "agent-001",
+        "agent-run-005"
+      ]
+    },
+    {
+      "title": "Tools let the model act",
+      "body": [
+        "Function tools provide a mechanism for models to perform actions and retrieve extra information. The LLM decides to use a tool and asks the agent to call it. The agent runs the tool and sends the result back."
+      ],
+      "narration": "Function tools provide a mechanism for models to perform actions, and retrieve extra information. The model decides to use a tool, and asks the agent to call it. The agent runs the tool, and sends the result back. The second lesson shows this loop turning.",
+      "cites": [
+        "function-tools-001",
+        "tool-call-loop-002",
+        "tool-call-loop-003"
+      ]
+    },
+    {
+      "title": "An answer you can rely on",
+      "body": [
+        "The `Agent` class constructor takes an `output_type` argument. If validation of the output fails, the agent is prompted to try again. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result."
+      ],
+      "narration": "You can give the agent an output type. If validation of the output fails, the agent is prompted to try again. And a run that hits a limit raises an error, instead of returning a result. The last lesson shows how these guards work, and what they cost.",
+      "background": "A constructor is the function that creates an object, and an argument is a value passed to a function. Validation means checking that data has the expected form, and to raise an error is how code signals a problem.",
+      "cites": [
+        "structured-output-001",
+        "output-validation-002",
+        "usage-limits-003"
+      ]
+    },
+    {
+      "title": "Built from the documentation",
+      "body": [
+        "Every fact in this course is tied to an exact passage of the Pydantic AI documentation. Each lesson shows the version it was built from, and lists its sources. This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on."
+      ],
+      "narration": "Every fact in this course is tied to an exact passage of the Pydantic AI documentation. Each lesson shows the version it was built from, and lists its sources. This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on. Let us begin.",
+      "cites": []
+    }
+  ],
+  "check_questions": [],
+  "built_from": {
+    "statements": {
+      "agent-001": 1,
+      "agent-run-005": 1,
+      "function-tools-001": 1,
+      "tool-call-loop-002": 1,
+      "tool-call-loop-003": 1,
+      "structured-output-001": 1,
+      "output-validation-002": 1,
+      "usage-limits-003": 1
+    },
+    "source_versions": [
+      "v2.77.0"
+    ],
+    "checked": "2026-12-01"
+  }
+}

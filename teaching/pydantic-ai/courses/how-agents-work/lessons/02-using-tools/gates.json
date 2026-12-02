@@ -1,0 +1,200 @@
+{
+  "script": {
+    "passed": false,
+    "exact_checks": "passed",
+    "grounding_judgement": "7 blocking, 12 advisory; 26 sentences traced",
+    "blocking_problems": [
+      {
+        "step": 3,
+        "dimension": "CITED",
+        "severity": "blocking",
+        "sentence": "The dice function is registered with the `@agent.tool_plain` decorator, which registers tools that do not need access to the agent context.",
+        "problem": "G2 no, 3 of 3 runs: The dice function is registered with the `@agent.tool_plain` decorator",
+        "fix": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context."
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "severity": "blocking",
+        "sentence": "The dice function is registered with the `@agent.tool_plain` decorator, which registers tools that do not need access to the agent context.",
+        "problem": "G3 no, 3 of 3 runs: The dice function is registered with the `@agent.tool_plain` decorator",
+        "fix": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context."
+      },
+      {
+        "step": 7,
+        "dimension": "CITED",
+        "severity": "blocking",
+        "sentence": "The dice game reads it as the output, the final value returned from running the agent.",
+        "problem": "G2 no, 3 of 3 runs: The dice game reads it as the output | The dice game reads it as the output, the final value returned from running the agent.",
+        "fix": "\"Output\" refers to the final value returned from running an agent."
+      },
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "severity": "blocking",
+        "sentence": "The dice game reads it as the output, the final value returned from running the agent.",
+        "problem": "G3 no, 3 of 3 runs: The dice game reads it as the output | The dice game reads it as the output, the final value returned from running the agent.",
+        "fix": "The LLM constructs the final response and sends it to the agent. \"Output\" refers to the final value returned from running an agent."
+      },
+      {
+        "step": "lesson",
+        "dimension": "ANSWERS THE QUESTION",
+        "severity": "blocking",
+        "sentence": "How does an agent get something done that a model cannot do by itself?",
+        "problem": "G8 no, 2 of 3 runs: How does an agent get something done that a model cannot do by itself?",
+        "fix": "Add a last step that answers it: you register a function as a tool, the model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response."
+      },
+      {
+        "step": 3,
+        "dimension": "CITATION",
+        "severity": "blocking",
+        "sentence": "The dice function is registered with the `@agent.tool_plain` decorator, which registers tools that do not need access to the agent context.",
+        "problem": "no cited statement says this",
+        "by": "script (support list)"
+      },
+      {
+        "step": 7,
+        "dimension": "CITATION",
+        "severity": "blocking",
+        "sentence": "The dice game reads it as the output, the final value returned from running the agent.",
+        "problem": "no cited statement says this",
+        "by": "script (support list)"
+      }
+    ],
+    "advisory_problems": [
+      {
+        "step": 2,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Function tools are the answer.",
+        "problem": "G12 no, 1 of 3 runs: Function tools are the answer.",
+        "fix": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response."
+      },
+      {
+        "step": 3,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "So the model gets the dice function's docstring as the tool's description.",
+        "problem": "G2 no, 1 of 3 runs: So the model gets the dice function's docstring as the tool's description.",
+        "fix": "The docstring of a tool is passed to the LLM as the description of the tool."
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "severity": "advisory",
+        "sentence": "So the model gets the dice function's docstring as the tool's description.",
+        "problem": "G3 no, 1 of 3 runs: So the model gets the dice function's docstring as the tool's description.",
+        "fix": "The docstring of a tool is passed to the LLM as the description of the tool."
+      },
+      {
+        "step": 3,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "So the model gets the dice function's docstring as the tool's description.",
+        "problem": "G12 no, 2 of 3 runs: So the model gets the dice function's docstring as the tool's description.",
+        "fix": "The docstring of a tool is passed to the LLM as the description of the tool."
+      },
+      {
+        "step": 4,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "It does not answer yet.",
+        "problem": "G12 no, 3 of 3 runs: It does not answer yet.",
+        "fix": "The LLM decides to use a tool and asks the agent to call it."
+      },
+      {
+        "step": 5,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+        "problem": "G12 no, 1 of 3 runs: The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+        "fix": "The agent runs the tool and sends the result back to the LLM as a tool return."
+      },
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The agent runs that tool as well and returns its result.",
+        "problem": "G12 no, 1 of 3 runs: The agent runs that tool as well and returns its result.",
+        "fix": "The agent runs the tool and sends the result back to the LLM as a tool return."
+      },
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+        "problem": "G12 no, 3 of 3 runs: The same loop turns again | The same loop turns again: the model asks, the agent runs, the result goes back.",
+        "fix": "After receiving a tool result, the LLM may decide to use another tool."
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+        "problem": "G12 no, 3 of 3 runs: , but it can be changed for the whole agent or for a specific tool. | The default retry count is 1, but it can be changed for the whole agent or for a specific tool. | but it can be changed for the whole agent or for a specific tool",
+        "fix": "The default retry count is 1."
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The agent runs the tools the LLM asks for.",
+        "problem": "G12 no, 3 of 3 runs: The agent runs the tools the LLM asks for. | the tools the LLM asks for",
+        "fix": "The agent runs the tool and sends the result back to the LLM as a tool return."
+      },
+      {
+        "step": "lesson",
+        "dimension": "STORY STYLE",
+        "severity": "advisory",
+        "sentence": "The last step answers the opening question and names a limit or cost.",
+        "problem": "G9 no, 2 of 3 runs: The last step answers the opening question and names a limit or cost.",
+        "fix": "End on a step that answers the opening question and names a limit or cost of the loop."
+      },
+      {
+        "step": "lesson",
+        "dimension": "COURSE FIT",
+        "severity": "advisory",
+        "sentence": "One spelling per term: agent, model (LLM on first use)",
+        "problem": "G10 no, 1 of 3 runs: One spelling per term: agent, model (LLM on first use)",
+        "fix": "Write language model (LLM) at first use, then use model for it throughout; do not alternate between model and LLM."
+      }
+    ],
+    "first_time_reader": "answered opening question: True; blocking items: 0",
+    "reader_blocking_items": [],
+    "reader_items_declared_assumed": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-12-01"
+  },
+  "scene": {
+    "passed": false,
+    "scene_plan": "missing",
+    "scene_plan_problems": [],
+    "result": "failed or missing",
+    "date": ""
+  },
+  "build": {
+    "passed": false,
+    "result": "lesson OK: 7 nodes, 8 steps, no overlaps, 1 warning(s)",
+    "page_text_matches_script": false,
+    "text_mismatches": [
+      "step 3: \"The `@agent.tool_plain` decorator registers tools that do no...\"",
+      "step 3: \"A docstring is the short description written as text at the ...\"",
+      "step 4: \"At the start of the dice game run, the agent sends the promp...\"",
+      "step 4: \"The LLM decides to use a tool and asks the agent to call it....\"",
+      "step 7: \"Output is the final value returned from running an agent. Th...\"",
+      "step 8: \"When a dice call goes wrong...\""
+    ],
+    "pictures_reviewed": 8,
+    "could_not_do": [
+      "scene check fails only on the number 2 from 'a second tool' in the approved script (pending owner decision)",
+      "one build warning kept: code panel line 3 is over 38 characters; it must stay exactly as scene-plan.json gives it",
+      "phone width (375 px, real mobile viewport): the page has no sideways scroll, but the engine draws the diagram 520 px wide inside a 321 px sideways-scrolling box, and the play bar sits over the top of the diagram",
+      "Play all could not be timed: the browser pane was hidden; Next was clicked and works",
+      "the green ok badge of your-program (step 7) floats above the laptop screen (engine badge position)",
+      "the retry budget's single slot is small on the tray (kit drawing)",
+      "the message counts per step are my reading of the cited statements, not counts the source states; the retry budget's total of 1 rests on 'The default retry count is 1.', a sentence pending owner decision",
+      "dark theme not checked"
+    ],
+    "date": "2026-12-01"
+  }
+}

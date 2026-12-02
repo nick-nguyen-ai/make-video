@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What changed from the first direction</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+.cn td:nth-child(2){color:var(--muted)}
+.cn td{font-size:13.5px;line-height:1.45}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1040px; min-height: 1500px; background: var(--panel)">
+<p class="pp-label">Review note</p>
+<h1 class="ps-h1" style="font-size: 34px; margin-top: 6px">What changed from the first direction, and why</h1>
+<p class="ps-lede" style="font-size: 17px">The first direction was warm and editorial: paper, pastel fills and a coral accent. Player is a different product voice: an internal learning tool that should read as confident and plain. The drawing, the accent's meaning, the type, the layout and the connections were all redesigned. Only the component model and the catalogue carried over.</p>
+
+<table class="ps-table cn" style="margin-top: 24px">
+<tr><th style="width: 140px">Aspect</th><th>Paper and coral (withdrawn)</th><th>Player (now)</th><th style="width: 230px">Why</th></tr>
+<tr><td>Voice</td><td>Calm, editorial, warm</td><td>Plain, high contrast, corporate</td><td>Lessons must read as a company's own learning product.</td></tr>
+<tr><td>Palette</td><td>Eight pastel fill pairs plus coral</td><td>Four grey or white block faces, one yellow</td><td>Fewer colours, so the one accent carries meaning.</td></tr>
+<tr><td>What the accent means</td><td>Coral for key ideas, active outlines and focus</td><td>Yellow only for what is happening now, plus the one part we do not own</td><td>A reader's eye goes straight to the action.</td></tr>
+<tr><td>Type</td><td>System fonts, which differ by machine</td><td>Instrument Sans and JetBrains Mono, bundled, open licence</td><td>Offline pages and videos must look the same everywhere.</td></tr>
+<tr><td>Corners and depth</td><td>14 px cards, soft shadows, tinted boxes</td><td>Square panels, no shadows, one hard yellow offset on the key idea</td><td>Nothing soft or decorative.</td></tr>
+<tr><td>Blocks</td><td>Hairline faces in family colours; glyph pressed flat onto the top face</td><td>Solid blocks with rounded corners, 2 px ink outline, ground shadow; glyph stands upright</td><td>Upright glyphs read at small sizes, and colour no longer names the family.</td></tr>
+<tr><td>Active</td><td>Coral outline and a coral mark on the ground</td><td>Yellow pad under the part and a yellow name tag</td><td>Visible at a glance from across the page.</td></tr>
+<tr><td>Idle</td><td>Faded to 40 percent, see-through</td><td>Opaque ghost greys</td><td>Lines no longer show through idle parts.</td></tr>
+<tr><td>Failure</td><td>Red outline and a cross badge</td><td>The part turns grey and a red cross replaces its glyph</td><td>Failure reads the same whatever the part's colour.</td></tr>
+<tr><td>Outside our control</td><td>A dashed cloud, only that shape</td><td>Yellow faces and a dashed outline, on any shape</td><td>A hosted model is a block, not a cloud, yet still not ours.</td></tr>
+<tr><td>Canvas</td><td>No grid shown</td><td>Dot grid, 22 px</td><td>Gives the diagram a surface without competing with lines.</td></tr>
+<tr><td>Notes and labels</td><td>Tinted coral boxes</td><td>Solid pills: black, green for success, red for failure</td><td>Emphasis is a fill, never a tint.</td></tr>
+<tr><td>Page layout</td><td>Diagram plus a side card</td><td>Three columns: course steps, diagram with a dark play dock, scrolling explanation</td><td>The learner always sees where they are in the lesson.</td></tr>
+<tr><td>Phone</td><td>The desktop layout stacked</td><td>Own layout: compact bar, segmented progress, steps on demand, sticky Back and Next</td><td>Controls stay under the thumb while the text scrolls.</td></tr>
+<tr><td>Connections</td><td>Three line kinds drawn per lesson</td><td>Nine styles and five packets, each a component with metadata</td><td>A ranking program can now choose lines too.</td></tr>
+</table>
+
+<div class="ps-cols" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px">
+<div>
+<h2 class="ps-h2">What stayed</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--body)">
+<li>Two layers: fourteen base shapes and one glyph per component.</li>
+<li>The fifteen domains and every component id.</li>
+<li>The metadata shape, with three fields added: <code>type</code> tells components, connections and packets apart; optional <code>known_as</code> lists product names for search; optional <code>count</code> says what a lane or tray counts. Fills now come from the four Player faces, and looks is "player".</li>
+<li>All hard rules: no overlapping text, offline, tokens only, vendor neutral, phone width, new component equals new glyph plus entry.</li>
+</ul>
+</div>
+<div>
+<h2 class="ps-h2">Decisions to confirm</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--body)">
+<li><b style="color: var(--ink)">Yellow does two jobs.</b> The brief asks for yellow parts we do not own and a yellow pad for what is active. They differ by form: a dashed outline against a pad under the part.</li>
+<li><b style="color: var(--ink)">Dark top bar.</b> In dark, the bar is near-black with a yellow rule and mark, so a full yellow bar does not outshine the active pad.</li>
+<li><b style="color: var(--ink)">Phone exception.</b> One vertical line is allowed when a narrow screen leaves no room on the ground directions.</li>
+</ul>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1040,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

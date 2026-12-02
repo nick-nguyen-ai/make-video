@@ -1,0 +1,432 @@
+{
+  "verdicts": {
+    "b49ee7e4567c222ecb228b21e62e787742abd9395209c6f6d3e7d3001b8d9e4e": {
+      "unit": "1.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "818003b4530c02008e01d1e9e92efb0f069c588317023241fdc69c73ac9b1cd5": {
+      "unit": "1.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9c30a634f21d76360eb450195c5c7e3fae4b5e84d4dfcdd966ea9d78d198912e": {
+      "unit": "1.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-001",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "4df684b09d299b46d2e694b40aebb2980b9b385ef52b57bbf0479531a63eae37": {
+      "unit": "1.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "8a0213a5fcdc0abc1ecdd55d9984c03372efc0e481e238517435326925f448f9": {
+      "unit": "step 1",
+      "answers": {
+        "G6": "yes",
+        "G7": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "42f20076f5ed8ac7144047a5630a1d47420daf0c14b9fb629520880bae98ddd8": {
+      "unit": "2.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c4b01a5e09ed9170997aa30e2ced4fed6b3b0c417d4176e5994bdbe75ee4366d": {
+      "unit": "2.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "evals-and-harness-004",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "9ef2d6af16d0cb44f107069d48d39800eb2dc94b59d3d44eca1785cca935de5d": {
+      "unit": "2.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "1a75220641339372406df6aa4414bf18c10ebd2978c7d9ec340e2bb8c8e56612": {
+      "unit": "step 2",
+      "answers": {
+        "G7": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "faf8cc06589e260f6c5a9e90302e5bf19fbd50e9abfa8a8c4d78be2b10983b45": {
+      "unit": "3.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "0db370777cdc7a59de2530e02d4617394d2ddf49f0939b5c1f1ce0ed30387bdf": {
+      "unit": "3.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-002",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "bf013634c95243316db3122abb84b2f3e4674e2a532dd440b6a5d8ae465953d2": {
+      "unit": "3.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "f6ab72855eb8e0534c2a2490273cb5287d3732a511f5d0017d838a8413b8a95e": {
+      "unit": "3.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "5c735ec2eb581b31520eb682133ee201146e37a76a0311e51a12741d9411406c": {
+      "unit": "3.5",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "b7e33fb7358f82769081a2ef955c1675aaed471036a9be1901f20923cb2a1f3e": {
+      "unit": "step 3",
+      "answers": {
+        "G7": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "617eacb48da3eadc0162de4fb98ee24ca036507210bd77967206f22cc05eaa2c": {
+      "unit": "4.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "587417facf8d81374247a8ed11874c3d1c8c418fe46734ad93c3530d8af89ee4": {
+      "unit": "4.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "what-is-an-agent-004",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "15622228084242f1b668900a6dfad0fe6214a5e0b71b56e10d54c01d67ed6a53": {
+      "unit": "4.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "6dcda55fe0c8188f6d24382f4c6c05691e171daafe07f81a261ece79339c5d5b": {
+      "unit": "step 4",
+      "answers": {
+        "G7": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "a6a5dd5cc939396a6ca2ba039ce55545b7b34969afae7395ef219e4ad9b2b2e2": {
+      "unit": "5.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "6a615e0fea7c228af4b6863444b12839d9e5eb813354fa36075bda77914fc6b4": {
+      "unit": "5.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "0506eedb157ed7db0adfb7d325cb7e378820c630bb71dd8268f81260145f741f": {
+      "unit": "5.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "446ae722694fa72d7d7271777ed80b88257ecb0895e0903438ece2a685f2a67e": {
+      "unit": "5.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "d0e55db48f3d2945570a0b1aabb83b981728f8e2776e67c6c375ef107fd5955a": {
+      "unit": "step 5",
+      "answers": {
+        "G7": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "41de49ee4c270394088ca20a5542d6d8ddbacf3945b542a9ebdbd0daafd32aaf": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "This course teaches what a model needs around it to work as an agent.",
+        "G9": "It answers its question in the first two steps."
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "d7ecc685e7a06b397ad6fa27aa70f2a46163a1b507a6c36eab085eefeb4ad5b9": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G11": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "This course teaches what a model needs around it to work as an agent.",
+        "G9": "It answers its question in the first two steps.",
+        "G11": "Your program has a question for a language model."
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 24,
+      "sent": 12
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-01",
+      "units": 25,
+      "sent": 12
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 2
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 25,
+      "sent": 0
+    },
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 25,
+      "sent": 1
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    }
+  ],
+  "imported": "nothing to import"
+}

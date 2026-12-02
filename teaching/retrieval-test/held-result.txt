@@ -1,0 +1,30 @@
+﻿36 cases. All fields: top-1  75.0%  top-3  94.4%  (lenient  80.6% /  94.4%)
+  MISS l16 | Your own output validator, a Python function that checks and can fail. | want ['guardrail', 'evaluator'] | got ['function', 'guardrail', 'health-check']
+  MISS l20 | The agent calls a tool, a Python function in our own program, and gets the result back. | want ['call-and-reply'] | got ['external-call', 'call-and-reply', 'blocked-route']
+  MISS l22 | The prompts and the user's message travelling to the model. | want ['request'] | got ['failure', 'request', 'response']
+  MISS b02 | The LLM, the model that reads the prompt and writes the next words. | want ['language-model'] | got ['prompt', 'language-model', 'command-line']
+  MISS b16 | The worker that pulls jobs off the queue one at a time. | want ['background-worker'] | got ['queue', 'background-worker', 'dead-letter-queue']
+  MISS b18 | The browser, running the React app the customer actually sees. | want ['browser'] | got ['web-app', 'mobile-app', 'browser']
+  MISS b30 | The dashboard with the request rate and error rate graphs. | want ['dashboard'] | got ['metric', 'dashboard', 'rate-limiter']
+  MISS b42 | The node pulls the new image from the registry when the pod is scheduled. | want ['call-and-reply'] | got []
+  MISS b44 | The primary database keeps the read replica in the other region up to date, change by change. | want ['stream-flow'] | got ['ghost-link', 'call-and-reply', 'external-call']
+
+Switch off one field (change in top-1 / top-3, negative = that field helps):
+  without id             top-1  83.3% ( +8.3)  top-3  91.7% ( -2.8)
+  without name           top-1  83.3% ( +8.3)  top-3  91.7% ( -2.8)
+  without represents     top-1  72.2% ( -2.8)  top-3  91.7% ( -2.8)
+  without aliases        top-1  63.9% (-11.1)  top-3  88.9% ( -5.6)
+  without known_as       top-1  75.0% ( +0.0)  top-3  94.4% ( +0.0)
+  without suits          top-1  75.0% ( +0.0)  top-3  94.4% ( +0.0)
+  without summary        top-1  75.0% ( +0.0)  top-3  91.7% ( -2.8)
+  without description    top-1  77.8% ( +2.8)  top-3  94.4% ( +0.0)
+  without tags           top-1  75.0% ( +0.0)  top-3  94.4% ( +0.0)
+  without example_scene  top-1  77.8% ( +2.8)  top-3  94.4% ( +0.0)
+  without not_for        top-1  77.8% ( +2.8)  top-3  97.2% ( +2.8)
+
+Only these fields:
+  id+name                                          top-1  47.2%  top-3  66.7%
+  id+name+represents                               top-1  63.9%  top-3  83.3%
+  id+name+represents+aliases                       top-1  75.0%  top-3  91.7%
+  id+name+represents+aliases+known_as+suits        top-1  75.0%  top-3  94.4%
+  id+name+represents+aliases+known_as+suits+summary top-1  75.0%  top-3  97.2%

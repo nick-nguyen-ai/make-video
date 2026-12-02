@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-look="coral" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>3D scene</title>
+<!-- The real lesson engine draws this scene. Only the colours and fonts below are new. -->
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  .scene { display: block; width: 100vw; height: 100vh; max-height: none; min-width: 0; }
+
+  /* one palette for every prototype: white, grey and yellow blocks with black outlines */
+  :root[data-look] {
+    --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --grid: rgba(17, 17, 17, 0.075); --scene-ink: #111; --scene-muted: #9a9a96;
+    --blk-line: #111; --blk-shadow: rgba(0, 0, 0, 0.16);
+    --pad: rgba(255, 204, 0, 0.32); --coral: #111;
+    --lane: #fff; --lane-line: #111;
+    --tag-fill: #fff; --tag-ink: #111; --tag-drop: #111;
+    --k-req: #111; --k-res: #ffcc00; --k-event: #ffcc00; --k-bad: #d92d20;
+    --note-ink: #fff;
+    --ghost-top: #ededea; --ghost-left: #d2d2cd; --ghost-right: #e2e2de; --ghost-line: #a9a9a4; --ghost-ink: #8f8f8a;
+  }
+  .node.k-client, .node.k-person { --top: #f4f4f1; --side: #cfcfca; }
+  .node.k-service { --top: #ffffff; --side: #cfcfca; }
+  .node.k-worker { --top: #ededea; --side: #bdbdb7; }
+  .node.k-external { --top: #ffcc00; --side: #d6a800; }
+  .node.k-db, .node.k-cache { --top: #ffffff; --side: #cfcfca; }
+  [data-look="coral"] .note.tone-accent { --n: #111; --nl: #111; --lead: #111; }
+  [data-look="coral"] .note.tone-event { --n: #111; --nl: #111; --lead: #111; }
+  [data-look="coral"] .note.tone-ok { --n: #0b7a3b; --nl: #0b7a3b; --lead: #0b7a3b; }
+  [data-look="coral"] .note.tone-bad { --n: #d92d20; --nl: #d92d20; --lead: #d92d20; }
+  .is-active .label .tag-box { fill: #ffcc00; }
+  .link-line { stroke-width: 2; }
+
+  /* dark: the same blocks on a dark stage */
+  :root[data-skin="dark"][data-look] { --grid: rgba(255, 255, 255, 0.075); --scene-ink: #e9e9e6; --scene-muted: #77777a; --blk-shadow: rgba(0, 0, 0, 0.55); --pad: rgba(255, 204, 0, 0.22); --coral: #ffcc00; }
+  [data-skin="dark"][data-look="coral"] .note.tone-accent, [data-skin="dark"][data-look="coral"] .note.tone-event { --n: #ffcc00; --nl: #ffcc00; --lead: #ffcc00; }
+  [data-skin="dark"][data-look="coral"] .note.tone-accent text, [data-skin="dark"][data-look="coral"] .note.tone-event text { fill: #111; }
+  /* plain: no floor grid, for a canvas that brings its own */
+  :root[data-skin="plain"][data-look] { --grid: transparent; }
+</style>
+</head>
+<body>
+<svg id="scene" class="scene" role="img" aria-label="3D diagram of the current step"></svg>
+<script src="engine/shapes.js"></script>
+<script src="engine/layout.js"></script>
+<script src="engine/scene.js"></script>
+<script src="lesson.js"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    document.documentElement.dataset.skin = q.get('skin') || 'light';
+    var lesson = window.LESSON, NS = window.Lessons;
+    var states = NS.foldStates(lesson.steps);
+    var scene = new NS.Scene(document.querySelector('#scene'), lesson);
+    var i = Math.max(0, Math.min(states.length - 1, (+q.get('step') || 4) - 1));
+    scene.show(states[i], null);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "output-validation-008": {
+    "verdict": "verified",
+    "note": "The source bullet under 'How output retries are enforced' reads: 'Tool output path (output_type=ToolOutput(...), structured outputs): the output retry budget is the default per-tool limit.' The statement keeps the 'tool output path' qualifier, keeps 'default', and its gloss 'used for structured outputs' mirrors the source's own parenthetical. Nothing is added. The rest of the bullet (per-tool overrides via ToolOutput(max_retries=N)) is omitted, but the word 'default' already signals that the limit can be overridden, so the statement is not misleading alone. Any lesson sentence using it must keep 'on the tool output path'."
+  }
+}

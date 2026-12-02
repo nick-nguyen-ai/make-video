@@ -1,0 +1,22 @@
+{
+  "form": "visual",
+  "version": 3,
+  "target": "05-a-good-harness",
+  "checked": "2026-12-02",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [],
+  "inputs": {
+    "script.json": "e7a152a31691333f8e0e05c46bc87abdc69a6681ed53cade7a415271370f542b",
+    "cited statements": "6111bca475d3d24b97f2d704aa3015eb2ea0fd70ea7cbebb07d4165c2deb1914",
+    "pictures": "592caa9dc6aaedc85baa28755a196564d639f2f46504867eb8c6ea1e784434b0"
+  },
+  "round": 0,
+  "units": 25,
+  "closed": 25,
+  "sent": 0,
+  "answers_sha256": {},
+  "wrote": {}
+}

@@ -1,0 +1,29 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "Walkthrough rule 'A feature is introduced by first showing what goes wrong without it' is not met. Instructions are introduced straight away, and neither this step nor step 2 shows the dice game missing its rules. Step 2 ends with 'The dice game will fill that container in the next steps', which announces the components but shows no gap.",
+        "fix": "Open the step with a gap sentence about the example and keep the rest: \"So far the dice game has only the player's message, and no rules for judging it. Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.\" (body becomes about 58 words)"
+      },
+      {
+        "step": 4,
+        "dimension": "STORY",
+        "sentence": "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
+        "problem": "Walkthrough rule 'A feature is introduced by first showing what goes wrong without it' is not met. The model is introduced without first showing that the dice game has nothing to send its rules and message to.",
+        "fix": "Open the step with: \"The dice game has rules now, but no model to read them. An agent can have an optional default LLM model. The model can also be specified when running the agent.\" (body becomes about 56 words)"
+      },
+      {
+        "step": 6,
+        "dimension": "STORY",
+        "sentence": "Output is the final value returned from running an agent. An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "problem": "Walkthrough rule 'A feature is introduced by first showing what goes wrong without it' is not met. Output and the end-of-run rule are introduced without first showing the gap, which is that nothing has yet told the dice game when its conversation is over. The body is already at 60 words, so the fix trades words rather than adding them.",
+        "fix": "Replace the body with: \"Nothing tells the dice game when its run is over. Output is the final value returned from running an agent. An agent may specify a structured output type: the datatype the LLM must return when a run ends. The dice game specifies none, so any plain text response is the output, and the run ends when it arrives.\" (about 58 words; the optional 'if specified' is kept as 'may specify')"
+      }
+    ],
+    "notes": "Grounding (meaning, conditions, omissions, background) is clean in every step. Every factual sentence matches a cited statement, and no qualifier is dropped in a way that misleads. Borderline sentences that were accepted: (a) Step 3, 'They go in the `instructions` parameter': the source says 'can be defined via', a harmless tightening for the static case. (b) Step 5 drops 'asynchronously' from the bank-example quote. That is correct here, because the dice game uses run_sync. (c) Step 8 sets 'no limit to how many messages' next to the default request limit and calls it 'a separate guard'. The framing is the lesson's own, but the same sentence discloses the limit, so a beginner is not misled. (d) Step 2 lists only some of the agent's components (no tools, dependencies, settings or capabilities). It says 'a set of components' and does not claim the list is complete. Background passages in steps 1, 2, 4 and 5 are general, correct, and free of numbers and API names. Story: step 1 shows a situation, the dice game appears in every step, and step 1's 'Something has to carry that question' covers the problem-first rule for the agent itself in step 2. Step 8 answers the opening question in compressed form ('a conversation the agent held for it, from message to output'), which matches the pack's answer together with steps 5 to 7, and it names a limit (the default request limit). The problem-first rule was read as applying to each component step that introduces a new feature (3, 4 and 6), but not to step 8, which is the closing limit. The caller can overrule that reading, in which case the lesson would pass. Not checkable from the pack: narration is null in every step, so there is nothing to compare with the body, and the pack has no picture data for 'The picture changes first, and the text says why'."
+  }
+}

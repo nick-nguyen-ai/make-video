@@ -1,0 +1,66 @@
+{
+  "id": "tool-retries",
+  "title": "Tool retries",
+  "description": "How a failed tool call is handed back to the model so it can try again, and how many times that is allowed.",
+  "understand_before": [
+    "output-validation"
+  ],
+  "statements": [
+    {
+      "id": "tool-retries-001",
+      "text": "Validation errors from function tool parameter validation and from structured output validation can be passed back to the model with a request to retry.",
+      "source_id": "docs-agent",
+      "heading": "Reflection and self-correction",
+      "quote": "Validation errors from both function tool parameter validation and [structured output validation](output.md#structured-output) can be passed back to the model with a request to retry.",
+      "critical": false
+    },
+    {
+      "id": "tool-retries-002",
+      "text": "You can raise `ModelRetry` from within a tool or output function to tell the model it should retry generating a response.",
+      "source_id": "docs-agent",
+      "heading": "Reflection and self-correction",
+      "quote": "You can also raise [`ModelRetry`][pydantic_ai.exceptions.ModelRetry] from within a [tool](tools.md) or [output function](output.md#output-functions) to tell the model it should retry generating a response.",
+      "critical": true
+    },
+    {
+      "id": "tool-retries-003",
+      "text": "The default retry count is 1.",
+      "source_id": "docs-agent",
+      "heading": "Reflection and self-correction",
+      "quote": "The default retry count is **1** but can be altered for the [entire agent]",
+      "critical": true
+    },
+    {
+      "id": "tool-retries-004",
+      "text": "The retry count can be altered for the entire agent with `retries` or `AgentRetries`, for a specific tool, or for outputs.",
+      "source_id": "docs-agent",
+      "heading": "Reflection and self-correction",
+      "quote": "can be altered for the [entire agent][pydantic_ai.agent.Agent.__init__] with `retries` or [`AgentRetries`][pydantic_ai.agent.AgentRetries], a [specific tool][pydantic_ai.agent.Agent.tool], or [outputs][pydantic_ai.agent.Agent.__init__].",
+      "critical": true
+    },
+    {
+      "id": "tool-retries-005",
+      "text": "In the example, a single tool is given its own retry count with `@agent.tool(retries=2)`.",
+      "source_id": "docs-agent",
+      "heading": "How output retries are enforced",
+      "quote": "@agent.tool(retries=2)\ndef get_user_by_name(ctx: RunContext[DatabaseConn], name: str) -> int:",
+      "critical": true
+    },
+    {
+      "id": "tool-retries-006",
+      "text": "Tool retries are tracked per tool.",
+      "source_id": "docs-agent",
+      "heading": "How output retries are enforced",
+      "quote": "Tool retries are tracked per tool — see [Tool Execution, Retries, and Failures](tools-advanced.md#tool-retries)",
+      "critical": false
+    },
+    {
+      "id": "tool-retries-007",
+      "text": "You can access the current retry count from within a tool, output validator, or output function via `ctx.retry`.",
+      "source_id": "docs-agent",
+      "heading": "Reflection and self-correction",
+      "quote": "You can access the current retry count from within a tool, output validator, or output function via [`ctx.retry`][pydantic_ai.tools.RunContext.retry].",
+      "critical": true
+    }
+  ]
+}

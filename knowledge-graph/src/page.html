@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Room Note Graph</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="stage">
+  <div class="card">
+    <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="title">notes · Common Room · live graph</span><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between night and day look">DAY</button></div>
+    <div class="rule"></div>
+    <header class="header">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#111114" stroke="#2a2c40"/>
+          <circle cx="14" cy="15" r="3.4" fill="#7c5cff"/><circle cx="27" cy="13" r="2.6" fill="#12a87b"/>
+          <circle cx="25" cy="27" r="3.8" fill="#e8590c"/><circle cx="12" cy="27" r="2.2" fill="#2f6fde"/>
+          <path d="M14 15 27 13 25 27 12 27 14 15 25 27" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"/>
+        </svg>
+        <div>
+          <div class="brand-name">Common Room</div>
+          <div class="brand-sub"><span class="live">● LIVE</span> · <span id="day">day 3</span> · <span class="demo">demo data</span></div>
+        </div>
+      </div>
+      <div class="stat"><div class="stat-label">NOTES</div><div class="stat-num" id="stat-notes">0</div><div class="stat-cap">in the room</div></div>
+      <div class="stat"><div class="stat-label">LINKS</div><div class="stat-num" id="stat-links">0</div><div class="stat-cap">between notes</div></div>
+      <div class="stat"><div class="stat-label">AGENTS</div><div class="stat-num">6</div><div class="stat-cap">one room</div></div>
+      <div class="stat"><div class="stat-label">ASKED TWICE</div><div class="stat-num">0</div><div class="stat-cap">times, ever</div></div>
+    </header>
+    <section class="graph-panel">
+      <div class="graph-caption">‹ NOTE GRAPH · LIVE · DRAG · SCROLL TO ZOOM · CLICK A NOTE</div>
+      <div class="graph-status" id="status">AGENTS SAVING NOTES</div>
+    </section>
+    <section class="bottom">
+      <div class="feed-panel">
+        <div class="panel-head"><span>AGENTS → NOTES</span><span>live</span></div>
+        <div class="feed"><div class="feed-inner" id="feed-inner"></div></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="composer-input" type="text" maxlength="80" placeholder="Type an update, e.g. “We decided the price is $59”" aria-label="Update to save">
+          <button type="submit" id="composer-send">Update</button>
+        </form>
+      </div>
+      <div class="vault-panel">
+        <div class="panel-head"><span>ROOM · FOLDERS</span><span>shared by every agent</span></div>
+        <div class="cards" id="cards"></div>
+        <div class="log-head">LIVE LOG · links, searches, saves</div>
+        <div class="log"><div class="log-inner" id="log-inner"></div></div>
+        <div class="detail" id="detail" hidden>
+          <div class="panel-head"><span>NOTE · DETAIL</span><button type="button" class="detail-close" id="detail-close" aria-label="Close note detail">Close ×</button></div>
+          <div class="detail-body" id="detail-body"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <canvas id="graph"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "intro",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "its loop"
+      ],
+      "fix": "The loop of the agent is not described here; a beginner only guesses it means repeating steps."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "external services"
+      ],
+      "fix": "No example of what an external service is (for instance a web API)."
+    }
+  ],
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168"
+  },
+  "round": 2,
+  "units": 6,
+  "closed": 0,
+  "sent": 6,
+  "answers_sha256": {
+    "run-1": "82ed3381d67cfbaa3d780621fea05422774aa5751067a00e5e5c6faf99a47b86"
+  },
+  "wrote": {
+    "reader-report.json": "a79070de3ef1f24dc2ec205f01db6b72133553302f65e3cb7fc16cb62662628e"
+  }
+}

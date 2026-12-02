@@ -1,0 +1,159 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "04-guardrails-and-hooks",
+  "run": 1,
+  "reader_file": "5-04-guardrails-and-hooks.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "More than the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "guardrails",
+          "fix": "Never says what a guardrail is in plain words; only implied by the sentence."
+        },
+        {
+          "q": "R3",
+          "quote": "compounding errors",
+          "fix": "Not explained what compounding means here."
+        }
+      ]
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "You decide what may run",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "tiered permission system",
+          "fix": "Does not say what the tiers are or what tiered means."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Reading and editing the tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "Grep",
+          "fix": "Tool name never explained as a search tool."
+        },
+        {
+          "q": "R3",
+          "quote": "additional directories",
+          "fix": "Unclear which directories are meant."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Allow rules",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Deny rules",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "disallowedTools",
+          "fix": "Does not say where this setting is written or why two spellings."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Permission modes",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "Hooks around the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "lifecycle",
+          "fix": "Does not say what the points in the lifecycle are."
+        },
+        {
+          "q": "R3",
+          "quote": "event",
+          "fix": "Unclear what an event is."
+        }
+      ]
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "PreToolUse hooks fire in every mode",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "You use permission rules (allow and deny), permission modes like plan, and for a firm block a PreToolUse hook that runs before a tool call and can stop it, rather than relying on CLAUDE.md or auto memory.",
+      "check_answers": [
+        "It blocks the listed tools no matter what other settings say.",
+        "It fires before a tool call executes, before any permission-mode check.",
+        "No, in plan mode Claude only reads files and runs read-only commands and does not edit source files."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory."
+      },
+      "problems": []
+    }
+  ]
+}

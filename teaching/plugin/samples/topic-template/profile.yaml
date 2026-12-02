@@ -1,0 +1,40 @@
+mode: review               # review | auto  (auto only after calibration)
+
+roles:
+  builder: claude-main-session
+  checker: claude-fresh-subagent   # separate agent, fresh context, restricted inputs
+  approver: owner
+
+evaluation:
+  questions: 25
+  pass_accuracy: 0.95
+  pass_coverage: 0.95
+  pass_abstention: 0.95
+  pass_critical: 1.0
+  pass_references: 1.0
+
+freshness:
+  max_age_days: 14
+
+sampling:
+  passed_work_reviewed: 0.1
+
+grounding:
+  illustrations: marked
+  retries: 3
+  qualifiers: []           # scope phrases a sentence must keep (settle.py); generic ones are built in
+
+learner:
+  level: beginner
+  language: en
+
+story_style: walkthrough
+
+design:
+  look: kit
+
+voice:
+  engine: kokoro
+  name: am_puck
+
+outputs: [page]            # add video when the optional video tools pass in doctor.py

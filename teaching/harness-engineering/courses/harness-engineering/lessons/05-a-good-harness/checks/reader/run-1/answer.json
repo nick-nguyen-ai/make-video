@@ -1,0 +1,142 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "05-a-good-harness",
+  "run": 1,
+  "reader_file": "6-05-a-good-harness.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "More of everything?",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "A map for the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "internal beta",
+          "fix": "Not explained what a beta is; I guessed it means an early test version."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Promote rules into code",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "custom linters",
+          "fix": "The background explains a linter, but not what makes it custom or how it is enforced."
+        },
+        {
+          "q": "R3",
+          "quote": "multipliers",
+          "fix": "Used as a metaphor with no explanation of what is multiplied."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "A budget for the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "production agents",
+          "fix": "Production is never explained; I guessed it means agents used for real work, not tests."
+        },
+        {
+          "q": "R3",
+          "quote": "spend threshold",
+          "fix": "Not said what is spent or measured in what unit; I guessed money."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Measure it with evals",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "grading logic",
+          "fix": "Background explains grading but not what logic means here; I guessed a scoring rule."
+        },
+        {
+          "q": "R3",
+          "quote": "success criteria",
+          "fix": "Not explained; I guessed the conditions for a pass."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "A good harness for failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "comprehensive evaluation",
+          "fix": "Not linked to evals from step 5 in the same words."
+        },
+        {
+          "q": "R3",
+          "quote": "agentic",
+          "fix": "Never explained, though the course used it earlier; I guessed it means agent-like."
+        }
+      ]
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "Keep the harness simple: a short map instead of a giant instruction file, rules promoted into code like linters and structural tests, a spend budget on the loop, and evals to measure it, adding complexity only when simpler solutions fall short.",
+      "check_answers": [
+        "A map, not a 1,000-page instruction manual.",
+        "Setting a budget, such as max_budget_usd, is a good default for production agents.",
+        "An eval is a test for an AI system: give it an input, then apply grading logic to its output to measure success."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed."
+      },
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,1927 @@
+[
+  {
+    "id": "document-source",
+    "name": "Document source",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "document",
+    "glyph": "folder",
+    "summary": "Raw documents waiting to be loaded into a retrieval flow.",
+    "description": "The original material a retrieval flow starts from, such as manuals, policies, web pages or tickets, still in the form its authors wrote it. Nothing has been extracted, split or indexed yet. A loader reads it and passes the text on. Picture a flat stack of pages with a folder marked on top.",
+    "represents": [
+      "document source",
+      "raw document",
+      "source document",
+      "unprocessed document",
+      "document folder",
+      "input document"
+    ],
+    "aliases": [
+      "source material",
+      "raw content",
+      "uploaded document",
+      "content source",
+      "source files",
+      "original text"
+    ],
+    "suits": [
+      "starting a retrieval flow",
+      "showing where the text comes from",
+      "being read by a loader",
+      "changing and triggering a new load"
+    ],
+    "not_for": [
+      "the agreed record that wins when copies disagree (use source-of-truth)",
+      "the processed, searchable collection (use knowledge-base)",
+      "one ordinary file in a storage or backend lesson (use file)",
+      "a system outside our control that supplies data (use external-system)",
+      "a bucket that holds any kind of object (use object-storage)"
+    ],
+    "confused_with": [
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "it is only content to load and carries no claim of authority or approval"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "the lesson is about feeding documents into retrieval, not about a file as a unit of storage"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "the text is still raw and has not been split, embedded or indexed"
+      },
+      {
+        "id": "dataset",
+        "choose_this_when": "it holds prose for a model to read, not examples for training or testing"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "loader",
+        "chunker",
+        "knowledge-base",
+        "source-of-truth",
+        "freshness-state",
+        "citation"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "object-storage",
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "event"
+      ]
+    },
+    "states": {
+      "active": "being read by the loader now",
+      "dim": "present but not part of this step",
+      "ok": "read in full with no pages skipped",
+      "error": "missing, unreadable or in a format the loader cannot open"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "Needs nothing first. Show it before loader and knowledge-base.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The loader sends a request to the document source and a response carrying the raw text comes back. The document source shows ok and the loader passes the text to the chunker.",
+    "alt_text": "Document source: a flat stack of sheets with a folder mark",
+    "tags": [
+      "retrieval",
+      "input",
+      "storage"
+    ]
+  },
+  {
+    "id": "loader",
+    "name": "Loader",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "block",
+    "glyph": "arrow-into",
+    "summary": "A step that reads raw documents and extracts clean text from them.",
+    "description": "The first working step of a retrieval flow. It opens each document, whatever its format, pulls out the text and useful details such as title, page and date, and drops layout noise like headers and menus. It hands whole documents onward and does not split them. Picture a wide block with an arrow dropping into an open tray on top.",
+    "represents": [
+      "loader",
+      "document loader",
+      "ingestion step",
+      "text extractor",
+      "document parser",
+      "file reader"
+    ],
+    "aliases": [
+      "ingester",
+      "importer",
+      "extraction step",
+      "parsing step",
+      "content reader",
+      "ingestion"
+    ],
+    "suits": [
+      "reading documents of mixed formats",
+      "extracting text and page details",
+      "skipping a document it cannot read",
+      "reloading a document after it changes"
+    ],
+    "not_for": [
+      "cutting text into passages (use chunker)",
+      "turning text into vectors (use embedding-model)",
+      "finding passages for a question at answer time (use retriever)",
+      "a scheduled bulk job over rows of data (use batch-job)",
+      "any worker that takes jobs from a queue (use background-worker)"
+    ],
+    "confused_with": [
+      {
+        "id": "chunker",
+        "choose_this_when": "the work is opening documents and extracting text, not cutting that text into pieces"
+      },
+      {
+        "id": "retriever",
+        "choose_this_when": "it runs ahead of time to bring content in, not at question time to find it"
+      },
+      {
+        "id": "batch-job",
+        "choose_this_when": "the lesson is about document ingestion for retrieval, not bulk data processing in general"
+      },
+      {
+        "id": "tool",
+        "choose_this_when": "it runs as a fixed step of the ingestion flow, not when an agent decides to call it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "document-source",
+        "chunker",
+        "embedding-model",
+        "knowledge-base",
+        "scheduler",
+        "quarantine"
+      ],
+      "sits_between": [
+        [
+          "document-source",
+          "chunker"
+        ],
+        [
+          "document-source",
+          "knowledge-base"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "workflow"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "event"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "reading and extracting text now",
+      "dim": "present but not part of this step",
+      "ok": "extracted the text of every document",
+      "error": "could not open or parse a document"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know document-source.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The document source changes and an event reaches the loader. The loader becomes active, requests the document, and sends the extracted text on to the chunker.",
+    "alt_text": "Loader: a wide block with an arrow into an open tray mark on top",
+    "tags": [
+      "retrieval",
+      "input",
+      "compute",
+      "automation"
+    ]
+  },
+  {
+    "id": "chunker",
+    "name": "Chunker",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "block",
+    "glyph": "split-pieces",
+    "summary": "A step that cuts long text into small passages for search.",
+    "description": "It takes the full text of a document and splits it into pieces small enough to embed and to fit in a model's context. It usually cuts at headings or paragraphs and lets neighbouring pieces overlap a little so no idea is cut in half. Piece size is a trade: too large and search gets vague, too small and meaning is lost. Picture a wide block marked with a long bar cut into three pieces.",
+    "represents": [
+      "chunker",
+      "text splitter",
+      "chunking step",
+      "splitting step",
+      "passage splitter"
+    ],
+    "aliases": [
+      "splitter",
+      "segmenter",
+      "chunking",
+      "text segmentation",
+      "chunk",
+      "passage maker"
+    ],
+    "suits": [
+      "splitting a long document into passages",
+      "choosing a passage size",
+      "overlapping neighbouring passages",
+      "keeping headings with their text"
+    ],
+    "not_for": [
+      "opening documents and extracting text (use loader)",
+      "turning passages into vectors (use embedding-model)",
+      "splitting a model's reply into fields (use structured-output)",
+      "dividing live traffic between destinations (use load-balancer or router)"
+    ],
+    "confused_with": [
+      {
+        "id": "loader",
+        "choose_this_when": "the text is already extracted and the work is deciding where to cut it"
+      },
+      {
+        "id": "embedding-model",
+        "choose_this_when": "it only divides text and produces no vectors"
+      },
+      {
+        "id": "context-window",
+        "choose_this_when": "you mean the step that sizes passages, not the limit they must fit into"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "loader",
+        "embedding-model",
+        "knowledge-base",
+        "vector-store",
+        "context-window",
+        "document-source"
+      ],
+      "sits_between": [
+        [
+          "loader",
+          "embedding-model"
+        ],
+        [
+          "loader",
+          "knowledge-base"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "workflow"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "cutting text into passages now",
+      "dim": "present but not part of this step",
+      "ok": "produced passages of the intended size",
+      "error": "produced empty, oversized or broken passages"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know document-source and loader.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "Text from the loader reaches the chunker. The chunker becomes active and sends three requests, one per passage, to the embedding model.",
+    "alt_text": "Chunker: a wide block with a mark of a long bar cut into three pieces on top",
+    "tags": [
+      "retrieval",
+      "compute",
+      "ai"
+    ]
+  },
+  {
+    "id": "embedding-model",
+    "name": "Embedding model",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "block",
+    "glyph": "to-vector",
+    "summary": "A model that turns text into a list of numbers capturing its meaning.",
+    "description": "A model whose output is a vector, not words. Texts with similar meaning get vectors that sit close together, which is what makes search by meaning possible. The same model must encode both the stored passages and the incoming question, or the two cannot be compared. Picture a wide block marked with a line of text turning into a row of dots.",
+    "represents": [
+      "embedding model",
+      "embedder",
+      "text encoder",
+      "vectorizer",
+      "embedding step"
+    ],
+    "aliases": [
+      "encoder",
+      "embedding",
+      "embeddings model",
+      "vector encoder",
+      "sentence encoder",
+      "bi-encoder"
+    ],
+    "suits": [
+      "turning passages into vectors at ingestion",
+      "turning a question into a vector at search time",
+      "comparing texts by meaning",
+      "re-embedding everything after a model change"
+    ],
+    "not_for": [
+      "a model that writes text or reasons (use language-model)",
+      "the place where vectors are kept (use vector-store)",
+      "the search that compares vectors (use retriever)",
+      "scoring each passage against the question in a second pass (use reranker)"
+    ],
+    "confused_with": [
+      {
+        "id": "language-model",
+        "choose_this_when": "the output is a vector for comparing meaning, not generated text"
+      },
+      {
+        "id": "vector-store",
+        "choose_this_when": "you mean the model that produces the vectors, not the store that keeps and searches them"
+      },
+      {
+        "id": "reranker",
+        "choose_this_when": "it encodes each text on its own, without reading the question and passage together"
+      },
+      {
+        "id": "chunker",
+        "choose_this_when": "the passages already exist and the work is encoding them"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "chunker",
+        "vector-store",
+        "retriever",
+        "knowledge-base",
+        "model-registry",
+        "model-provider"
+      ],
+      "sits_between": [
+        [
+          "chunker",
+          "vector-store"
+        ],
+        [
+          "retriever",
+          "vector-store"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "model-provider",
+        "model-registry"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "encoding text into a vector now",
+      "dim": "present but not part of this step",
+      "ok": "returned a vector for the text",
+      "error": "the text was too long or the model call failed"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model and chunker. Show it before vector-store.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request carrying one passage travels from the chunker to the embedding model. The embedding model shows ok and its response, a vector, goes into the vector store.",
+    "alt_text": "Embedding model: a wide block with a mark of a text line turning into a row of dots on top",
+    "tags": [
+      "ai",
+      "retrieval",
+      "compute"
+    ]
+  },
+  {
+    "id": "reranker",
+    "name": "Reranker",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "block",
+    "glyph": "ranked-bars",
+    "summary": "A second pass that reorders found passages by how well they answer.",
+    "description": "It takes the candidates a first search returned, reads each one together with the question and gives it a relevance score. It then sorts them and keeps only the top few. It is slower and more exact than the first search, so it runs on tens of passages, never the whole collection. Picture a wide block marked with three bars of shrinking length and an up and down arrow.",
+    "represents": [
+      "reranker",
+      "reranking step",
+      "second-pass ranker",
+      "relevance sorter",
+      "cross-encoder",
+      "result reordering"
+    ],
+    "aliases": [
+      "re-ranker",
+      "ranking model",
+      "ranker",
+      "relevance model",
+      "second stage ranking",
+      "top-k filter"
+    ],
+    "suits": [
+      "sorting candidates by relevance",
+      "cutting twenty passages down to five",
+      "fixing a first search that ranks loosely",
+      "merging results from two searches"
+    ],
+    "not_for": [
+      "the first search over the whole collection (use retriever)",
+      "encoding text into vectors (use embedding-model)",
+      "grading the quality of the final answer (use evaluator)",
+      "choosing which path a request takes (use router)",
+      "sorted keyword results for an application page (use search-index)"
+    ],
+    "confused_with": [
+      {
+        "id": "retriever",
+        "choose_this_when": "candidates were already found and the work is to reorder and trim them"
+      },
+      {
+        "id": "evaluator",
+        "choose_this_when": "it scores passages inside the live flow, not finished answers after the fact"
+      },
+      {
+        "id": "embedding-model",
+        "choose_this_when": "it reads the question and passage together and returns a score, not a vector"
+      },
+      {
+        "id": "router",
+        "choose_this_when": "it orders items and keeps the best, and sends nothing down a different path"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "retriever",
+        "language-model",
+        "knowledge-base",
+        "vector-store",
+        "context-window",
+        "citation"
+      ],
+      "sits_between": [
+        [
+          "retriever",
+          "language-model"
+        ],
+        [
+          "retriever",
+          "agent"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "scoring and sorting passages now",
+      "dim": "present but not part of this step",
+      "ok": "returned the passages in a better order",
+      "error": "no passage scored high enough or the scoring failed"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know retriever and knowledge-base.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The retriever sends a response with twenty passages to the reranker. The reranker becomes active, then shows ok and passes the best five on to the language model.",
+    "alt_text": "Reranker: a wide block with a mark of three shortening bars and an up and down arrow on top",
+    "tags": [
+      "retrieval",
+      "ai",
+      "ordering",
+      "compute"
+    ]
+  },
+  {
+    "id": "knowledge-base",
+    "name": "Knowledge base",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "cylinder",
+    "glyph": "book",
+    "summary": "The prepared collection of passages a model can search for answers.",
+    "description": "Everything a retrieval flow has ingested, kept ready to be searched: the passages, where each came from and when it was loaded. It is built from raw documents by loading, splitting and indexing, and it must be refreshed when those documents change. It is the content as a whole, whichever index sits underneath. Picture an upright drum with an open book on top.",
+    "represents": [
+      "knowledge base",
+      "passage collection",
+      "document collection",
+      "corpus",
+      "indexed content",
+      "reference library"
+    ],
+    "aliases": [
+      "KB",
+      "knowledge store",
+      "content library",
+      "retrieval corpus",
+      "indexed documents",
+      "company knowledge"
+    ],
+    "suits": [
+      "holding the passages a model answers from",
+      "being searched by a retriever",
+      "being refreshed when sources change",
+      "showing which content is in scope"
+    ],
+    "not_for": [
+      "the index that stores vectors and finds near ones (use vector-store)",
+      "what an agent keeps from earlier conversations (use memory)",
+      "raw documents not yet processed (use document-source)",
+      "the authoritative original record (use source-of-truth)",
+      "application records kept as nested documents (use document-store)"
+    ],
+    "confused_with": [
+      {
+        "id": "vector-store",
+        "choose_this_when": "you mean the content as a whole, not the vector index used to search it"
+      },
+      {
+        "id": "memory",
+        "choose_this_when": "the content was ingested from documents ahead of time, not written by the agent as it worked"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "it is the processed copy built for search, not the origin that wins a disagreement"
+      },
+      {
+        "id": "document-source",
+        "choose_this_when": "the text has already been split and indexed and is ready to search"
+      },
+      {
+        "id": "search-index",
+        "choose_this_when": "the passages feed a model's answer, not a results page for a person"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "retriever",
+        "document-source",
+        "loader",
+        "chunker",
+        "vector-store",
+        "citation",
+        "freshness-state",
+        "source-of-truth"
+      ],
+      "sits_between": [
+        [
+          "chunker",
+          "retriever"
+        ],
+        [
+          "loader",
+          "retriever"
+        ]
+      ],
+      "can_contain": [
+        "vector-store",
+        "search-index"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "being searched or refreshed now",
+      "dim": "present but not part of this step",
+      "ok": "returned passages that are current",
+      "error": "empty, stale or unreachable"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know document-source. For beginners, show it before retriever and vector-store.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The retriever sends a request to the knowledge base. The knowledge base becomes active and returns a response with three passages, each carrying a citation.",
+    "alt_text": "Knowledge base: an upright drum with an open book mark on top",
+    "tags": [
+      "retrieval",
+      "storage",
+      "ai"
+    ]
+  },
+  {
+    "id": "citation",
+    "name": "Citation",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "retrieval",
+    "base": "cube",
+    "glyph": "quote-mark",
+    "summary": "A pointer from part of an answer to the passage that supports it.",
+    "description": "A small marker attached to a claim in a model's answer that names the document and place the claim came from. It lets a reader open the source and check the claim. A citation that points to nothing, or to a passage that does not say what the answer says, is a failed one. Picture one small cube with a pair of quotation marks on top.",
+    "represents": [
+      "citation",
+      "source reference",
+      "source link",
+      "attribution",
+      "footnote",
+      "quoted source"
+    ],
+    "aliases": [
+      "reference",
+      "source pointer",
+      "grounding reference",
+      "source marker",
+      "supporting passage link",
+      "provenance"
+    ],
+    "suits": [
+      "showing where a claim came from",
+      "letting a reader check an answer",
+      "flagging a claim with no support",
+      "tracing an answer back to its document"
+    ],
+    "not_for": [
+      "the passage or document being pointed to (use knowledge-base or document-source)",
+      "the authoritative record itself (use source-of-truth)",
+      "a label naming which version something is (use version-stamp)",
+      "a record of who did what and when (use audit-log)"
+    ],
+    "confused_with": [
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "you mean the pointer attached to an answer, not the record it points to"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "it says where a claim came from, not which version of a thing is in use"
+      },
+      {
+        "id": "structured-output",
+        "choose_this_when": "you mean one source pointer, not the whole shaped reply that carries it"
+      },
+      {
+        "id": "audit-log",
+        "choose_this_when": "it supports a claim in an answer and does not record an action taken"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "retriever",
+        "knowledge-base",
+        "language-model",
+        "source-of-truth",
+        "document-source",
+        "evaluator",
+        "structured-output"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "structured-output",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being attached to a claim or followed now",
+      "dim": "present but not part of this step",
+      "ok": "points to a passage that supports the claim",
+      "error": "points to nothing or to a passage that does not support the claim"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know knowledge-base and retriever.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The language model sends its response to the user with a citation beside it. The evaluator follows the citation to the knowledge base and the citation shows ok.",
+    "alt_text": "Citation: one small cube with a quotation marks mark on top",
+    "tags": [
+      "retrieval",
+      "governance",
+      "validation",
+      "ai"
+    ]
+  },
+  {
+    "id": "dataset",
+    "name": "Dataset",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "cylinder",
+    "glyph": "rows",
+    "summary": "A stored, versioned collection of examples for training or testing a model.",
+    "description": "A fixed set of example records, each usually an input with the output a good model should give. Teams draw on it to train or tune a model and to test it, and they keep the test part apart from the training part so scores stay honest. It gets a new version whenever examples are added or corrected. Picture an upright drum with four equal rows in a frame on top.",
+    "represents": [
+      "dataset",
+      "example collection",
+      "labelled examples",
+      "training data",
+      "evaluation data",
+      "held-out split"
+    ],
+    "aliases": [
+      "data set",
+      "examples",
+      "sample set",
+      "golden dataset",
+      "training set",
+      "test split",
+      "example records"
+    ],
+    "suits": [
+      "supplying examples to train or tune a model",
+      "supplying test examples to an experiment",
+      "collecting real cases from production",
+      "keeping test examples apart from training ones"
+    ],
+    "not_for": [
+      "a short written list of questions with expected answers (use question-set)",
+      "business data gathered for reports and analysis (use data-warehouse)",
+      "live application records (use relational-database)",
+      "passages a model searches at answer time (use knowledge-base)",
+      "one data file (use file)"
+    ],
+    "confused_with": [
+      {
+        "id": "question-set",
+        "choose_this_when": "it is a large stored collection used for training or testing, not a hand-written list of questions"
+      },
+      {
+        "id": "data-warehouse",
+        "choose_this_when": "the rows are examples chosen to teach or test a model, not business facts for reporting"
+      },
+      {
+        "id": "knowledge-base",
+        "choose_this_when": "the model learns from it or is tested on it and does not search it while answering"
+      },
+      {
+        "id": "relational-database",
+        "choose_this_when": "it is a frozen, versioned set of examples, not live records that change with each request"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "experiment",
+        "evaluator",
+        "question-set",
+        "language-model",
+        "model-registry",
+        "feedback",
+        "model-trace",
+        "version-stamp"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "question-set"
+      ],
+      "contained_by": [
+        "boundary-area",
+        "object-storage"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "being read or added to now",
+      "dim": "present but not part of this step",
+      "ok": "returned the requested examples",
+      "error": "missing, mislabelled or mixed with training examples"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model. Show it before experiment.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The experiment sends a request to the dataset and receives a response with two hundred examples. Later a feedback event arrives and the dataset becomes active as one new example is added.",
+    "alt_text": "Dataset: an upright drum with a mark of four equal rows in a frame on top",
+    "tags": [
+      "evaluation",
+      "storage",
+      "ai"
+    ]
+  },
+  {
+    "id": "question-set",
+    "name": "Question set",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "document",
+    "glyph": "question",
+    "summary": "A written list of test questions, each with its expected answer.",
+    "description": "A curated list of questions that a model or retrieval flow must handle well, each paired with the answer or the facts a good reply must contain. It is small enough for people to read and agree on, and the same list is run again after every change so results can be compared. Picture a flat stack of pages marked with a question mark beside two list lines.",
+    "represents": [
+      "question set",
+      "test questions",
+      "evaluation questions",
+      "benchmark questions",
+      "expected answers",
+      "golden questions"
+    ],
+    "aliases": [
+      "eval set",
+      "test cases",
+      "benchmark",
+      "question list",
+      "golden set",
+      "regression questions"
+    ],
+    "suits": [
+      "checking answers after a change",
+      "agreeing what a good answer contains",
+      "catching a regression before release",
+      "covering hard and edge-case questions"
+    ],
+    "not_for": [
+      "a large stored collection of examples (use dataset)",
+      "one question a user asks right now (use prompt)",
+      "automated tests of ordinary code (use test-suite)",
+      "the step that scores the answers (use evaluator)"
+    ],
+    "confused_with": [
+      {
+        "id": "dataset",
+        "choose_this_when": "it is a short curated list people wrote and reviewed, not a large stored collection of examples"
+      },
+      {
+        "id": "test-suite",
+        "choose_this_when": "the answers are judged for quality and have no single exact pass condition"
+      },
+      {
+        "id": "prompt",
+        "choose_this_when": "the questions are fixed test items run again and again, not one live input to the model"
+      },
+      {
+        "id": "evaluator",
+        "choose_this_when": "you mean the questions and expected answers, not the step that does the scoring"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "evaluator",
+        "experiment",
+        "dataset",
+        "language-model",
+        "prompt-version",
+        "retriever",
+        "reviewer"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "dataset",
+        "repository",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response"
+      ]
+    },
+    "states": {
+      "active": "being run through the system now",
+      "dim": "present but not part of this step",
+      "ok": "every question was run and scored",
+      "error": "questions are out of date or lack expected answers"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model. Show it before evaluator and experiment.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The experiment requests the question set and sends each question to the language model as a request. Each response goes to the evaluator, which compares it with the expected answer.",
+    "alt_text": "Question set: a flat stack of sheets with a mark of a question mark beside two list lines",
+    "tags": [
+      "evaluation",
+      "ai",
+      "validation"
+    ]
+  },
+  {
+    "id": "experiment",
+    "name": "Experiment",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "block",
+    "glyph": "flask",
+    "summary": "One controlled run that compares model or prompt variants on the same questions.",
+    "description": "A planned comparison. It fixes the questions, changes one thing such as the prompt, the model or a retrieval setting, runs every variant and records the scores side by side. Its result is evidence for a decision: keep the change or drop it. Picture a wide block with a laboratory flask on top.",
+    "represents": [
+      "experiment",
+      "evaluation run",
+      "eval run",
+      "comparison run",
+      "variant comparison",
+      "offline evaluation"
+    ],
+    "aliases": [
+      "test run",
+      "benchmark run",
+      "A/B comparison",
+      "trial",
+      "evaluation job",
+      "side-by-side run"
+    ],
+    "suits": [
+      "comparing two prompt versions",
+      "comparing two models on the same questions",
+      "checking a change before release",
+      "recording scores for a decision"
+    ],
+    "not_for": [
+      "the step that scores one answer (use evaluator)",
+      "switching a feature on for some live users (use feature-flag)",
+      "automated tests of ordinary code (use test-suite)",
+      "the step-by-step record of one model run (use model-trace)",
+      "a CI run that builds and ships code (use workflow)"
+    ],
+    "confused_with": [
+      {
+        "id": "evaluator",
+        "choose_this_when": "you mean the whole comparison across variants, not the judging of a single answer"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "the variants run offline on fixed questions, not on live user traffic"
+      },
+      {
+        "id": "test-suite",
+        "choose_this_when": "the outcome is a set of scores to compare, not a strict pass or fail on code"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "the purpose is to measure and compare model behaviour, not to build and deliver software"
+      },
+      {
+        "id": "model-trace",
+        "choose_this_when": "it summarises many runs as scores, not the inner steps of one run"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "evaluator",
+        "question-set",
+        "dataset",
+        "prompt-version",
+        "language-model",
+        "model-registry",
+        "model-trace",
+        "dashboard"
+      ],
+      "sits_between": [
+        [
+          "question-set",
+          "evaluator"
+        ],
+        [
+          "evaluator",
+          "dashboard"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area",
+        "workflow"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "event"
+      ],
+      "emits": [
+        "request",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "running variants and collecting scores now",
+      "dim": "present but not part of this step",
+      "ok": "the run finished and the new variant scored no worse",
+      "error": "the run failed or the new variant scored worse"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know evaluator and question-set.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The experiment sends each question to the language model twice, once per prompt version. The evaluator returns an event for each answer and the experiment shows ok when the new version scores higher.",
+    "alt_text": "Experiment: a wide block with a laboratory flask mark on top",
+    "tags": [
+      "evaluation",
+      "ai",
+      "automation"
+    ]
+  },
+  {
+    "id": "model-trace",
+    "name": "Model trace",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "lane",
+    "glyph": "trace-steps",
+    "summary": "The step-by-step record of one model or agent run.",
+    "description": "A timeline of everything that happened inside a single run: the prompt sent, each model call, each tool call with its input and result, the passages retrieved, and the tokens and time each step used. Steps nest, so one agent turn opens into the calls made within it. People read it to find out why a run gave the answer it did. Picture a long low lane marked with three short bars stepping down to the right.",
+    "represents": [
+      "model trace",
+      "run trace",
+      "agent run record",
+      "run timeline",
+      "step-by-step run record",
+      "reasoning trail"
+    ],
+    "aliases": [
+      "LLM trace",
+      "agent trace",
+      "execution trace",
+      "run history",
+      "call tree",
+      "trajectory",
+      "run log"
+    ],
+    "suits": [
+      "debugging why an agent gave a wrong answer",
+      "seeing which tool calls a run made",
+      "finding the slow or costly step in a run",
+      "saving a real run as a test example"
+    ],
+    "not_for": [
+      "one request followed across several services (use trace)",
+      "plain timestamped text lines from a program (use log)",
+      "a tamper-evident record of who did what (use audit-log)",
+      "what an agent remembers between runs (use memory)",
+      "a number tracked over time (use metric)"
+    ],
+    "confused_with": [
+      {
+        "id": "trace",
+        "choose_this_when": "it follows one model or agent run step by step, not one request hopping between services"
+      },
+      {
+        "id": "log",
+        "choose_this_when": "the steps are structured and nested under one run, not loose text lines"
+      },
+      {
+        "id": "memory",
+        "choose_this_when": "it is kept for people to inspect afterwards and the agent does not read it back"
+      },
+      {
+        "id": "audit-log",
+        "choose_this_when": "the purpose is debugging and quality, not proof of who did what"
+      },
+      {
+        "id": "context-window",
+        "choose_this_when": "it records the whole run over time, not what the model can see at one moment"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "agent",
+        "language-model",
+        "tool-call",
+        "evaluator",
+        "experiment",
+        "dataset",
+        "feedback",
+        "token-budget",
+        "dashboard"
+      ],
+      "sits_between": [
+        [
+          "agent",
+          "evaluator"
+        ],
+        [
+          "agent",
+          "dashboard"
+        ]
+      ],
+      "can_contain": [
+        "tool-call"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response"
+      ]
+    },
+    "states": {
+      "active": "recording a step of the run now",
+      "dim": "present but not part of this step",
+      "ok": "the run was recorded from start to finish",
+      "error": "the record shows a failed step or is incomplete"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know agent, language-model and tool-call.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The agent calls a tool and an event lands on the model trace, which becomes active and gains one step. When the tool returns a failure, a second event arrives and the model trace shows error at that step.",
+    "alt_text": "Model trace: a long low lane with a mark of three short bars stepping down to the right",
+    "tags": [
+      "monitoring",
+      "ai",
+      "evaluation",
+      "ordering"
+    ]
+  },
+  {
+    "id": "model-registry",
+    "name": "Model registry",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "tall-block",
+    "glyph": "tag",
+    "summary": "The catalogue of model versions and which one is approved for use.",
+    "description": "A central place where each trained or selected model is recorded as a numbered version with its origin, its evaluation scores and its stage, such as candidate, production or retired. Other parts of the system ask it which version to load, and promoting or rolling back a model is a change made here. Picture a tall narrow block with shelf lines and a label tag on top.",
+    "represents": [
+      "model registry",
+      "model catalogue",
+      "model version store",
+      "registered model",
+      "model stage",
+      "model lineage"
+    ],
+    "aliases": [
+      "model store",
+      "model hub",
+      "model versions",
+      "model inventory",
+      "checkpoint store",
+      "weights store",
+      "model card index"
+    ],
+    "suits": [
+      "recording a new model version",
+      "promoting a model to production",
+      "rolling back to an earlier model",
+      "answering which model version is live"
+    ],
+    "not_for": [
+      "stored container images (use image-registry)",
+      "the model that does the answering (use language-model)",
+      "the outside company that hosts a model (use model-provider)",
+      "versions of a prompt (use prompt-version)",
+      "code and its history (use repository)",
+      "the label showing one version number (use version-stamp)"
+    ],
+    "confused_with": [
+      {
+        "id": "image-registry",
+        "choose_this_when": "the things stored are model versions with scores and stages, not container images"
+      },
+      {
+        "id": "model-provider",
+        "choose_this_when": "it is our own record of versions, not an outside party serving a model"
+      },
+      {
+        "id": "language-model",
+        "choose_this_when": "you mean the catalogue of versions, not the model that is running"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "you mean the place that holds every version, not the label on one of them"
+      },
+      {
+        "id": "repository",
+        "choose_this_when": "it tracks models and their stages, not source code and commits"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "language-model",
+        "embedding-model",
+        "experiment",
+        "evaluator",
+        "version-stamp",
+        "approval",
+        "deployment",
+        "rollback",
+        "dataset"
+      ],
+      "sits_between": [
+        [
+          "experiment",
+          "deployment"
+        ],
+        [
+          "experiment",
+          "language-model"
+        ]
+      ],
+      "can_contain": [
+        "language-model",
+        "embedding-model",
+        "version-stamp"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "registering or serving a version now",
+      "dim": "present but not part of this step",
+      "ok": "the requested version exists and is approved",
+      "error": "the version is missing, retired or not approved"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know language-model and version-stamp. Experiment helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "tall",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The experiment shows ok and sends an event to the model registry, which records a new version. A deployment then requests the production version and receives it as a response.",
+    "alt_text": "Model registry: a tall narrow block with shelf lines and a label tag mark on top",
+    "tags": [
+      "governance",
+      "storage",
+      "ai",
+      "delivery"
+    ]
+  },
+  {
+    "id": "prompt-version",
+    "name": "Prompt version",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "document",
+    "glyph": "version-mark",
+    "summary": "One saved, numbered revision of a prompt that can be compared or restored.",
+    "description": "A frozen copy of a prompt's wording at one point in time, with a number or name, an author and a note on what changed. Keeping every revision lets a team test a new wording against the old one, know exactly which wording produced an answer, and go back if quality drops. Picture a flat stack of pages marked with a branch line, two dots and a small tag.",
+    "represents": [
+      "prompt version",
+      "prompt revision",
+      "versioned prompt",
+      "prompt snapshot",
+      "prompt template version",
+      "prompt change history"
+    ],
+    "aliases": [
+      "prompt template",
+      "prompt variant",
+      "saved prompt",
+      "prompt draft",
+      "prompt release",
+      "prompt history"
+    ],
+    "suits": [
+      "comparing a new wording with the old one",
+      "restoring an earlier wording after a regression",
+      "knowing which wording produced an answer",
+      "releasing a prompt change with approval"
+    ],
+    "not_for": [
+      "the text sent to the model in this request (use prompt)",
+      "the standing rules a model always follows (use instructions)",
+      "a version label on any other kind of thing (use version-stamp)",
+      "one saved change to code (use commit)",
+      "a version of a model (use model-registry)"
+    ],
+    "confused_with": [
+      {
+        "id": "prompt",
+        "choose_this_when": "the lesson is about which revision of the wording is in use, not the input itself"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "you mean the saved prompt text itself, not a small label that names a version"
+      },
+      {
+        "id": "instructions",
+        "choose_this_when": "the point is that the wording changes over time and each change is kept"
+      },
+      {
+        "id": "commit",
+        "choose_this_when": "the thing revised is a prompt managed for quality, not source code"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "it is model-facing wording that is tested by evaluation, not system settings"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "prompt",
+        "experiment",
+        "evaluator",
+        "question-set",
+        "language-model",
+        "version-stamp",
+        "approval",
+        "rollback",
+        "model-trace"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "repository",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response"
+      ]
+    },
+    "states": {
+      "active": "being loaded or compared now",
+      "dim": "present but not part of this step",
+      "ok": "tested and released for use",
+      "error": "scored worse than the previous revision or was withdrawn"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know prompt and language-model. Version-stamp helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "Two prompt versions stand side by side. The experiment runs the question set with each, the evaluator scores the answers, and the newer prompt version shows error because it scored lower.",
+    "alt_text": "Prompt version: a flat stack of sheets with a mark of a branch line, two dots and a small tag",
+    "tags": [
+      "evaluation",
+      "ai",
+      "governance"
+    ]
+  },
+  {
+    "id": "feedback",
+    "name": "Feedback",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "model-ops",
+    "base": "cube",
+    "glyph": "thumb-up",
+    "summary": "One rating or comment a real person gives on a model's answer.",
+    "description": "A single signal from a person who used the answer: a thumbs up or down, a star count, a correction or a short comment. It is tied to the run that produced the answer, so a bad rating can be traced and turned into a new test example. It is opinion from real use and arrives unevenly, unlike an automatic score. Picture one small cube with a thumbs up hand on top.",
+    "represents": [
+      "feedback",
+      "user rating",
+      "thumbs up",
+      "thumbs down",
+      "user comment",
+      "human rating",
+      "user correction"
+    ],
+    "aliases": [
+      "rating",
+      "reaction",
+      "user signal",
+      "satisfaction signal",
+      "star rating",
+      "vote"
+    ],
+    "suits": [
+      "capturing what a real user thought of an answer",
+      "flagging a bad answer for review",
+      "turning a bad answer into a test example",
+      "comparing automatic scores with human opinion"
+    ],
+    "not_for": [
+      "an automatic score against a standard (use evaluator)",
+      "a person who must approve before the flow continues (use human-approval-step)",
+      "a person checking work before release (use reviewer)",
+      "a number tracked over time (use metric)",
+      "a formal sign-off record (use approval)"
+    ],
+    "confused_with": [
+      {
+        "id": "evaluator",
+        "choose_this_when": "the judgement comes from a real user after the fact, not from an automatic scoring step"
+      },
+      {
+        "id": "human-approval-step",
+        "choose_this_when": "it is given after the answer was delivered and blocks nothing"
+      },
+      {
+        "id": "reviewer",
+        "choose_this_when": "you mean the rating itself, not the person who gives it"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "you mean one person's signal on one answer, not a number aggregated over time"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "it is an informal opinion on quality, not a recorded decision that permits a change"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "model-trace",
+        "dataset",
+        "evaluator",
+        "experiment",
+        "dashboard",
+        "question-set"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "being given by a person now",
+      "dim": "present but not part of this step",
+      "ok": "the person rated the answer as good",
+      "error": "the person rated the answer as bad"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user and language-model. Model-trace and dataset help for what happens next.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "none"
+    },
+    "example_scene": "The user reads the response and a feedback cube appears beside them showing error. It sends an event to the model trace for that run, and the run is added to the dataset.",
+    "alt_text": "Feedback: one small cube with a thumbs up mark on top",
+    "tags": [
+      "people",
+      "evaluation",
+      "ai",
+      "input"
+    ]
+  }
+]

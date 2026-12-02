@@ -1,0 +1,111 @@
+{
+  "lesson": "01-what-a-harness-is",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "1",
+        "sentence": "A turn is one pass through the loop: Claude produces output, and if it includes tool calls, the SDK executes them and the results feed back to Claude automatically.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "1",
+        "sentence": "In the example, in turn 1 Claude calls `Bash` to run `npm test`.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "1",
+        "sentence": "In the example, the session took four turns: three with tool calls and one final text-only response.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "3",
+        "sentence": "In the example, the session took four turns: three with tool calls and one final text-only response.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "4",
+        "sentence": "In the example, the session took four turns: three with tool calls and one final text-only response.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "Bash",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "npm test",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "tool-calling-001": 1,
+        "what-is-an-agent-008": 1,
+        "tool-calling-002": 1,
+        "what-is-an-agent-001": 1,
+        "what-is-an-agent-002": 1,
+        "evals-and-harness-004": 1,
+        "evals-and-harness-005": 1,
+        "evals-and-harness-006": 1,
+        "agent-loop-002": 1,
+        "agent-loop-001": 1,
+        "agent-loop-005": 1,
+        "agent-loop-007": 1,
+        "agent-loop-009": 1,
+        "agent-loop-011": 1,
+        "agent-loop-006": 1,
+        "agent-loop-010": 1
+      },
+      "source_versions": [
+        "2026-12-01"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "370f1c3a648409727124510be8b4c3d97189bab88fb90ab64b2b9ca92cdc5f1b",
+    "statements": "c9da476f370048421d8df3e247c2119e9d70bf72b8b0deb3c66a71a8c9da8e46",
+    "common words": "000e64887e507ef40d381d23481de8176eba8dafe0455a6553ba4a339210eeda",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "eb8d62ada17feed703737d0704715f8a28c88e66c75f61eece1bb37ab7bfa8e2",
+    "qualifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "check code": "c2f62b7bd22b80eb9c35467d1aec2af4e35bb774e05132d616d8654a08e4b0bb"
+  },
+  "sentences": {
+    "settled": 15,
+    "course-meta": 3,
+    "judge": 16
+  },
+  "scene_plan_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "kit_entries": 170
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "4a28932e42abd1f499f2a8c00829ce2b6e25365765026355e2afe16d7bdbb0e2",
+      "support": "d44f272dde6a3390684e6991a438963e4deda51f56807ff226946635c0cbb778",
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+    }
+  }
+}

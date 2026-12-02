@@ -1,0 +1,22 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "01-running-an-agent",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "0545be5657124cd0a90f33a9e9c58a2b29798698491f641c2f59f055cbc33121",
+    "cited statements": "703eb065a2f5377206091d5edb28fc9ebbad7c7b60fb68f6eb2ce7e1e346f00e",
+    "scene-plan.json": "eb37f772228d536134bc2a02324061ed0f64a69e3711d0a974e787e682c3e888"
+  },
+  "units": 9,
+  "extra": {},
+  "skeleton_sha256": "dd21c9cb890a679d1cd3f87f203df43c08b10f4285c925faf2f4537a58cadf63",
+  "round": 1,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

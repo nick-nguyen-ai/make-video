@@ -1,0 +1,107 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "title": "A question for a model",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "title": "Meet the agent",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "title": "Instructions set the rules",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "title": "Choose a model",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "title": "Run the agent",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "title": "The run ends",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "title": "Read the answer",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 8",
+    "scope": "step",
+    "step": 8,
+    "title": "How long can a run be?",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "opening_answer": "",
+    "check_answers": [
+      "",
+      "",
+      ""
+    ],
+    "answers": {
+      "R1": ""
+    },
+    "quotes": {
+      "R1": ""
+    },
+    "problems": []
+  }
+]

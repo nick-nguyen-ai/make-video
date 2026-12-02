@@ -1,0 +1,22 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "02-tools-and-tool-calls",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "3408f6c2c62281db5e5388a4947cfee3d9e0d81ef7135e4ce0f25bc44eacf782",
+    "cited statements": "1e8d4faabb0f56a0a0e56f43b023a7f607791f1b98407a305e61fbac60aa9e3c",
+    "scene-plan.json": "9304052c56e0e4d22deed2088c84505cba88040ade85948cc6c306b80298b7d2"
+  },
+  "units": 8,
+  "extra": {},
+  "skeleton_sha256": "209a347294c1ffb425e3efe0fa34f787fb6b8ff4655dd04d8e542595655b14f5",
+  "round": 1,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

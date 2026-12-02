@@ -1,0 +1,23 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "01-what-a-harness-is",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420"
+  },
+  "units": 9,
+  "extra": {
+    "reader_file": "2-01-what-a-harness-is.txt"
+  },
+  "skeleton_sha256": "bd4728276c58685a4e389dfca3f1a4115fd6a1337bf6ad02a72f881d8d00c21a",
+  "round": 2,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

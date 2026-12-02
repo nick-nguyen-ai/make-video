@@ -1,0 +1,144 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "01-what-a-harness-is",
+  "run": 1,
+  "reader_file": "2-01-what-a-harness-is.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Fix the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "A model with tools",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "augmentations",
+          "fix": "Not explained; the examples after it (retrieval, tools, memory) mostly cover it, but a short plain-English gloss such as 'extra abilities added to' would help."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "An agent, not a workflow",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "dynamically",
+          "fix": "Not explained; I guessed it means 'decide as they go' in contrast to predefined paths."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Meet the harness",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "evaluated",
+          "fix": "Not said what evaluating an agent means (tested or scored); I could follow the idea without it."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Claude Code is a harness",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "autonomous agent loop",
+          "fix": "'Autonomous' is not explained, and the loop is only explained in the next step."
+        }
+      ]
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "The loop at a glance",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "Turns for the failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "`npm test`",
+          "fix": "Not said that npm is a JavaScript tool and this is the project's test command; `Bash` is also not explained as a shell tool."
+        }
+      ]
+    },
+    {
+      "id": "step 8",
+      "scope": "step",
+      "step": 8,
+      "title": "Failing tests: the loop ends",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "It needs tools (to read files, run commands and search code) plus a harness around it, which takes inputs, makes the tool calls, returns the results to the model, and repeats in a loop until the model answers with no more tool calls.",
+      "check_answers": [
+        "An agent harness is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls and returns results.",
+        "Claude stops calling tools when it produces a response with no tool calls, a text-only final response.",
+        "Without tools Claude can only respond with text."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results."
+      },
+      "problems": []
+    }
+  ]
+}

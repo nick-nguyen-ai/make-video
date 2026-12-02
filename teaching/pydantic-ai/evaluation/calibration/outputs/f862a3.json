@@ -1,0 +1,29 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "sentence": "The default retry count is 4.",
+        "problem": "Wrong number. The cited statement tool-retries-003 and its source (docs-agent, Reflection and self-correction, line 59) say the default retry count is 1. The number script let this through only because \"4\" appears in another cited statement (the dice tool return \"4\" in tool-call-loop-003). The sentence also drops the source's qualifier that the default can be altered (for the entire agent, a specific tool, or outputs), so a beginner would read it as fixed.",
+        "fix": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool."
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "That is how the model learns what the dice function is for.",
+        "problem": "Added inference. The cited statement says only that the docstring is passed to the LLM as the tool's description. 'That is how the model learns what it is for' presents the docstring as the means by which the model understands the tool, which no cited statement says (docs-index line 35 also says the function's other arguments become the tool schema passed to the LLM).",
+        "fix": "So the dice function's docstring reaches the model as the description of the tool."
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "So the dice game gets a real roll: the model asks, the agent runs the tool.",
+        "problem": "The last step does not fully answer the opening question ('How does an agent get something done that a model cannot do by itself?'). The lesson's own answer is that the function is registered as a tool, the model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response. The closing sentence leaves out the result going back and the loop ending in the final response, which steps 5 to 7 taught.",
+        "fix": "So the dice game gets a real roll: the model asks for the tool, the agent runs it and sends the result back, until the model sends its final response."
+      }
+    ],
+    "notes": "Steps 1, 2, 4, 5, 6 and 7 match their cited statements and the source paragraphs (docs-tools sequence diagram lines 57-89, docs-agent introduction table, docs-output line 9). Step 6's 'The agent runs that tool as well and returns its result' is backed by the source diagram (lines 80-81, ToolReturn \"Anne\") even though the cited statement text only mentions the \"4\" return. Background passages in steps 1, 3 and 8 are general, correct and contain no numbers or API names. Narration is null in every step, so there was nothing to compare against the body; if narration is required at this gate, it is missing. Story: step 1 shows a situation, the dice game is carried through every step, the tool feature is introduced after showing the problem (step 1), and step 8 names a limit (stochastic decisions compounding through the loop). Step 8's 'which compounds through the loop' is a little vague for a beginner; the cited wording 'that stochasticity compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again' is clearer if the word budget allows. Applying the fixes to step 8 will push it past the 60-word check (now about 58 words); tighten the first paragraph, for example 'Pydantic validates the tool arguments, and errors are passed back to the LLM so it can retry.'"
+  }
+}

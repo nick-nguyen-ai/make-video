@@ -1,0 +1,12 @@
+{
+  "03-reliable-answers": {
+    "passed": true,
+    "problems": [],
+    "notes": "Step 6 checked sentence by sentence against output-validation-005/006 and the surrounding paragraph (docs-output line 721) plus the section it links to (docs-agent, 'How output retries are enforced'). Sentence 1 restates both cited quotes; 'can be set on the agent' is true and not presented as the only place (the source also allows per run and per output tool), so no scope is widened. Sentence 2 is the allowed arithmetic consequence of a budget of 1 and one unit per retry. Sentence 3 openly defers to the documentation; what it does assert is true to the source, which says the budget is enforced 'differently depending on how the model returns its final output'. Two non-blocking observations: (a) that deferral claim rests on docs-agent text that is not among the step's cited statements - adding a statement for it would make the step self-supporting; (b) the source speaks of how the budget is 'enforced' on the text path versus the tool path, and only spells out the exhaustion outcome for the text path, so 'How the budget is enforced differs by how the model returns its output' would track the source wording more closely than 'How an exhausted budget is handled differs by kind of output'. No contradiction with steps 1-5, 7, 8 (step 5 states the same ModelRetry fact; steps 7-8 concern request_limit, a separate guard)."
+  },
+  "function-tools": {
+    "passed": true,
+    "problems": [],
+    "notes": "Step 3 checked against dependencies-001/005/007, function-tools-010/003 and the surrounding source text (docs-dependencies lines 7, 58, 229; docs-tools lines 13-17, 31). Sentence 1 narrows the cited statement to tools (source lists instructions, tools and output validators) - a narrowing, not a widening - and naming the provided data and services 'dependencies' matches the source page's own usage. Sentence 2 restates dependencies-005 and dependencies-007; dropping 'should be the first parameter' implies nothing false for the decorator choice. Sentence 3 restates function-tools-010 with its 'majority of cases' qualifier intact. Sentence 4 restates function-tools-003. No contradiction with step 2 (same decorator split), step 4 (RunContext excluded from the schema) or step 5."
+  }
+}

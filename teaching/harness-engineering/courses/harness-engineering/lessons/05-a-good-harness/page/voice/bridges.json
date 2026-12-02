@@ -1,0 +1,34 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {
+   "step": 1,
+   "after": "Next, we picture a map for the failing tests."
+  },
+  {
+   "step": 2,
+   "before": "We just asked whether more of everything is the answer.",
+   "after": "Now let's see how rules get promoted into code."
+  },
+  {
+   "step": 3,
+   "before": "Earlier, we saw a map given to the agent.",
+   "after": "Let's turn to a budget for the failing tests."
+  },
+  {
+   "step": 4,
+   "before": "So far we saw rules promoted into code.",
+   "after": "Coming up, we measure it with evals."
+  },
+  {
+   "step": 5,
+   "before": "We just saw a budget set for the failing tests.",
+   "after": "Finally, we see a good harness for failing tests."
+  },
+  {
+   "step": 6,
+   "before": "Earlier, we saw how evals measure a system.",
+   "after": "That's the end of this lesson, and of the course."
+  }
+ ]
+}

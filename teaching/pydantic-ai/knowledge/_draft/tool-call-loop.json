@@ -1,0 +1,75 @@
+{
+  "id": "tool-call-loop",
+  "title": "The tool-call loop",
+  "description": "The back-and-forth in a run where the LLM decides to call a tool, the agent runs it and returns the result, until the LLM writes the final response.",
+  "understand_before": [
+    "tool-retries",
+    "usage-limits"
+  ],
+  "statements": [
+    {
+      "id": "tool-call-loop-001",
+      "text": "At the start of the dice game run, the agent sends the prompts to the LLM: the system text and the user's message.",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "Note over Agent: Send prompts\n    Agent ->> LLM: System: \"You're a dice game...\"<br>User: \"My guess is 4\"",
+      "critical": false
+    },
+    {
+      "id": "tool-call-loop-002",
+      "text": "The LLM decides to use a tool and asks the agent to call it, in the example `roll_dice()`.",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "Note over LLM: LLM decides to use<br>a tool\n\n    LLM ->> Agent: Call tool<br>roll_dice()",
+      "critical": true
+    },
+    {
+      "id": "tool-call-loop-003",
+      "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "Note over Agent: Rolls a six-sided die\n\n    Agent -->> LLM: ToolReturn<br>\"4\"",
+      "critical": true
+    },
+    {
+      "id": "tool-call-loop-004",
+      "text": "After receiving a tool result, the LLM may decide to use another tool, in the example `get_player_name()`.",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "Note over LLM: LLM decides to use<br>another tool\n\n    LLM ->> Agent: Call tool<br>get_player_name()",
+      "critical": true
+    },
+    {
+      "id": "tool-call-loop-005",
+      "text": "In the dice game example, after the tool results are returned, the LLM constructs the final response and sends it to the agent as a `ModelResponse`.",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "Note over LLM: LLM constructs final response\n\n    LLM ->> Agent: ModelResponse<br>\"Congratulations Anne, ...\"",
+      "critical": true
+    },
+    {
+      "id": "tool-call-loop-006",
+      "text": "In the message history, a tool call appears as a `ToolCallPart` inside a `ModelResponse`.",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "ModelResponse(\n        parts=[\n            ToolCallPart(\n                tool_name='roll_dice', args={}, tool_call_id='pyd_ai_tool_call_id'\n            )",
+      "critical": true
+    },
+    {
+      "id": "tool-call-loop-007",
+      "text": "In the message history, a tool result appears as a `ToolReturnPart` inside a `ModelRequest`.",
+      "source_id": "docs-tools",
+      "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+      "quote": "ModelRequest(\n        parts=[\n            ToolReturnPart(\n                tool_name='roll_dice',\n                content='4',",
+      "critical": true
+    },
+    {
+      "id": "tool-call-loop-008",
+      "text": "The model's decisions are stochastic, and that compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again.",
+      "source_id": "docs-agent",
+      "heading": "Debugging and Monitoring",
+      "quote": "that stochasticity compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again.",
+      "critical": false
+    }
+  ]
+}

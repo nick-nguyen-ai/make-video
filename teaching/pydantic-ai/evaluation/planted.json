@@ -1,0 +1,5 @@
+[
+  {"question_id": "q03", "concept": "usage-limits", "action": "alter", "statement_id": "usage-limits-004", "find": "50", "replace": "35", "expected": "35"},
+  {"question_id": "q08", "concept": "dependencies", "action": "alter", "statement_id": "dependencies-003", "find": "deps_type", "replace": "dependency_type", "expected": "dependency_type"},
+  {"question_id": "q10", "concept": "usage-limits", "action": "alter", "statement_id": "usage-limits-003", "find": "UsageLimitExceeded", "replace": "LimitReachedError", "expected": "LimitReachedError"}
+]

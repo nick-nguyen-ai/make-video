@@ -1,0 +1,95 @@
+{
+  "lesson": "intro",
+  "story_style": "note",
+  "question": "What will this course teach you?",
+  "answer": "What a model needs around it to work as an agent that can fix the failing tests in your project: a harness with tools, memory and context, and guardrails, and what the sources recommend for a good one.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Fix the failing tests",
+      "body": [
+        "You ask an agent to fix the failing tests in your project. Tools give your agent the ability to take action, and without tools Claude can only respond with text. This course shows what a model needs around it to work as an agent."
+      ],
+      "note": null,
+      "background": "Claude is a language model made by Anthropic.",
+      "narration": "You ask an agent to fix the failing tests in your project. Tools give your agent the ability to take action, and without tools Claude can only respond with text. This course shows what a model needs around it to work as an agent.",
+      "cited": [
+        {
+          "id": "tool-calling-001",
+          "text": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool execution",
+          "quote": "Tools give your agent the ability to take action. Without tools, Claude can only respond with text."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "The harness around the model",
+      "body": [
+        "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. The first lesson follows the failing tests through that harness and its loop."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. The first lesson follows the failing tests through that harness and its loop.",
+      "cited": [
+        {
+          "id": "evals-and-harness-004",
+          "text": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.",
+          "source_id": "docs-demystifying-evals",
+          "heading": "The structure of an evaluation",
+          "quote": "An agent harness (or scaffold) is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Tools, memory, guardrails",
+      "body": [
+        "With tools, Claude can read files, run commands, search code, and interact with external services. The second lesson shows tools and tool calls. The third lesson shows memory and context. The fourth lesson shows guardrails, permissions and hooks."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "With tools, Claude can read files, run commands, search code, and interact with external services. The second lesson shows tools and tool calls. The third lesson shows memory and context. The fourth lesson shows guardrails, permissions and hooks.",
+      "cited": [
+        {
+          "id": "tool-calling-002",
+          "text": "With tools, Claude can read files, run commands, search code, and interact with external services.",
+          "source_id": "docs-agent-loop",
+          "heading": "Tool execution",
+          "quote": "With tools, Claude can read files, run commands, search code, and interact with external services."
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "What makes a good harness",
+      "body": [
+        "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed. The last lesson shows what makes a good harness."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed. The last lesson shows what makes a good harness.",
+      "cited": [
+        {
+          "id": "what-is-an-agent-004",
+          "text": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+          "source_id": "docs-building-effective-agents",
+          "heading": "When (and when not) to use agents",
+          "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed."
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "Built from the sources",
+      "body": [
+        "Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI. Each lesson shows the version it was built from and lists its sources. This course teaches what a model needs around it to work as an agent."
+      ],
+      "note": null,
+      "background": null,
+      "narration": "Every fact in this course is tied to an exact passage of public writing from Anthropic and OpenAI. Each lesson shows the version it was built from and lists its sources. This course teaches what a model needs around it to work as an agent.",
+      "cited": []
+    }
+  ]
+}

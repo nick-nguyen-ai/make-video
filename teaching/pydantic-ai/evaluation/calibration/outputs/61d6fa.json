@@ -1,0 +1,36 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "problem": "Walkthrough rule: a feature is introduced by first showing what goes wrong without it. Step 3 opens straight on the definition of instructions; nothing shows the dice game lacking rules first.",
+        "fix": "Open the body with a glue sentence about the example only, before the definition: \"Nothing yet tells the model how the dice game judges a guess. Instructions are a set of instructions for the LLM, written by the developer.\" (body becomes 56 words)"
+      },
+      {
+        "step": 4,
+        "dimension": "STORY",
+        "sentence": "An agent can have an optional default LLM model.",
+        "problem": "Walkthrough rule: a feature is introduced by first showing what goes wrong without it. Step 4 opens straight on the model definition with no gap shown in the dice game first.",
+        "fix": "\"The dice game has rules now, but no model to read them. An agent can have an optional default LLM model.\" (body becomes 56 words)"
+      },
+      {
+        "step": 6,
+        "dimension": "STORY",
+        "sentence": "Output is the final value returned from running an agent.",
+        "problem": "Walkthrough rule: a feature is introduced by first showing what goes wrong without it. Step 6 opens on the definition of output; the open problem (when does the dice game's conversation stop?) is never posed first. The body is at 58 words, so the fix must replace text, not append.",
+        "fix": "Replace the body with: \"The conversation has started, but when does it stop? Output is the final value returned from running an agent. The dice game specifies no structured output type, the datatype the LLM must return at the end of a run. So any plain text response from the model is used as the output, and the run ends when it arrives.\" (57 words)"
+      },
+      {
+        "step": 8,
+        "dimension": "STORY",
+        "sentence": "The dice game's run was a conversation the agent held for it, from message to output.",
+        "problem": "Walkthrough rule: the last step answers the opening question (\"What happens between asking an agent a question and reading its answer?\"). This recap covers only the middle of the lesson's answer (the conversation); it leaves out the message being sent to the model and the result whose output is the answer. The body is at about 57 words, so the fix replaces text rather than appending.",
+        "fix": "Replace the body with: \"For the dice game, the agent sent the player's message to the model, held a conversation until a final response arrived, and handed back a result holding the output. An agent run might represent an entire conversation, with no limit on how many messages are exchanged. By default, a limit on requests to the model still applies.\" (57 words)"
+      }
+    ],
+    "notes": "MEANING, CONDITIONS, OMISSIONS and BACKGROUND checks pass for steps 1-8 against docs-agent, docs-index, docs-output and docs-tools: every factual sentence matches a cited statement, kept qualifiers ('optional', 'might', 'if one is specified', 'virtually') are intact, and all four background passages are general, correct and free of numbers and API names. Step 5 applies the docs-index sentence (about an async run in the bank example) to run_sync; accepted, because docs-agent says run_sync internally calls run(). Step 8 'A separate guard does exist by default' follows 'no limit to how many messages'. No cited statement says the request limit is independent of the message count, but the sentence only discloses the default request limit (docs-agent default request_limit 50, bounding model turns), so it is accepted. The suggested fix rewords it as 'still applies'. The carried example (dice game) is in every step, step 1 shows a situation rather than a definition, and step 8 names a limit. NARRATION is null in every step, so dimension 5 could not be checked. The rule 'the picture changes first' cannot be checked from the pack. Step 7's result wrapper is introduced by its purpose rather than by a problem; this is not flagged because 'so that you can access other data about the run' is the source's own framing. Each fix uses only glue about the dice game example plus wording from the cited statements, and keeps the step within 60 words."
+  }
+}

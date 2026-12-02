@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the model provides the output schema to the agent as the parameters schema of a special output tool.",
+        "problem": "The direction is reversed. structured-output-007 says the output JSON schema of each output type is provided TO the model as the parameters schema of a special output tool; the model does not provide the schema to the agent. It also drops the purpose stated in structured-output-005 (to make the model return structured data).",
+        "fix": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson, to make it return structured data: the output schema is provided to the model as the parameters schema of a special output tool."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output lines 803-837) says to raise `ModelRetry` to ask the model for another output. Without that, a beginner learns only that it spends budget, not that it is how a custom validator rejects an answer and asks the model to try again. Step 4's retry sentence covers only Pydantic validation, not this validator.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget. (Cite the source sentence 'Raise ModelRetry to ask the model for another output.' from docs-output, Output validators.)"
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement supports this claim. The source paragraph says only which limit counts differs (a global budget on the text path, a per-tool limit on the output-tool path). It says nothing about exhaustion being handled differently by kind of output. This is an unsupported generalisation.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      }
+    ],
+    "notes": "All other subject sentences match their cited statements, with conditions kept. Step 1 uses only the 'no output type' half of structured-output-003, and that half is the one that applies to the example. Step 6 says the budget 'can be set on the agent' and leaves out the per-run and per-output-tool options, which is not misleading. The backgrounds in steps 2, 3 and 5 are general and contain no numbers or API names. Step 3's 'data with named fields' slightly narrows structured data, given that scalar output types exist, but it contradicts nothing in the lesson, so it is not flagged. Narration is null in every step, so there was nothing to compare against the body. If narration is added later, it needs this check. Story (walkthrough): step 1 opens on a situation, not a definition. The bank support agent is carried through all 8 steps. Step 1 shows the problem (plain text output) before step 2 gives the output type. Step 8 answers the opening question (the program gets a `SupportOutput`, and a limit stops a long run with `UsageLimitExceeded`) and names the cost (a limit can cut a good run short). The rule that the picture changes first could not be checked because the pack has no picture data. Not flagged, as minor: step 6 repeats step 5's 'Each `ModelRetry` ... consumes a unit' sentence, and step 8 repeats step 7's `UsageLimitExceeded` sentence. Consider trimming these so each step carries one new idea."
+  }
+}

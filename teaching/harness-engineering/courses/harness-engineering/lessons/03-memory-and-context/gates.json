@@ -1,0 +1,43 @@
+{
+  "script": {
+    "passed": true,
+    "exact_checks": "passed",
+    "grounding_judgement": "0 blocking, 1 advisory; 13 sentences traced",
+    "blocking_problems": [],
+    "advisory_problems": [
+      {
+        "step": 7,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "problem": "G12 no, 1 of 1 runs: For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "fix": ""
+      }
+    ],
+    "first_time_reader": "answered opening question: True; blocking items: 0",
+    "reader_blocking_items": [],
+    "reader_items_declared_assumed": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-12-01"
+  },
+  "scene": {
+    "passed": true,
+    "scene_plan": "passed",
+    "scene_plan_problems": [],
+    "result": "every number and API name on screen is supported",
+    "date": "2026-12-01"
+  },
+  "build": {
+    "passed": true,
+    "result": "lesson OK: 6 nodes, 7 steps, no overlaps",
+    "page_text_matches_script": true,
+    "text_mismatches": [],
+    "pictures_reviewed": 28,
+    "could_not_do": [
+      "Phone width: only checked by the visual checker in a 375 px browser viewport or iframe, not on a real phone",
+      "Checkers shared one browser pane; some redid V7 in their own tab",
+      "Narration and video: not part of this page build (the intro video is built separately)"
+    ],
+    "date": "2026-12-01"
+  }
+}

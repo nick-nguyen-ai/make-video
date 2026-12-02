@@ -1,0 +1,109 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "point": "Your project has failing tests, and a model alone can only respond with text.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "point": "Tools let Claude read files and run commands.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "point": "In an agent, the LLM directs its own tool usage.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "point": "The agent harness is the system around the model that orchestrates the tool calls.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "point": "Claude Code is a flexible agent harness.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "point": "The loop: Claude calls tools, the SDK runs them, and the results feed back to Claude.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "point": "A turn is a single pass through the loop; in turn 1 Claude calls Bash to run npm test.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 8",
+    "scope": "step",
+    "step": 8,
+    "point": "The loop ends when Claude responds with no tool calls.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "S4": ""
+    },
+    "quotes": {
+      "S4": ""
+    },
+    "problems": []
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "tool-calling-001",
+    "text": "Tools give your agent the ability to take action, and without tools Claude can only respond with text.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Tool execution",
+    "quote": "Tools give your agent the ability to take action. Without tools, Claude can only respond with text."
+  },
+  {
+    "id": "evals-and-harness-004",
+    "text": "An agent harness, or scaffold, is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results.",
+    "source_id": "docs-demystifying-evals",
+    "source_version": "2026-12-01",
+    "heading": "The structure of an evaluation",
+    "quote": "An agent harness (or scaffold) is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results."
+  },
+  {
+    "id": "tool-calling-002",
+    "text": "With tools, Claude can read files, run commands, search code, and interact with external services.",
+    "source_id": "docs-agent-loop",
+    "source_version": "2026-12-01",
+    "heading": "Tool execution",
+    "quote": "With tools, Claude can read files, run commands, search code, and interact with external services."
+  },
+  {
+    "id": "what-is-an-agent-004",
+    "text": "For applications built with LLMs, the source recommends finding the simplest solution possible and only increasing complexity when needed.",
+    "source_id": "docs-building-effective-agents",
+    "source_version": "2026-12-01",
+    "heading": "When (and when not) to use agents",
+    "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed."
+  }
+]

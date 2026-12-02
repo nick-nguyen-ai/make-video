@@ -1,0 +1,87 @@
+<title>Harness engineering</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* A yellow course bar with one tab per part; below it, the chosen part fills the screen
+   (the intro video, or one lesson page). The course's own light look: white, grey, one yellow, black ink. */
+:root {
+  --page: #efefec; --panel: #ffffff; --ink: #111111; --muted: #5f5f5c; --line: #dcdcd8;
+  --yellow: #ffcc00; --bar-ink: #3a3200; --stage: #111111;
+  --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--font); display: flex; flex-direction: column; }
+.bar { background: var(--yellow); flex: none; }
+.bar .in { padding-block: 10px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--bar-ink); font-weight: 600; }
+h1 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+nav { display: flex; gap: 2px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav a { flex: none; padding: 8px 12px 9px; color: var(--bar-ink); text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 6px 6px 0 0; white-space: nowrap; }
+nav a .n { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; border: 1.5px solid var(--ink); font-size: 11.5px; color: var(--ink); }
+nav a:hover { background: rgba(0,0,0,.06); }
+nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+nav a[aria-current="page"] { background: var(--page); color: var(--ink); }
+nav a[aria-current="page"] .n { background: var(--ink); color: var(--yellow); }
+main { flex: 1; min-height: 0; display: flex; }
+iframe { flex: 1; width: 100%; border: 0; background: var(--panel); }
+.video { flex: 1; overflow: auto; padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.video .wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 18px; }
+.stage { background: var(--stage); border-radius: 10px; overflow: hidden; }
+video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: var(--stage); }
+.lead { margin: 0; max-width: 62ch; }
+.note { margin: 0; font-size: 13px; color: var(--muted); max-width: 70ch; }
+</style>
+
+<header class="bar"><div class="in">
+  <div class="top"><span class="kicker">Beginner course</span><h1>Harness engineering</h1></div>
+  <nav aria-label="Course parts">
+    <a href="#video">Video</a>
+    <a href="#intro">Intro</a>
+    <a href="#lesson-1"><span class="n">1</span>What a harness is</a>
+    <a href="#lesson-2"><span class="n">2</span>Tools and tool calls</a>
+    <a href="#lesson-3"><span class="n">3</span>Memory and context</a>
+    <a href="#lesson-4"><span class="n">4</span>Guardrails and hooks</a>
+    <a href="#lesson-5"><span class="n">5</span>A good harness</a>
+  </nav>
+</div></header>
+
+<main id="main">
+  <section class="video" id="video-view">
+    <div class="wrap">
+      <div class="stage"><video src="intro.mp4" controls playsinline preload="metadata" aria-label="Course introduction video, 1 minute 22 seconds"></video></div>
+      <p class="lead">What a model needs around it to work as an agent that can fix the failing tests in your project. Watch the 1:22 introduction, then step through the five lessons with the tabs above.</p>
+      <p class="note">Built from public engineering writing and documentation from Anthropic and OpenAI (2026-12-01). Every fact on screen is quoted from those sources. The voice is generated on the computer, not recorded.</p>
+    </div>
+  </section>
+  <iframe id="lesson" title="Lesson" hidden></iframe>
+</main>
+
+<script>
+const pages = {
+  "intro": "00-intro.html",
+  "lesson-1": "01-what-a-harness-is.html",
+  "lesson-2": "02-tools-and-tool-calls.html",
+  "lesson-3": "03-memory-and-context.html",
+  "lesson-4": "04-guardrails-and-hooks.html",
+  "lesson-5": "05-a-good-harness.html"
+};
+const videoView = document.getElementById("video-view");
+const frame = document.getElementById("lesson");
+function show() {
+  const key = location.hash.slice(1) in pages ? location.hash.slice(1) : "video";
+  document.querySelectorAll("nav a").forEach(a => {
+    if (a.getAttribute("href") === "#" + key) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  if (key === "video") { frame.hidden = true; videoView.hidden = false; return; }
+  videoView.hidden = true;
+  videoView.querySelector("video").pause();
+  if (frame.dataset.page !== key) { frame.src = pages[key]; frame.dataset.page = key; frame.title = key; }
+  frame.hidden = false;
+}
+addEventListener("hashchange", show);
+show();
+</script>

@@ -1,0 +1,50 @@
+{
+  "script": {
+    "passed": true,
+    "exact_checks": "passed",
+    "grounding_judgement": "0 blocking, 2 advisory; 21 sentences traced",
+    "blocking_problems": [],
+    "advisory_problems": [
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Any plain text response from the model is then used as the output, and the run ends when it arrives.",
+        "problem": "G12 no, 1 of 1 runs: , and the run ends when it arrives | and the run ends when it arrives",
+        "fix": "Any plain text response from the model is then used as the output, and the run ends when it arrives."
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "A separate guard does exist by default: a limit on requests to the model.",
+        "problem": "G12 no, 1 of 1 runs: A separate guard does exist by default: a limit on requests to the model.",
+        "fix": "A separate guard does exist by default: a limit on requests to the model."
+      }
+    ],
+    "first_time_reader": "answered opening question: True; blocking items: 0",
+    "reader_blocking_items": [],
+    "reader_items_declared_assumed": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-12-01"
+  },
+  "scene": {
+    "passed": true,
+    "scene_plan": "passed",
+    "scene_plan_problems": [],
+    "result": "every number and API name on screen is supported",
+    "date": "2026-12-01"
+  },
+  "build": {
+    "passed": true,
+    "result": "lesson OK: 5 nodes, 8 steps, no overlaps",
+    "page_text_matches_script": true,
+    "text_mismatches": [],
+    "pictures_reviewed": 32,
+    "could_not_do": [
+      "the green ok badge of the dice game (step 7) sits a little to the right of the laptop screen (advisory, V5)",
+      "side column at 1440x900: a strip of the code panel shows under the Back and Next buttons on steps 5 to 8 (field note 25, advisory)"
+    ],
+    "date": "2026-12-01"
+  }
+}

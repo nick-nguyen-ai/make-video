@@ -1,0 +1,71 @@
+{
+  "lesson": "intro",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [
+      "step 1 cites nothing; it must state no fact",
+      "step 5 cites nothing; it must state no fact"
+    ],
+    "facts": [
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "UsageLimitExceeded",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "output_type",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "agent-001": 1,
+        "agent-run-005": 1,
+        "function-tools-001": 1,
+        "tool-call-loop-002": 1,
+        "tool-call-loop-003": 1,
+        "structured-output-001": 1,
+        "output-validation-002": 1,
+        "usage-limits-003": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "72eb99252fa39e5d81e991a9240064a8afd8b0f166ab9cd6f2a6e924b49dedcb",
+    "statements": "c13ae48a6e5b153bc63354b76824d15f87ccf09347e2ed963f49db7e061d1492",
+    "common words": "8cc098c7f7d41def84c109c83635f89f46681149254ccc467e52e07594062719",
+    "style": "625bcbd884102b5bd3ac9b22389b5791899a7a2bc5fe6d8828f0650a15d6461d",
+    "course plan": "9970ebb54c99bdedffa043296c8e506f10164920073ee3de64f6f30bee4455b3",
+    "qualifiers": "faea9d0f5f546e249b898cda57c1406f8d9a4e95244022cde1a8e3504bbb07f7",
+    "check code": "bf5acf5c7e55e9c170e752824c6ff447a1148a41537c7590cbe4e53551ab0e17"
+  },
+  "sentences": {
+    "settled": 4,
+    "course-meta": 11,
+    "judge": 11
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "ff5e68e4bbe2953f8d2b4c9d29911923b31e1f9cf1356c2c6488affb152f5eb8",
+      "support": "6818ac1d3342a7ae6cdcede116700b1716cd89d9689b9a4c167a3dc552ddbf61",
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+    }
+  }
+}

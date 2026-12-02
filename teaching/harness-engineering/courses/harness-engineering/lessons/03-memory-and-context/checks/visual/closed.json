@@ -1,0 +1,463 @@
+{
+  "pictures/1440x900-light/step-01.png": {
+    "unit": "pictures/1440x900-light/step-01.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-light/step-02.png": {
+    "unit": "pictures/1440x900-light/step-02.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-light/step-03.png": {
+    "unit": "pictures/1440x900-light/step-03.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-light/step-04.png": {
+    "unit": "pictures/1440x900-light/step-04.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-light/step-05.png": {
+    "unit": "pictures/1440x900-light/step-05.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-light/step-06.png": {
+    "unit": "pictures/1440x900-light/step-06.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-light/step-07.png": {
+    "unit": "pictures/1440x900-light/step-07.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-01-dark.png": {
+    "unit": "pictures/1440x900-dark/step-01-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-02-dark.png": {
+    "unit": "pictures/1440x900-dark/step-02-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-03-dark.png": {
+    "unit": "pictures/1440x900-dark/step-03-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-04-dark.png": {
+    "unit": "pictures/1440x900-dark/step-04-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-05-dark.png": {
+    "unit": "pictures/1440x900-dark/step-05-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-06-dark.png": {
+    "unit": "pictures/1440x900-dark/step-06-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1440x900-dark/step-07-dark.png": {
+    "unit": "pictures/1440x900-dark/step-07-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-01.png": {
+    "unit": "pictures/1280x720-light/step-01.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-02.png": {
+    "unit": "pictures/1280x720-light/step-02.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-03.png": {
+    "unit": "pictures/1280x720-light/step-03.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-04.png": {
+    "unit": "pictures/1280x720-light/step-04.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-05.png": {
+    "unit": "pictures/1280x720-light/step-05.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-06.png": {
+    "unit": "pictures/1280x720-light/step-06.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-light/step-07.png": {
+    "unit": "pictures/1280x720-light/step-07.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-01-dark.png": {
+    "unit": "pictures/1280x720-dark/step-01-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-02-dark.png": {
+    "unit": "pictures/1280x720-dark/step-02-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-03-dark.png": {
+    "unit": "pictures/1280x720-dark/step-03-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-04-dark.png": {
+    "unit": "pictures/1280x720-dark/step-04-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-05-dark.png": {
+    "unit": "pictures/1280x720-dark/step-05-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-06-dark.png": {
+    "unit": "pictures/1280x720-dark/step-06-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "pictures/1280x720-dark/step-07-dark.png": {
+    "unit": "pictures/1280x720-dark/step-07-dark.png",
+    "answers": {
+      "V1": "yes",
+      "V2": "yes",
+      "V3": "yes",
+      "V4": "yes",
+      "V5": "yes",
+      "V6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "lesson": {
+    "unit": "lesson",
+    "answers": {
+      "V9": "yes"
+    },
+    "statement": "",
+    "quotes": {
+      "V9": "samples/1280x720-light/step-05.png"
+    },
+    "problems": [],
+    "by": "kept: form v2, last result, 2026-12-01",
+    "date": "2026-12-01"
+  }
+}

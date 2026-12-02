@@ -1,0 +1,97 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "point": "The context window holds all information available to Claude during a session.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "point": "Everything accumulates in the context window, and large tool outputs consume a lot of it.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "point": "Context engineering curates what goes into the limited window.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "point": "Compaction summarizes a conversation nearing the limit into a new context window.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "point": "A new session starts with a fresh window; CLAUDE.md files carry knowledge across sessions.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "point": "Auto memory is notes Claude writes itself.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "point": "Both are context, not enforced configuration.",
+    "answers": {
+      "S1": "",
+      "S2": "",
+      "S3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "S4": ""
+    },
+    "quotes": {
+      "S4": ""
+    },
+    "problems": []
+  }
+]

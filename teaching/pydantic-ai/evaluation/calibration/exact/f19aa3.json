@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 3 qualifier: drops \"by default\" from structured-output-007 (\"In the default Tool Output mode, the output JSON schema of each output type (or function) \") in \"Pydantic AI leverages the model's tool calling capability, seen last l\""
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

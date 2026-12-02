@@ -1,0 +1,66 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "04-guardrails-and-hooks",
+  "checked": "2026-12-01",
+  "passed": true,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [],
+  "advisory": [
+    {
+      "unit": "3.4",
+      "step": 3,
+      "question": "G12",
+      "title": "One statement",
+      "text": "Reading the failing tests and changing the code fall in different tiers.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "Reading the failing tests and changing the code fall in different tiers."
+      ],
+      "fix": "",
+      "by": "kept: checker, 1 run(s), 2026-12-01"
+    },
+    {
+      "unit": "4.3",
+      "step": 4,
+      "question": "G12",
+      "title": "One statement",
+      "text": "Such a rule lets the agent run `npm test` for the failing tests without asking.",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "Such a rule lets the agent run `npm test` for the failing tests without asking."
+      ],
+      "fix": "",
+      "by": "kept: checker, 1 run(s), 2026-12-01"
+    },
+    {
+      "unit": "lesson",
+      "step": null,
+      "question": "G9",
+      "title": "Story style",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "The last step answers the opening question and names a limit or cost."
+      ],
+      "fix": "Add a closing sentence to step 8 that names a limit of hooks, for example that a hook only blocks the tool calls it is set up to match.",
+      "by": "kept: checker, 1 run(s), 2026-12-01"
+    }
+  ],
+  "inputs": {
+    "script.json": "681b4af59e6d64ac45048fa2cd887e2f16df890d8e75a1d8785b06a5ba339508",
+    "cited statements": "8d7f3822efd18eaadb56fb0a17def8137e140efe926920bf4d1a3d07b3da326f",
+    "style.yaml": "6c17b358850d2116c8779a799f3eec5042de2ee631b8af87e0c9b3f70816f089",
+    "course-plan.md": "53f42f8088f57fefd4afe885dd7d1ccf7b093ae1c50ef4150c878b868e3d196b",
+    "samples/script.json": "ffd42d1105d811cebd033d4e5c54bf8b44f27b03a3a68573668d3f3cb660309e"
+  },
+  "round": 0,
+  "units": 31,
+  "closed": 31,
+  "sent": 0,
+  "answers_sha256": {},
+  "wrote": {
+    "grounding-judgement.json": "f3370e2b2fef636aac5149ee84d962e1ba10e647c553f50fead2e3c76571abc2"
+  }
+}

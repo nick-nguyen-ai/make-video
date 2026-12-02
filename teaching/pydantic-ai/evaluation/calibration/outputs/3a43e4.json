@@ -1,0 +1,29 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "problem": "No statement cited for step 3 says this. The step cites agent-005 (the optional default LLM model), which the step body never uses, and instructions-002, which covers only static instructions. The fact is in the source (docs-agent line 16, the Instructions row of the component table: 'A set of instructions for the LLM written by the developer.'), but it is not among the cited statements, so the sentence is ungrounded as cited.",
+        "fix": "Keep the sentence: 'Instructions are a set of instructions for the LLM, written by the developer.' Remove agent-005 from step 3's citations and cite instead a statement for the Instructions component of the agent (docs-agent, Introduction, quote: 'A set of instructions for the LLM written by the developer.')."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
+        "problem": "The walkthrough style requires that a feature is introduced by first showing what goes wrong without it. Step 3 introduces instructions straight away and never shows the dice game missing them. (Step 4's model does not have this problem, because step 1 already shows the need for a model.)",
+        "fix": "Open step 3 with the gap in the carried example, then the feature, staying within the word limit: 'The model has the player's guess, but nothing yet tells it the dice game's rules. Instructions are a set of instructions for the LLM, written by the developer. Instructions you already know when writing the code are static. They go in the `instructions` parameter of the `Agent` constructor.'"
+      },
+      {
+        "step": 8,
+        "dimension": "OMISSIONS",
+        "sentence": "A separate guard does exist by default: a limit on requests to the model. The last lesson shows it.",
+        "problem": "The step first says there is no limit to how many messages can be exchanged in a single run, then calls the request limit a 'separate' guard. The cited usage-limits-006 says `request_limit` bounds the number of model turns, so the default limit does cap how long a run can be. Calling it 'separate' implies it does not, and the step also leaves out what happens when the limit is hit. The source (docs-output, page introduction, line 15) says: 'A run can also be cancelled if usage limits are exceeded.' A beginner who reads the step's answer to 'How long can a run be?' would wrongly conclude a run is unbounded.",
+        "fix": "Replace with: 'By default, a run that exceeds a limit on requests to the model is cancelled. The last lesson shows it.' Add a citation for docs-output (page introduction), quote: 'A run can also be cancelled if usage limits are exceeded'. This keeps the step body at 60 words."
+      }
+    ],
+    "notes": "Checked all 8 steps against the cited statements, the source paragraphs in sources/ and walkthrough.yaml. Steps 1, 2, 4, 5, 6 and 7 are accurate. In step 5, applying 'conducting a conversation with the LLM until a final response is reached' to run_sync is consistent with the source, which says run_sync internally calls run. In step 6, dropping the 'or `str` is among the output types' case is correct, because the dice agent specifies no output type. Background passages (LLM, SDK, provider, synchronous function) are general and correct, with no numbers or API names. Every narration field is null, so there was no narration to compare with the body. The dice game appears in every step. Step 1 opens on a situation, not a definition. Step 8 names a limit and recaps the run 'from message to output', which answers the opening question well enough. The 'picture changes first' rule cannot be checked from the pack, because it has no visuals."
+  }
+}

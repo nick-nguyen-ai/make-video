@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 5 uses the name `agent.result_validator`, not found as code in its cited statements"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

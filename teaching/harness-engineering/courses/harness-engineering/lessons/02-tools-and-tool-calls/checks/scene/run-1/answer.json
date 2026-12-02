@@ -1,0 +1,103 @@
+{
+  "form": "scene",
+  "version": 3,
+  "target": "02-tools-and-tool-calls",
+  "run": 1,
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "point": "Fixing the failing tests needs action, and without tools Claude can only respond with text.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "point": "The built-in tools: Bash runs shell commands; Read, Edit and Write work on files.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "point": "Claude requests tool calls; the SDK runs them and the results feed back to Claude.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "point": "Tool descriptions are loaded into the agent's context and steer the tool calls.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "point": "Each tool should have a clear, distinct purpose; more tools are not always better.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "point": "A tool should return only high signal information.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "point": "Claude chooses the tools; you control whether the calls may run.",
+      "answers": {
+        "S1": "yes",
+        "S2": "yes",
+        "S3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "S4": "yes"
+      },
+      "quotes": {
+        "S4": "MCP top three: tool, test-suite, repository. The project holds the code and the failing tests the tools act on, so repository; tool is Bash and the file tools, and test-suite is kept for evals."
+      },
+      "problems": []
+    }
+  ]
+}

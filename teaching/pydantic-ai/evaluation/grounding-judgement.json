@@ -1,0 +1,632 @@
+{
+  "01-running-an-agent": {
+    "support": [
+      {
+        "step": 2,
+        "sentence": "Pydantic AI is the Python AI SDK this course is about.",
+        "statement": "agent-008"
+      },
+      {
+        "step": 2,
+        "sentence": "In it, agents are the primary interface for interacting with LLMs.",
+        "statement": "agent-001"
+      },
+      {
+        "step": 2,
+        "sentence": "You can think of an agent, the `Agent` class, as a container for a set of components.",
+        "statement": "agent-002"
+      },
+      {
+        "step": 3,
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "statement": "instructions-001"
+      },
+      {
+        "step": 3,
+        "sentence": "Instructions you already know when writing the code are static.",
+        "statement": "instructions-002"
+      },
+      {
+        "step": 3,
+        "sentence": "They can be defined via the `instructions` parameter of the `Agent` constructor.",
+        "statement": "instructions-002"
+      },
+      {
+        "step": 4,
+        "sentence": "An agent can have an optional default LLM model.",
+        "statement": "agent-005"
+      },
+      {
+        "step": 4,
+        "sentence": "The model can also be specified when running the agent.",
+        "statement": "agent-005"
+      },
+      {
+        "step": 4,
+        "sentence": "Virtually every model and provider can be used, and they are swappable with a string.",
+        "statement": "agent-006"
+      },
+      {
+        "step": 5,
+        "sentence": "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
+        "statement": "agent-run-003"
+      },
+      {
+        "step": 5,
+        "sentence": "The agent sends the prompts to the LLM, including the user's message.",
+        "statement": "tool-call-loop-001"
+      },
+      {
+        "step": 5,
+        "sentence": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+        "statement": "agent-run-005"
+      },
+      {
+        "step": 5,
+        "sentence": "Running an agent means conducting a conversation with the LLM until a final response is reached.",
+        "statement": "agent-run-005"
+      },
+      {
+        "step": 6,
+        "sentence": "Output is the final value returned from running an agent.",
+        "statement": "agent-run-009"
+      },
+      {
+        "step": 6,
+        "sentence": "An agent can have a structured output type: the datatype the LLM must return at the end of a run, if one is specified.",
+        "statement": "agent-004"
+      },
+      {
+        "step": 6,
+        "sentence": "Any plain text response from the model is then used as the output, and the run ends when it arrives.",
+        "statement": "structured-output-003"
+      },
+      {
+        "step": 7,
+        "sentence": "The run hands back a result.",
+        "statement": "agent-run-004"
+      },
+      {
+        "step": 7,
+        "sentence": "The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
+        "statement": "agent-run-004"
+      },
+      {
+        "step": 7,
+        "sentence": "The output is wrapped in a result so that you can access other data about the run as well.",
+        "statement": "agent-run-011"
+      },
+      {
+        "step": 8,
+        "sentence": "An agent run might represent an entire conversation, and there is no limit to how many messages can be exchanged in a single run.",
+        "statement": "agent-run-006"
+      },
+      {
+        "step": 8,
+        "sentence": "A separate guard does exist by default: a limit on requests to the model.",
+        "statement": "usage-limits-004"
+      }
+    ],
+    "problems": [
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Any plain text response from the model is then used as the output, and the run ends when it arrives.",
+        "problem": "G12 no, 1 of 1 runs: , and the run ends when it arrives | and the run ends when it arrives",
+        "fix": "Any plain text response from the model is then used as the output, and the run ends when it arrives."
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "A separate guard does exist by default: a limit on requests to the model.",
+        "problem": "G12 no, 1 of 1 runs: A separate guard does exist by default: a limit on requests to the model.",
+        "fix": "A separate guard does exist by default: a limit on requests to the model."
+      }
+    ],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 43 units settled by script or kept; written by forms.py"
+  },
+  "02-using-tools": {
+    "support": [
+      {
+        "step": 2,
+        "sentence": "A tool is a function",
+        "statement": "agent-003"
+      },
+      {
+        "step": 2,
+        "sentence": "Function tools are the answer.",
+        "statement": "function-tools-001"
+      },
+      {
+        "step": 2,
+        "sentence": "They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+        "statement": "function-tools-001"
+      },
+      {
+        "step": 2,
+        "sentence": "They are functions that the LLM may call.",
+        "statement": "agent-003"
+      },
+      {
+        "step": 3,
+        "sentence": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.",
+        "statement": "function-tools-003"
+      },
+      {
+        "step": 3,
+        "sentence": "The docstring of a tool is passed to the LLM as the description of the tool.",
+        "statement": "function-tools-007"
+      },
+      {
+        "step": 3,
+        "sentence": "So the model gets the dice function's docstring as the tool's description.",
+        "statement": "function-tools-007"
+      },
+      {
+        "step": 4,
+        "sentence": "The model asks",
+        "statement": "tool-call-loop-002"
+      },
+      {
+        "step": 4,
+        "sentence": "At the start of the dice game run, the agent sends the prompts to the LLM, including the user's message.",
+        "statement": "tool-call-loop-001"
+      },
+      {
+        "step": 4,
+        "sentence": "This time the LLM decides to use a tool.",
+        "statement": "tool-call-loop-002"
+      },
+      {
+        "step": 4,
+        "sentence": "It does not answer yet.",
+        "statement": "tool-call-loop-002"
+      },
+      {
+        "step": 4,
+        "sentence": "It asks the agent to call `roll_dice()`.",
+        "statement": "tool-call-loop-002"
+      },
+      {
+        "step": 4,
+        "sentence": "The LLM decides to use a tool and asks the agent to call it.",
+        "statement": "tool-call-loop-002"
+      },
+      {
+        "step": 5,
+        "sentence": "The agent rolls",
+        "statement": "tool-call-loop-003"
+      },
+      {
+        "step": 5,
+        "sentence": "The agent runs the tool.",
+        "statement": "tool-call-loop-003"
+      },
+      {
+        "step": 5,
+        "sentence": "The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+        "statement": "tool-call-loop-003"
+      },
+      {
+        "step": 6,
+        "sentence": "After receiving a tool result, the LLM may decide to use another tool.",
+        "statement": "tool-call-loop-004"
+      },
+      {
+        "step": 6,
+        "sentence": "In the dice game it asks for another tool the game has, `get_player_name()`.",
+        "statement": "tool-call-loop-004"
+      },
+      {
+        "step": 6,
+        "sentence": "The agent runs that tool as well and returns its result.",
+        "statement": "tool-call-loop-003"
+      },
+      {
+        "step": 6,
+        "sentence": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+        "statement": "tool-call-loop-004"
+      },
+      {
+        "step": 7,
+        "sentence": "In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.",
+        "statement": "tool-call-loop-005"
+      },
+      {
+        "step": 7,
+        "sentence": "Output is the final value returned from running an agent.",
+        "statement": "agent-run-009"
+      },
+      {
+        "step": 8,
+        "sentence": "Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry.",
+        "statement": "function-tools-008"
+      },
+      {
+        "step": 8,
+        "sentence": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+        "statement": "tool-retries-003"
+      },
+      {
+        "step": 8,
+        "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+        "statement": "tool-call-loop-008"
+      }
+    ],
+    "problems": [
+      {
+        "step": "lesson",
+        "dimension": "ANSWERS THE QUESTION",
+        "severity": "blocking",
+        "sentence": "How does an agent get something done that a model cannot do by itself?",
+        "problem": "G8 no, 3 of 3 runs: How does an agent get something done that a model cannot do by itself?",
+        "fix": "Close on the loop: the model asks for the tool, the agent runs it and sends the result back, and this repeats until the model sends its final response."
+      },
+      {
+        "step": 2,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "Function tools are the answer.",
+        "problem": "G12 no, 1 of 1 runs: Function tools are the answer.",
+        "fix": ""
+      },
+      {
+        "step": 4,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "It does not answer yet.",
+        "problem": "G12 no, 1 of 1 runs: It does not answer yet.",
+        "fix": ""
+      },
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The same loop turns again: the model asks, the agent runs, the result goes back.",
+        "problem": "G12 no, 1 of 1 runs: The same loop turns again: the model asks, the agent runs, the result goes back.",
+        "fix": ""
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+        "problem": "G12 no, 1 of 1 runs: The default retry count is 1, but it can be changed for the whole agent or for a specific tool.",
+        "fix": ""
+      },
+      {
+        "step": "lesson",
+        "dimension": "STORY STYLE",
+        "severity": "advisory",
+        "sentence": "The last step answers the opening question and names a limit or cost.",
+        "problem": "G9 no, 1 of 3 runs: The last step answers the opening question and names a limit or cost.",
+        "fix": "Make the last step answer the opening question (register a tool; the model asks, the agent runs it, the result goes back until the final response) and then name the retry limit."
+      }
+    ],
+    "passed": false,
+    "notes": "form grounding v4, one checker first and up to 3 on a dispute, 2 to fail; 4 units settled by script or kept; written by forms.py"
+  },
+  "03-reliable-answers": {
+    "support": [
+      {
+        "step": 1,
+        "sentence": "In that case any plain text response from the model will be used as the output data.",
+        "statement": "structured-output-003"
+      },
+      {
+        "step": 2,
+        "sentence": "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+        "statement": "output-validation-001"
+      },
+      {
+        "step": 2,
+        "sentence": "The `Agent` class constructor takes an `output_type` argument.",
+        "statement": "structured-output-001"
+      },
+      {
+        "step": 2,
+        "sentence": "It supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions.",
+        "statement": "structured-output-002"
+      },
+      {
+        "step": 2,
+        "sentence": "The support agent's output type is `SupportOutput`.",
+        "statement": "output-validation-001"
+      },
+      {
+        "step": 3,
+        "sentence": "Then the model is forced to return structured data or call an output function, which this course leaves out.",
+        "statement": "structured-output-004"
+      },
+      {
+        "step": 3,
+        "sentence": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+        "statement": "structured-output-005"
+      },
+      {
+        "step": 4,
+        "sentence": "Pydantic validates the data returned by the model.",
+        "statement": "structured-output-008"
+      },
+      {
+        "step": 4,
+        "sentence": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.",
+        "statement": "output-validation-001"
+      },
+      {
+        "step": 4,
+        "sentence": "If validation of the output fails, the agent is prompted to try again.",
+        "statement": "output-validation-002"
+      },
+      {
+        "step": 4,
+        "sentence": "So the support program can rely on the shape.",
+        "statement": null
+      },
+      {
+        "step": 4,
+        "sentence": "In the bank support example, the response is guaranteed to be a `SupportOutput`.",
+        "statement": "output-validation-001"
+      },
+      {
+        "step": 5,
+        "sentence": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+        "statement": "output-validation-004"
+      },
+      {
+        "step": 5,
+        "sentence": "For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+        "statement": "output-validation-003"
+      },
+      {
+        "step": 5,
+        "sentence": "A validator can raise `ModelRetry`.",
+        "statement": "output-validation-005"
+      },
+      {
+        "step": 5,
+        "sentence": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "statement": "output-validation-005"
+      },
+      {
+        "step": 6,
+        "sentence": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "statement": "output-validation-005"
+      },
+      {
+        "step": 7,
+        "sentence": "By default, the support agent's run has a request limit.",
+        "statement": "usage-limits-004"
+      },
+      {
+        "step": 7,
+        "sentence": "`request_limit` bounds the number of model turns.",
+        "statement": "usage-limits-006"
+      },
+      {
+        "step": 7,
+        "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+        "statement": "usage-limits-004"
+      },
+      {
+        "step": 7,
+        "sentence": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "statement": "usage-limits-003"
+      },
+      {
+        "step": 7,
+        "sentence": "Restricting requests can be useful in preventing infinite loops or excessive tool calling.",
+        "statement": "usage-limits-005"
+      },
+      {
+        "step": 8,
+        "sentence": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "statement": null
+      },
+      {
+        "step": 8,
+        "sentence": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "statement": "usage-limits-003"
+      },
+      {
+        "step": 8,
+        "sentence": "The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+        "statement": "usage-limits-008"
+      },
+      {
+        "step": 8,
+        "sentence": "A limit can cut a good run short.",
+        "statement": "usage-limits-008"
+      }
+    ],
+    "problems": [
+      {
+        "step": 4,
+        "dimension": "CITED",
+        "severity": "blocking",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "G2 no, 3 of 3 runs: So the support program can rely on the shape.",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 4,
+        "dimension": "MEANING",
+        "severity": "blocking",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "G3 no, 3 of 3 runs: So the support program can rely on the shape.",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 8,
+        "dimension": "CITED",
+        "severity": "blocking",
+        "sentence": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "problem": "G2 no, 2 of 3 runs: not text it must guess at",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "severity": "blocking",
+        "sentence": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "problem": "G3 no, 2 of 3 runs: not text it must guess at",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 1,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "Text is hard to use",
+        "problem": "G2 no, 1 of 3 runs: Text is hard to use",
+        "fix": "Any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 1,
+        "dimension": "MEANING",
+        "severity": "advisory",
+        "sentence": "Text is hard to use",
+        "problem": "G3 no, 1 of 3 runs: Text is hard to use",
+        "fix": "Any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 1,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "The support program would have to guess what the text means.",
+        "problem": "G2 no, 1 of 3 runs: The support program would have to guess what the text means.",
+        "fix": "In that case any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 1,
+        "dimension": "MEANING",
+        "severity": "advisory",
+        "sentence": "The support program would have to guess what the text means.",
+        "problem": "G3 no, 1 of 3 runs: The support program would have to guess what the text means.",
+        "fix": "In that case any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 2,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+        "problem": "G12 no, 3 of 3 runs: The support agent is given an output type: the structured datatype the LLM must return at the end of a run. | an output type: the structured datatype the LLM must return at the end of a run",
+        "fix": "The support agent is given an output type."
+      },
+      {
+        "step": 3,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+        "problem": "G12 no, 3 of 3 runs: , seen last lesson: | seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool | tool calling capability, seen last lesson: the output schema is provided",
+        "fix": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data."
+      },
+      {
+        "step": 4,
+        "dimension": "NOT MISLEADING",
+        "severity": "advisory",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "G5 no, 1 of 3 runs: So the support program can rely on the shape.",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 5,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "A validator can raise `ModelRetry`.",
+        "problem": "G2 no, 1 of 3 runs: A validator can raise `ModelRetry`.",
+        "fix": "Each `ModelRetry` raised in an output validator consumes one unit of the run's output retry budget."
+      },
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "problem": "G12 no, 3 of 3 runs: budget, which defaults to `1` and can be set on the agent | which defaults to `1` and can be set on the agent",
+        "fix": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget."
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "A limit can cut a good run short.",
+        "problem": "G12 no, 1 of 3 runs: A limit can cut a good run short.",
+        "fix": "A run that reaches its `request_limit` can be cut short even when the model has already gathered what it needs."
+      },
+      {
+        "step": "lesson",
+        "dimension": "COURSE FIT",
+        "severity": "advisory",
+        "sentence": "model (LLM on first use)",
+        "problem": "G10 no, 1 of 3 runs: model (LLM on first use)",
+        "fix": "Write 'language model (LLM)' the first time the model is named in step 1."
+      }
+    ],
+    "passed": false,
+    "notes": "form grounding v4, 3 runs, 2 to fail; written by forms.py"
+  },
+  "function-tools": {
+    "passed": true,
+    "problems": [],
+    "notes": "Step 3 checked against dependencies-001/005/007, function-tools-010/003 and the surrounding source text (docs-dependencies lines 7, 58, 229; docs-tools lines 13-17, 31). Sentence 1 narrows the cited statement to tools (source lists instructions, tools and output validators) - a narrowing, not a widening - and naming the provided data and services 'dependencies' matches the source page's own usage. Sentence 2 restates dependencies-005 and dependencies-007; dropping 'should be the first parameter' implies nothing false for the decorator choice. Sentence 3 restates function-tools-010 with its 'majority of cases' qualifier intact. Sentence 4 restates function-tools-003. No contradiction with step 2 (same decorator split), step 4 (RunContext excluded from the schema) or step 5. [Final round: the steps rewritten after round 3 were judged again by a fresh checker; this entry is that judgement. Lesson 3 step 8 uses the corrected sentence given by the round 3 checker.]"
+  },
+  "intro": {
+    "support": [
+      {
+        "step": 2,
+        "sentence": "The agent holds the conversation",
+        "statement": "agent-run-005"
+      },
+      {
+        "step": 2,
+        "sentence": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+        "statement": "agent-001"
+      },
+      {
+        "step": 2,
+        "sentence": "Running the agent means conducting a conversation with the LLM until a final response is reached.",
+        "statement": "agent-run-005"
+      },
+      {
+        "step": 3,
+        "sentence": "Tools let the model act",
+        "statement": "function-tools-001"
+      },
+      {
+        "step": 3,
+        "sentence": "Function tools provide a mechanism for models to perform actions and retrieve extra information.",
+        "statement": "function-tools-001"
+      },
+      {
+        "step": 3,
+        "sentence": "The LLM decides to use a tool and asks the agent to call it.",
+        "statement": "tool-call-loop-002"
+      },
+      {
+        "step": 3,
+        "sentence": "The agent runs the tool and sends the result back.",
+        "statement": "tool-call-loop-003"
+      },
+      {
+        "step": 4,
+        "sentence": "The `Agent` class constructor takes an `output_type` argument.",
+        "statement": "structured-output-001"
+      },
+      {
+        "step": 4,
+        "sentence": "If validation of the output fails, the agent is prompted to try again.",
+        "statement": "output-validation-002"
+      },
+      {
+        "step": 4,
+        "sentence": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "statement": "usage-limits-003"
+      }
+    ],
+    "problems": [],
+    "passed": true,
+    "notes": "form grounding v4, one checker first and up to 1 on a dispute, 1 to fail; 25 units settled by script or kept; written by forms.py"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "script": {
+    "passed": false,
+    "exact_checks": "passed",
+    "grounding_judgement": "6 blocking, 11 advisory; 26 sentences traced",
+    "blocking_problems": [
+      {
+        "step": 4,
+        "dimension": "CITED",
+        "severity": "blocking",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "G2 no, 3 of 3 runs: So the support program can rely on the shape.",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 4,
+        "dimension": "MEANING",
+        "severity": "blocking",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "G3 no, 3 of 3 runs: So the support program can rely on the shape.",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 8,
+        "dimension": "CITED",
+        "severity": "blocking",
+        "sentence": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "problem": "G2 no, 2 of 3 runs: not text it must guess at",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "severity": "blocking",
+        "sentence": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "problem": "G3 no, 2 of 3 runs: not text it must guess at",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 4,
+        "dimension": "CITATION",
+        "severity": "blocking",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "no cited statement says this",
+        "by": "script (support list)"
+      },
+      {
+        "step": 8,
+        "dimension": "CITATION",
+        "severity": "blocking",
+        "sentence": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "problem": "no cited statement says this",
+        "by": "script (support list)"
+      }
+    ],
+    "advisory_problems": [
+      {
+        "step": 1,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "Text is hard to use",
+        "problem": "G2 no, 1 of 3 runs: Text is hard to use",
+        "fix": "Any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 1,
+        "dimension": "MEANING",
+        "severity": "advisory",
+        "sentence": "Text is hard to use",
+        "problem": "G3 no, 1 of 3 runs: Text is hard to use",
+        "fix": "Any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 1,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "The support program would have to guess what the text means.",
+        "problem": "G2 no, 1 of 3 runs: The support program would have to guess what the text means.",
+        "fix": "In that case any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 1,
+        "dimension": "MEANING",
+        "severity": "advisory",
+        "sentence": "The support program would have to guess what the text means.",
+        "problem": "G3 no, 1 of 3 runs: The support program would have to guess what the text means.",
+        "fix": "In that case any plain text response from the model will be used as the output data."
+      },
+      {
+        "step": 2,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+        "problem": "G12 no, 3 of 3 runs: The support agent is given an output type: the structured datatype the LLM must return at the end of a run. | an output type: the structured datatype the LLM must return at the end of a run",
+        "fix": "The support agent is given an output type."
+      },
+      {
+        "step": 3,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+        "problem": "G12 no, 3 of 3 runs: , seen last lesson: | seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool | tool calling capability, seen last lesson: the output schema is provided",
+        "fix": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data."
+      },
+      {
+        "step": 4,
+        "dimension": "NOT MISLEADING",
+        "severity": "advisory",
+        "sentence": "So the support program can rely on the shape.",
+        "problem": "G5 no, 1 of 3 runs: So the support program can rely on the shape.",
+        "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+      },
+      {
+        "step": 5,
+        "dimension": "CITED",
+        "severity": "advisory",
+        "sentence": "A validator can raise `ModelRetry`.",
+        "problem": "G2 no, 1 of 3 runs: A validator can raise `ModelRetry`.",
+        "fix": "Each `ModelRetry` raised in an output validator consumes one unit of the run's output retry budget."
+      },
+      {
+        "step": 6,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "problem": "G12 no, 3 of 3 runs: budget, which defaults to `1` and can be set on the agent | which defaults to `1` and can be set on the agent",
+        "fix": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget."
+      },
+      {
+        "step": 8,
+        "dimension": "ONE STATEMENT",
+        "severity": "advisory",
+        "sentence": "A limit can cut a good run short.",
+        "problem": "G12 no, 1 of 3 runs: A limit can cut a good run short.",
+        "fix": "A run that reaches its `request_limit` can be cut short even when the model has already gathered what it needs."
+      },
+      {
+        "step": "lesson",
+        "dimension": "COURSE FIT",
+        "severity": "advisory",
+        "sentence": "model (LLM on first use)",
+        "problem": "G10 no, 1 of 3 runs: model (LLM on first use)",
+        "fix": "Write 'language model (LLM)' the first time the model is named in step 1."
+      }
+    ],
+    "first_time_reader": "answered opening question: True; blocking items: 6",
+    "reader_blocking_items": [
+      "step 2: dataclasses",
+      "step 2: simple scalar types",
+      "step 2: type unions",
+      "step 3: output function",
+      "step 3: parameters schema",
+      "step 3: special output tool"
+    ],
+    "reader_items_declared_assumed": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-12-01"
+  },
+  "scene": {
+    "passed": false,
+    "scene_plan": "missing",
+    "scene_plan_problems": [],
+    "result": "failed or missing",
+    "date": ""
+  },
+  "build": {
+    "passed": false,
+    "result": "lesson OK: 7 nodes, 8 steps, no overlaps, 1 warning(s)",
+    "page_text_matches_script": false,
+    "text_mismatches": [
+      "step 2: \"The support agent is given an output type: the structured da...\"",
+      "step 2: \"It supports simple scalar types, list and dict types, datacl...\"",
+      "step 5: \"To raise an exception is how Python code signals a problem t...\"",
+      "step 6: \"This course does not cover what happens when the output retr...\"",
+      "step 7: \"By default, the support agent's run has a request limit. `re...\""
+    ],
+    "pictures_reviewed": 8,
+    "could_not_do": [
+      "scene check fails only on the number 2 from 'A second guard' in the approved script (pending owner decision)",
+      "one build warning kept: code panel line 1 is over 38 characters; it must stay exactly as scene-plan.json gives it",
+      "phone width (375 px, real mobile viewport): the page has no sideways scroll, but the engine draws the diagram 520 px wide inside a 321 px sideways-scrolling box, and the play bar sits over the top of the diagram",
+      "Play all could not be timed: the browser pane was hidden; Next was clicked and works",
+      "the green ok badge of your-program (step 4) floats above the laptop screen (engine badge position)",
+      "step 4: the packet label 'SupportOutput' and the schema's name tag 'SupportOutput' stand near each other; kept, as both are right",
+      "the request limit's 0/50 at the start of step 7 is a picture of an unspent budget, not a number the source states",
+      "dark theme not checked"
+    ],
+    "date": "2026-12-01"
+  }
+}

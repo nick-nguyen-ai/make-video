@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output lines 803-837) says to raise `ModelRetry` to ask the model for another output. Without that, a beginner only learns that it spends a budget, not that it makes the model try again. The budget sentence is also repeated word for word as the new idea of step 6, so step 5 carries two ideas and step 6 none that is new.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement or source paragraph says that handling an exhausted budget differs by kind of output. The source (docs-output lines 803-837 and 331-363) says that which limit stops the run differs: the global budget on the text path, or a per-tool limit on the tool path. That limit stops the run either way.",
+        "fix": "Which limit stops the run depends on the output path, the global budget for text output or a per-tool limit for output tools; this course leaves the details to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "CONDITIONS",
+        "sentence": "Restricting requests prevents infinite loops and excessive tool calling.",
+        "problem": "This drops the source's hedge. The cited statement says that restricting the number of requests 'can be useful in preventing' infinite loops 'or' excessive tool calling. The lesson's sentence turns that into a flat guarantee.",
+        "fix": "Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling."
+      }
+    ],
+    "notes": "Every step has narration set to null, so the NARRATION check could not be run. It has to be done once narration exists. The visual rule ('the picture changes first') cannot be checked from the pack. Steps 1-4 and 8 match their cited statements. The background passages in steps 2, 3 and 5 are general, correct and free of numbers and API names. The story follows walkthrough: step 1 shows a situation, the support agent appears in every step, and step 1 shows plain text as the problem before output types are introduced. Step 8 answers the opening question (a validated `SupportOutput` plus a request limit) and names a cost: a limit can cut a good run short. The cited statements support step 2 calling `SupportOutput` a Pydantic model only through docs-index note 3. That is acceptable."
+  }
+}

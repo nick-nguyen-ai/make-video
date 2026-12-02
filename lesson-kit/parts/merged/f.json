@@ -1,0 +1,2265 @@
+[
+  {
+    "id": "repository",
+    "name": "Repository",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "cylinder",
+    "glyph": "commit-graph",
+    "summary": "The place where a project keeps its code and the full history of changes.",
+    "description": "The store that holds a project's code together with every change ever made to it. Developers push commits to it, branches and pull requests live inside it, and a push to it is what usually starts a workflow. Picture an upright drum with a mark of a vertical line of three dots and one side branch.",
+    "represents": [
+      "repository",
+      "code repository",
+      "source repository",
+      "repo",
+      "version control repository",
+      "source code history"
+    ],
+    "aliases": [
+      "codebase",
+      "code store",
+      "project history",
+      "version control",
+      "monorepo",
+      "source control"
+    ],
+    "suits": [
+      "storing code and its history",
+      "receiving a push from a developer",
+      "starting a workflow when code changes",
+      "showing where every delivery run begins"
+    ],
+    "not_for": [
+      "one line of work inside it (use branch)",
+      "one saved change inside it (use commit)",
+      "a store of packaged builds ready to run (use image-registry or build-artifact)",
+      "a store of trained model versions (use model-registry)",
+      "the one agreed record of a business fact (use source-of-truth)",
+      "application rows and tables (use relational-database)"
+    ],
+    "confused_with": [
+      {
+        "id": "image-registry",
+        "choose_this_when": "it holds source code and its history, not packaged builds ready to run"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "you mean the store of code and its history, not the agreed authority for a business fact"
+      },
+      {
+        "id": "model-registry",
+        "choose_this_when": "it holds code that people write, not trained model versions"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "the content is code with a tracked history of changes, not arbitrary files"
+      },
+      {
+        "id": "branch",
+        "choose_this_when": "you mean the whole store with all its lines of work, not one line inside it"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "you mean the whole versioned project, not one file in it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "developer",
+        "branch",
+        "commit",
+        "pull-request",
+        "trigger",
+        "workflow"
+      ],
+      "sits_between": [
+        [
+          "developer",
+          "workflow"
+        ],
+        [
+          "developer",
+          "trigger"
+        ]
+      ],
+      "can_contain": [
+        "branch",
+        "commit",
+        "pull-request",
+        "workflow",
+        "infrastructure-plan",
+        "configuration"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a push or a fetch is happening now",
+      "dim": "present but not part of this step",
+      "ok": "the push was accepted and stored",
+      "error": "the push was rejected or the store cannot be reached"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know developer. Knowing file helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request leaves the developer and lands on the repository, which becomes active and shows ok. The repository then sends an event to the trigger, and the workflow starts.",
+    "alt_text": "Repository: an upright drum with a mark of a vertical line of three dots with one side branch",
+    "tags": [
+      "storage",
+      "delivery",
+      "governance"
+    ]
+  },
+  {
+    "id": "branch",
+    "name": "Branch",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "lane",
+    "glyph": "branch",
+    "summary": "A named line of work in a repository, kept apart until merged.",
+    "description": "A named line of commits inside a repository. New commits are added to its end, so work on one change stays apart from the main line until someone merges it. Rules can protect an important branch so that nothing reaches it without review. Picture a long low slab with slot marks and a mark of one line splitting off diagonally from another, each ending in a dot.",
+    "represents": [
+      "branch",
+      "feature branch",
+      "main branch",
+      "working branch",
+      "line of development",
+      "release branch"
+    ],
+    "aliases": [
+      "trunk",
+      "topic branch",
+      "development line",
+      "protected branch",
+      "default branch",
+      "side branch"
+    ],
+    "suits": [
+      "keeping unfinished work apart from the main line",
+      "showing commits lining up in order",
+      "merging one line of work into another",
+      "protecting the main line from unreviewed changes"
+    ],
+    "not_for": [
+      "one saved change on the line (use commit)",
+      "the request to merge the line into another (use pull-request)",
+      "the whole store of code (use repository)",
+      "a place where a version runs, such as staging (use environment)",
+      "messages waiting in order for a worker (use queue)"
+    ],
+    "confused_with": [
+      {
+        "id": "commit",
+        "choose_this_when": "you mean the whole line of changes, not one change on it"
+      },
+      {
+        "id": "pull-request",
+        "choose_this_when": "you mean the line of work itself, not the request to merge and review it"
+      },
+      {
+        "id": "repository",
+        "choose_this_when": "you mean one line of work, not the store that holds all of them"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "you mean a line of code changes, not a place where a version runs"
+      },
+      {
+        "id": "queue",
+        "choose_this_when": "the slots hold code changes in history order, not messages waiting to be processed"
+      },
+      {
+        "id": "prompt-version",
+        "choose_this_when": "the thing that varies is a line of code changes, not a saved wording of a prompt"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "repository",
+        "commit",
+        "pull-request",
+        "developer",
+        "trigger"
+      ],
+      "sits_between": [
+        [
+          "developer",
+          "pull-request"
+        ],
+        [
+          "commit",
+          "pull-request"
+        ]
+      ],
+      "can_contain": [
+        "commit"
+      ],
+      "contained_by": [
+        "repository",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "a commit is being added or the line is being merged now",
+      "dim": "present but not part of this step",
+      "ok": "the line is up to date and merged cleanly",
+      "error": "the merge has a conflict or the push was refused"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know repository and commit.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An event leaves the developer and lands on the feature branch, and a new commit takes the next slot. The branch becomes active and sends an event to the pull request.",
+    "alt_text": "Branch: a long low slab with slot marks and a mark of one line splitting off diagonally from another, each ending in a dot",
+    "tags": [
+      "ordering",
+      "delivery"
+    ]
+  },
+  {
+    "id": "commit",
+    "name": "Commit",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "cube",
+    "glyph": "commit-dot",
+    "summary": "One recorded change to the code, with an author, message and identifier.",
+    "description": "One saved change to the code in a repository. It records what changed, who changed it and why, and it points to the commit before it, so the chain of commits is the history of a branch. Its identifier lets every build and release be traced back to exact code. Picture one small cube with a mark of a circle with a line passing through it.",
+    "represents": [
+      "commit",
+      "code commit",
+      "saved change",
+      "revision",
+      "changeset",
+      "recorded code change"
+    ],
+    "aliases": [
+      "check-in",
+      "commit hash",
+      "code snapshot",
+      "patch",
+      "diff",
+      "change"
+    ],
+    "suits": [
+      "showing one change moving through delivery",
+      "tracing a build back to exact code",
+      "adding work to a branch",
+      "pointing at the change that broke a build"
+    ],
+    "not_for": [
+      "a line of several changes (use branch)",
+      "a set of changes proposed for review (use pull-request)",
+      "a version declared ready for users (use release)",
+      "a saved wording of a prompt (use prompt-version)",
+      "a change to the shape of stored data (use migration)",
+      "a full copy of data kept for recovery (use backup)"
+    ],
+    "confused_with": [
+      {
+        "id": "branch",
+        "choose_this_when": "you mean one single change, not the line of changes it sits on"
+      },
+      {
+        "id": "pull-request",
+        "choose_this_when": "you mean one saved change, not the request to review and merge a set of them"
+      },
+      {
+        "id": "release",
+        "choose_this_when": "you mean any saved change, not a version declared ready for users"
+      },
+      {
+        "id": "prompt-version",
+        "choose_this_when": "the saved change is to code in a repository, not to the wording of a prompt"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "you mean the change itself, not a label that says which version something is"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "you mean the code change itself, not the approved record of why a change was allowed"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "developer",
+        "branch",
+        "repository",
+        "pull-request",
+        "trigger",
+        "build-artifact"
+      ],
+      "sits_between": [
+        [
+          "developer",
+          "branch"
+        ],
+        [
+          "developer",
+          "repository"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "branch",
+        "repository",
+        "pull-request"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "this change is the one being pushed, built or examined now",
+      "dim": "present but not part of this step",
+      "ok": "the change passed its checks",
+      "error": "the change broke the build or failed its checks"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know repository. Knowing developer helps.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The developer sends a request to the repository and a commit appears on the feature branch. The commit becomes active while the workflow runs, then shows ok when the test suite passes.",
+    "alt_text": "Commit: one small cube with a mark of a circle with a line passing through it on top",
+    "tags": [
+      "delivery",
+      "governance"
+    ]
+  },
+  {
+    "id": "pull-request",
+    "name": "Pull request",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "document",
+    "glyph": "pull-merge",
+    "summary": "A proposal to merge one branch into another, reviewed before it lands.",
+    "description": "A request to merge the commits on one branch into another, usually the main branch. It shows the difference, collects review comments and the results of automated checks, and can be merged only when the required reviews and checks have passed. Picture a flat stack of sheets with a folded corner and a mark of two dots on separate lines with an arrow curving from one line into the other.",
+    "represents": [
+      "pull request",
+      "merge request",
+      "proposed code change",
+      "code review request",
+      "merge proposal"
+    ],
+    "aliases": [
+      "PR",
+      "change request",
+      "review request",
+      "code review",
+      "patch submission",
+      "merge"
+    ],
+    "suits": [
+      "proposing a change for review",
+      "running checks before code is merged",
+      "blocking a merge until someone approves",
+      "discussing a change before it reaches the main line"
+    ],
+    "not_for": [
+      "the person who reads the change (use reviewer)",
+      "the decision that the change may go ahead (use approval)",
+      "the formal record of a change to a live system (use change-record)",
+      "the line of work being proposed (use branch)",
+      "one saved change inside the proposal (use commit)",
+      "a pause where a person must confirm an agent action (use human-approval-step)"
+    ],
+    "confused_with": [
+      {
+        "id": "reviewer",
+        "choose_this_when": "you mean the proposal being read, not the person who reads it"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "you mean the whole proposal with its changes and discussion, not the yes decision on it"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "you mean the code proposal in the repository, not the governance record of a change to a live system"
+      },
+      {
+        "id": "branch",
+        "choose_this_when": "you mean the request to merge and review, not the line of work itself"
+      },
+      {
+        "id": "commit",
+        "choose_this_when": "you mean a reviewed proposal that may hold several changes, not one saved change"
+      },
+      {
+        "id": "human-approval-step",
+        "choose_this_when": "people review a code change before merge, not confirm an action of a running agent"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "developer",
+        "reviewer",
+        "branch",
+        "workflow",
+        "test-suite",
+        "approval",
+        "trigger"
+      ],
+      "sits_between": [
+        [
+          "developer",
+          "reviewer"
+        ],
+        [
+          "branch",
+          "workflow"
+        ]
+      ],
+      "can_contain": [
+        "commit"
+      ],
+      "contained_by": [
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "event",
+        "request"
+      ]
+    },
+    "states": {
+      "active": "open and under review or being checked now",
+      "dim": "present but not part of this step",
+      "ok": "approved, checks passed and merged",
+      "error": "checks failed or changes were requested"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know repository, branch and commit. Knowing reviewer helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The developer opens a pull request and it sends a request to the reviewer and an event to the workflow. The test suite returns a response, the reviewer responds, and the pull request shows ok.",
+    "alt_text": "Pull request: a flat stack of sheets with a mark of two dots on separate lines and an arrow curving from one line into the other",
+    "tags": [
+      "delivery",
+      "governance",
+      "validation",
+      "people"
+    ]
+  },
+  {
+    "id": "trigger",
+    "name": "Trigger",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "cube",
+    "glyph": "press",
+    "summary": "The condition that starts a workflow run.",
+    "description": "The rule that decides when a workflow starts. It can be a push to a branch, a pull request being opened, a set time, or a person pressing a start button; when the condition is met, a new run begins. Picture one small cube with a mark of a dot inside two rings, like a pressed button.",
+    "represents": [
+      "trigger",
+      "workflow trigger",
+      "pipeline trigger",
+      "start condition",
+      "push event",
+      "run start rule"
+    ],
+    "aliases": [
+      "kickoff",
+      "manual start",
+      "scheduled start",
+      "on-push rule",
+      "start button",
+      "start event"
+    ],
+    "suits": [
+      "showing what starts a delivery run",
+      "starting a build when code is pushed",
+      "starting a run by hand",
+      "explaining why a run did or did not start"
+    ],
+    "not_for": [
+      "the sequence of jobs that it starts (use workflow)",
+      "an address that receives notifications from an outside system (use webhook)",
+      "a clock that starts ordinary application work (use scheduler)",
+      "a signal that something is wrong in a running system (use alert)",
+      "a channel that carries events between parts (use event-bus)"
+    ],
+    "confused_with": [
+      {
+        "id": "webhook",
+        "choose_this_when": "you mean the rule that starts a delivery run, not an address that receives outside notifications in a running system"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "the start comes from a code event or a button and begins a delivery run, not clock-driven application work"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "you mean what starts the run, not the sequence of jobs that then runs"
+      },
+      {
+        "id": "alert",
+        "choose_this_when": "it starts a delivery run on purpose, not warns a person that something is wrong"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "it starts a run once, not switches a feature on or off in running code"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "repository",
+        "branch",
+        "pull-request",
+        "workflow",
+        "developer",
+        "commit"
+      ],
+      "sits_between": [
+        [
+          "repository",
+          "workflow"
+        ],
+        [
+          "pull-request",
+          "workflow"
+        ],
+        [
+          "developer",
+          "workflow"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "workflow",
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "request"
+      ],
+      "emits": [
+        "event",
+        "request"
+      ]
+    },
+    "states": {
+      "active": "the start condition has just been met",
+      "dim": "present but not part of this step",
+      "ok": "a run was started",
+      "error": "the condition was met but the run could not start"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know repository and workflow.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An event leaves the repository when a commit is pushed and lands on the trigger. The trigger becomes active and sends a request to the workflow, which starts its first job.",
+    "alt_text": "Trigger: one small cube with a mark of a dot inside two rings, like a pressed button, on top",
+    "tags": [
+      "delivery",
+      "automation",
+      "input"
+    ]
+  },
+  {
+    "id": "job",
+    "name": "Job",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "block",
+    "glyph": "task-box",
+    "summary": "One unit of work in a workflow, run on one runner.",
+    "description": "One unit of work inside a workflow, such as build, test or deploy. It is handed to one runner, runs its steps in order and ends as passed or failed. Jobs can run side by side or wait for one another, and a failed job normally stops the jobs that depend on it. Picture a wide low box with a mark of a square with a tick inside.",
+    "represents": [
+      "job",
+      "workflow job",
+      "pipeline job",
+      "build job",
+      "pipeline stage",
+      "test job"
+    ],
+    "aliases": [
+      "stage",
+      "CI job",
+      "deploy job",
+      "build stage",
+      "task",
+      "check"
+    ],
+    "suits": [
+      "showing build, test and deploy as separate units",
+      "running units of work side by side",
+      "stopping later work when one unit fails",
+      "handing a unit of work to a runner"
+    ],
+    "not_for": [
+      "the whole sequence of units (use workflow)",
+      "one command inside the unit (use step)",
+      "the machine that executes the unit (use runner)",
+      "a large data run on a timetable (use batch-job)",
+      "a long-running process that takes work from a queue (use background-worker)"
+    ],
+    "confused_with": [
+      {
+        "id": "workflow",
+        "choose_this_when": "you mean one unit of work, not the whole sequence that holds it"
+      },
+      {
+        "id": "step",
+        "choose_this_when": "you mean a group of commands that runs on one runner, not a single command"
+      },
+      {
+        "id": "batch-job",
+        "choose_this_when": "the unit of work is part of a build or delivery run, not a large data run"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "it runs once inside a delivery run and ends, not waits for queue items all day"
+      },
+      {
+        "id": "runner",
+        "choose_this_when": "you mean the work to be done, not the machine that does it"
+      },
+      {
+        "id": "deployment",
+        "choose_this_when": "you mean a generic unit of pipeline work, not the act of putting a version live"
+      },
+      {
+        "id": "test-suite",
+        "choose_this_when": "you mean the unit of pipeline work, not the tests it runs"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "workflow",
+        "step",
+        "runner",
+        "test-suite",
+        "build-artifact",
+        "trigger"
+      ],
+      "sits_between": [
+        [
+          "trigger",
+          "runner"
+        ],
+        [
+          "workflow",
+          "runner"
+        ]
+      ],
+      "can_contain": [
+        "step",
+        "test-suite"
+      ],
+      "contained_by": [
+        "workflow"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "its steps are running on a runner now",
+      "dim": "present but not part of this step",
+      "ok": "every step passed",
+      "error": "a step failed and the unit stopped"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow. Knowing runner helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The workflow sends a request to the build job, which becomes active and sends a request to the runner. The runner returns a response, the job shows ok, and the test job starts.",
+    "alt_text": "Job: a wide low box with a mark of a square with a tick inside on top",
+    "tags": [
+      "delivery",
+      "automation",
+      "compute"
+    ]
+  },
+  {
+    "id": "step",
+    "name": "Step",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "cube",
+    "glyph": "chevron-step",
+    "summary": "One command or action inside a job.",
+    "description": "The smallest unit of a workflow: one command or action inside a job, such as fetching the code, installing dependencies or running the tests. Steps run one after another on the same runner and share its workspace, and a failing step normally stops the job. Picture one small cube with a mark of a single chevron pointing right inside a square.",
+    "represents": [
+      "step",
+      "job step",
+      "pipeline step",
+      "build step",
+      "build command",
+      "script step"
+    ],
+    "aliases": [
+      "command",
+      "task step",
+      "script line",
+      "shell command",
+      "workflow step",
+      "run step"
+    ],
+    "suits": [
+      "showing the commands inside a job one by one",
+      "pointing at the exact command that failed",
+      "explaining what a build does in order",
+      "breaking a job into small visible parts"
+    ],
+    "not_for": [
+      "a group of commands that runs on one runner (use job)",
+      "the whole sequence from change to running software (use workflow)",
+      "a command typed by a person (use command-line)",
+      "a named piece of application code (use function)",
+      "a pause where a person must confirm (use human-approval-step)",
+      "one action an agent asks a tool to perform (use tool-call)"
+    ],
+    "confused_with": [
+      {
+        "id": "job",
+        "choose_this_when": "you mean one single command, not the group of commands around it"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "you mean the smallest unit, not the whole sequence"
+      },
+      {
+        "id": "command-line",
+        "choose_this_when": "the command is run by automation inside a job, not typed by a person"
+      },
+      {
+        "id": "function",
+        "choose_this_when": "it is one command in a delivery run, not a piece of application code that is called"
+      },
+      {
+        "id": "tool-call",
+        "choose_this_when": "it is fixed in advance in a job, not chosen by a model while it runs"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "job",
+        "runner",
+        "workflow",
+        "test-suite",
+        "build-artifact"
+      ],
+      "sits_between": [
+        [
+          "job",
+          "runner"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "job",
+        "workflow"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "this command is running now",
+      "dim": "present but not part of this step",
+      "ok": "the command finished with success",
+      "error": "the command exited with an error"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow and job.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "Inside the build job three steps stand in a row. The first shows ok, the second becomes active and sends a request to the runner, and a failure comes back, so the step and the job both show error.",
+    "alt_text": "Step: one small cube with a mark of a single chevron pointing right inside a square on top",
+    "tags": [
+      "delivery",
+      "automation",
+      "ordering"
+    ]
+  },
+  {
+    "id": "runner",
+    "name": "Runner",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "tall-block",
+    "glyph": "play-server",
+    "summary": "The machine that picks up a job and executes its steps.",
+    "description": "The machine that does the work of a workflow. It waits for a job, fetches the code into a clean workspace, runs each step and sends the logs and the result back. It may be supplied by the delivery service or run by the team inside its own network. Picture a narrow tall box with shelf lines and a mark of a rack unit with a play triangle on it.",
+    "represents": [
+      "runner",
+      "workflow runner",
+      "build agent",
+      "build machine",
+      "build server",
+      "pipeline executor"
+    ],
+    "aliases": [
+      "CI worker",
+      "build host",
+      "build node",
+      "executor",
+      "self-hosted runner",
+      "hosted runner"
+    ],
+    "suits": [
+      "showing where a job actually executes",
+      "explaining why jobs wait when no machine is free",
+      "running builds inside a private network",
+      "giving each job a clean workspace"
+    ],
+    "not_for": [
+      "the unit of work it executes (use job)",
+      "the sequence of jobs (use workflow)",
+      "a machine in a cluster that runs application containers (use node)",
+      "a rented machine that runs the application itself (use virtual-machine)",
+      "a process that takes application work from a queue (use background-worker)",
+      "a model-driven actor that decides its own steps (use agent)"
+    ],
+    "confused_with": [
+      {
+        "id": "node",
+        "choose_this_when": "the machine executes build and delivery jobs, not hosts the running application in a cluster"
+      },
+      {
+        "id": "virtual-machine",
+        "choose_this_when": "you mean the role of executing delivery jobs, not a general rented machine"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "it executes steps of a delivery run, not application work taken from a queue"
+      },
+      {
+        "id": "agent",
+        "choose_this_when": "it is a machine that runs fixed build steps, not a model that decides what to do next"
+      },
+      {
+        "id": "job",
+        "choose_this_when": "you mean the machine that does the work, not the work itself"
+      },
+      {
+        "id": "container",
+        "choose_this_when": "you mean the machine that executes jobs, not one packaged process"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "workflow",
+        "job",
+        "step",
+        "repository",
+        "build-artifact",
+        "secret"
+      ],
+      "sits_between": [
+        [
+          "job",
+          "build-artifact"
+        ],
+        [
+          "workflow",
+          "environment"
+        ]
+      ],
+      "can_contain": [
+        "job",
+        "step",
+        "container"
+      ],
+      "contained_by": [
+        "virtual-network",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "executing the steps of a job now",
+      "dim": "present but not part of this step",
+      "ok": "the job finished and the result was reported",
+      "error": "the machine is offline or the job crashed on it"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow and job. Knowing virtual-machine helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "tall",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The test job sends a request to the runner, which becomes active and fetches the code from the repository. The runner sends a response back to the job and shows ok.",
+    "alt_text": "Runner: a narrow tall box with shelf lines and a mark of a rack unit with a play triangle on it",
+    "tags": [
+      "compute",
+      "infrastructure",
+      "delivery",
+      "automation"
+    ]
+  },
+  {
+    "id": "build-artifact",
+    "name": "Build artifact",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "container-box",
+    "glyph": "archive",
+    "summary": "The packaged output of a build, stored so it can be deployed.",
+    "description": "The packaged result of building the code, such as a compiled program or an archive of files. It is built once, stored with a version, and the same package is then deployed to each environment, so what was tested is exactly what runs. Picture a ribbed box with an overhanging lid and a mark of a box with a separate lid and a small handle slot.",
+    "represents": [
+      "build artifact",
+      "build output",
+      "compiled package",
+      "deployable package",
+      "binary",
+      "packaged build"
+    ],
+    "aliases": [
+      "artifact",
+      "package",
+      "bundle",
+      "archive",
+      "build result",
+      "installer",
+      "compiled output"
+    ],
+    "suits": [
+      "passing the output of a build to a later job",
+      "deploying the same package to every environment",
+      "tracing what is running back to a build",
+      "keeping a build so it can be redeployed"
+    ],
+    "not_for": [
+      "a packaged filesystem that containers start from (use image)",
+      "the store where packaged builds are kept (use image-registry or object-storage)",
+      "an ordinary data file (use file)",
+      "a running packaged process (use container)",
+      "a version declared ready for users (use release)",
+      "a copy of data kept for recovery (use backup)"
+    ],
+    "confused_with": [
+      {
+        "id": "image",
+        "choose_this_when": "the build output is a generic package or archive, not a layered template that containers start from"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "the file is the packaged output of a build meant for deployment, not ordinary data"
+      },
+      {
+        "id": "container",
+        "choose_this_when": "you mean the stored package, not a running instance"
+      },
+      {
+        "id": "release",
+        "choose_this_when": "you mean the physical package, not the named version declared ready for users"
+      },
+      {
+        "id": "backup",
+        "choose_this_when": "the stored copy is built software to deploy, not data kept for recovery"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "you mean the package itself, not the store that keeps it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "job",
+        "runner",
+        "workflow",
+        "deployment",
+        "release",
+        "object-storage",
+        "version-stamp"
+      ],
+      "sits_between": [
+        [
+          "job",
+          "deployment"
+        ],
+        [
+          "workflow",
+          "environment"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "object-storage",
+        "image-registry",
+        "release"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being built, stored or fetched for deployment now",
+      "dim": "present but not part of this step",
+      "ok": "built, stored and verified",
+      "error": "the build produced nothing usable or the package is corrupt"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow and job.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The build job shows ok and a build artifact appears beside it. A request leaves the deployment, the artifact becomes active, and the same package moves into the staging environment.",
+    "alt_text": "Build artifact: a ribbed box with an overhanging lid and a mark of a box with a separate lid and a small handle slot",
+    "tags": [
+      "packaging",
+      "delivery"
+    ]
+  },
+  {
+    "id": "test-suite",
+    "name": "Test suite",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "document",
+    "glyph": "tests",
+    "summary": "A set of automated tests that checks the code still works.",
+    "description": "A collection of automated tests that run against the code. A job runs it on every change, each test passes or fails, and a single failing test normally stops the change from being merged or deployed. Picture a flat stack of sheets with a folded corner and a mark of three rows, two with a tick and one with a cross.",
+    "represents": [
+      "test suite",
+      "automated tests",
+      "unit tests",
+      "integration tests",
+      "regression tests",
+      "code tests"
+    ],
+    "aliases": [
+      "tests",
+      "test cases",
+      "end-to-end tests",
+      "test run",
+      "test stage",
+      "test report"
+    ],
+    "suits": [
+      "checking a change before it is merged",
+      "stopping a broken build from being deployed",
+      "showing which test failed",
+      "proving a fix did not break something else"
+    ],
+    "not_for": [
+      "scoring the answers of a language model (use evaluator)",
+      "a list of questions with expected answers for a model (use question-set)",
+      "comparing model or prompt variants (use experiment)",
+      "a check that a running service is alive (use health-check)",
+      "a search for known security weaknesses (use vulnerability-scan)",
+      "a person reading the change (use reviewer)"
+    ],
+    "confused_with": [
+      {
+        "id": "evaluator",
+        "choose_this_when": "it checks ordinary code with exact pass or fail tests, not scores the quality of model output"
+      },
+      {
+        "id": "question-set",
+        "choose_this_when": "the cases are code tests that run by themselves, not questions put to a model"
+      },
+      {
+        "id": "experiment",
+        "choose_this_when": "it gives a pass or fail verdict on a code change, not compares variants by measurement"
+      },
+      {
+        "id": "health-check",
+        "choose_this_when": "it runs before deployment against the code, not against a live service again and again"
+      },
+      {
+        "id": "vulnerability-scan",
+        "choose_this_when": "it checks that behaviour is correct, not looks for known security weaknesses"
+      },
+      {
+        "id": "job",
+        "choose_this_when": "you mean the tests themselves, not the unit of pipeline work that runs them"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "job",
+        "workflow",
+        "runner",
+        "pull-request",
+        "commit",
+        "developer"
+      ],
+      "sits_between": [
+        [
+          "pull-request",
+          "deployment"
+        ],
+        [
+          "job",
+          "build-artifact"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "job",
+        "workflow",
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "the tests are running now",
+      "dim": "present but not part of this step",
+      "ok": "every test passed",
+      "error": "one or more tests failed"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow and job. Knowing pull-request helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The test job sends a request to the test suite, which becomes active. A failure comes back, the test suite shows error, and the pull request stays blocked.",
+    "alt_text": "Test suite: a flat stack of sheets with a folded corner with a mark of three rows, two with a tick and one with a cross",
+    "tags": [
+      "validation",
+      "delivery",
+      "automation"
+    ]
+  },
+  {
+    "id": "environment",
+    "name": "Environment",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "boundary-area",
+    "glyph": "env-frame",
+    "summary": "A separate place where a version of the system runs.",
+    "description": "A complete, separate copy of the place a system runs in, such as development, staging or production. Each one has its own services, data, settings and secrets, so a change can be proven in one before it is promoted to the next. The lesson supplies the label. Picture a flat dashed region on the ground with a mark of a dashed square with a solid dot in the middle, and other components standing inside it.",
+    "represents": [
+      "environment",
+      "deployment environment",
+      "staging",
+      "production",
+      "development environment",
+      "test environment"
+    ],
+    "aliases": [
+      "dev",
+      "prod",
+      "pre-production",
+      "sandbox",
+      "target environment",
+      "live"
+    ],
+    "suits": [
+      "showing where a version is running",
+      "promoting a change from staging to production",
+      "keeping test data away from real data",
+      "comparing what runs in two places"
+    ],
+    "not_for": [
+      "a named partition inside one cluster (use namespace)",
+      "a geographic location of a cloud provider (use region)",
+      "the settings that differ between places (use configuration)",
+      "a private network that isolates machines (use virtual-network)",
+      "a generic grouping with no delivery meaning (use boundary-area)",
+      "a line of code changes (use branch)"
+    ],
+    "confused_with": [
+      {
+        "id": "namespace",
+        "choose_this_when": "you mean a whole stage of delivery such as staging, not a named partition inside one cluster"
+      },
+      {
+        "id": "region",
+        "choose_this_when": "the split is by delivery stage, not by geographic location"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "you mean the place where a version runs, not the settings applied to it"
+      },
+      {
+        "id": "cluster",
+        "choose_this_when": "you mean the delivery stage as a whole, not the group of machines that may host it"
+      },
+      {
+        "id": "virtual-network",
+        "choose_this_when": "the boundary is a delivery stage, not a network boundary"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the region is specifically dev, staging or production, not a generic grouping"
+      },
+      {
+        "id": "branch",
+        "choose_this_when": "you mean a place where software runs, not a line of code changes"
+      },
+      {
+        "id": "deployment",
+        "choose_this_when": "you mean the place a version is put into, not the act of putting it there"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "deployment",
+        "workflow",
+        "release",
+        "rollback",
+        "configuration",
+        "secret",
+        "approval"
+      ],
+      "sits_between": [
+        [
+          "deployment",
+          "user"
+        ],
+        [
+          "workflow",
+          "user"
+        ]
+      ],
+      "can_contain": [
+        "service",
+        "web-app",
+        "api-gateway",
+        "load-balancer",
+        "background-worker",
+        "relational-database",
+        "key-value-cache",
+        "queue",
+        "container",
+        "cluster",
+        "configuration",
+        "secret",
+        "feature-flag"
+      ],
+      "contained_by": [
+        "region",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "a version is being deployed here or traffic is flowing here now",
+      "dim": "present but not part of this step",
+      "ok": "the new version is running here and healthy",
+      "error": "the version running here is failing"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and workflow. Knowing deployment helps.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "Two environments sit side by side, labelled staging and production, each holding a service and a relational database. The deployment sends a request into staging, which shows ok, while production stays dim.",
+    "alt_text": "Environment: a flat dashed region on the ground with a mark of a dashed square with a solid dot in the middle",
+    "tags": [
+      "delivery",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "deployment",
+    "name": "Deployment",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "block",
+    "glyph": "rocket",
+    "summary": "The act of putting a specific version into an environment.",
+    "description": "The action that makes a specific version of the software run in an environment. It takes a build artifact, replaces the running version, often a few instances at a time, and checks that the new version is healthy before finishing. A deployment can happen without users seeing anything new. Picture a wide low box with a rocket mark.",
+    "represents": [
+      "deployment",
+      "deploy",
+      "rollout",
+      "version rollout",
+      "deploy action",
+      "go-live"
+    ],
+    "aliases": [
+      "ship",
+      "push to production",
+      "rolling update",
+      "canary rollout",
+      "blue-green switch",
+      "delivery",
+      "promotion"
+    ],
+    "suits": [
+      "putting a new version into staging or production",
+      "replacing instances a few at a time",
+      "checking health before finishing a rollout",
+      "promoting a tested build to the next environment"
+    ],
+    "not_for": [
+      "the named version made available to users (use release)",
+      "returning to the previous version (use rollback)",
+      "the place the version is put into (use environment)",
+      "the automation that leads up to it (use workflow)",
+      "a change to the shape of stored data (use migration)",
+      "switching a feature on without new code (use feature-flag)"
+    ],
+    "confused_with": [
+      {
+        "id": "release",
+        "choose_this_when": "you mean the technical act of putting a version into an environment, not the named version offered to users"
+      },
+      {
+        "id": "rollback",
+        "choose_this_when": "the version moves forward to a newer one, not back to an earlier one"
+      },
+      {
+        "id": "workflow",
+        "choose_this_when": "you mean the act of putting a version live, not the whole automation around it"
+      },
+      {
+        "id": "migration",
+        "choose_this_when": "new code is put into an environment, not the shape of stored data changed"
+      },
+      {
+        "id": "job",
+        "choose_this_when": "you mean the act of putting a version live as a concept, not a generic unit of pipeline work"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "new code is installed, not a feature switched on in code that is already running"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "you mean the action, not the place it targets"
+      },
+      {
+        "id": "infrastructure-plan",
+        "choose_this_when": "an application version is put live, not a preview of infrastructure changes produced"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "workflow",
+        "build-artifact",
+        "environment",
+        "release",
+        "rollback",
+        "health-check",
+        "approval"
+      ],
+      "sits_between": [
+        [
+          "build-artifact",
+          "environment"
+        ],
+        [
+          "workflow",
+          "environment"
+        ],
+        [
+          "approval",
+          "environment"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "workflow",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "the new version is being rolled out now",
+      "dim": "present but not part of this step",
+      "ok": "the new version is running and healthy",
+      "error": "the rollout failed or the new version is unhealthy"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow, build-artifact and environment.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The workflow sends a request to the deployment, which becomes active and sends a request with the build artifact into the production environment. The health check returns a response and the deployment shows ok.",
+    "alt_text": "Deployment: a wide low box with a rocket mark on top",
+    "tags": [
+      "delivery",
+      "automation"
+    ]
+  },
+  {
+    "id": "release",
+    "name": "Release",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "cube",
+    "glyph": "ribbon",
+    "summary": "A named, numbered version of the software declared ready for users.",
+    "description": "A specific version of the software that the team has named, numbered and declared ready. It points to an exact commit and build artifact, usually comes with notes on what changed, and may be deployed now or later. Deploying puts code in place; releasing makes it officially available. Picture one small cube with a mark of an award ribbon, a circle with two tails.",
+    "represents": [
+      "release",
+      "software release",
+      "released version",
+      "release candidate",
+      "product release",
+      "shipped version"
+    ],
+    "aliases": [
+      "version",
+      "release tag",
+      "launch",
+      "release notes",
+      "cut",
+      "general availability"
+    ],
+    "suits": [
+      "marking a version as ready for users",
+      "saying which version is live",
+      "separating shipping code from announcing it",
+      "naming the version to return to"
+    ],
+    "not_for": [
+      "the act of putting a version into an environment (use deployment)",
+      "returning to an earlier version (use rollback)",
+      "the packaged build itself (use build-artifact)",
+      "the label that says which version something is (use version-stamp)",
+      "switching a feature on for some users (use feature-flag)",
+      "one saved change to the code (use commit)"
+    ],
+    "confused_with": [
+      {
+        "id": "deployment",
+        "choose_this_when": "you mean the named version offered to users, not the act of installing it in an environment"
+      },
+      {
+        "id": "rollback",
+        "choose_this_when": "you mean a version being made available, not a return to an earlier one"
+      },
+      {
+        "id": "build-artifact",
+        "choose_this_when": "you mean the named version as a decision, not the physical package"
+      },
+      {
+        "id": "version-stamp",
+        "choose_this_when": "you mean the version as a thing that ships, not the label attached to any item"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "a whole version is made available, not one feature switched on inside running code"
+      },
+      {
+        "id": "commit",
+        "choose_this_when": "you mean a version declared ready, not any saved change"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "build-artifact",
+        "commit",
+        "deployment",
+        "rollback",
+        "environment",
+        "version-stamp",
+        "approval",
+        "change-record"
+      ],
+      "sits_between": [
+        [
+          "build-artifact",
+          "deployment"
+        ],
+        [
+          "approval",
+          "deployment"
+        ]
+      ],
+      "can_contain": [
+        "build-artifact"
+      ],
+      "contained_by": [
+        "environment",
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "this version is being published or deployed now",
+      "dim": "present but not part of this step",
+      "ok": "the version is published and available",
+      "error": "the version was withdrawn or failed its final checks"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know commit and build-artifact. Knowing deployment helps.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The build artifact shows ok and a release appears next to it. The release becomes active, sends an event to the deployment, and shows ok once production is healthy.",
+    "alt_text": "Release: one small cube with a mark of an award ribbon, a circle with two tails, on top",
+    "tags": [
+      "delivery",
+      "governance"
+    ]
+  },
+  {
+    "id": "rollback",
+    "name": "Rollback",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "block",
+    "glyph": "undo-arrow",
+    "summary": "Returning an environment to the last version that worked.",
+    "description": "The action of putting the previous working version back into an environment. It starts when a deployment fails its checks or causes errors, and it redeploys the earlier build artifact instead of trying to fix the new one in place. Code is easy to put back; data that has already changed may not be. Picture a wide low box with a mark of an arrow curving back to the left.",
+    "represents": [
+      "rollback",
+      "revert",
+      "deployment rollback",
+      "release rollback",
+      "version revert",
+      "automatic rollback"
+    ],
+    "aliases": [
+      "roll back",
+      "back-out",
+      "backout plan",
+      "undo",
+      "downgrade",
+      "restore previous version"
+    ],
+    "suits": [
+      "undoing a deployment that went wrong",
+      "returning to the last healthy version",
+      "reacting to a failed health check after rollout",
+      "showing why keeping earlier builds matters"
+    ],
+    "not_for": [
+      "restoring lost data from a stored copy (use backup)",
+      "answering with a simpler substitute while a dependency is down (use fallback)",
+      "trying the same call again (use retry)",
+      "moving forward to a new version (use deployment)",
+      "undoing a change to the shape of stored data (use migration)",
+      "switching one feature off without redeploying (use feature-flag)"
+    ],
+    "confused_with": [
+      {
+        "id": "backup",
+        "choose_this_when": "the earlier version of the code is put back, not lost data restored from a stored copy"
+      },
+      {
+        "id": "fallback",
+        "choose_this_when": "the whole environment returns to an earlier version, not one call answered by a substitute"
+      },
+      {
+        "id": "deployment",
+        "choose_this_when": "the version moves back to an earlier one, not forward to a newer one"
+      },
+      {
+        "id": "release",
+        "choose_this_when": "you mean the act of going back, not a version being made available"
+      },
+      {
+        "id": "migration",
+        "choose_this_when": "the code version is put back, not the shape of stored data changed"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "the previous version is redeployed, not one feature switched off in running code"
+      },
+      {
+        "id": "retry",
+        "choose_this_when": "the failed version is abandoned for the previous one, not the same action tried again"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "deployment",
+        "release",
+        "environment",
+        "build-artifact",
+        "health-check",
+        "alert",
+        "workflow"
+      ],
+      "sits_between": [
+        [
+          "health-check",
+          "environment"
+        ],
+        [
+          "alert",
+          "environment"
+        ],
+        [
+          "deployment",
+          "environment"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "workflow",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "the previous version is being put back now",
+      "dim": "present but not part of this step",
+      "ok": "the previous version is running and healthy again",
+      "error": "the previous version could not be restored"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know deployment, environment and build-artifact.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A failure leaves the health check and lands on the rollback, which becomes active. It sends a request with the earlier build artifact into the production environment, and both show ok.",
+    "alt_text": "Rollback: a wide low box with a mark of an arrow curving back to the left on top",
+    "tags": [
+      "delivery",
+      "reliability",
+      "automation"
+    ]
+  },
+  {
+    "id": "infrastructure-plan",
+    "name": "Infrastructure plan",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "ci-cd",
+    "base": "document",
+    "glyph": "blueprint",
+    "summary": "A preview of the infrastructure changes a definition would make.",
+    "description": "A preview produced by comparing the written definition of the infrastructure with what really exists. It lists what would be created, changed or destroyed, so a person or an automated check can approve it before anything real is touched. Applying the plan then makes those changes. Picture a flat stack of sheets with a folded corner and a mark of a sheet with a grid and a floor plan outline.",
+    "represents": [
+      "infrastructure plan",
+      "infrastructure change preview",
+      "provisioning plan",
+      "infrastructure as code plan",
+      "resource diff",
+      "planned resource changes"
+    ],
+    "aliases": [
+      "execution plan",
+      "dry run",
+      "plan output",
+      "infrastructure diff",
+      "change preview",
+      "infrastructure definition",
+      "infrastructure as code"
+    ],
+    "suits": [
+      "reviewing infrastructure changes before they happen",
+      "catching an accidental deletion before it is applied",
+      "approving a change to networks or machines",
+      "showing the gap between definition and reality"
+    ],
+    "not_for": [
+      "settings read by an application (use configuration)",
+      "a change to the shape of stored data (use migration)",
+      "an agent working out its next steps (use planner)",
+      "putting a new version of the application live (use deployment)",
+      "the approved governance record of a change (use change-record)",
+      "the decision that the change may go ahead (use approval)"
+    ],
+    "confused_with": [
+      {
+        "id": "configuration",
+        "choose_this_when": "it previews changes to machines, networks and services, not holds settings an application reads"
+      },
+      {
+        "id": "migration",
+        "choose_this_when": "the planned change is to infrastructure, not to the shape of stored data"
+      },
+      {
+        "id": "planner",
+        "choose_this_when": "it is a computed list of resource changes, not a model deciding the steps toward a goal"
+      },
+      {
+        "id": "deployment",
+        "choose_this_when": "you mean a preview of infrastructure changes, not the act of putting an application version live"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "you mean the technical preview of what will change, not the governance record that it was allowed"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "you mean the preview of a pending change, not the agreed record of how things are"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "repository",
+        "pull-request",
+        "workflow",
+        "approval",
+        "reviewer",
+        "environment",
+        "job"
+      ],
+      "sits_between": [
+        [
+          "pull-request",
+          "environment"
+        ],
+        [
+          "repository",
+          "approval"
+        ],
+        [
+          "job",
+          "environment"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "workflow",
+        "pull-request",
+        "repository"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "the preview is being computed or applied now",
+      "dim": "present but not part of this step",
+      "ok": "the listed changes were applied as previewed",
+      "error": "the preview could not be computed or applying it failed"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know repository, workflow and environment. Knowing virtual-machine helps.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A job produces an infrastructure plan and it becomes active on the pull request. The reviewer responds, the plan sends a request into the staging environment, and a response comes back so the plan shows ok.",
+    "alt_text": "Infrastructure plan: a flat stack of sheets with a folded corner with a mark of a sheet with a grid and a floor plan outline",
+    "tags": [
+      "infrastructure",
+      "delivery",
+      "governance",
+      "validation"
+    ]
+  }
+]

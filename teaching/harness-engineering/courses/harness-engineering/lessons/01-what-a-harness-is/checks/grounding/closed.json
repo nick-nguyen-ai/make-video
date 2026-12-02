@@ -1,0 +1,533 @@
+{
+  "1.1": {
+    "unit": "1.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.2": {
+    "unit": "1.2",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.3": {
+    "unit": "1.3",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.4": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "step 1": {
+    "unit": "step 1",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.1": {
+    "unit": "2.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "what-is-an-agent-008",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-002",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.4": {
+    "unit": "2.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "step 2": {
+    "unit": "step 2",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.1": {
+    "unit": "3.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "what-is-an-agent-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "what-is-an-agent-002",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.4": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "4.1": {
+    "unit": "4.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "evals-and-harness-004",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "4.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "evals-and-harness-005",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "4.4": {
+    "unit": "4.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.5": {
+    "unit": "4.5",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "evals-and-harness-004",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.1": {
+    "unit": "5.1",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "evals-and-harness-006",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.2": {
+    "unit": "5.2",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "evals-and-harness-006",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-002",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "5.4": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "step 5": {
+    "unit": "step 5",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "6.1": {
+    "unit": "6.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "6.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "6.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-005",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "6.4": {
+    "unit": "6.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "step 6": {
+    "unit": "step 6",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "7.1": {
+    "unit": "7.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "7.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-007",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "7.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-009",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "7.4": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-011",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "step 7": {
+    "unit": "step 7",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "8.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-006",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "8.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "agent-loop-010",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "8.5": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  }
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player connections and packets</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+.cx-row{display:grid;grid-template-columns:170px repeat(3,220px) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cx-row b{display:block;font-size:14px}
+.cx-row small{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.cx-cell{display:block;width:220px;height:44px;background:var(--canvas);border:1px solid var(--line);overflow:visible}
+.cx-none{display:flex;align-items:center;justify-content:center;width:220px;height:44px;font-size:12px;color:var(--quiet);border:1px dashed var(--line-2)}
+.cx-spec{font-size:12.5px;line-height:1.45;color:var(--body)}
+.cx-spec code{font:11.5px/1.4 var(--mono);color:var(--ink)}
+.cx-num{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--on-ink);font:700 11px/20px var(--font);text-align:center}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1440px; min-height: 2160px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<h1 class="ps-h1">Connections and packets</h1>
+<p class="ps-lede">A connection is the line between two parts plus what travels on it. Nine line styles, five packets. Every line style differs by pattern and arrowheads, so each one still reads when it is all one grey.</p>
+
+<section class="ps-sec">
+<h2 class="ps-h2">Line styles</h2>
+<div class="cx-row ps-thead" style="padding-top: 0"><span>Style</span><span>Active</span><span>Idle</span><span>Failed</span><span>Pattern, weight, arrowheads</span></div>
+
+<div class="cx-row">
+<div><b>Call and reply</b><small>Waits for the answer</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Call and reply, active"><g class="ln ln-call is-on"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g><use href="#pk-req" class="pk" style="--fx: 34px; --fy: 22px; --tx: 186px; --ty: 22px"></use><use href="#pk-res" class="pk is-late" style="--fx: 186px; --fy: 22px; --tx: 34px; --ty: 22px"></use></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Call and reply, idle"><g class="ln ln-call"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Call and reply, failed"><g class="ln ln-call is-fail"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use><use href="#pk-fail" class="pk is-slow" style="--fx: 96px; --fy: 22px; --tx: 34px; --ty: 22px"></use></svg>
+<p class="cx-spec">Solid, 2 px idle, 2.5 px active. Arrowheads at both ends. Carries a request out and a response back.</p>
+</div>
+
+<div class="cx-row">
+<div><b>One-way message</b><small>Does not wait</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="One-way message, active"><g class="ln ln-oneway is-on"><path class="ln-p" d="M14 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#pk-evt" class="pk" style="--fx: 24px; --fy: 22px; --tx: 186px; --ty: 22px"></use><circle class="pk-burst" r="9" style="--tx: 196px; --ty: 22px"></circle></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="One-way message, idle"><g class="ln ln-oneway"><path class="ln-p" d="M14 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="One-way message, failed"><g class="ln ln-oneway is-fail"><path class="ln-p" d="M14 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use></svg>
+<p class="cx-spec">Dashed <code>7 5</code>, same weights. One arrowhead, at the receiver. Carries events; the sender has already moved on.</p>
+</div>
+
+<div class="cx-row">
+<div><b>Stream</b><small>Continuous flow</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Stream, active"><g class="ln ln-stream is-on"><path class="ln-p" d="M14 22H190"></path><path class="ln-in" d="M14 22H190"></path><path class="ln-flow" d="M14 22H190"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Stream, idle"><g class="ln ln-stream"><path class="ln-p" d="M14 22H190"></path><path class="ln-in" d="M14 22H190"></path><path class="ln-flow" d="M14 22H190"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Stream, failed"><g class="ln ln-stream is-fail"><path class="ln-p" d="M14 22H190"></path><path class="ln-in" d="M14 22H190"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use></svg>
+<p class="cx-spec">A double rail: 6 px outline with a 2.6 px canvas channel. One arrowhead. When active, short dashes flow along the channel instead of single packets.</p>
+</div>
+
+<div class="cx-row">
+<div><b>To outside our control</b><small>A part we do not own</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Call to something outside our control, active"><g class="ln ln-ext is-on"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g><use href="#pk-req" class="pk" style="--fx: 34px; --fy: 22px; --tx: 186px; --ty: 22px"></use><use href="#pk-res" class="pk is-late" style="--fx: 186px; --fy: 22px; --tx: 34px; --ty: 22px"></use></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Call to something outside our control, idle"><g class="ln ln-ext"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Call to something outside our control, failed"><g class="ln ln-ext is-fail"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use></svg>
+<p class="cx-spec">Dash-dot <code>11 4 2 4</code>. Arrowheads at both ends. Always ends at a yellow, dashed part: the pattern repeats the dashed outline.</p>
+</div>
+
+<div class="cx-row">
+<div><b>Blocked route</b><small>Refused or broken</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Blocked route, active: a request is stopped and a failure returns"><g class="ln is-ghost"><path class="ln-p" d="M122 22H206"></path></g><g class="ln ln-block is-on"><path class="ln-p" d="M14 22H104"></path><path class="ln-bar" d="M110 10V34"></path></g><use href="#pk-req" class="pk" style="--fx: 22px; --fy: 22px; --tx: 98px; --ty: 22px"></use><use href="#pk-fail" class="pk is-late is-slow" style="--fx: 98px; --fy: 22px; --tx: 22px; --ty: 22px"></use></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Blocked route, idle"><g class="ln is-ghost"><path class="ln-p" d="M122 22H206"></path></g><g class="ln ln-block"><path class="ln-p" d="M14 22H104"></path><path class="ln-bar" d="M110 10V34"></path></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Blocked route, failed"><g class="ln is-ghost"><path class="ln-p" d="M134 22H206"></path></g><g class="ln ln-block is-fail"><path class="ln-p" d="M14 22H104"></path><path class="ln-bar" d="M110 10V34"></path></g><use href="#ln-xb" transform="translate(126 22)"></use></svg>
+<p class="cx-spec">Solid up to a 24 px stop bar, no arrowhead; the rest of the route continues as a ghost line. A failure packet returns to the sender.</p>
+</div>
+
+<div class="cx-row">
+<div><b>Conditional route</b><small>Only sometimes taken</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Conditional route, active"><g class="ln ln-cond is-on"><path class="ln-diamond" d="M12 22l8-6 8 6-8 6z"></path><path class="ln-p" d="M36 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#pk-req" class="pk" style="--fx: 40px; --fy: 22px; --tx: 186px; --ty: 22px"></use></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Conditional route, idle"><g class="ln ln-cond"><path class="ln-diamond" d="M12 22l8-6 8 6-8 6z"></path><path class="ln-p" d="M36 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Conditional route, failed"><g class="ln ln-cond is-fail"><path class="ln-diamond" d="M12 22l8-6 8 6-8 6z"></path><path class="ln-p" d="M36 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use></svg>
+<p class="cx-spec">Round dots every 6.5 px, 3 px. A small open diamond where the decision is made, one arrowhead at the receiver.</p>
+</div>
+
+<div class="cx-row">
+<div><b>Depends on</b><small>Needs it to be up</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Depends on, active"><g class="ln ln-dep is-on"><path class="ln-p" d="M14 22H205"></path><path class="ln-tick" d="M22 22H184"></path><use href="#ah-open" class="ah-o" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Depends on, idle"><g class="ln ln-dep"><path class="ln-p" d="M14 22H205"></path><path class="ln-tick" d="M22 22H184"></path><use href="#ah-open" class="ah-o" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Depends on, failed: the part depended on is down"><g class="ln ln-dep is-fail"><path class="ln-p" d="M14 22H205"></path><path class="ln-tick" d="M22 22H184"></path><use href="#ah-open" class="ah-o" transform="translate(206 22)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use></svg>
+<p class="cx-spec">Solid with 9 px cross ticks every 9 px, like stitches. An open arrowhead at the part depended on. Nothing travels on it, ever; when that part fails, the line fails and the dependent part shows error.</p>
+</div>
+
+<div class="cx-row">
+<div><b>Copy</b><small>Keeps a second copy</small></div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Copy, active: a batch travels"><g class="ln ln-copy is-on"><path class="ln-p" d="M14 22H194"></path><use href="#cp-ch" class="cp-c" transform="translate(48 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(76 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(104 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(132 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(160 22)"></use><use href="#ah" transform="translate(206 22)"></use></g><use href="#pk-batch" class="pk is-slow" style="--fx: 30px; --fy: 22px; --tx: 178px; --ty: 22px"></use></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Copy, idle"><g class="ln ln-copy"><path class="ln-p" d="M14 22H194"></path><use href="#cp-ch" class="cp-c" transform="translate(48 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(76 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(104 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(132 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(160 22)"></use><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Copy, failed: the receiver falls behind"><g class="ln ln-copy is-fail"><path class="ln-p" d="M14 22H194"></path><use href="#cp-ch" class="cp-c" transform="translate(48 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(76 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(104 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(132 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(160 22)"></use><use href="#ah" transform="translate(206 22)"></use></g><use href="#ln-xb" transform="translate(110 22)"></use></svg>
+<p class="cx-spec">Solid with an open chevron every 28 px pointing at the receiver, one arrowhead. Carries a batch for a nightly copy, or events for change by change.</p>
+</div>
+
+<div class="cx-row">
+<div><b>Ghost</b><small>Not used in this step</small></div>
+<div class="cx-none">never active</div>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Ghost line"><g class="ln is-ghost"><path class="ln-p" d="M14 22H206"></path></g></svg>
+<div class="cx-none">never fails</div>
+<p class="cx-spec">Thin solid, 1.5 px in the ghost grey, no arrowheads. Keeps the map stable between steps. Any line style becomes a ghost when its step is not on.</p>
+</div>
+</section>
+
+<section class="ps-sec">
+<div class="ps-cols" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px">
+<div>
+<h2 class="ps-h2">Packets</h2>
+<table class="ps-table">
+<tr><th>Packet</th><th>Shape and token</th><th>Moves</th><th>On arrival</th></tr>
+<tr><td><svg width="22" height="16" viewBox="-11 -8 22 16" aria-hidden="true"><use href="#pk-req"></use></svg> Request</td><td>12 px dot, <code class="ps-mono">--ink</code></td><td>220 ms a cell, ease-move, no trail</td><td>The receiver becomes active</td></tr>
+<tr><td><svg width="22" height="16" viewBox="-11 -8 22 16" aria-hidden="true"><use href="#pk-res"></use></svg> Response</td><td>12 px dot, <code class="ps-mono">--yellow</code> ring <code class="ps-mono">--ink</code></td><td>220 ms a cell, ease-move, no trail</td><td>The receiver becomes active</td></tr>
+<tr><td><svg width="22" height="16" viewBox="-11 -8 22 16" aria-hidden="true"><use href="#pk-evt"></use></svg> Event</td><td>11 px square, <code class="ps-mono">--panel</code> edge <code class="ps-mono">--ink</code></td><td>220 ms a cell, ease-move, no trail</td><td>A ring bursts once at the receiver</td></tr>
+<tr><td><svg width="22" height="16" viewBox="-11 -8 22 16" aria-hidden="true"><use href="#pk-fail"></use></svg> Failure</td><td>14 px dot with a cross, <code class="ps-mono">--fail</code></td><td>300 ms a cell, slower on purpose</td><td>The receiver shakes once</td></tr>
+<tr><td><svg width="30" height="16" viewBox="-15 -8 30 16" aria-hidden="true"><use href="#pk-batch"></use></svg> Batch</td><td>Three linked dots, <code class="ps-mono">--ink</code></td><td>260 ms a cell, the three dots spaced like a short train</td><td>The dots separate for a moment, then merge</td></tr>
+</table>
+<p class="ps-note">Request and failure differ by more than colour: the failure is larger and carries a cross. Response and request differ in lightness, yellow against black. A packet's label never travels with it; it waits in a pill beside the line.</p>
+<h3 class="ps-h3">In motion</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Batch travelling on a one-way line"><g class="ln ln-oneway is-on"><path class="ln-p" d="M14 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#pk-batch" class="pk is-slow" style="--fx: 30px; --fy: 22px; --tx: 178px; --ty: 22px"></use></svg>
+<svg class="cx-cell" viewBox="0 0 220 44" aria-label="Event bursting on arrival"><g class="ln ln-oneway is-on"><path class="ln-p" d="M14 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g><use href="#pk-evt" class="pk" style="--fx: 24px; --fy: 22px; --tx: 186px; --ty: 22px"></use><circle class="pk-burst" r="9" style="--tx: 196px; --ty: 22px"></circle></svg>
+</div>
+</div>
+
+<div>
+<h2 class="ps-h2">Without colour</h2>
+<p class="ps-note" style="margin: 0 0 12px">All nine styles in one grey. Each still reads by its pattern and its arrowheads alone.</p>
+<div style="--link-on: var(--muted); --link-idle: var(--muted); --fail: var(--muted); --ghost-line: var(--muted); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 14px; align-items: center">
+<span style="font-size: 13px">Call and reply</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-call is-on"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g></svg>
+<span style="font-size: 13px">One-way message</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-oneway is-on"><path class="ln-p" d="M14 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<span style="font-size: 13px">Stream</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-stream"><path class="ln-p" d="M14 22H190"></path><path class="ln-in" d="M14 22H190"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<span style="font-size: 13px">Outside our control</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-ext is-on"><path class="ln-p" d="M26 22H194"></path><use href="#ah" transform="translate(206 22)"></use><use href="#ah" transform="translate(14 22) rotate(180)"></use></g></svg>
+<span style="font-size: 13px">Blocked route</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln is-ghost"><path class="ln-p" d="M122 22H206"></path></g><g class="ln ln-block is-on"><path class="ln-p" d="M14 22H104"></path><path class="ln-bar" d="M110 10V34"></path></g></svg>
+<span style="font-size: 13px">Conditional route</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-cond is-on"><path class="ln-diamond" d="M12 22l8-6 8 6-8 6z"></path><path class="ln-p" d="M36 22H194"></path><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<span style="font-size: 13px">Depends on</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-dep is-on"><path class="ln-p" d="M14 22H205"></path><path class="ln-tick" d="M22 22H184"></path><use href="#ah-open" class="ah-o" transform="translate(206 22)"></use></g></svg>
+<span style="font-size: 13px">Copy</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln ln-copy"><path class="ln-p" d="M14 22H194"></path><use href="#cp-ch" class="cp-c" transform="translate(48 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(76 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(104 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(132 22)"></use><use href="#cp-ch" class="cp-c" transform="translate(160 22)"></use><use href="#ah" transform="translate(206 22)"></use></g></svg>
+<span style="font-size: 13px">Ghost</span><svg class="cx-cell" viewBox="0 0 220 44" aria-hidden="true"><g class="ln is-ghost"><path class="ln-p" d="M14 22H206"></path></g></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ps-sec">
+<h2 class="ps-h2">Routing</h2>
+<div class="ps-cols" style="grid-template-columns: 700px minmax(0, 1fr); gap: 40px; align-items: start">
+<div class="pp-stage" style="position: relative; width: 700px; height: 360px; border: 1px solid var(--line)">
+<svg class="links" viewBox="0 0 700 360" aria-hidden="true">
+<g class="ln ln-call is-on"><path class="ln-p" d="M145 122.5L416 258"></path><use href="#ah" transform="translate(426 263) rotate(26.57)"></use><use href="#ah" transform="translate(135 117.5) rotate(-153.43)"></use></g>
+<path class="ln-halo" d="M164 258L435 122.5"></path>
+<g class="ln ln-ext"><path class="ln-p" d="M164 258L435 122.5"></path><use href="#ah" transform="translate(445 117.5) rotate(-26.57)"></use><use href="#ah" transform="translate(154 263) rotate(153.43)"></use></g>
+<g class="ln ln-oneway"><path class="ln-p" d="M504 258L531.06 244.47Q540 240 548.94 244.47L566 253"></path><use href="#ah" transform="translate(576 258) rotate(26.57)"></use></g>
+</svg>
+<div class="nd" style="--nw: 100px; left: 120px; top: 110px"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Service"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Service</span></div>
+<div class="nd" style="--nw: 100px; left: 460px; top: 280px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Database"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-table" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Database</span></div>
+<div class="nd" style="--nw: 100px; left: 120px; top: 280px"><svg class="pl pl-f-pale" viewBox="-20 -28 168 176" role="img" aria-label="User"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-person"></use><use href="#g-speech-bubble" class="pl-s-person"></use><use href="#pl-xmark" class="pl-s-person"></use><use href="#pl-badge"></use></svg><span class="tag">User</span></div>
+<div class="nd" style="--nw: 100px; left: 460px; top: 110px"><svg class="pl pl-f-yellow pl-outside" viewBox="-20 -28 168 176" role="img" aria-label="External system"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cloud"></use><use href="#g-plug" class="pl-s-cloud"></use><use href="#pl-xmark" class="pl-s-cloud"></use><use href="#pl-badge"></use></svg><span class="tag">External system</span></div>
+<div class="nd" style="--nw: 100px; left: 620px; top: 280px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Queue"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-lane"></use><use href="#g-bars-arrow" class="pl-s-lane"></use><use href="#pl-xmark" class="pl-s-lane"></use><use href="#pl-badge"></use></svg><span class="tag">Queue</span></div>
+<span class="lbl" style="left: 233px; top: 149px"><i></i>query</span>
+<span class="cx-num" style="left: 182px; top: 108px">1</span>
+<span class="cx-num" style="left: 540px; top: 220px">2</span>
+<span class="cx-num" style="left: 258px; top: 195px">3</span>
+<span class="cx-num" style="left: 282px; top: 149px">4</span>
+<span class="cx-num" style="left: 393px; top: 282px">5</span>
+</div>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--body)">
+<li><b style="color: var(--ink)">Leave from the facing edge.</b> A line starts at the footprint edge that faces its target. When the target is behind, the line starts hidden under the block.</li>
+<li><b style="color: var(--ink)">One turn at most.</b> Lines run on the two ground directions and turn once, with a 10 px rounded corner.</li>
+<li><b style="color: var(--ink)">Cross with a gap.</b> Where two lines cross, the later one gets a 9 px canvas-coloured gap under it, so it reads as passing over.</li>
+<li><b style="color: var(--ink)">Labels sit beside, never on.</b> A label is a pill 16 px off its line, a third of the way along, never at a crossing or a corner.</li>
+<li><b style="color: var(--ink)">Arrowheads stay visible.</b> They stop 6 px short of the target's outline, so a block never hides them.</li>
+<li><b style="color: var(--ink)">Phone exception.</b> When a narrow screen leaves no room, one vertical run is allowed, starting below the part's name tag.</li>
+</ol>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2160}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

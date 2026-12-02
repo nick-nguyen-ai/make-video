@@ -1,0 +1,2453 @@
+[
+  {
+    "id": "region",
+    "name": "Region",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "boundary-area",
+    "glyph": "map-pin",
+    "summary": "A geographic area where a cloud provider runs a group of data centres.",
+    "description": "A named part of the world, such as one country or coast, where rented infrastructure runs. Everything placed in a region is close to the users there and far from other regions, so a second region is used to survive the loss of a whole area or to keep data inside a legal border. Each region is made of several availability zones. Picture a large flat dashed region on the ground, marked with a map pin, with other components standing inside it.",
+    "represents": [
+      "region",
+      "cloud region",
+      "geographic region",
+      "hosting location",
+      "data residency location",
+      "primary region",
+      "secondary region"
+    ],
+    "aliases": [
+      "geography",
+      "location",
+      "home region",
+      "failover region",
+      "multi-region site",
+      "data centre area",
+      "country boundary"
+    ],
+    "suits": [
+      "showing where in the world the system runs",
+      "failing over when a whole area is lost",
+      "keeping data inside a legal border",
+      "placing copies close to distant users",
+      "comparing a primary and a standby site"
+    ],
+    "not_for": [
+      "one isolated data centre inside a region (use availability-zone)",
+      "a private address space for our machines (use virtual-network)",
+      "a general grouping of related components (use boundary-area)",
+      "a server near visitors that holds cached copies (use cdn)",
+      "a stage such as test or production (use environment)"
+    ],
+    "confused_with": [
+      {
+        "id": "availability-zone",
+        "choose_this_when": "the boundary is a whole geographic area, far from the next one, not one data centre inside it"
+      },
+      {
+        "id": "virtual-network",
+        "choose_this_when": "the boundary is about physical place and distance, not about which machines can reach each other"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the area is a real geographic location of a cloud provider, not a free grouping"
+      },
+      {
+        "id": "cdn",
+        "choose_this_when": "the full system runs here, not only cached copies near visitors"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "the areas differ by place on the map, not by stage such as test and production"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "dns",
+        "replica",
+        "backup",
+        "load-balancer",
+        "object-storage",
+        "availability-zone"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "availability-zone",
+        "virtual-network",
+        "cluster",
+        "autoscaling-group",
+        "managed-service",
+        "object-storage",
+        "replica",
+        "backup",
+        "virtual-machine",
+        "service"
+      ],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "the step happens inside this region",
+      "dim": "present but not part of this step",
+      "ok": "the region is healthy and serving traffic",
+      "error": "the whole region is unreachable"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know virtual-machine or service. Introduce availability-zone after this, not before.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "Two regions lie side by side, each holding a service and a relational database. The first region shows error, and dns sends the next request from the user to the service in the second region.",
+    "alt_text": "Region: a flat dashed region on the ground with a mark of a map pin",
+    "tags": [
+      "infrastructure",
+      "reliability",
+      "governance"
+    ]
+  },
+  {
+    "id": "availability-zone",
+    "name": "Availability zone",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "boundary-area",
+    "glyph": "zone-split",
+    "summary": "One isolated data centre location inside a region, with its own power and network.",
+    "description": "A separate site, or small group of buildings, inside one region. Each zone has its own power, cooling and network, so a fault in one should not take down the others, while links between zones in the same region stay fast. Running copies in two or more zones keeps a system up when one zone fails. Picture a flat dashed region on the ground, marked with a rectangle that has one half shaded, sitting inside a larger region.",
+    "represents": [
+      "availability zone",
+      "zone",
+      "data centre",
+      "failure domain",
+      "isolated location",
+      "fault zone"
+    ],
+    "aliases": [
+      "AZ",
+      "datacentre",
+      "facility",
+      "site",
+      "fault domain",
+      "physical location",
+      "zone of a region"
+    ],
+    "suits": [
+      "spreading copies so one site failure is survived",
+      "showing a zone outage",
+      "placing a standby beside a primary",
+      "explaining why machines are split across sites"
+    ],
+    "not_for": [
+      "a whole geographic area with several sites (use region)",
+      "a range of addresses inside a private network (use subnet)",
+      "a general grouping of related components (use boundary-area)",
+      "limiting how far one failure spreads inside the software (use bulkhead)"
+    ],
+    "confused_with": [
+      {
+        "id": "region",
+        "choose_this_when": "the boundary is one site inside a geographic area, close enough for fast links to its neighbours"
+      },
+      {
+        "id": "subnet",
+        "choose_this_when": "the boundary is a physical site that can fail, not a range of addresses"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the area is a real provider site whose failure is the point of the step"
+      },
+      {
+        "id": "bulkhead",
+        "choose_this_when": "the isolation comes from separate buildings and power, not from limits inside the software"
+      },
+      {
+        "id": "node",
+        "choose_this_when": "the unit that fails is a whole site, not one machine"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "load-balancer",
+        "replica",
+        "subnet",
+        "autoscaling-group",
+        "health-check"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "subnet",
+        "virtual-machine",
+        "node",
+        "replica",
+        "storage-volume",
+        "service",
+        "relational-database"
+      ],
+      "contained_by": [
+        "region"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "the step happens inside this zone",
+      "dim": "present but not part of this step",
+      "ok": "the zone is healthy",
+      "error": "the zone has lost power or network"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know region and virtual-machine or service.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "Inside one region, two availability zones each hold a virtual machine behind a load balancer. One zone shows error, and the load balancer sends every request to the virtual machine in the other zone.",
+    "alt_text": "Availability zone: a flat dashed region on the ground with a mark of a rectangle divided into two halves, one of them shaded with lines",
+    "tags": [
+      "infrastructure",
+      "reliability"
+    ]
+  },
+  {
+    "id": "virtual-network",
+    "name": "Virtual network",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "boundary-area",
+    "glyph": "network-ring",
+    "summary": "A private, isolated network in the cloud that holds our machines.",
+    "description": "A private address space rented inside one region. Machines inside it can reach each other, and nothing outside can reach them unless a route and a rule allow it. It is divided into subnets, and it is the outer wall that entry points and firewalls guard. Picture a flat dashed region on the ground, marked with four dots joined in a ring, with machines and smaller areas inside it.",
+    "represents": [
+      "virtual network",
+      "private network",
+      "virtual private cloud",
+      "cloud network",
+      "isolated network",
+      "network boundary"
+    ],
+    "aliases": [
+      "VPC",
+      "private address space",
+      "internal network",
+      "network",
+      "software-defined network",
+      "network perimeter",
+      "private cloud network"
+    ],
+    "suits": [
+      "showing what is reachable from the internet and what is not",
+      "drawing the outer wall around our machines",
+      "explaining private traffic between services",
+      "separating two systems on the network level"
+    ],
+    "not_for": [
+      "one address range inside the network (use subnet)",
+      "the rule that allows or blocks a connection (use firewall)",
+      "a geographic area of the provider (use region)",
+      "a general grouping of related components (use boundary-area)",
+      "a logical partition inside a container cluster (use namespace)"
+    ],
+    "confused_with": [
+      {
+        "id": "subnet",
+        "choose_this_when": "you mean the whole private network, not one address range inside it"
+      },
+      {
+        "id": "region",
+        "choose_this_when": "the boundary is about which machines can reach each other, not about place on the map"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the area is a real network with private addresses, and reachability is the point"
+      },
+      {
+        "id": "firewall",
+        "choose_this_when": "you mean the network that is protected, not the rule that filters connections"
+      },
+      {
+        "id": "namespace",
+        "choose_this_when": "the isolation is at network level around machines, not a naming scope inside a cluster"
+      },
+      {
+        "id": "cluster",
+        "choose_this_when": "the area is the network the machines sit in, not the system that schedules containers on them"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "firewall",
+        "load-balancer",
+        "api-gateway",
+        "subnet",
+        "external-system"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "subnet",
+        "virtual-machine",
+        "cluster",
+        "autoscaling-group",
+        "load-balancer",
+        "relational-database",
+        "service"
+      ],
+      "contained_by": [
+        "region"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "traffic is moving inside this network",
+      "dim": "present but not part of this step",
+      "ok": "traffic stayed inside the private network",
+      "error": "a connection was refused at the network edge"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know virtual-machine or service, and region.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A virtual network holds a load balancer, a service and a relational database. A request from the browser enters through the load balancer, while a request sent straight to the relational database from outside comes back as a failure.",
+    "alt_text": "Virtual network: a flat dashed region on the ground with a mark of four dots joined in a ring",
+    "tags": [
+      "infrastructure",
+      "security"
+    ]
+  },
+  {
+    "id": "subnet",
+    "name": "Subnet",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "boundary-area",
+    "glyph": "slice",
+    "summary": "One address range inside a virtual network, either public or private.",
+    "description": "A slice of a virtual network that holds a block of addresses and lives in one availability zone. Its route table decides whether machines in it can be reached from the internet, which is why entry points go in a public subnet and databases in a private one. Picture a flat dashed region on the ground, marked with a rectangle that has a smaller rectangle set off in one corner, sitting inside a larger network area.",
+    "represents": [
+      "subnet",
+      "subnetwork",
+      "network segment",
+      "address range",
+      "public subnet",
+      "private subnet"
+    ],
+    "aliases": [
+      "network slice",
+      "IP range",
+      "address block",
+      "network tier",
+      "DMZ",
+      "private tier",
+      "public tier"
+    ],
+    "suits": [
+      "separating public entry points from private data stores",
+      "showing which machines the internet can reach",
+      "placing machines in one zone of a network",
+      "explaining a route out to the internet"
+    ],
+    "not_for": [
+      "the whole private network (use virtual-network)",
+      "a physical site that can fail (use availability-zone)",
+      "the rule that allows or blocks a connection (use firewall)",
+      "a logical partition inside a container cluster (use namespace)",
+      "a general grouping of related components (use boundary-area)"
+    ],
+    "confused_with": [
+      {
+        "id": "virtual-network",
+        "choose_this_when": "you mean one address range with its own routes, not the whole private network"
+      },
+      {
+        "id": "availability-zone",
+        "choose_this_when": "the boundary is a range of addresses and its routes, not a physical site"
+      },
+      {
+        "id": "firewall",
+        "choose_this_when": "you mean the place machines sit in, not the rule that filters their connections"
+      },
+      {
+        "id": "namespace",
+        "choose_this_when": "the split is by network address around machines, not by name inside a cluster"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the area is a real address range, and public or private reachability is the point"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "virtual-machine",
+        "firewall",
+        "load-balancer",
+        "availability-zone"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "virtual-machine",
+        "node",
+        "load-balancer",
+        "relational-database",
+        "service",
+        "reverse-proxy"
+      ],
+      "contained_by": [
+        "virtual-network",
+        "availability-zone"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "traffic is entering or leaving this subnet",
+      "dim": "present but not part of this step",
+      "ok": "the connection was routed as intended",
+      "error": "no route allowed the connection"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know virtual-network and virtual-machine.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A virtual network holds a public subnet with a load balancer and a private subnet with a virtual machine. A request from the browser reaches the load balancer, which forwards it to the virtual machine in the private subnet.",
+    "alt_text": "Subnet: a flat dashed region on the ground with a mark of a rectangle with a smaller rectangle marked off inside one corner",
+    "tags": [
+      "infrastructure",
+      "security",
+      "routing"
+    ]
+  },
+  {
+    "id": "serverless-function",
+    "name": "Serverless function",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "cube",
+    "glyph": "braces-bolt",
+    "summary": "Code the platform runs on demand, with no server to manage.",
+    "description": "Code that is deployed on its own and started by the platform only when a request or event arrives. The platform creates as many copies as the load needs, removes them when idle, and charges per run, so nobody keeps a machine running for it. The first call after an idle period can be slow while a copy starts. Picture one small cube marked with curly braces and a lightning bolt.",
+    "represents": [
+      "serverless function",
+      "function as a service",
+      "cloud function",
+      "on-demand function",
+      "event-driven function",
+      "event handler function"
+    ],
+    "aliases": [
+      "FaaS",
+      "serverless",
+      "serverless handler",
+      "function instance",
+      "trigger handler",
+      "scale-to-zero code",
+      "pay-per-run code",
+      "cold start"
+    ],
+    "suits": [
+      "running code only when an event arrives",
+      "scaling to zero when nothing is happening",
+      "handling an upload, a message or a timer",
+      "showing a slow first call after idle time",
+      "gluing two managed services together"
+    ],
+    "not_for": [
+      "a piece of code inside a larger program (use function)",
+      "a program that runs all the time and waits for requests (use service)",
+      "a packaged process that we start and stop ourselves (use container)",
+      "a machine we keep running and patched (use virtual-machine)",
+      "long work pulled from a queue by an always-on process (use background-worker)",
+      "the thing that starts a run (use trigger)"
+    ],
+    "confused_with": [
+      {
+        "id": "function",
+        "choose_this_when": "the code is deployed, started and scaled on its own by the platform"
+      },
+      {
+        "id": "container",
+        "choose_this_when": "the platform starts and removes copies per call, and we manage no package lifecycle"
+      },
+      {
+        "id": "service",
+        "choose_this_when": "it runs only while handling one call and keeps nothing running between calls"
+      },
+      {
+        "id": "virtual-machine",
+        "choose_this_when": "there is no machine for anyone on our side to run or patch"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "the platform starts it per event, and no process waits on a queue"
+      },
+      {
+        "id": "webhook",
+        "choose_this_when": "you mean the code that runs, not the address an outside system calls"
+      },
+      {
+        "id": "managed-service",
+        "choose_this_when": "we still write and deploy the code, and only the running of it is done for us"
+      },
+      {
+        "id": "autoscaling-group",
+        "choose_this_when": "copies of code appear per call and vanish after, with no machines to count"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "event-bus",
+        "api-gateway",
+        "queue",
+        "object-storage",
+        "trigger",
+        "scheduler",
+        "managed-service"
+      ],
+      "sits_between": [
+        [
+          "api-gateway",
+          "relational-database"
+        ],
+        [
+          "queue",
+          "object-storage"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "consumer-group",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "a copy is running for this call",
+      "dim": "present but not part of this step",
+      "ok": "the call finished within its time limit",
+      "error": "the run timed out or threw an error"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know function and service, and event-bus or queue if it is started by events.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A file lands in object storage, which emits an event. The serverless function becomes active, sends a request to the relational database and shows ok, then disappears until the next event.",
+    "alt_text": "Serverless function: one small cube with a mark of a pair of curly braces with a small lightning bolt between them",
+    "tags": [
+      "compute",
+      "infrastructure",
+      "automation",
+      "cost"
+    ]
+  },
+  {
+    "id": "autoscaling-group",
+    "name": "Autoscaling group",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "boundary-area",
+    "glyph": "expand-arrows",
+    "summary": "A set of identical machines that grows and shrinks to follow load.",
+    "description": "A managed set of identical machines with a minimum, a maximum and a rule such as keeping processor use near a target. When load rises it starts more machines, when load falls it removes them, and it replaces any machine that fails a health check. Picture a flat dashed region on the ground, marked with two arrows pointing outward to opposite corners, with a changing number of machines inside it.",
+    "represents": [
+      "autoscaling group",
+      "scaling group",
+      "instance group",
+      "elastic fleet",
+      "machine pool",
+      "auto scaler"
+    ],
+    "aliases": [
+      "autoscaler",
+      "elastic group",
+      "server fleet",
+      "fleet",
+      "scaling policy",
+      "horizontal scaling",
+      "scale out",
+      "server pool"
+    ],
+    "suits": [
+      "adding machines when traffic rises",
+      "removing machines when traffic falls",
+      "replacing a machine that failed",
+      "showing capacity following a crowd",
+      "keeping a minimum number of copies running"
+    ],
+    "not_for": [
+      "sharing requests among the copies (use load-balancer)",
+      "machines that run a container platform (use cluster)",
+      "workers that split one stream of messages (use consumer-group)",
+      "a general grouping of related components (use boundary-area)",
+      "the test that decides whether a copy is alive (use health-check)"
+    ],
+    "confused_with": [
+      {
+        "id": "load-balancer",
+        "choose_this_when": "the component creates and removes the copies, and does not share requests among them"
+      },
+      {
+        "id": "cluster",
+        "choose_this_when": "the group only keeps a count of identical machines, and does not schedule containers onto them"
+      },
+      {
+        "id": "consumer-group",
+        "choose_this_when": "the point is how many machines are running, not how messages are divided"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the number of members changes with load, and that change is the point"
+      },
+      {
+        "id": "serverless-function",
+        "choose_this_when": "whole machines are added and removed, and they stay up between requests"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "load-balancer",
+        "crowd",
+        "metric",
+        "health-check",
+        "virtual-machine",
+        "alert"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "virtual-machine",
+        "node",
+        "service",
+        "container"
+      ],
+      "contained_by": [
+        "virtual-network",
+        "region",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "adding or removing a machine now",
+      "dim": "present but not part of this step",
+      "ok": "the number of machines matches the load",
+      "error": "at maximum size and still overloaded"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know virtual-machine and load-balancer.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A crowd sends many requests through the load balancer to two virtual machines in the autoscaling group. The group becomes active, a third virtual machine rises inside it, and the group shows ok.",
+    "alt_text": "Autoscaling group: a flat dashed region on the ground with a mark of two arrows pointing outward to opposite corners",
+    "tags": [
+      "infrastructure",
+      "compute",
+      "automation",
+      "reliability"
+    ]
+  },
+  {
+    "id": "managed-service",
+    "name": "Managed service",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "cloud-outline",
+    "glyph": "cog-check",
+    "summary": "A building block the cloud provider runs for us, which we only configure.",
+    "description": "A database, queue, cache or similar part that the provider installs, patches, backs up and scales. We choose its size and settings and use it over the network, and we cannot reach the machines underneath. It trades control for less operating work. Picture an upright cloud with a dashed edge, marked with a small toothed wheel and a tick.",
+    "represents": [
+      "managed service",
+      "platform service",
+      "hosted service",
+      "cloud service",
+      "provider-run service",
+      "platform as a service"
+    ],
+    "aliases": [
+      "PaaS",
+      "managed database",
+      "managed queue",
+      "database as a service",
+      "fully managed offering",
+      "rented service",
+      "cloud offering",
+      "managed platform"
+    ],
+    "suits": [
+      "showing that someone else runs and patches a part",
+      "marking where our operating work ends",
+      "wrapping a database or queue that is rented",
+      "explaining a provider-side outage or limit"
+    ],
+    "not_for": [
+      "an outside system we cannot configure at all (use external-system)",
+      "a rented service that answers model requests (use model-provider)",
+      "a machine we run and patch ourselves (use virtual-machine)",
+      "our own code that the platform runs per call (use serverless-function)",
+      "the kind of store itself, when who runs it does not matter (use relational-database or queue)"
+    ],
+    "confused_with": [
+      {
+        "id": "external-system",
+        "choose_this_when": "the part belongs to our system and we set its size and settings, even though the provider runs it"
+      },
+      {
+        "id": "model-provider",
+        "choose_this_when": "what is rented is general infrastructure such as a database or queue, not model inference"
+      },
+      {
+        "id": "serverless-function",
+        "choose_this_when": "the provider supplies the whole software, and we deploy no code into it"
+      },
+      {
+        "id": "virtual-machine",
+        "choose_this_when": "we cannot reach or patch the machine underneath"
+      },
+      {
+        "id": "relational-database",
+        "choose_this_when": "the lesson is about who operates the store, not about the data in it"
+      },
+      {
+        "id": "service",
+        "choose_this_when": "the software is supplied and run by the provider, not written by us"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "secret",
+        "service-identity",
+        "virtual-network",
+        "backup",
+        "serverless-function"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "relational-database",
+        "document-store",
+        "key-value-cache",
+        "object-storage",
+        "data-warehouse",
+        "search-index",
+        "vector-store",
+        "replica",
+        "queue",
+        "image-registry"
+      ],
+      "contained_by": [
+        "region",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "handling a request from our system now",
+      "dim": "present but not part of this step",
+      "ok": "the provider side answered normally",
+      "error": "the provider side is degraded or over its limit"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service, and the kind of part being rented, such as relational-database or queue.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request to a managed service that holds the relational database, and a response returns. Later the managed service shows error while the service itself stays ok.",
+    "alt_text": "Managed service: an upright cloud with a dashed edge with a mark of a small toothed wheel with a tick beside it",
+    "tags": [
+      "infrastructure",
+      "external",
+      "cost"
+    ]
+  },
+  {
+    "id": "storage-volume",
+    "name": "Storage volume",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "cloud-infra",
+    "base": "cylinder",
+    "glyph": "disk",
+    "summary": "A disk attached to one machine, holding its files.",
+    "description": "A virtual disk that a machine or container mounts and uses like a local drive, reading and writing blocks through a file system. It keeps its data when the machine restarts and can be detached and attached to another machine, usually one at a time and in the same zone. Picture an upright drum marked with a disk that has a centre hole.",
+    "represents": [
+      "storage volume",
+      "disk",
+      "block storage",
+      "attached disk",
+      "persistent volume",
+      "block device",
+      "virtual disk"
+    ],
+    "aliases": [
+      "volume",
+      "drive",
+      "mounted disk",
+      "persistent disk",
+      "data disk",
+      "root disk",
+      "network disk",
+      "file system"
+    ],
+    "suits": [
+      "keeping data when a machine or container restarts",
+      "giving a database its disk",
+      "showing a disk that fills up",
+      "moving data to a replacement machine"
+    ],
+    "not_for": [
+      "whole files reached by name over the network (use object-storage)",
+      "a copy kept for recovery (use backup)",
+      "one file that moves through the flow (use file)",
+      "fast lookups held in memory (use key-value-cache)",
+      "rows queried by their fields (use relational-database)"
+    ],
+    "confused_with": [
+      {
+        "id": "object-storage",
+        "choose_this_when": "it is a disk mounted on one machine, not objects fetched by name over the network"
+      },
+      {
+        "id": "backup",
+        "choose_this_when": "it is the disk a machine works on now, not a copy kept for recovery"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "you mean the disk that holds the files, not one file"
+      },
+      {
+        "id": "relational-database",
+        "choose_this_when": "you mean the raw disk under the database, not the rows and queries"
+      },
+      {
+        "id": "image",
+        "choose_this_when": "the data changes while running and must survive a restart, unlike the fixed package"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "virtual-machine",
+        "backup",
+        "relational-database",
+        "pod",
+        "node"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "file"
+      ],
+      "contained_by": [
+        "availability-zone",
+        "node",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "blocks are being read or written now",
+      "dim": "present but not part of this step",
+      "ok": "attached and the write was saved",
+      "error": "full, detached or unreadable"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know virtual-machine or container. Add it only when losing or keeping data is the point.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A pod writes to its storage volume and the volume shows ok. The pod shows error and a new pod rises, attaches the same storage volume and reads the data back.",
+    "alt_text": "Storage volume: an upright drum with a mark of a disk with a centre hole and a short arc",
+    "tags": [
+      "storage",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "image",
+    "name": "Image",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "container-box",
+    "glyph": "sealed-box",
+    "summary": "A stored, read-only package of software from which containers are started.",
+    "description": "A fixed bundle holding a program together with the libraries and files it needs, built once and given a version tag. It does not run. A registry stores it, a machine pulls it, and each container is started from it, so every copy begins identical. Picture a ribbed box with a lid, marked with a closed box that has a strip of tape across the top.",
+    "represents": [
+      "image",
+      "container image",
+      "base image",
+      "image tag",
+      "image layer",
+      "machine image"
+    ],
+    "aliases": [
+      "packaged app",
+      "application package",
+      "golden image",
+      "image version",
+      "read-only template",
+      "template",
+      "image digest"
+    ],
+    "suits": [
+      "showing what is built once and run many times",
+      "being pushed to and pulled from a registry",
+      "pinning the exact version that runs",
+      "rolling a new version out to containers"
+    ],
+    "not_for": [
+      "the running copy started from it (use container)",
+      "the place that stores and serves images (use image-registry)",
+      "a build output that is not a runnable package, such as a report or a binary (use build-artifact)",
+      "a picture or media file (use file)",
+      "a saved copy of data for recovery (use backup)"
+    ],
+    "confused_with": [
+      {
+        "id": "container",
+        "choose_this_when": "it is the stored package that does nothing by itself, not the running copy"
+      },
+      {
+        "id": "build-artifact",
+        "choose_this_when": "the build output is a complete runnable package that containers or machines start from"
+      },
+      {
+        "id": "image-registry",
+        "choose_this_when": "you mean one package, not the store that keeps many"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "the content is a packaged program to start, not a document or media file"
+      },
+      {
+        "id": "backup",
+        "choose_this_when": "it is a package to start software from, not a copy of data for recovery"
+      },
+      {
+        "id": "storage-volume",
+        "choose_this_when": "the content is fixed at build time, not data that changes while running"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "image-registry",
+        "container",
+        "workflow",
+        "build-artifact",
+        "vulnerability-scan",
+        "version-stamp",
+        "deployment"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "image-registry"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being built, pushed or pulled now",
+      "dim": "present but not part of this step",
+      "ok": "built and stored under its tag",
+      "error": "the build failed or the tag was not found"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Teach it together with container, as the stored and the running form.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "The workflow finishes and an image rises beside the image registry and shows ok. A node sends a request to the image registry, the image arrives as a response, and a container starts from it.",
+    "alt_text": "Image: a ribbed box with an overhanging lid and a mark of a closed box with a strip of tape across the top",
+    "tags": [
+      "packaging",
+      "delivery"
+    ]
+  },
+  {
+    "id": "image-registry",
+    "name": "Image registry",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "tall-block",
+    "glyph": "shelf",
+    "summary": "A store that keeps versioned images and serves them to machines.",
+    "description": "A server that holds images under names and tags. Build pipelines push new images into it, and machines pull the image they were told to run, proving who they are first when the registry is private. If it is down, nothing new can start. Picture a tall narrow block with shelf lines, marked with two shelves that each hold small boxes.",
+    "represents": [
+      "image registry",
+      "container registry",
+      "registry",
+      "image store",
+      "image catalogue",
+      "image hosting"
+    ],
+    "aliases": [
+      "image repository",
+      "artifact registry",
+      "package registry",
+      "private registry",
+      "image library",
+      "image hub",
+      "artifact store"
+    ],
+    "suits": [
+      "receiving a pushed image after a build",
+      "serving an image to a machine that starts it",
+      "keeping every version for a later rollback",
+      "scanning stored packages for known flaws"
+    ],
+    "not_for": [
+      "one stored package (use image)",
+      "versions of trained models with scores and stages (use model-registry)",
+      "source code and its history (use repository)",
+      "general files of any kind (use object-storage)",
+      "a single build output moving through the flow (use build-artifact)"
+    ],
+    "confused_with": [
+      {
+        "id": "model-registry",
+        "choose_this_when": "the things stored are packaged software images, not model versions with scores and stages"
+      },
+      {
+        "id": "repository",
+        "choose_this_when": "it stores built packages ready to run, not source code and its history"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "the store understands names, tags and layers of images, not opaque files"
+      },
+      {
+        "id": "image",
+        "choose_this_when": "you mean the store that keeps many packages, not one package"
+      },
+      {
+        "id": "build-artifact",
+        "choose_this_when": "you mean the place built packages are kept, not one output of a build"
+      },
+      {
+        "id": "secret-store",
+        "choose_this_when": "what it hands out is software packages, not credentials"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "image",
+        "workflow",
+        "node",
+        "container",
+        "cluster",
+        "vulnerability-scan",
+        "service-identity"
+      ],
+      "sits_between": [
+        [
+          "workflow",
+          "node"
+        ],
+        [
+          "workflow",
+          "cluster"
+        ]
+      ],
+      "can_contain": [
+        "image"
+      ],
+      "contained_by": [
+        "managed-service",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "an image is being pushed or pulled now",
+      "dim": "present but not part of this step",
+      "ok": "the image was stored or delivered",
+      "error": "the image was not found or access was denied"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know image and container.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "tall",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The workflow sends a request carrying a new image to the image registry, which shows ok. A node then sends a request for that tag and receives the image as a response.",
+    "alt_text": "Image registry: a tall narrow block with shelf lines and a mark of two shelves, each holding small boxes",
+    "tags": [
+      "packaging",
+      "storage",
+      "delivery"
+    ]
+  },
+  {
+    "id": "pod",
+    "name": "Pod",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "boundary-area",
+    "glyph": "pod-pair",
+    "summary": "One or more containers that a cluster schedules and runs as a single unit.",
+    "description": "The smallest unit a container cluster places on a machine. The containers in it start and stop together, sit on the same machine and share one network address and any attached storage. Most hold one main container, sometimes with a helper beside it, and the cluster replaces the whole unit when it fails. Picture a flat dashed region on the ground, marked with two small squares side by side in a rounded outline, with containers inside it.",
+    "represents": [
+      "pod",
+      "container group",
+      "scheduling unit",
+      "co-located containers",
+      "smallest deployable unit",
+      "pod copy"
+    ],
+    "aliases": [
+      "pod instance",
+      "workload unit",
+      "container set",
+      "app instance",
+      "shared network unit",
+      "pod replica",
+      "running copy"
+    ],
+    "suits": [
+      "showing what the cluster places on a machine",
+      "grouping a main container with its helper",
+      "being replaced as a whole after a crash",
+      "running several copies of one service",
+      "failing a readiness test and receiving no traffic"
+    ],
+    "not_for": [
+      "one packaged process (use container)",
+      "the machine the unit is placed on (use node)",
+      "a logical partition for many units (use namespace)",
+      "a general grouping of related components (use boundary-area)",
+      "a helper process beside the main one (use sidecar)"
+    ],
+    "confused_with": [
+      {
+        "id": "container",
+        "choose_this_when": "you mean the unit the cluster schedules, which may hold more than one container"
+      },
+      {
+        "id": "node",
+        "choose_this_when": "you mean the group of containers that is placed, not the machine it is placed on"
+      },
+      {
+        "id": "namespace",
+        "choose_this_when": "the members run together on one machine and share an address, not just a name scope"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the group is one schedulable unit that starts, stops and moves together"
+      },
+      {
+        "id": "sidecar",
+        "choose_this_when": "you mean the whole unit, not the helper inside it"
+      },
+      {
+        "id": "service",
+        "choose_this_when": "the lesson is about how the cluster places and restarts copies, not about what the code does"
+      },
+      {
+        "id": "replica",
+        "choose_this_when": "the copy is of a running program in a cluster, not of a database"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "sidecar",
+        "config-map",
+        "secret",
+        "storage-volume",
+        "health-probe",
+        "ingress",
+        "deployment"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "container",
+        "sidecar"
+      ],
+      "contained_by": [
+        "node",
+        "namespace",
+        "cluster"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "its containers are handling work now",
+      "dim": "present but not part of this step",
+      "ok": "all its containers are started and ready",
+      "error": "a container inside keeps crashing or will not start"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know container and node.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A node holds two pods, each with one container. One pod shows error and fades, and the cluster raises a new pod on the same node that shows ok.",
+    "alt_text": "Pod: a flat dashed region on the ground with a mark of two small squares side by side inside a rounded outline",
+    "tags": [
+      "compute",
+      "packaging",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "node",
+    "name": "Node",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "tall-block",
+    "glyph": "server",
+    "summary": "One machine in a container cluster that runs the pods placed on it.",
+    "description": "A physical or virtual machine that has joined a cluster. An agent on it takes orders from the cluster, pulls images and starts the containers of each pod it is given, and reports its health and free capacity back. When it fails, the cluster starts its pods again on other machines. Picture a tall narrow block with shelf lines, marked with two stacked rack units that each have a status dot.",
+    "represents": [
+      "node",
+      "worker node",
+      "cluster node",
+      "cluster machine",
+      "container host",
+      "compute node"
+    ],
+    "aliases": [
+      "worker machine",
+      "cluster member",
+      "cluster worker",
+      "host machine",
+      "node server",
+      "member machine",
+      "node pool member"
+    ],
+    "suits": [
+      "showing where pods actually run",
+      "running out of room for more pods",
+      "failing and having its pods moved",
+      "being drained before maintenance",
+      "being added to give the cluster capacity"
+    ],
+    "not_for": [
+      "a machine that is not part of a container cluster (use virtual-machine)",
+      "the whole set of machines and its control layer (use cluster)",
+      "the group of containers placed on it (use pod)",
+      "a machine that runs pipeline jobs (use runner)",
+      "a step in a workflow or graph (use step)"
+    ],
+    "confused_with": [
+      {
+        "id": "virtual-machine",
+        "choose_this_when": "the machine is a member of a container cluster and runs what the cluster places on it"
+      },
+      {
+        "id": "cluster",
+        "choose_this_when": "you mean one member machine, not the whole set with its control layer"
+      },
+      {
+        "id": "pod",
+        "choose_this_when": "you mean the machine, not the group of containers placed on it"
+      },
+      {
+        "id": "runner",
+        "choose_this_when": "the machine runs long-lived pods for a cluster, not one pipeline job at a time"
+      },
+      {
+        "id": "availability-zone",
+        "choose_this_when": "the unit that fails is one machine, not a whole site"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "pod",
+        "image-registry",
+        "storage-volume",
+        "autoscaling-group",
+        "health-check",
+        "scheduler"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "pod",
+        "container",
+        "sidecar",
+        "storage-volume"
+      ],
+      "contained_by": [
+        "cluster",
+        "availability-zone",
+        "subnet",
+        "autoscaling-group"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "starting or running pods for this step",
+      "dim": "present but not part of this step",
+      "ok": "joined the cluster and ready for pods",
+      "error": "not ready, out of capacity or unreachable"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know virtual-machine and container, and should meet cluster alongside it.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "tall",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A cluster holds two nodes, each with a pod. One node shows error, its pod fades, and a new pod rises on the other node and shows ok.",
+    "alt_text": "Node: a tall narrow block with shelf lines and a mark of two stacked rack units, each with a status dot",
+    "tags": [
+      "infrastructure",
+      "compute"
+    ]
+  },
+  {
+    "id": "cluster",
+    "name": "Cluster",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "boundary-area",
+    "glyph": "cluster-hex",
+    "summary": "A set of machines managed as one system that schedules and runs containers.",
+    "description": "A group of nodes joined under a control layer. We tell the control layer what should be running, and it decides which node gets each pod, restarts what fails and keeps the stated number of copies alive. To the people using it, it behaves as one large machine. Picture a flat dashed region on the ground, marked with three touching hexagons, with nodes and pods inside it.",
+    "represents": [
+      "cluster",
+      "container cluster",
+      "orchestration cluster",
+      "container platform",
+      "compute cluster",
+      "control plane",
+      "desired state system"
+    ],
+    "aliases": [
+      "container orchestrator",
+      "node pool",
+      "cluster platform",
+      "scheduling platform",
+      "fleet of nodes",
+      "container scheduler",
+      "cluster control layer"
+    ],
+    "suits": [
+      "showing the system that places containers on machines",
+      "restarting work after a machine fails",
+      "keeping a stated number of copies running",
+      "drawing the outer boundary of a container platform",
+      "rolling a new version across many copies"
+    ],
+    "not_for": [
+      "a logical partition inside it (use namespace)",
+      "identical machines added and removed to follow load (use autoscaling-group)",
+      "one member machine (use node)",
+      "workers that split one stream of messages (use consumer-group)",
+      "the part of an AI system that hands work to agents (use orchestrator)",
+      "a general grouping of related components (use boundary-area)"
+    ],
+    "confused_with": [
+      {
+        "id": "namespace",
+        "choose_this_when": "you mean the whole set of machines with its control layer, not a named partition inside it"
+      },
+      {
+        "id": "autoscaling-group",
+        "choose_this_when": "the system decides where each container runs, and does more than keep a count of machines"
+      },
+      {
+        "id": "node",
+        "choose_this_when": "you mean the whole set acting as one system, not one member machine"
+      },
+      {
+        "id": "consumer-group",
+        "choose_this_when": "the members are grouped by where they run, not by what they read"
+      },
+      {
+        "id": "orchestrator",
+        "choose_this_when": "what is coordinated is containers on machines, not agents and model calls"
+      },
+      {
+        "id": "scheduler",
+        "choose_this_when": "placement of containers on machines is the point, not running tasks at set times"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the area has a control layer that places and restarts what is inside it"
+      },
+      {
+        "id": "virtual-network",
+        "choose_this_when": "the area is the system that runs containers, not the network around the machines"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "you mean the platform itself, not a stage such as test or production"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "image-registry",
+        "ingress",
+        "deployment",
+        "load-balancer",
+        "config-map",
+        "autoscaling-group",
+        "workflow"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "node",
+        "pod",
+        "namespace",
+        "ingress",
+        "scheduler",
+        "config-map",
+        "container"
+      ],
+      "contained_by": [
+        "virtual-network",
+        "region",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event"
+      ],
+      "emits": [
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "placing, starting or moving pods now",
+      "dim": "present but not part of this step",
+      "ok": "what is running matches what was asked for",
+      "error": "cannot place a pod or the control layer is down"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know container, pod and node.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "The workflow sends a request to the cluster asking for three copies of a service. The cluster becomes active, three pods rise across two nodes, and the cluster shows ok.",
+    "alt_text": "Cluster: a flat dashed region on the ground with a mark of three hexagons touching each other",
+    "tags": [
+      "infrastructure",
+      "compute",
+      "automation",
+      "reliability"
+    ]
+  },
+  {
+    "id": "namespace",
+    "name": "Namespace",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "boundary-area",
+    "glyph": "square-brackets",
+    "summary": "A named partition inside a cluster that keeps one group of workloads apart.",
+    "description": "A logical division of one cluster. Names only need to be unique inside it, and permissions, resource limits and network rules can be set for it as a whole, so several teams or stages can share the same machines without stepping on each other. It is not a separate set of machines. Picture a flat dashed region on the ground, marked with square brackets around a dot, sitting inside a larger cluster area.",
+    "represents": [
+      "namespace",
+      "cluster namespace",
+      "logical partition",
+      "resource scope",
+      "name scope",
+      "tenant space"
+    ],
+    "aliases": [
+      "virtual cluster",
+      "team space",
+      "project space",
+      "tenant",
+      "scope",
+      "cluster partition",
+      "workspace"
+    ],
+    "suits": [
+      "separating teams that share one cluster",
+      "giving one group its own limits and permissions",
+      "keeping test and production workloads apart on the same machines",
+      "showing which workloads a rule applies to"
+    ],
+    "not_for": [
+      "the whole set of machines and its control layer (use cluster)",
+      "a range of network addresses (use subnet)",
+      "a stage such as test or production as a whole (use environment)",
+      "one schedulable group of containers (use pod)",
+      "a general grouping of related components (use boundary-area)",
+      "the group of people who own it (use team)"
+    ],
+    "confused_with": [
+      {
+        "id": "cluster",
+        "choose_this_when": "you mean a named partition that shares the machines of the cluster with other partitions"
+      },
+      {
+        "id": "subnet",
+        "choose_this_when": "the split is by name and permission inside a cluster, not by network address"
+      },
+      {
+        "id": "virtual-network",
+        "choose_this_when": "the isolation is a naming and permission scope, not a private network"
+      },
+      {
+        "id": "environment",
+        "choose_this_when": "the partition is a cluster object, and a stage may span more than this one cluster"
+      },
+      {
+        "id": "pod",
+        "choose_this_when": "the members only share a name scope and rules, and do not run together as one unit"
+      },
+      {
+        "id": "boundary-area",
+        "choose_this_when": "the area is a real partition of a cluster with its own names, limits and permissions"
+      },
+      {
+        "id": "team",
+        "choose_this_when": "you mean the space the workloads live in, not the people who own them"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "role",
+        "permission",
+        "policy",
+        "config-map",
+        "secret",
+        "team"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "pod",
+        "container",
+        "config-map",
+        "secret",
+        "ingress",
+        "sidecar",
+        "service"
+      ],
+      "contained_by": [
+        "cluster"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "the step happens inside this namespace",
+      "dim": "present but not part of this step",
+      "ok": "its workloads are within their limits",
+      "error": "a limit was reached or access was denied"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know cluster and pod.",
+    "layout": {
+      "grid_size": [
+        4,
+        4
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "fade",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A cluster holds two namespaces, each with its own pod and config map. A request from the pod in one namespace to the secret in the other comes back as a failure.",
+    "alt_text": "Namespace: a flat dashed region on the ground with a mark of a pair of square brackets around a dot",
+    "tags": [
+      "infrastructure",
+      "security",
+      "governance"
+    ]
+  },
+  {
+    "id": "ingress",
+    "name": "Ingress",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "gate",
+    "glyph": "door-in",
+    "summary": "The entry point that routes outside web traffic to services inside a cluster.",
+    "description": "The door through which web requests enter a container cluster. It reads the host name and path of each request and forwards it to the matching group of pods, and it usually ends the encrypted connection there. Its rules are declared as cluster objects and change as services are deployed. Picture a gate, a flat slab with an arch over it, marked with an arrow entering an open doorway.",
+    "represents": [
+      "ingress",
+      "ingress controller",
+      "ingress rule",
+      "cluster entry point",
+      "cluster entrance",
+      "inbound route"
+    ],
+    "aliases": [
+      "cluster gateway",
+      "cluster front door",
+      "edge router",
+      "host and path routing",
+      "inbound traffic rule",
+      "north-south entry",
+      "HTTP router"
+    ],
+    "suits": [
+      "letting outside requests into a cluster",
+      "routing by host name and path to pods",
+      "ending encrypted connections at the cluster edge",
+      "exposing a new service to the internet"
+    ],
+    "not_for": [
+      "an API entry that is not tied to a container cluster (use api-gateway)",
+      "spreading load across equal copies outside a cluster (use load-balancer)",
+      "plain forwarding in front of ordinary servers (use reverse-proxy)",
+      "turning a name into an address (use dns)",
+      "a helper beside each container that handles its traffic (use sidecar)",
+      "blocking connections by address or port (use firewall)"
+    ],
+    "confused_with": [
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the entry point belongs to a container cluster and its routes are declared as cluster objects"
+      },
+      {
+        "id": "load-balancer",
+        "choose_this_when": "requests are routed by host and path to different services inside a cluster, not shared among equal copies"
+      },
+      {
+        "id": "reverse-proxy",
+        "choose_this_when": "the lesson is about getting traffic into a cluster, not about forwarding in general"
+      },
+      {
+        "id": "dns",
+        "choose_this_when": "the connection has already arrived at the cluster and must be sent to the right pods"
+      },
+      {
+        "id": "sidecar",
+        "choose_this_when": "one shared entry stands at the cluster edge, not a helper beside each container"
+      },
+      {
+        "id": "router",
+        "choose_this_when": "the choice depends on the host name and path, not on what the request means"
+      },
+      {
+        "id": "firewall",
+        "choose_this_when": "it forwards allowed web requests to the right place, and does more than block connections"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "pod",
+        "load-balancer",
+        "dns",
+        "certificate",
+        "service",
+        "web-application-firewall"
+      ],
+      "sits_between": [
+        [
+          "load-balancer",
+          "pod"
+        ],
+        [
+          "browser",
+          "pod"
+        ],
+        [
+          "dns",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "cluster",
+        "namespace"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "routing a request into the cluster now",
+      "dim": "present but not part of this step",
+      "ok": "the request matched a rule and was forwarded",
+      "error": "no rule matched or no healthy pod was behind it"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know cluster and pod, and load-balancer or api-gateway.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request leaves the browser and reaches the ingress at the edge of the cluster. The ingress becomes active and forwards the request to a pod, and the response returns the same way.",
+    "alt_text": "Ingress: a gate with a mark of an arrow entering an open doorway",
+    "tags": [
+      "routing",
+      "infrastructure",
+      "security"
+    ]
+  },
+  {
+    "id": "sidecar",
+    "name": "Sidecar",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "container-box",
+    "glyph": "side-attach",
+    "summary": "A helper container that runs beside a main container and supports it.",
+    "description": "A second container placed in the same pod as the main one. It shares the network address and storage of the main container and takes over a side task, such as forwarding and encrypting traffic, shipping logs or refreshing credentials, so the main program needs no code for it. It starts and stops with the main container. Picture a ribbed box with a lid, marked with a large square that has a small square attached to its side.",
+    "represents": [
+      "sidecar",
+      "sidecar container",
+      "helper container",
+      "companion container",
+      "sidecar proxy",
+      "service mesh proxy"
+    ],
+    "aliases": [
+      "proxy sidecar",
+      "mesh proxy",
+      "data plane proxy",
+      "log shipper",
+      "attached helper",
+      "adapter container",
+      "ambassador container",
+      "agent container"
+    ],
+    "suits": [
+      "adding encryption or retries without changing the program",
+      "shipping logs or metrics from a container",
+      "handling traffic in and out of one container",
+      "giving every service the same helper"
+    ],
+    "not_for": [
+      "code that runs inside the request handler (use middleware)",
+      "the main packaged process (use container)",
+      "one shared entry in front of many servers (use reverse-proxy)",
+      "the entry point of a whole cluster (use ingress)",
+      "a separate process that takes jobs from a queue (use background-worker)"
+    ],
+    "confused_with": [
+      {
+        "id": "middleware",
+        "choose_this_when": "the helper is a separate process beside the program, not code inside its request path"
+      },
+      {
+        "id": "reverse-proxy",
+        "choose_this_when": "a helper is attached to each copy of the program, not one shared entry in front of all"
+      },
+      {
+        "id": "container",
+        "choose_this_when": "the container exists only to support a main container in the same pod"
+      },
+      {
+        "id": "pod",
+        "choose_this_when": "you mean the helper inside the unit, not the whole unit"
+      },
+      {
+        "id": "ingress",
+        "choose_this_when": "the helper handles traffic for one container, not the entry of the whole cluster"
+      },
+      {
+        "id": "background-worker",
+        "choose_this_when": "it lives and dies with one main container and serves only that one"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "container",
+        "pod",
+        "service",
+        "certificate",
+        "log",
+        "metric",
+        "retry",
+        "timeout"
+      ],
+      "sits_between": [
+        [
+          "container",
+          "container"
+        ],
+        [
+          "ingress",
+          "container"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "pod",
+        "node",
+        "namespace"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "event"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "event",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "handling traffic or data for its main container now",
+      "dim": "present but not part of this step",
+      "ok": "running and passing traffic through",
+      "error": "crashed or blocking the traffic of its main container"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know container and pod. Leave it out unless the helper is the subject of the step.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A pod holds a container and a sidecar. A request enters the pod, the sidecar becomes active and passes it to the container, then carries the response back out.",
+    "alt_text": "Sidecar: a ribbed box with an overhanging lid and a mark of a large square with a small square attached to its side",
+    "tags": [
+      "packaging",
+      "infrastructure",
+      "routing",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "config-map",
+    "name": "Config map",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "containers",
+    "base": "document",
+    "glyph": "key-list",
+    "summary": "A cluster object that holds non-secret settings and hands them to containers.",
+    "description": "A named list of keys and values stored in a cluster, separate from any image. When a pod starts, the cluster passes the values to its containers as environment variables or as files, so the same image can run with different settings in each place. It is not protected, so passwords do not belong in it. Picture a flat stack of sheets marked with three rows, each a short line, a dot and a longer line.",
+    "represents": [
+      "config map",
+      "configuration object",
+      "mounted configuration",
+      "injected settings",
+      "key-value configuration",
+      "cluster settings object"
+    ],
+    "aliases": [
+      "configmap",
+      "mounted config file",
+      "injected environment variables",
+      "runtime settings",
+      "non-secret settings",
+      "settings volume",
+      "pod settings"
+    ],
+    "suits": [
+      "running one image with different settings per stage",
+      "changing a setting without rebuilding",
+      "handing a settings file to a container at start",
+      "showing where a container gets its values"
+    ],
+    "not_for": [
+      "settings in general, wherever they live (use configuration)",
+      "passwords, keys and other sensitive values (use secret)",
+      "a switch a person flips to change behaviour (use feature-flag)",
+      "the protected place sensitive values are fetched from (use secret-store)",
+      "a rule that says what is allowed (use policy)"
+    ],
+    "confused_with": [
+      {
+        "id": "configuration",
+        "choose_this_when": "the settings live in a cluster object that the platform hands to a container at start"
+      },
+      {
+        "id": "secret",
+        "choose_this_when": "the values are not sensitive and need no protection"
+      },
+      {
+        "id": "feature-flag",
+        "choose_this_when": "the platform hands fixed settings to a container, and nobody flips them while it runs"
+      },
+      {
+        "id": "secret-store",
+        "choose_this_when": "the values are plain settings kept in the cluster, not protected credentials"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "the content is settings injected by the platform, not data moving through the flow"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "container",
+        "pod",
+        "secret",
+        "image",
+        "deployment",
+        "environment"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "namespace",
+        "cluster"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "its values are being read by a starting container",
+      "dim": "present but not part of this step",
+      "ok": "the values were loaded by the container",
+      "error": "a required key is missing or malformed"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know configuration, container and pod.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A namespace holds a config map and a pod. The pod rises, the config map becomes active while the container inside the pod reads it, and the container shows ok.",
+    "alt_text": "Config map: a flat stack of sheets with a mark of three rows, each a short line, a dot and a longer line",
+    "tags": [
+      "packaging",
+      "infrastructure"
+    ]
+  }
+]

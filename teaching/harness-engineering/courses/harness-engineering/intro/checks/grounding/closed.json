@@ -1,0 +1,336 @@
+{
+  "1.1": {
+    "unit": "1.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.2": {
+    "unit": "1.2",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-001",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "1.4": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "step 1": {
+    "unit": "step 1",
+    "answers": {
+      "G6": "yes",
+      "G7": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.1": {
+    "unit": "2.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "evals-and-harness-004",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.3": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "step 2": {
+    "unit": "step 2",
+    "answers": {
+      "G7": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.1": {
+    "unit": "3.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-002",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.3": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "3.4": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "3.5": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "step 3": {
+    "unit": "step 3",
+    "answers": {
+      "G7": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.1": {
+    "unit": "4.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "what-is-an-agent-004",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "4.3": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "step 4": {
+    "unit": "step 4",
+    "answers": {
+      "G7": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.1": {
+    "unit": "5.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.2": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "5.3": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "5.4": {
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "problems": [],
+    "quotes": {},
+    "by": "script: course-meta, checked against the course plan"
+  },
+  "step 5": {
+    "unit": "step 5",
+    "answers": {
+      "G7": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  }
+}

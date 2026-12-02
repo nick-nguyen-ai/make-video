@@ -1,0 +1,53 @@
+{
+  "lesson": "intro",
+  "exact_checks": {
+    "problems": [],
+    "warnings": [
+      "step 5 cites nothing; it must state no fact"
+    ],
+    "facts": [],
+    "built_from": {
+      "statements": {
+        "tool-calling-001": 1,
+        "evals-and-harness-004": 1,
+        "tool-calling-002": 1,
+        "what-is-an-agent-004": 1
+      },
+      "source_versions": [
+        "2026-12-01"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": true,
+  "inputs": {
+    "script": "462a346b42338ab978daf51efdd1762540da3d01a8710cb08f3e7e1b75662fb6",
+    "statements": "ec72dea661e31c81560f2c202229f4030a8cbf2aa848ea53525b5fa15c47333e",
+    "common words": "000e64887e507ef40d381d23481de8176eba8dafe0455a6553ba4a339210eeda",
+    "style": "625bcbd884102b5bd3ac9b22389b5791899a7a2bc5fe6d8828f0650a15d6461d",
+    "course plan": "861549a9bd91b1ba7afcdf5921d4ec2c3efe709da2978c780ab1d04e6657a10d",
+    "qualifiers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "check code": "c2f62b7bd22b80eb9c35467d1aec2af4e35bb774e05132d616d8654a08e4b0bb"
+  },
+  "sentences": {
+    "settled": 4,
+    "course-meta": 18,
+    "judge": 6
+  },
+  "scene_plan_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "kit_entries": 170
+  },
+  "scene_checks": {
+    "problems": [],
+    "passed": true,
+    "checked": "2026-12-01",
+    "inputs": {
+      "lesson.js": "c32f5d377d54fba34b52c590b0c514808d5f9230d490b8ee85a6e9e67a77c9c6",
+      "support": "f6b21c368a36c905589f468c0bdc0c7370427be04630558629af553d629730e4",
+      "check code": "14b8790d49b39394b8f886a7ef9f06562b013bdcc770d2dac03d28907fc4496c"
+    }
+  }
+}

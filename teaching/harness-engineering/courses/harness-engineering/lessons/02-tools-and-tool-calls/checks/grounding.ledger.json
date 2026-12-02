@@ -1,0 +1,564 @@
+{
+  "verdicts": {
+    "54622446522ac75879497e45522f267bb910f705432cadb7c68c824be3b1f10c": {
+      "unit": "1.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-001",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "fc9fb9ae98985a2f226c27a9b84632eb5b035ad51ce3365ced688880e7cdb3c2": {
+      "unit": "1.2",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8cd9438a2b2ee9774d50269f20161da6b57ca6dcb9076f05ea3a427a2498aca1": {
+      "unit": "1.3",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "9c30a634f21d76360eb450195c5c7e3fae4b5e84d4dfcdd966ea9d78d198912e": {
+      "unit": "1.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-001",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "f057f63fc409ca39ae1a18d9921a18628dfa6c6f873e48037108e64d68747ed8": {
+      "unit": "2.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "723e0b0eed0fcdb69abc1f328bbb82812261d585fec67518642d055e25dde74a": {
+      "unit": "2.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-003",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "16125cd0c2633c5a34f1de9af273419f8d86eb05b2a5ec99bb366da4fbc781bf": {
+      "unit": "2.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-004",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "f4b27b5c3dd502fc61d41cdff5676354b7e4783fdb57a9367ab738673c6be29d": {
+      "unit": "2.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-006",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "740b6e9b6c5d5b35ff4d8957cf35596b30c0a6fd65710ebbbc9ea0ea33b1090f": {
+      "unit": "2.5",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-loop-009",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "d0e8cc39ee63c0407cecb7b5ecc2cdd06e45aba163a49d162e279bbbb46340a8": {
+      "unit": "3.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "agent-loop-004",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "Claude asks, the SDK runs",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "488865a5cccd0d3424f399282c89036c9671512b73c7bbf22d3b8681f1343d0d": {
+      "unit": "3.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-loop-004",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "10e5cfb80849bbdb88b3898aad5562d82750c2c82dec33c7d0e5d85245fb6447": {
+      "unit": "3.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "agent-loop-005",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "1f835312603472d6d4343d7bee597f12009b73e211f3a5c43ae9d5d35dec4a52": {
+      "unit": "3.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e5e1af03023134316ab59b7e61ed6fa9814ba91b70c2f107373238351098a781": {
+      "unit": "4.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-048",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "40800874795d44d904877b390d4dd57d82f9a4ae559072ccc1cc3bd09bbec872": {
+      "unit": "4.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-048",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "b33f83cf683710f7a1f4eed8b069a7e37b90b072054ca0e17e5ebdf48c7e22d8": {
+      "unit": "4.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-050",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "8385f25dbd9d0098a5ba61db596ceba621039a8efcf5bb8a83ef47fe17af199b": {
+      "unit": "4.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "51f2c2916d622c3ca536af3d712b91f35886ec289260a0eb154335637a2dd088": {
+      "unit": "step 4",
+      "answers": {
+        "G6": "yes"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "44f2b725c042592855e143f768b0bd2c430238892eaf3bc265b451a4809e1434": {
+      "unit": "5.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-026",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "93f448bfa3c53f1866cdd55c9b5f5a41760df36a8879975e28da61de77ee3062": {
+      "unit": "5.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-017",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "96fd50f28f63a26eb1fcf64908226f73a818dc13a3823b94cd360776ee061283": {
+      "unit": "5.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-026",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "3d1f8d0d4e8f9afa5046a6becd1992716adae44cb61966a5caaf7f1d5cbc7c84": {
+      "unit": "5.4",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-027",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "b1d77bb54ab58ae34f01840f068021e04232ea532213a30b310a831efab2210d": {
+      "unit": "5.5",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "4a2cbc67949fbcdfa6900f84fb089a85b76ba54ad38c95ddae24d8c1a34f36be": {
+      "unit": "6.1",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-033",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "5b8827617090831f3a8ae234d4e5c4584e35662334d88028c0c986b55b9be8d7": {
+      "unit": "6.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-033",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "4ace19190cc38e03f9fc2882a5db1d580b8d5fba4effe131c0a2d2e27d2ce23b": {
+      "unit": "6.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-design-024",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "5e510713b1384ce4fd1e3364823c91c9ed0d528d2e89077393cb4335ae6d422b": {
+      "unit": "6.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "52929ad8e3784c814778ff752579e6821f394113b632899311999cf64d4d7037": {
+      "unit": "7.1",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "c5278440de2ba556453b0a4fc4b0c77e25e2c5438dfd1db0d175e3c329c5a58e": {
+      "unit": "7.2",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "statement": "agent-loop-005",
+      "quotes": {},
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+          "fix": ""
+        }
+      ],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    },
+    "e83305ba648b105d21aab362269fb9a24701f8715a7a7099496bcc328eae331c": {
+      "unit": "7.3",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "statement": "tool-calling-014",
+      "quotes": {},
+      "problems": [],
+      "by": "script: settled",
+      "date": "2026-12-01"
+    },
+    "035480b90d5fc70baafa871f80bcf7a46868451bee9be8717e986d7a799a6df0": {
+      "unit": "7.4",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "statement": "",
+      "quotes": {},
+      "problems": [],
+      "by": "script: course-meta, checked against the course plan",
+      "date": "2026-12-01"
+    },
+    "96c8028a112ebe8af815e542d68f5a893e54b93b45f6415bf416789424c600ec": {
+      "unit": "lesson",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "statement": "",
+      "quotes": {
+        "G8": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude.",
+        "G9": "The first step shows a situation, not a definition.",
+        "G10": "Lesson 2 has a background line at first use",
+        "G11": "The dice game's run was a conversation the agent held for it, from message to output."
+      },
+      "problems": [],
+      "by": "checker, 1 run(s)",
+      "date": "2026-12-01"
+    }
+  },
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 32,
+      "sent": 17
+    },
+    {
+      "round": 2,
+      "staged": "2026-12-01",
+      "units": 32,
+      "sent": 17
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 2
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 32,
+      "sent": 0
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 32,
+      "sent": 0
+    },
+    {
+      "round": 0,
+      "staged": "2026-12-01",
+      "units": 32,
+      "sent": 0
+    }
+  ],
+  "imported": "nothing to import"
+}

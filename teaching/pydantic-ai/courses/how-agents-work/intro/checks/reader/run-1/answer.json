@@ -1,0 +1,110 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "intro",
+  "run": 1,
+  "reader_file": "1-intro.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "A question for a model",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "The agent holds the conversation",
+      "answers": {
+        "R2": "no",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "interface",
+          "fix": "Say what an interface is, that the agent is the object you call to talk to the model."
+        },
+        {
+          "q": "R3",
+          "quote": "LLMs",
+          "fix": "Say LLM means language model, the same thing as above."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Tools let the model act",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "mechanism",
+          "fix": "Use a simpler word such as way."
+        }
+      ]
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "An answer you can rely on",
+      "answers": {
+        "R2": "no",
+        "R3": "yes"
+      },
+      "problems": [
+        {
+          "q": "R2",
+          "quote": "class",
+          "fix": "Explain what a class is, since the background line covers constructor and argument but not class."
+        },
+        {
+          "q": "R2",
+          "quote": "output_type",
+          "fix": "Explain what output_type sets, for example the shape of data you want back."
+        },
+        {
+          "q": "R2",
+          "quote": "UsageLimitExceeded",
+          "fix": "Explain what limit this is and why a run would hit it."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Built from the documentation",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "It teaches how an agent carries a question to a language model, how the model uses tools, and how the agent returns an answer that my program can rely on.",
+      "check_answers": [],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "This course teaches how an agent carries a question to a model, how it uses tools, and how it returns an answer your program can rely on."
+      },
+      "problems": []
+    }
+  ]
+}

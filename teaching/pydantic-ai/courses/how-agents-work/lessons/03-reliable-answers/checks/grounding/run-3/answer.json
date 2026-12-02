@@ -1,0 +1,957 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "03-reliable-answers",
+  "run": 3,
+  "units": [
+    {
+      "id": "1.1",
+      "scope": "sentence",
+      "step": 1,
+      "text": "Text is hard to use",
+      "cites": [
+        "structured-output-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "yes",
+        "G2": "no",
+        "G3": "no",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "n/a"
+      },
+      "problems": [
+        {
+          "q": "G2",
+          "quote": "Text is hard to use",
+          "fix": "Any plain text response from the model will be used as the output data."
+        },
+        {
+          "q": "G3",
+          "quote": "Text is hard to use",
+          "fix": "Any plain text response from the model will be used as the output data."
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "scope": "sentence",
+      "step": 1,
+      "text": "A bank support agent answers a customer.",
+      "cites": [
+        "structured-output-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "1.3",
+      "scope": "sentence",
+      "step": 1,
+      "text": "Your program must then decide what to do next.",
+      "cites": [
+        "structured-output-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "1.4",
+      "scope": "sentence",
+      "step": 1,
+      "text": "So far the support agent has specified no type for its output.",
+      "cites": [
+        "structured-output-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "1.5",
+      "scope": "sentence",
+      "step": 1,
+      "text": "In that case any plain text response from the model will be used as the output data.",
+      "cites": [
+        "structured-output-003"
+      ],
+      "statement": "structured-output-003",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "1.6",
+      "scope": "sentence",
+      "step": 1,
+      "text": "The support program would have to guess what the text means.",
+      "cites": [
+        "structured-output-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "yes",
+        "G2": "no",
+        "G3": "no",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "n/a"
+      },
+      "problems": [
+        {
+          "q": "G2",
+          "quote": "The support program would have to guess what the text means.",
+          "fix": "In that case any plain text response from the model will be used as the output data."
+        },
+        {
+          "q": "G3",
+          "quote": "The support program would have to guess what the text means.",
+          "fix": "In that case any plain text response from the model will be used as the output data."
+        }
+      ]
+    },
+    {
+      "id": "2.1",
+      "scope": "sentence",
+      "step": 2,
+      "text": "Ask for a shape",
+      "cites": [
+        "structured-output-001",
+        "structured-output-002",
+        "output-validation-001",
+        "agent-004"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "2.2",
+      "scope": "sentence",
+      "step": 2,
+      "text": "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+      "cites": [
+        "structured-output-001",
+        "structured-output-002",
+        "output-validation-001",
+        "agent-004"
+      ],
+      "statement": "output-validation-001",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "The support agent is given an output type: the structured datatype the LLM must return at the end of a run.",
+          "fix": "A component of an agent is its structured output type: the structured datatype the LLM must return at the end of a run, if specified."
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "scope": "sentence",
+      "step": 2,
+      "text": "The `Agent` class constructor takes an `output_type` argument.",
+      "cites": [
+        "structured-output-001",
+        "structured-output-002",
+        "output-validation-001",
+        "agent-004"
+      ],
+      "statement": "structured-output-001",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "2.4",
+      "scope": "sentence",
+      "step": 2,
+      "text": "It supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions.",
+      "cites": [
+        "structured-output-001",
+        "structured-output-002",
+        "output-validation-001",
+        "agent-004"
+      ],
+      "statement": "structured-output-002",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "2.5",
+      "scope": "sentence",
+      "step": 2,
+      "text": "The support agent's output type is `SupportOutput`.",
+      "cites": [
+        "structured-output-001",
+        "structured-output-002",
+        "output-validation-001",
+        "agent-004"
+      ],
+      "statement": "output-validation-001",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "answers": {
+        "G6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "3.1",
+      "scope": "sentence",
+      "step": 3,
+      "text": "The model must comply",
+      "cites": [
+        "structured-output-004",
+        "structured-output-005",
+        "structured-output-007",
+        "output-validation-001"
+      ],
+      "statement": "structured-output-004",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "3.2",
+      "scope": "sentence",
+      "step": 3,
+      "text": "The support agent's output types do not include `str`.",
+      "cites": [
+        "structured-output-004",
+        "structured-output-005",
+        "structured-output-007",
+        "output-validation-001"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "3.3",
+      "scope": "sentence",
+      "step": 3,
+      "text": "Then the model is forced to return structured data or call an output function, which this course leaves out.",
+      "cites": [
+        "structured-output-004",
+        "structured-output-005",
+        "structured-output-007",
+        "output-validation-001"
+      ],
+      "statement": "structured-output-004",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "3.4",
+      "scope": "sentence",
+      "step": 3,
+      "text": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+      "cites": [
+        "structured-output-004",
+        "structured-output-005",
+        "structured-output-007",
+        "output-validation-001"
+      ],
+      "statement": "structured-output-005",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "problems": [
+        {
+          "q": "G12",
+          "quote": ", seen last lesson:",
+          "fix": "By default, Pydantic AI leverages the model's tool calling capability to make it return structured data."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "answers": {
+        "G6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "4.1",
+      "scope": "sentence",
+      "step": 4,
+      "text": "Checked on arrival",
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ],
+      "statement": "structured-output-008",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "4.2",
+      "scope": "sentence",
+      "step": 4,
+      "text": "Pydantic validates the data returned by the model.",
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ],
+      "statement": "structured-output-008",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "4.3",
+      "scope": "sentence",
+      "step": 4,
+      "text": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.",
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ],
+      "statement": "output-validation-001",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "4.4",
+      "scope": "sentence",
+      "step": 4,
+      "text": "If validation of the output fails, the agent is prompted to try again.",
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ],
+      "statement": "output-validation-002",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "4.5",
+      "scope": "sentence",
+      "step": 4,
+      "text": "So the support program can rely on the shape.",
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "yes",
+        "G2": "no",
+        "G3": "no",
+        "G4": "yes",
+        "G5": "no",
+        "G12": "n/a"
+      },
+      "problems": [
+        {
+          "q": "G2",
+          "quote": "So the support program can rely on the shape.",
+          "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+        },
+        {
+          "q": "G3",
+          "quote": "So the support program can rely on the shape.",
+          "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+        },
+        {
+          "q": "G5",
+          "quote": "So the support program can rely on the shape.",
+          "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "scope": "sentence",
+      "step": 4,
+      "text": "In the bank support example, the response is guaranteed to be a `SupportOutput`.",
+      "cites": [
+        "structured-output-008",
+        "output-validation-001",
+        "output-validation-002"
+      ],
+      "statement": "output-validation-001",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "5.1",
+      "scope": "sentence",
+      "step": 5,
+      "text": "Add your own check",
+      "cites": [
+        "output-validation-003",
+        "output-validation-004",
+        "output-validation-005"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "5.2",
+      "scope": "sentence",
+      "step": 5,
+      "text": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+      "cites": [
+        "output-validation-003",
+        "output-validation-004",
+        "output-validation-005"
+      ],
+      "statement": "output-validation-004",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "5.3",
+      "scope": "sentence",
+      "step": 5,
+      "text": "For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+      "cites": [
+        "output-validation-003",
+        "output-validation-004",
+        "output-validation-005"
+      ],
+      "statement": "output-validation-003",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "5.4",
+      "scope": "sentence",
+      "step": 5,
+      "text": "A validator can raise `ModelRetry`.",
+      "cites": [
+        "output-validation-003",
+        "output-validation-004",
+        "output-validation-005"
+      ],
+      "statement": "output-validation-005",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "5.5",
+      "scope": "sentence",
+      "step": 5,
+      "text": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+      "cites": [
+        "output-validation-003",
+        "output-validation-004",
+        "output-validation-005"
+      ],
+      "statement": "output-validation-005",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "answers": {
+        "G6": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "6.1",
+      "scope": "sentence",
+      "step": 6,
+      "text": "Retries are a budget",
+      "cites": [
+        "output-validation-005",
+        "output-validation-006"
+      ],
+      "statement": "output-validation-005",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "6.2",
+      "scope": "sentence",
+      "step": 6,
+      "text": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+      "cites": [
+        "output-validation-005",
+        "output-validation-006"
+      ],
+      "statement": "output-validation-005",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "no"
+      },
+      "problems": [
+        {
+          "q": "G12",
+          "quote": "which defaults to `1` and can be set on the agent",
+          "fix": "The output retry budget defaults to `1` and can be set on the agent via `Agent(retries={'output': N})`."
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "scope": "sentence",
+      "step": 6,
+      "text": "This course does not cover what happens when the output retry budget runs out.",
+      "cites": [
+        "output-validation-005",
+        "output-validation-006"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "7.1",
+      "scope": "sentence",
+      "step": 7,
+      "text": "A ceiling on the run",
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ],
+      "statement": "usage-limits-006",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "7.2",
+      "scope": "sentence",
+      "step": 7,
+      "text": "By default, the support agent's run has a request limit.",
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ],
+      "statement": "usage-limits-004",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "7.3",
+      "scope": "sentence",
+      "step": 7,
+      "text": "`request_limit` bounds the number of model turns.",
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ],
+      "statement": "usage-limits-006",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "7.4",
+      "scope": "sentence",
+      "step": 7,
+      "text": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ],
+      "statement": "usage-limits-004",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "7.5",
+      "scope": "sentence",
+      "step": 7,
+      "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ],
+      "statement": "usage-limits-003",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "7.6",
+      "scope": "sentence",
+      "step": 7,
+      "text": "Restricting requests can be useful in preventing infinite loops or excessive tool calling.",
+      "cites": [
+        "usage-limits-004",
+        "usage-limits-006",
+        "usage-limits-003",
+        "usage-limits-005"
+      ],
+      "statement": "usage-limits-005",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "8.1",
+      "scope": "sentence",
+      "step": 8,
+      "text": "What reliability costs",
+      "cites": [
+        "usage-limits-008",
+        "output-validation-001",
+        "usage-limits-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "8.2",
+      "scope": "sentence",
+      "step": 8,
+      "text": "The support program now gets a `SupportOutput`, not text it must guess at.",
+      "cites": [
+        "usage-limits-008",
+        "output-validation-001",
+        "usage-limits-003"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "yes",
+        "G2": "no",
+        "G3": "no",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "n/a"
+      },
+      "problems": [
+        {
+          "q": "G2",
+          "quote": "not text it must guess at",
+          "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+        },
+        {
+          "q": "G3",
+          "quote": "not text it must guess at",
+          "fix": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`."
+        }
+      ]
+    },
+    {
+      "id": "8.3",
+      "scope": "sentence",
+      "step": 8,
+      "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+      "cites": [
+        "usage-limits-008",
+        "output-validation-001",
+        "usage-limits-003"
+      ],
+      "statement": "usage-limits-003",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "8.4",
+      "scope": "sentence",
+      "step": 8,
+      "text": "The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+      "cites": [
+        "usage-limits-008",
+        "output-validation-001",
+        "usage-limits-003"
+      ],
+      "statement": "usage-limits-008",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "8.5",
+      "scope": "sentence",
+      "step": 8,
+      "text": "A limit can cut a good run short.",
+      "cites": [
+        "usage-limits-008",
+        "output-validation-001",
+        "usage-limits-003"
+      ],
+      "statement": "usage-limits-008",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes"
+      },
+      "quotes": {
+        "G8": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "G9": "The last step answers the opening question and names a limit or cost.",
+        "G10": "\"Model\" always means the language model."
+      },
+      "problems": []
+    }
+  ]
+}

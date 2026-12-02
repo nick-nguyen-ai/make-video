@@ -1,0 +1,2578 @@
+<title>How an agent uses a tool</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: the lesson sheet (head, stage with the diagram, step timeline) on the left, the step guide on the right; one column on phones.
+   Two looks, chosen by the lesson's `theme` and set as data-look on the root:
+   paper (default): warm paper, one monospaced face, ink outlines, labels as paper tags with a hard ink shadow;
+   coral: a sans face, soft cards, one coral accent, ink tags (see "the coral look" below). */
+:root {
+  --paper: #f4ebe0;
+  --sheet: #f9f2e8;
+  --card: #f8f0e6;
+  --canvas: #faf3e9;
+  --line: #ddd3c5;
+  --line-strong: #c6bbac;
+  --edge: #34302b;
+  --ink: #1d1b18;
+  --ink-2: #34302b;
+  --muted: #6f6961;
+  --muted-2: #8b847a;
+  --green: #cfe3b2;
+  --green-strong: #7fc278;
+  --green-tile: #e8efd9;
+  --violet: #e7ddf5;
+  --violet-tile: #ebe3f1;
+  --violet-line: #d5c8e2;
+  --sand: #f6e6c9;
+  --mint: #dff0de;
+  --rose: #f8d5cf;
+  --bad: #c0392b;
+  --tag: #fbf7f1;
+  --drop: #1d1b18;
+  --gloss: rgba(255, 255, 255, 0.6);
+
+  /* the diagram */
+  --grid: rgba(168, 145, 111, 0.3);
+  --scene-ink: #1d1b18;
+  --scene-muted: #a59c90;
+  --blk-line: #211e1b;
+  --blk-shadow: rgba(107, 82, 54, 0.26);
+  --lane: #fffaf2;
+  --lane-line: #211e1b;
+  --lane-dead: #fbebe7;
+  --pad: rgba(127, 194, 120, 0.2);
+  /* tags keep their paper and dark ink in both themes */
+  --tag-fill: #fbf6ef;
+  --tag-ink: #211e1b;
+  --tag-drop: #1c1a17;
+  --k-req: #6aa5ea;
+  --k-res: #8fce83;
+  --k-event: #efb041;
+  --k-bad: #e5534b;
+  /* trays and cubes keep their light faces in both themes, like tags */
+  --hatch: #6fb868; --hatch-bg: #fffaf2; --cube-on: #cfe3b2; --cube-on-left: #e8efd9;
+  --tray-side: #211e1b; --tray-top: #fffaf2; --tray-name: #fffaf2; --cube: #fffaf2; --cube-line: #211e1b;
+  --ghost-top: #efe7da; --ghost-left: #d6ccbc; --ghost-right: #e6ddcf; --ghost-line: #b5aa9a; --ghost-ink: #a59c90; --muted-on-tag: #6f6961;
+  --code-bg: #26221d; --code-ink: #efe6d6; --code-dim: #8d8375; --code-kw: #a6d38b; --code-on: rgba(166, 211, 139, 0.17); --code-mark: #7fc278;
+  --panel-mark: currentColor; --row-on: var(--green-tile); --row-chip: var(--green); --row-chip-line: var(--edge); --on-row-chip: var(--ink);
+
+  --font: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, Menlo, monospace;
+  --mono: var(--font);
+  --radius: 12px;
+  --card-shadow: inset 0 1px 0 var(--gloss), 0 1px 0 rgba(80, 60, 35, 0.06), 0 10px 22px -16px rgba(80, 60, 35, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #211e1a; --sheet: #28241f; --card: #26231e; --canvas: #292520; --line: #342f28; --line-strong: #4f473d; --edge: #c6bfb7;
+    --ink: #efe6d6; --ink-2: #ddd3c2; --muted: #a3998b; --muted-2: #8d7f6c;
+    --green: #3f4c2b; --green-strong: #7fc278; --green-tile: #333d26; --violet: #493563; --violet-tile: #3d3147; --violet-line: #56456a;
+    --sand: #5d4d32; --mint: #3c5c3a; --rose: #5f3a33; --bad: #ec6c62; --tag: #37312a; --drop: #050403; --gloss: rgba(255, 240, 220, 0.05);
+    --grid: rgba(255, 240, 220, 0.07); --scene-ink: #efe6d6; --scene-muted: #7d7261; --blk-shadow: rgba(0, 0, 0, 0.5);
+    --lane: #37312a; --lane-line: #c6bfb7; --lane-dead: #4a2b26; --pad: rgba(127, 194, 120, 0.16); --tag-drop: #050403;
+    --card-shadow: inset 0 1px 0 var(--gloss), 0 1px 0 rgba(0, 0, 0, 0.1), 0 10px 22px -16px rgba(0, 0, 0, 0.65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #211e1a; --sheet: #28241f; --card: #26231e; --canvas: #292520; --line: #342f28; --line-strong: #4f473d; --edge: #c6bfb7;
+  --ink: #efe6d6; --ink-2: #ddd3c2; --muted: #a3998b; --muted-2: #8d7f6c;
+  --green: #3f4c2b; --green-strong: #7fc278; --green-tile: #333d26; --violet: #493563; --violet-tile: #3d3147; --violet-line: #56456a;
+  --sand: #5d4d32; --mint: #3c5c3a; --rose: #5f3a33; --bad: #ec6c62; --tag: #37312a; --drop: #050403; --gloss: rgba(255, 240, 220, 0.05);
+  --grid: rgba(255, 240, 220, 0.07); --scene-ink: #efe6d6; --scene-muted: #7d7261; --blk-shadow: rgba(0, 0, 0, 0.5);
+  --lane: #37312a; --lane-line: #c6bfb7; --lane-dead: #4a2b26; --pad: rgba(127, 194, 120, 0.16); --tag-drop: #050403;
+  --card-shadow: inset 0 1px 0 var(--gloss), 0 1px 0 rgba(0, 0, 0, 0.1), 0 10px 22px -16px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--green-strong); outline-offset: 2px; border-radius: 6px; }
+
+.app {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-block: 12px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 12px;
+}
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.kicker { font-weight: 700; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; }
+.kicker.quiet { font-size: 11px; color: var(--muted); }
+
+/* buttons that sit on a hard ink shadow */
+.pop {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
+  background: var(--tag); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 1.5px 0 var(--edge);
+  font-weight: 600; white-space: nowrap; transition: transform 80ms, box-shadow 80ms;
+}
+.pop:active:not(:disabled) { transform: translateY(1.5px); box-shadow: 0 0 0 var(--edge); }
+.pop:disabled { opacity: 0.45; cursor: default; }
+.pop svg { width: 14px; height: 14px; flex: none; }
+
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 332px; gap: 12px; align-items: start; }
+.sheet {
+  min-width: 0; display: grid; gap: 12px; padding: 16px 16px 16px;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--card-shadow);
+}
+.side { display: grid; gap: 12px; position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); min-width: 0; }
+
+/* ---------- lesson head ---------- */
+.lesson-head { display: grid; gap: 6px; padding: 2px 2px 0; }
+.crumb { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark { width: 18px; height: 18px; flex: none; }
+.brand-fill { fill: #cfe3b2; }
+.brand-line { fill: none; stroke: #211e1b; stroke-width: 1.6; stroke-linejoin: round; }
+.eyebrow { font-weight: 500; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head-end { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.icon-btn { width: 30px; height: 24px; }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+h1 { margin: 0; font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.summary { margin: 0; color: var(--muted); max-width: 88ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fact {
+  font-weight: 600; font-size: 11.5px; line-height: 20px; padding: 0 10px; border-radius: 13px;
+  border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--gloss), 0 1.5px 0 var(--edge); background: var(--sand);
+}
+.fact:nth-child(3n + 2) { background: var(--mint); }
+.fact:nth-child(3n) { background: var(--violet); }
+
+/* ---------- stage ---------- */
+.stage { min-width: 0; background: var(--canvas); overflow: hidden; }
+.hud { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 10px 0; }
+.metrics { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
+.metric {
+  display: grid; gap: 1px; padding: 5px 11px 6px 10px; border-radius: 9px; min-width: 84px;
+  border: 1px solid var(--line-strong); border-left: 3px solid var(--line-strong); background: var(--tag); box-shadow: 0 1px 0 rgba(80, 60, 35, 0.08);
+}
+.metric.changed { border-left-color: var(--green-strong); }
+.metric-label { font-weight: 700; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.metric-value { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metric-value b { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.metric-value small { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.metric.empty .metric-value b { color: var(--line-strong); }
+.metric.empty .metric-value small { display: none; }
+.metric.flash { animation: flash 900ms ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 3px color-mix(in oklab, var(--green-strong) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex: none; max-width: 100%; }
+.tool { height: 26px; padding: 0 11px; font-size: 12px; }
+/* play all: the bar along the bottom fills while the current step stays up */
+.tool-auto { position: relative; overflow: hidden; font-weight: 700; background: var(--green); border-color: var(--ink); }
+.tool-auto .i-stop, .tool-auto.on .i-play { display: none; }
+.tool-auto.on .i-stop { display: block; }
+.tool-auto::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--auto-p, 0) * 100%); background: currentColor; opacity: 0.5; transition: width 100ms linear; }
+.tool[hidden] { display: none; }
+#pause .i-play { display: none; }
+#pause.paused .i-play { display: block; }
+#pause.paused .i-pause { display: none; }
+
+.scene-scroll { overflow-x: auto; }
+.scene { display: block; width: 100%; height: auto; max-height: 62vh; min-width: 560px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 4px 12px 10px; font-size: 11px; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 9px; height: 9px; border-radius: 50%; background: var(--k); border: 1.3px solid var(--blk-line); display: inline-block; }
+.swatch.sq { border-radius: 2.5px; }
+
+.kind-req { --k: var(--k-req); }
+.kind-res { --k: var(--k-res); }
+.kind-event { --k: var(--k-event); }
+.kind-error, .kind-dead { --k: var(--k-bad); }
+
+/* ---------- the diagram (SVG) ---------- */
+.grid-line { fill: none; stroke: var(--grid); stroke-width: 0.8; }
+.pad { fill: var(--pad); stroke: var(--green-strong); stroke-width: 2; stroke-linejoin: round; }
+
+.link { opacity: 0.45; transition: opacity 300ms; }
+.link.hot { opacity: 1; }
+.link-line { fill: none; stroke: var(--scene-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.link-head { fill: var(--scene-ink); stroke: var(--scene-ink); stroke-width: 1; stroke-linejoin: round; }
+.link-async .link-line { stroke-dasharray: 6 5; }
+.link-external .link-line { stroke-dasharray: 10 4 2 4; }
+.link-dead .link-line { stroke-dasharray: 6 5; stroke: var(--k-bad); }
+.link-dead .link-head { fill: var(--k-bad); stroke: var(--k-bad); }
+.link.enter { animation: link-in 600ms ease-out both; }
+@keyframes link-in { from { opacity: 0; } }
+
+/* block colours: the top face and the sides */
+.c-blue { --top: #d6e6f7; --side: #b3cdec; }
+.c-green { --top: #dbefcf; --side: #bbdca9; }
+.c-sand { --top: #fdeec9; --side: #f6d893; }
+.c-orange { --top: #fddfc2; --side: #f5c092; }
+.c-violet { --top: #e7def6; --side: #cbbbeb; }
+.c-pink { --top: #f9dde5; --side: #efb9c9; }
+.c-grey { --top: #f6efe4; --side: #ded3c3; }
+.c-red { --top: #f9dad4; --side: #eeaea4; }
+
+.node { transition: opacity 300ms; }
+.node.enter { animation: node-in 560ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes node-in { from { opacity: 0; transform: translateY(-16px); } }
+.blk-shadow { fill: var(--blk-shadow); }
+.blk-side { fill: var(--side); }
+.blk-shade { fill: #3a2a14; opacity: 0.07; }
+.blk-top { fill: var(--top); }
+.blk-rim { fill: none; stroke: #fff; stroke-opacity: 0.7; stroke-width: 1.5; stroke-linecap: round; }
+.blk-line { fill: none; stroke: var(--blk-line); stroke-width: 1.8; stroke-linejoin: round; }
+.k-external .blk-line { stroke-dasharray: 6 3.5; }
+.icon { fill: none; stroke: var(--blk-line); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon .dot { stroke-width: 2.6; }
+.icon .teeth { stroke-width: 3.4; stroke-linecap: butt; }
+.icon-x { display: none; stroke: var(--k-bad); stroke-width: 3.2; }
+.name text { font-family: var(--font); font-weight: 800; fill: var(--tag-ink); }
+
+.lane { fill: var(--lane); stroke: var(--lane-line); stroke-width: 1.5; stroke-dasharray: 6 5; stroke-linejoin: round; }
+.k-dlq .lane { fill: var(--lane-dead); stroke: var(--k-bad); }
+.msg { fill: var(--k-event); stroke: var(--blk-line); stroke-width: 1.5; }
+.k-dlq .msg { fill: var(--k-bad); }
+.lane-name { font: 800 9.5px var(--font); letter-spacing: 1.2px; fill: var(--muted); }
+
+.screen-frame { fill: #3b3630; stroke: var(--blk-line); stroke-width: 1.8; stroke-linejoin: round; }
+.screen { fill: #fbf6ef; }
+.screen-line { fill: #cbbbeb; }
+.screen-btn { fill: #8fce83; }
+.fig-shadow { fill: var(--blk-shadow); opacity: 0.7; }
+.fig-body { fill: var(--side); stroke: var(--blk-line); stroke-width: 1.5; stroke-linejoin: round; }
+.fig-head { fill: #fffaf2; stroke: var(--blk-line); stroke-width: 1.5; }
+
+/* status */
+.is-active .blk-line { stroke-width: 2.3; }
+.is-dim { opacity: 0.35; }
+.node.is-error { --top: #ebe5dc; --side: #cfc6b9; }
+.is-error .icon { display: none; }
+.is-error .icon-x { display: block; }
+.is-error .name text { fill: #6f6961; }
+.is-error .msg { fill: var(--k-bad); }
+
+/* paper tags: names, notes, packet labels */
+.tag-shadow { fill: var(--tag-drop); }
+.tag-box { fill: var(--tag-fill); stroke: var(--blk-line); stroke-width: 1.3; }
+.chip text { font: 700 11px var(--font); fill: var(--tag-ink); }
+.is-active .label .tag-box { fill: #dcefd2; }
+.is-error .label .tag-box { fill: #f8d5cf; }
+.badge circle { stroke: var(--blk-line); stroke-width: 1.5; }
+.badge path { fill: none; stroke: var(--blk-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.badge-ok circle { fill: var(--k-res); }
+.badge-error circle { fill: var(--k-bad); }
+.badge-error path { stroke: #fff; }
+
+.packet .dot, .pill .dot { fill: var(--k); stroke: var(--blk-line); stroke-width: 1.5; }
+.packet .burst { fill: none; stroke: var(--k); stroke-width: 2.5; opacity: 0; }
+/* a packet's label: a fixed tag beside its path, lit while the packet travels */
+.pill { opacity: 0.6; transition: opacity 220ms; }
+.pill.on, .reduced .pill { opacity: 1; }
+.leader { stroke: var(--scene-ink); stroke-opacity: 0.55; stroke-width: 1.1; stroke-dasharray: 2 3; }
+.leader-dot { fill: var(--scene-ink); }
+.pills { animation: notes-in 500ms 150ms ease-out both; }
+
+.note text { font: 600 11px var(--font); fill: var(--tag-ink); }
+.note.tone-ok .tag-box { fill: #dcefd2; }
+.note.tone-bad .tag-box { fill: #f8d5cf; }
+.note.tone-event .tag-box { fill: #fde3a7; }
+.note.tone-accent .tag-box { fill: #e7ddf5; }
+.notes { animation: notes-in 500ms 150ms ease-out both; }
+@keyframes notes-in { from { opacity: 0; } }
+.static .enter, .static .notes, .static .pills { animation: none; }
+
+/* ---------- step timeline ---------- */
+.timeline { display: grid; gap: 8px; padding: 10px 14px 12px; }
+.rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rail-count { font-weight: 600; font-size: 11.5px; color: var(--muted); }
+.rail-track { overflow-x: auto; padding: 2px 0; }
+.rail-inner { position: relative; min-width: calc(var(--n, 8) * 60px); }
+.rail-line { position: absolute; top: 13px; left: calc(50% / var(--n, 8)); right: calc(50% / var(--n, 8)); height: 1px; background: var(--line-strong); }
+.rail-line span { position: absolute; left: 0; top: -1px; height: 3px; width: calc(var(--p, 0) * 100%); background: var(--ink); border-radius: 2px; transition: width 400ms ease; }
+.rail-steps { position: relative; list-style: none; margin: 0; padding: 0; display: flex; }
+.rail-steps li { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+.rail-step { width: 100%; display: grid; justify-items: center; gap: 5px; padding: 0 2px; border: 0; background: none; cursor: pointer; }
+.rail-dot {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); background: var(--tag); color: var(--muted);
+  font-weight: 700; font-size: 11.5px; font-variant-numeric: tabular-nums; transition: background 200ms, border-color 200ms, color 200ms;
+}
+.rail-label { font-size: 10.5px; line-height: 1.25; color: var(--muted); text-align: center; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.rail-step:hover .rail-dot { border-color: var(--edge); color: var(--ink); }
+.rail-step.done .rail-dot { background: var(--green-tile); border-color: var(--edge); color: var(--ink); }
+.rail-step.current .rail-dot { background: var(--green); border-color: var(--ink); color: var(--ink); font-weight: 800; box-shadow: 0 1.5px 0 var(--drop); }
+.rail-step.current .rail-label { color: var(--ink); font-weight: 700; }
+
+/* ---------- step guide ---------- */
+.guide { display: flex; flex-direction: column; gap: 11px; padding: 15px 16px 12px; }
+.guide.swap > * { animation: card-in 380ms ease-out both; }
+.guide.swap > *:nth-child(2) { animation-delay: 30ms; }
+.guide.swap > *:nth-child(3) { animation-delay: 60ms; }
+.guide.swap > *:nth-child(4) { animation-delay: 90ms; }
+@keyframes card-in { from { opacity: 0; transform: translateY(5px); } }
+.step-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chapter {
+  font-weight: 800; font-size: 10.5px; line-height: 18px; letter-spacing: 0.05em; text-transform: uppercase; padding: 0 10px; border-radius: 11px;
+  border: 1px solid var(--edge); box-shadow: 0 1.5px 0 var(--edge); background: var(--t, var(--tag));
+}
+.tone-plain { --t: var(--tag); }
+.tone-accent { --t: var(--violet); }
+.tone-bad { --t: var(--rose); }
+.tone-ok { --t: var(--mint); }
+.tone-event { --t: var(--sand); }
+h2 { margin: 0; font-weight: 800; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.step-body { display: grid; gap: 9px; }
+.step-body p { margin: 0; font-size: 12.8px; line-height: 1.65; color: var(--ink-2); }
+.step-body code, .callout code { font: inherit; font-size: 0.94em; padding: 1px 5px; border-radius: 4px; background: var(--tag); border: 1px solid var(--line); white-space: nowrap; }
+.step-body b, .step-body strong { font-weight: 700; color: var(--ink); }
+.callout { display: flex; gap: 9px; padding: 11px 12px 12px; border-radius: 10px; background: var(--violet-tile); border: 1px solid var(--violet-line); }
+.callout-icon { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: var(--violet); border: 1px solid var(--edge); }
+.callout-icon svg { width: 13px; height: 13px; }
+.callout-body { display: grid; gap: 3px; min-width: 0; }
+.callout-label { font-weight: 700; font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+.callout p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.changes { display: grid; gap: 6px; }
+.changes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.changes li { display: flex; align-items: baseline; gap: 8px; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+.changes i { flex: none; width: 13px; height: 13px; align-self: center; border-radius: 50%; display: inline-grid; place-items: center; font: 800 10px/1 var(--font); border: 1px solid var(--edge); background: var(--sand); color: var(--ink); }
+.changes li:not(.plus):not(.minus) i { width: 9px; height: 9px; margin: 0 2px; }
+.changes .plus i { background: var(--mint); }
+.changes .minus i { background: var(--rose); }
+.step-nav { display: flex; gap: 8px; margin-top: auto; padding-top: 2px; }
+.btn { height: 33px; padding: 0 14px; font-size: 13px; }
+.btn-next { flex: 1; min-width: 0; justify-content: space-between; font-weight: 700; background: var(--green); border-color: var(--ink); box-shadow: inset 0 1px 0 var(--gloss), 1.5px 2.5px 0 var(--drop); }
+.btn-next:active:not(:disabled) { transform: translate(1.5px, 2.5px); box-shadow: inset 0 1px 0 var(--gloss), 0 0 0 var(--drop); }
+.btn-next span { overflow: hidden; text-overflow: ellipsis; }
+.keys { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; color: var(--muted-2); }
+.keys .sep { display: inline-block; width: 6px; }
+kbd { font: inherit; font-size: 10px; padding: 0 4px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--tag); }
+
+/* ---------- learn list ---------- */
+.goals { padding: 13px 16px 12px; }
+.goals h3 { margin: 0 0 6px; font-weight: 700; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; }
+.goals ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.learn-item { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 4px 0; border: 0; background: none; cursor: pointer; border-radius: 6px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.learn-item:hover { color: var(--ink); }
+.tick { flex: none; width: 14px; height: 14px; margin-top: 1px; border-radius: 3px; border: 1px solid var(--muted-2); background: var(--tag); display: grid; place-items: center; transition: background 200ms, border-color 200ms; }
+.learn-item.checked { color: var(--ink); }
+.learn-item.checked .tick { background: #a6d38b; border-color: #1f3b1c; }
+.learn-item.checked .tick::after { content: ""; width: 7px; height: 4px; border: solid #12240f; border-width: 0 0 1.8px 1.8px; transform: translate(0, -1px) rotate(-45deg); }
+
+/* ---------- trays and cubes ---------- */
+.hatch-line { stroke: var(--hatch); stroke-width: 3; }
+.tray-left { fill: var(--tray-side); }
+.tray-right, .cube-right { fill: var(--hatch-bg); }
+.tray-top { fill: var(--tray-top); }
+.tray-edge { fill: none; stroke: var(--cube-line); stroke-width: 1.1; stroke-dasharray: 3 3; }
+.cube-left, .cube-top { fill: var(--cube); }
+.cube-line { fill: none; stroke: var(--cube-line); stroke-width: 1.3; stroke-linejoin: round; }
+.k-cube > .shape > .cube-line { stroke-width: 1.7; }
+.k-tray .name text { fill: var(--tray-name); }
+.is-active .cube-top { fill: var(--cube-on); }
+.is-active .cube-left { fill: var(--cube-on-left); }
+/* dim: a ghost of itself, still solid, so what stands behind does not show through */
+.k-tray.is-dim, .k-cube.is-dim { opacity: 1; }
+.is-dim .tray-left, .is-dim .cube-left { fill: var(--ghost-left); }
+.is-dim .tray-right, .is-dim .cube-right { fill: var(--ghost-right); }
+.is-dim .tray-top, .is-dim .cube-top { fill: var(--ghost-top); }
+.is-dim .hatch { display: none; }
+.k-tray.is-dim .blk-line, .is-dim .cube-line, .is-dim .tray-edge { stroke: var(--ghost-line); stroke-width: 1; }
+.k-tray.is-dim .blk-shadow, .k-cube.is-dim .blk-shadow { opacity: 0.35; }
+.k-tray.is-dim .name text, .k-cube.is-dim .name text { fill: var(--ghost-ink); }
+.note.tone-quiet .tag-box { fill: var(--ghost-top); stroke: var(--ghost-line); }
+.note.tone-quiet .tag-shadow { display: none; }
+.note.tone-quiet text { fill: var(--muted-on-tag); }
+.note.tone-quiet .leader, .note.tone-quiet .leader-dot { opacity: 0.5; }
+
+/* ---------- code panel ---------- */
+.code-panel { overflow: hidden; }
+.panel-title { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 16px 10px; font-weight: 800; font-size: 13.5px; line-height: 1.3; }
+.panel-title svg { width: 15px; height: 15px; flex: none; color: var(--panel-mark); }
+.code {
+  margin: 0; padding: 8px 0 10px; max-height: 132px; overflow: auto; position: relative;
+  background: var(--code-bg); color: var(--code-ink); font: 500 11.8px/1.7 var(--mono); white-space: pre; tab-size: 4;
+}
+.code-line { display: flex; border-left: 3px solid transparent; padding-right: 14px; transition: opacity 200ms, background 200ms; }
+.code-line i { flex: none; width: 32px; padding-right: 12px; text-align: right; font-style: normal; font-size: 10.5px; color: var(--code-dim); user-select: none; }
+.code-line.head { font-weight: 700; }
+.code .kw { color: var(--code-kw); }
+.code .cm { color: var(--code-dim); font-style: italic; }
+.code.lit .code-line:not(.on) { opacity: 0.42; }
+.code-line.on { background: var(--code-on); border-left-color: var(--code-mark); }
+
+/* ---------- facts table ---------- */
+.facts-table { display: grid; gap: 4px; padding: 0 10px 12px 16px; }
+.facts-table .panel-title { padding: 13px 0 4px; }
+.facts-table dl { margin: 0; display: grid; gap: 2px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 4px 8px; margin-left: -8px; border-radius: 8px; transition: background 200ms; }
+.row dt { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.row dt small { font-size: 0.86em; color: var(--muted); }
+.row dd { margin: 0; display: flex; align-items: baseline; gap: 5px; }
+.row dd b {
+  display: inline-block; min-width: 28px; padding: 1px 7px; text-align: center; border-radius: 6px;
+  background: var(--tag); border: 1px solid var(--line-strong); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.row.empty dd b { color: var(--line-strong); }
+.row.on { background: var(--row-on); }
+.row.on dt span { font-weight: 700; }
+.row.on dd b { background: var(--row-chip); border-color: var(--row-chip-line); color: var(--on-row-chip); }
+.row.flash dd b { animation: flash 900ms ease-out; }
+.table-note { margin: 4px 0 0; font-size: 0.92em; color: var(--muted); }
+
+/* ---------- the coral look: a sans face, soft cards, one coral accent ---------- */
+:root[data-look="coral"] {
+  --paper: #f7f4ee; --sheet: #f7f4ee; --card: #f7f4ee; --canvas: #f5f1ea; --line: #dfdbd2; --line-strong: #cfc9bf; --edge: #cfc9bf;
+  --ink: #2a2b2f; --ink-2: #2a2b2f; --muted: #77746f; --muted-2: #a5a19a;
+  --bad: #c0392b; --tag: #fbf9f5; --drop: #2a2b2f; --gloss: rgba(255, 255, 255, 0.75);
+  --coral: #e2705a; --coral-deep: #c9553f; --coral-ink: #7c2717; --coral-tint: #fcece5; --coral-line: #f7cec0;
+  --grid: rgba(150, 135, 112, 0.24); --scene-ink: #2a2b2f; --scene-muted: #a5a19a;
+  --blk-line: #2a2b2f; --blk-shadow: rgba(74, 58, 40, 0.2);
+  --lane: #fffdf9; --lane-line: #2a2b2f; --lane-dead: #fcece5; --pad: rgba(226, 112, 90, 0.14);
+  --tag-fill: #ffffff; --tag-ink: #2a2b2f; --tag-drop: #2a2b2f;
+  --hatch: #e2705a; --hatch-bg: #fffaf7; --cube-on: #f2a593; --cube-on-left: #f9d0c5;
+  --tray-side: #2a2b2f; --tray-top: #fdfcfa; --tray-name: #ffffff; --cube: #fdfcfa; --cube-line: #2a2b2f;
+  --ghost-top: #f1ede6; --ghost-left: #d3ccc0; --ghost-right: #e6e1d8; --ghost-line: #b9b2a6; --ghost-ink: #bdb6aa; --muted-on-tag: #6f6c66;
+  --code-bg: #2d2e32; --code-ink: #e9e6e0; --code-dim: #8e8b85; --code-kw: #f08a75; --code-on: rgba(226, 112, 90, 0.2); --code-mark: #e2705a;
+  --panel-mark: #e2705a; --row-on: #f9d8cd; --row-chip: #e2705a; --row-chip-line: #e2705a; --on-row-chip: #ffffff;
+  --note-fill: #2a2b2f; --note-line: #2a2b2f; --note-ink: #ffffff; --note-lead: #2a2b2f;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+  --radius: 14px;
+  --card-shadow: inset 0 1px 0 var(--gloss), 0 1px 2px rgba(74, 58, 40, 0.05), 0 8px 20px -18px rgba(74, 58, 40, 0.3);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-look="coral"]:not([data-theme="light"]) {
+    --paper: #0b0c0e; --sheet: #141518; --card: #141518; --canvas: #0f1012; --line: #26282d; --line-strong: #383b42; --edge: #383b42;
+    --ink: #f2f0eb; --ink-2: #e4e1db; --muted: #a09d97; --muted-2: #7d7a75;
+    --bad: #ec6c62; --tag: #1c1d21; --drop: #000000; --gloss: rgba(255, 255, 255, 0.04);
+    --coral: #e8694e; --coral-deep: #f0806a; --coral-ink: #f6ab98; --coral-tint: #271612; --coral-line: #6e2f21;
+    --grid: rgba(255, 255, 255, 0.055); --scene-ink: #d9d6d0; --scene-muted: #7d7a75;
+    --blk-line: #4d5058; --blk-shadow: rgba(0, 0, 0, 0.55); --lane: #1c1d21; --lane-line: #c8c5bf; --lane-dead: #271612; --pad: rgba(232, 105, 78, 0.16);
+    --code-bg: #0e0f11; --row-on: #5a271b; --note-line: #4d5058; --note-lead: #8b8e96;
+    --card-shadow: inset 0 1px 0 var(--gloss), 0 1px 2px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-look="coral"][data-theme="dark"] {
+  --paper: #0b0c0e; --sheet: #141518; --card: #141518; --canvas: #0f1012; --line: #26282d; --line-strong: #383b42; --edge: #383b42;
+  --ink: #f2f0eb; --ink-2: #e4e1db; --muted: #a09d97; --muted-2: #7d7a75;
+  --bad: #ec6c62; --tag: #1c1d21; --drop: #000000; --gloss: rgba(255, 255, 255, 0.04);
+  --coral: #e8694e; --coral-deep: #f0806a; --coral-ink: #f6ab98; --coral-tint: #271612; --coral-line: #6e2f21;
+  --grid: rgba(255, 255, 255, 0.055); --scene-ink: #d9d6d0; --scene-muted: #7d7a75;
+  --blk-line: #4d5058; --blk-shadow: rgba(0, 0, 0, 0.55); --lane: #1c1d21; --lane-line: #c8c5bf; --lane-dead: #271612; --pad: rgba(232, 105, 78, 0.16);
+  --code-bg: #0e0f11; --row-on: #5a271b; --note-line: #4d5058; --note-lead: #8b8e96;
+  --card-shadow: inset 0 1px 0 var(--gloss), 0 1px 2px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+[data-look="coral"] body { font: 14.2px/1.5 var(--font); letter-spacing: -0.006em; }
+[data-look="coral"] :focus-visible { outline-color: var(--coral); }
+[data-look="coral"] .kicker { font-weight: 700; font-size: 11.5px; letter-spacing: 0.075em; }
+[data-look="coral"] .kicker.quiet { font-size: 10.5px; }
+[data-look="coral"] .pop { background: var(--card); border-color: var(--line-strong); box-shadow: none; font-weight: 600; letter-spacing: -0.012em; }
+[data-look="coral"] .pop:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+[data-look="coral"] .pop:hover:not(:disabled) { border-color: var(--muted-2); }
+[data-look="coral"] .brand-fill { fill: var(--coral); }
+[data-look="coral"] .brand-line { stroke: var(--ink); }
+[data-look="coral"] .eyebrow { font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+[data-look="coral"] h1 { font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -0.03em; }
+[data-look="coral"] .summary { font-size: 14px; }
+[data-look="coral"] .fact { font-weight: 600; font-size: 11.5px; border-color: var(--line-strong); box-shadow: none; background: var(--tag); color: var(--muted); border-radius: 6px; }
+[data-look="coral"] .icon-btn { width: 32px; height: 28px; }
+[data-look="coral"] .metric { border-radius: 8px; box-shadow: none; }
+[data-look="coral"] .metric.changed { border-left-color: var(--coral); }
+[data-look="coral"] .metric-label { letter-spacing: 0.06em; }
+@keyframes flash-coral { 0% { box-shadow: 0 0 0 3px color-mix(in oklab, var(--coral) 45%, transparent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+[data-look="coral"] .metric.flash, [data-look="coral"] .row.flash dd b { animation-name: flash-coral; }
+[data-look="coral"] .legend { font-size: 12px; }
+
+/* the diagram */
+[data-look="coral"] .pad { stroke: var(--coral); }
+[data-look="coral"] .blk-line { stroke-width: 1.6; }
+[data-look="coral"] .name text { font-weight: 800; letter-spacing: -0.01em; }
+[data-look="coral"] .lane-name { font-family: var(--font); }
+[data-look="coral"] .tag-shadow { display: none; }
+[data-look="coral"] .tag-box { stroke: var(--blk-line); stroke-width: 1.1; }
+[data-look="coral"] .chip text { font: 600 11px var(--font); }
+[data-look="coral"] .leader { stroke-opacity: 1; stroke-width: 1.3; stroke-dasharray: none; }
+[data-look="coral"] .pill .leader { stroke-opacity: 0.5; stroke-dasharray: 2 3; }
+/* notes are ink tags with light text; a tone recolours the tag */
+[data-look="coral"] .note { --n: var(--note-fill); --nl: var(--note-line); --lead: var(--note-lead); }
+[data-look="coral"] .note .tag-box { fill: var(--n); stroke: var(--nl); }
+[data-look="coral"] .note text { font: 650 11px var(--font); fill: var(--note-ink); }
+[data-look="coral"] .note .leader { stroke: var(--lead); }
+[data-look="coral"] .note .leader-dot { fill: var(--lead); }
+[data-look="coral"] .note.tone-accent { --n: #e2705a; --nl: #e2705a; --lead: #e2705a; }
+[data-look="coral"] .note.tone-ok { --n: #2f8757; --nl: #2f8757; --lead: #2f8757; }
+[data-look="coral"] .note.tone-bad { --n: #c0392b; --nl: #c0392b; --lead: #c0392b; }
+[data-look="coral"] .note.tone-event { --n: #b07a1c; --nl: #b07a1c; --lead: #b07a1c; }
+[data-look="coral"] .note.tone-quiet { --n: var(--ghost-top); --nl: var(--ghost-line); --lead: var(--ghost-line); }
+[data-look="coral"] .note.tone-quiet text { fill: var(--muted-on-tag); }
+[data-look="coral"] .note.tone-quiet .leader, [data-look="coral"] .note.tone-quiet .leader-dot { opacity: 1; }
+
+/* timeline */
+[data-look="coral"] .timeline { background: color-mix(in oklab, var(--card) 70%, var(--tag)); padding: 12px 16px 13px; }
+[data-look="coral"] .rail-count { font-weight: 500; font-size: 12.5px; }
+[data-look="coral"] .rail-line span { background: var(--coral); height: 2px; top: -0.5px; }
+[data-look="coral"] .rail-dot { background: var(--card); font-weight: 600; font-size: 12.5px; color: var(--ink); }
+/* in a narrow rail the label shrinks with its slot, so a long word stays in one piece */
+[data-look="coral"] .rail-label { font-size: 12.2px; font-size: clamp(9.6px, 16.5cqw, 12.2px); letter-spacing: -0.01em; }
+[data-look="coral"] .rail-step.done .rail-dot { background: var(--coral-tint); border-color: var(--coral); color: var(--coral-ink); }
+[data-look="coral"] .rail-step.current .rail-dot { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 700; box-shadow: 0 0 0 3px var(--coral-tint); }
+[data-look="coral"] .rail-step.current .rail-label { font-weight: 600; }
+
+/* step guide */
+[data-look="coral"] .guide { gap: 12px; padding: 15px 18px 14px 19px; }
+[data-look="coral"] .chapter { font-weight: 700; letter-spacing: 0.07em; line-height: 21px; padding: 0 8px; border: 0; border-radius: 6px; box-shadow: none; background: var(--coral-line); color: var(--coral-ink); }
+[data-look="coral"] h2 { font-size: 21px; line-height: 1.2; letter-spacing: -0.032em; }
+[data-look="coral"] .step-body p { font-size: 14.2px; line-height: 1.48; color: var(--ink); }
+[data-look="coral"] .step-body code, [data-look="coral"] .callout code { font-family: var(--mono); font-size: 0.86em; }
+[data-look="coral"] .callout { background: var(--coral-tint); border-color: var(--coral-line); padding: 11px 13px 12px 12px; }
+[data-look="coral"] .callout-icon { background: var(--coral-line); border: 0; color: var(--coral-ink); width: 26px; height: 26px; }
+[data-look="coral"] .callout-label { color: var(--coral-ink); letter-spacing: 0.075em; }
+[data-look="coral"] .callout p { font-size: 13.3px; line-height: 1.43; color: var(--ink); }
+[data-look="coral"] .changes li { font-size: 13px; }
+[data-look="coral"] .changes i { background: var(--tag); border-color: var(--line-strong); font-family: var(--font); }
+[data-look="coral"] .changes .plus i { background: var(--coral-tint); border-color: var(--coral); color: var(--coral-ink); }
+[data-look="coral"] .btn { height: 40px; font-size: 14px; }
+[data-look="coral"] .btn-next { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 650; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(160, 60, 40, 0.28); }
+[data-look="coral"] .btn-next:hover:not(:disabled) { background: var(--coral-deep); border-color: var(--coral-deep); }
+[data-look="coral"] .btn-next:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+[data-look="coral"] .tool-auto { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 650; }
+[data-look="coral"] .tool-auto:hover:not(:disabled) { background: var(--coral-deep); border-color: var(--coral-deep); }
+[data-look="coral"] .keys { font-size: 11.5px; }
+[data-look="coral"] .panel-title { font-size: 17px; letter-spacing: -0.03em; padding: 13px 18px 11px 19px; }
+[data-look="coral"] .facts-table { padding: 0 12px 14px 19px; }
+[data-look="coral"] .facts-table .panel-title { padding: 14px 0 6px; }
+[data-look="coral"] .row dd b { border: 0; background: color-mix(in oklab, var(--ink) 9%, var(--card)); }
+[data-look="coral"] .row.on dd b { background: var(--row-chip); }
+[data-look="coral"] .goals h3 { font-size: 11.5px; letter-spacing: 0.075em; }
+[data-look="coral"] .learn-item { font-size: 13px; }
+[data-look="coral"] .learn-item.checked .tick { background: var(--coral); border-color: var(--coral); }
+[data-look="coral"] .learn-item.checked .tick::after { border-color: #fff; }
+@media (min-width: 981px) {
+  [data-look="coral"] .layout { grid-template-columns: minmax(0, 1fr) 372px; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+}
+@media (max-width: 560px) {
+  .sheet { padding: 12px 10px; }
+  .hud { flex-direction: column-reverse; align-items: stretch; }
+  .tools { justify-content: flex-end; }
+  .scene { min-width: 520px; }
+  .rail-inner { min-width: calc(var(--n, 8) * 34px); }
+  .rail-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================================
+   Player skin (prototype C). Appended after the engine's styles.css: the engine, the page's
+   markup and the lesson data are untouched. Colours, type and where each pane sits are new.
+   Every rule starts with html[data-look] so it outranks the look it is laid over.
+   ========================================================================================== */
+
+/* ---------- tokens ---------- */
+html:root[data-look] {
+  --font: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: Consolas, "Cascadia Mono", ui-monospace, Menlo, monospace;
+  --yellow: #ffcc00; --yellow-soft: #fff7cf;
+  --paper: #efefec; --sheet: #efefec; --card: #ffffff; --canvas: #f7f7f4;
+  --line: #e1e1df; --line-strong: #c9c9c6; --edge: #111111;
+  --ink: #111111; --ink-2: #333333; --muted: #6d6d6d; --muted-2: #8b8b88;
+  --tag: #f3f3f0; --drop: #111111; --gloss: transparent; --radius: 0px; --card-shadow: none;
+  --coral: #111111; --coral-deep: #000000; --coral-ink: #111111; --coral-tint: #fff7cf; --coral-line: #e6d27a;
+  --green: #ffcc00; --green-strong: #111111; --green-tile: #fff7cf;
+  --row-on: #fff7cf; --row-chip: #ffcc00; --row-chip-line: #111111; --on-row-chip: #111111;
+  /* the 3D diagram: white, grey and yellow blocks with black outlines, on a dotted canvas */
+  --grid: transparent; --scene-ink: #111111; --scene-muted: #9a9a96;
+  --blk-line: #111111; --blk-shadow: rgba(0, 0, 0, 0.16); --pad: rgba(255, 204, 0, 0.32);
+  --lane: #ffffff; --lane-line: #111111;
+  --tag-fill: #ffffff; --tag-ink: #111111; --tag-drop: #111111;
+  --k-req: #111111; --k-res: #ffcc00; --k-event: #ffffff; --k-bad: #d92d20;
+  --note-ink: #ffffff;
+  --ghost-top: #ededea; --ghost-left: #d2d2cd; --ghost-right: #e2e2de; --ghost-line: #a9a9a4; --ghost-ink: #8f8f8a;
+  --hatch: #111111; --cube-on: #ffcc00; --cube-on-left: #ffe680;
+  --code-bg: #111111; --code-ink: #f1f1f1; --code-dim: #8c8c8c; --code-kw: #ffcc00; --code-on: rgba(255, 204, 0, 0.2); --code-mark: #ffcc00;
+  color-scheme: light;
+}
+html[data-look] .node.k-client, html[data-look] .node.k-person, html[data-look] .node.k-crowd { --top: #f4f4f1; --side: #cfcfca; }
+html[data-look] .node.k-service, html[data-look] .node.k-db, html[data-look] .node.k-cache { --top: #ffffff; --side: #cfcfca; }
+html[data-look] .node.k-worker { --top: #ededea; --side: #bdbdb7; }
+html[data-look] .node.k-external { --top: #ffcc00; --side: #d6a800; }
+html[data-look] .node.is-error { --top: #ededea; --side: #c4c4bf; }   /* a failed part goes grey, whatever its kind */
+html[data-look] .note.tone-accent, html[data-look] .note.tone-event { --n: #111; --nl: #111; --lead: #111; }
+html[data-look] .note.tone-ok { --n: #0b7a3b; --nl: #0b7a3b; --lead: #0b7a3b; }
+html[data-look] .note.tone-bad { --n: #d92d20; --nl: #d92d20; --lead: #d92d20; }
+html[data-look] .is-active .label .tag-box { fill: #ffcc00; }
+html[data-look] .link-line { stroke-width: 2; }
+
+/* ---------- parts shared by every width ---------- */
+html[data-look] body { background: var(--paper); color: var(--ink); font-family: var(--font); }
+html[data-look] #theme { display: none; }
+html[data-look] .brand-mark { display: none; }
+html[data-look] .crumb::before { content: ""; flex: none; width: 22px; height: 22px; background: #111; }
+html[data-look] .eyebrow { font-size: 14px; font-weight: 500; color: #3a3200; text-transform: none; letter-spacing: 0; }
+html[data-look] .card { border-radius: 0; box-shadow: none; }
+html[data-look] .pop { border-radius: 8px; }
+html[data-look] .chapter { background: #111; color: #fff; border: 0; border-radius: 3px; padding: 3px 9px; font-size: 11.5px; letter-spacing: 0.08em; font-weight: 700; }
+html[data-look] .chapter.tone-bad { background: #d92d20; }
+html[data-look] #step-title { font-size: 27px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+html[data-look] .step-body p { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+html[data-look] .step-body code, html[data-look] .callout code { background: #f3f3f0; border-color: var(--line); border-radius: 3px; }
+html[data-look] .callout { background: #fff; border: 2px solid #111; border-radius: 8px; box-shadow: 4px 4px 0 var(--yellow); padding: 12px 14px 13px; margin-right: 4px; }
+html[data-look] .callout-icon { display: none; }
+html[data-look] .callout-label { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+html[data-look] .callout p { font-size: 17px; font-weight: 700; line-height: 1.3; color: #111; }
+html[data-look] .btn { height: 44px; padding: 0 18px; font-size: 14.5px; font-weight: 600; border: 1.5px solid #bdbdba; background: #fff; }
+html[data-look] .btn-next { background: #111; border-color: #111; color: #fff; box-shadow: none; }
+html[data-look] .btn-next:hover:not(:disabled) { background: #000; border-color: #000; }
+html[data-look] .keys { display: none; }
+html[data-look] .panel-title { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+html[data-look] .panel-title svg { display: none; }
+html[data-look] .code { border-radius: 6px; }
+html[data-look] .goals h3 { font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
+html[data-look] .learn-item { font-size: 14px; }
+html[data-look] .learn-item.checked .tick { background: var(--yellow); border-color: #111; }
+html[data-look] .row { border-radius: 4px; font-size: 14px; }
+html[data-look] .row dd b { border-radius: 3px; }
+html[data-look] .legend { font-size: 12.5px; }
+
+/* the play controls: a dark dock */
+html[data-look] .tools { background: #111; padding: 7px; border-radius: 12px; gap: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
+html[data-look] .tool { height: 38px; padding: 0 14px; border: 0; background: transparent; color: #e6e6e6; font-size: 13.5px; font-weight: 600; border-radius: 7px; }
+html[data-look] .tool:hover:not(:disabled) { background: #2a2a2a; }
+html[data-look] .tool-auto, html[data-look] .tool-auto:hover:not(:disabled) { background: var(--yellow); color: #111; font-weight: 700; }
+
+/* ---------- the player layout: course steps left, diagram centre, explanation right ---------- */
+@media (min-width: 981px) {
+  html[data-look], html[data-look] body { height: 100%; overflow: hidden; }
+  html[data-look] .app { display: block; max-width: none; margin: 0; padding: 0; height: 100vh; }
+  html[data-look] .layout { height: 100%; grid-template-columns: 272px minmax(0, 1fr) 384px; grid-template-rows: 56px minmax(0, 1fr); gap: 0; align-items: stretch; }
+  html[data-look] .sheet { display: contents; }
+
+  /* top bar */
+  html[data-look] .lesson-head { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 18px; padding: 0 22px; background: var(--yellow); min-width: 0; }
+  html[data-look] .crumb { flex: none; gap: 14px; }
+  html[data-look] .head-row { flex: none; flex-wrap: nowrap; gap: 14px; order: 1; }
+  html[data-look] h1 { font-size: 16px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+  html[data-look] h1::before { content: "/"; margin-right: 14px; font-weight: 400; color: #5c5200; }
+  html[data-look] .summary { order: 2; flex: 1; min-width: 0; min-height: 0; max-width: none; font-size: 14px; color: #3a3200; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-look] .head-end { order: 3; flex: none; }
+  html[data-look] .lesson-head > .head-row { display: contents; }
+  html[data-look] .fact { background: rgba(0, 0, 0, 0.08); border: 0; border-radius: 4px; color: #111; font-weight: 600; font-size: 13px; padding: 5px 10px; }
+
+  /* course steps */
+  html[data-look] .timeline { grid-column: 1; grid-row: 2; display: block; padding: 20px 0 16px; background: #fff; border: 0; border-right: 1px solid var(--line); overflow: auto; }
+  html[data-look] .rail-head { display: block; padding: 0 20px 10px; }
+  html[data-look] .rail-head .kicker { display: block; font-size: 12px; letter-spacing: 0.1em; color: var(--muted); }
+  html[data-look] .rail-count { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: #111; letter-spacing: -0.01em; }
+  html[data-look] .rail-track { overflow: visible; padding: 0; }
+  html[data-look] .rail-inner { min-width: 0; }
+  html[data-look] .rail-line { position: relative; top: auto; left: auto; right: auto; margin: 0 20px 12px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  html[data-look] .rail-line span { top: 0; height: 6px; border-radius: 0; background: #111; transition: none; }
+  html[data-look] .rail-steps { display: block; }
+  html[data-look] .rail-steps li { container-type: normal; }
+  html[data-look] .rail-step { display: flex; align-items: center; justify-items: start; gap: 12px; padding: 10px 20px 10px 16px; border-left: 4px solid transparent; text-align: left; border-radius: 0; }
+  html[data-look] .rail-dot { flex: none; width: 24px; height: 24px; font-size: 12px; border: 1.5px solid #c9c9c6; background: #fff; color: var(--muted); box-shadow: none; }
+  html[data-look] .rail-label { font-size: 14.5px; letter-spacing: 0; text-align: left; color: #8b8b88; hyphens: manual; overflow-wrap: normal; }
+  html[data-look] .rail-step.done .rail-dot { background: #111; border-color: #111; color: transparent; position: relative; }
+  html[data-look] .rail-step.done .rail-dot::after { content: ""; position: absolute; left: 7px; top: 7.5px; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  html[data-look] .rail-step.done .rail-label { color: var(--ink-2); }
+  html[data-look] .rail-step.current { background: var(--yellow-soft); border-left-color: var(--yellow); }
+  html[data-look] .rail-step.current .rail-dot { background: var(--yellow); border-color: #111; color: #111; font-weight: 700; box-shadow: none; }
+  html[data-look] .rail-step.current .rail-label { color: #111; font-weight: 700; }
+  html[data-look] .rail-step:hover { background: #f6f6f3; }
+  html[data-look] .rail-step.current:hover { background: var(--yellow-soft); }
+
+  /* diagram canvas */
+  html[data-look] .stage { grid-column: 2; grid-row: 2; position: relative; display: flex; flex-direction: column; justify-content: center; border: 0; background-color: var(--canvas); background-image: radial-gradient(#cfcfca 1.2px, transparent 1.2px); background-size: 22px 22px; }
+  html[data-look] .scene-scroll { overflow: hidden; padding-bottom: 70px; }
+  html[data-look] .scene { min-width: 0; max-height: calc(100vh - 56px - 110px); margin: 0 auto; }
+  html[data-look] .hud { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 2; justify-content: center; padding: 0; pointer-events: none; }
+  html[data-look] .hud > * { pointer-events: auto; }
+  html[data-look] .legend { position: absolute; left: 24px; bottom: 24px; display: grid; gap: 4px; padding: 0; }
+
+  /* explanation panel */
+  html[data-look] .side { grid-column: 3; grid-row: 2; position: static; display: block; background: #fff; border-left: 1px solid var(--line); overflow: auto; }
+  html[data-look] .side > .card { border: 0; border-bottom: 1px solid var(--line); background: #fff; }
+  html[data-look] .guide { padding: 22px 24px 18px; gap: 12px; }
+  html[data-look] .code-panel, html[data-look] .facts-table, html[data-look] .goals { padding: 16px 24px 18px; }
+  html[data-look] .code-panel .panel-title, html[data-look] .facts-table .panel-title { padding: 0 0 10px; }
+}
+
+</style>
+<div class="app">
+  <main class="layout">
+    <section class="sheet" aria-label="Lesson diagram">
+      <div class="lesson-head">
+        <div class="crumb">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-fill" d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path class="brand-line" d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+          <span id="eyebrow" class="eyebrow"></span>
+        </div>
+        <div class="head-row">
+          <h1 id="title"></h1>
+          <div class="head-end">
+            <div id="facts" class="facts"></div>
+            <button id="theme" class="pop icon-btn" type="button" aria-label="Switch light or dark theme">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="summary" class="summary"></p>
+      </div>
+
+      <div class="card stage">
+        <div class="hud">
+          <div id="metrics" class="metrics" aria-live="polite"></div>
+          <div class="tools">
+            <button id="auto" class="pop tool tool-auto" type="button" aria-pressed="false" aria-label="Play the whole lesson step by step">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>
+              <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>
+              <span id="auto-label">Play all</span>
+            </button>
+            <button id="replay" class="pop tool" type="button" aria-label="Replay this step">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.6h4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Replay</span>
+            </button>
+            <button id="pause" class="pop tool" type="button" aria-label="Pause animation">
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>
+              <span id="pause-label">Pause</span>
+            </button>
+          </div>
+        </div>
+        <div class="scene-scroll">
+          <svg id="scene" class="scene" role="img" aria-label="Animated system diagram for the current step"></svg>
+        </div>
+        <div id="legend" class="legend"></div>
+      </div>
+
+      <nav class="card timeline" aria-label="Lesson steps">
+        <div class="rail-head"><span class="kicker">In this lesson</span><span id="rail-title" class="rail-count"></span></div>
+        <div class="rail-track">
+          <div id="rail-inner" class="rail-inner">
+            <div class="rail-line" aria-hidden="true"><span id="rail-progress"></span></div>
+            <ol id="rail-steps" class="rail-steps"></ol>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <aside class="side">
+      <article id="step-card" class="card guide" aria-live="polite">
+        <div class="step-meta"><span id="step-count" class="kicker"></span><span id="step-tag" class="chapter"></span></div>
+        <h2 id="step-title"></h2>
+        <div id="step-body" class="step-body"></div>
+        <div id="step-key" class="callout">
+          <span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8h6c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="callout-body">
+            <span id="step-key-label" class="callout-label"></span>
+            <p id="step-key-text"></p>
+          </div>
+        </div>
+        <div id="step-changes" class="changes">
+          <span class="kicker quiet">What changed</span>
+          <ul id="step-changes-list"></ul>
+        </div>
+        <div class="step-nav">
+          <button id="back" class="pop btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back
+          </button>
+          <button id="next" class="pop btn btn-next" type="button">
+            <span id="next-label">Next</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> step <span class="sep"></span> <kbd>P</kbd> play all <span class="keys-motion"><span class="sep"></span> <kbd>R</kbd> replay <span class="sep"></span> <kbd>Space</kbd> pause</span></p>
+      </article>
+
+      <section id="code" class="card code-panel" aria-labelledby="code-title" hidden>
+        <h3 class="panel-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="code-title"></span></h3>
+        <pre id="code-lines" class="code" tabindex="0"></pre>
+      </section>
+
+      <section id="table" class="card facts-table" aria-labelledby="table-title" aria-live="polite" hidden>
+        <h3 id="table-title" class="panel-title"></h3>
+        <dl id="table-rows"></dl>
+        <p id="table-note" class="table-note"></p>
+      </section>
+
+      <section id="learn" class="card goals" aria-label="What you will learn">
+        <h3>You'll learn</h3>
+        <ul id="learn-list"></ul>
+      </section>
+    </aside>
+  </main>
+</div>
+<script>
+/*
+ * Shapes for system lessons: the isometric projection, the node kinds and how each is drawn,
+ * the small drawing parts every renderer shares (label boxes, arrow heads, packets), and the two
+ * pure helpers for steps (seq for packet timing, foldStates for what is on screen).
+ * No animation and no timers here, so the interactive page and the video renderer share this file.
+ *
+ * The look: rounded blocks with an ink outline, an icon on top and the name on the front; queues
+ * are dashed lanes on the floor; every label is a paper tag with a hard ink shadow. For lessons
+ * about data and algorithms there are trays (a slab that carries a count of small cubes, its
+ * name on the left face, the right face striped) and single cubes with a value on the face.
+ *
+ * World coordinates: x runs toward the lower right of the screen, y toward the lower left,
+ * z straight up. One world unit is one grid cell.
+ */
+(function () {
+  'use strict';
+  const NS = (window.Lessons = window.Lessons || {});
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const U = 34;
+  const KX = Math.cos(Math.PI / 6) * U;
+  const KY = 0.5 * U;
+  const ROUND = 7;        // corner radius of blocks (px)
+  const SHADOW = 5;       // how far a block's drop shadow reaches below it (px); part of its outline for the audit
+  const PAD = 0.3;        // how far the highlight under an active node reaches past its footprint (units)
+  const ICON = { size: 20, dy: -5 };
+  const PERSON_W = 8.5;   // half the width of a standing figure (px)
+
+  const iso = (x, y, z = 0) => [(x - y) * KX, (x + y) * KY - z * U];
+  const r1 = (n) => Math.round(n * 10) / 10;
+  const pts = (list) => list.map(([x, y]) => r1(x) + ',' + r1(y)).join(' ');
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mix = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
+  const P = (p) => r1(p[0]) + ' ' + r1(p[1]);
+
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(SVGNS, tag);
+    if (attrs) for (const k in attrs) if (attrs[k] != null) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  /* ---------- paths ---------- */
+
+  // A polygon (or an open line) with its corners rounded. `r` is one radius, or one per corner.
+  function roundPath(points, radius, close = true) {
+    const n = points.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const p = points[i], r = Array.isArray(radius) ? radius[i] : radius;
+      if (!r || (!close && (i === 0 || i === n - 1))) { d += (i ? 'L' : 'M') + P(p); continue; }
+      const a = points[(i - 1 + n) % n], b = points[(i + 1) % n];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, lb = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1;
+      const s = mix(p, a, Math.min(r, la / 2) / la), e = mix(p, b, Math.min(r, lb / 2) / lb);
+      d += (i ? 'L' : 'M') + P(s) + 'Q' + P(p) + ' ' + P(e);
+    }
+    return d + (close ? 'Z' : '');
+  }
+
+  // Lines made of several straight stretches (a link that turns a corner).
+  const line = {
+    length(l) { let s = 0; for (let i = 1; i < l.length; i++) s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return s; },
+    // The point `d` px along the line, and the direction of travel there.
+    at(l, d) {
+      for (let i = 1; i < l.length; i++) {
+        const a = l[i - 1], b = l[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (d <= len || i === l.length - 1) {
+          const t = len ? Math.max(0, Math.min(1, d / len)) : 0;
+          return { p: mix(a, b, t), u: len ? [(b[0] - a[0]) / len, (b[1] - a[1]) / len] : [1, 0] };
+        }
+        d -= len;
+      }
+      return { p: l[0], u: [1, 0] };
+    },
+    // The stretch between two distances along the line.
+    slice(l, d0, d1) {
+      const out = [line.at(l, d0).p];
+      let s = 0;
+      for (let i = 1; i < l.length - 1; i++) {
+        s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]);
+        if (s > d0 + 0.5 && s < d1 - 0.5) out.push(l[i]);
+      }
+      out.push(line.at(l, d1).p);
+      return out;
+    },
+  };
+
+  /* ---------- icons: drawn in a 24 px box around 0,0 ---------- */
+
+  const ICONS = {
+    server: [['rect', { x: -10, y: -9.5, width: 20, height: 8, rx: 2.2 }], ['rect', { x: -10, y: 1.5, width: 20, height: 8, rx: 2.2 }], ['path', { class: 'dot', d: 'M-6 -5.5h.01M-6 5.5h.01' }], ['path', { d: 'M0 -5.5h6M0 5.5h6' }]],
+    gear: [['path', { class: 'teeth', d: 'M0 -10.2v3M0 7.2v3M-10.2 0h3M7.2 0h3M-7.2 -7.2l2.1 2.1M5.1 5.1l2.1 2.1M-7.2 7.2l2.1 -2.1M5.1 -5.1l2.1 -2.1' }], ['circle', { r: 6.4 }], ['circle', { r: 2.4 }]],
+    cloud: [['path', { d: 'M-6.5 7a4 4 0 0 1 -.6 -7.95a6.5 6.5 0 0 1 12.5 -1.2a4.6 4.6 0 0 1 .1 9.15z' }]],
+    bolt: [['path', { d: 'M2 -10.5l-8.5 11.5h6l-1.5 9.5l8.5 -11.5h-6z' }]],
+    db: [['ellipse', { cx: 0, cy: -6, rx: 8.5, ry: 3.4 }], ['path', { d: 'M-8.5 -6v12a8.5 3.4 0 0 0 17 0v-12M-8.5 0a8.5 3.4 0 0 0 17 0' }]],
+    globe: [['circle', { r: 9.5 }], ['path', { d: 'M-9.5 0h19M0 -9.5a14 14 0 0 1 0 19a14 14 0 0 1 0 -19' }]],
+    lock: [['rect', { x: -7.5, y: -1.5, width: 15, height: 11, rx: 2.2 }], ['path', { d: 'M-4.5 -1.5v-3.5a4.5 4.5 0 0 1 9 0v3.5' }]],
+    mail: [['rect', { x: -10, y: -7, width: 20, height: 14, rx: 2.2 }], ['path', { d: 'M-9.5 -5.5l9.5 7l9.5 -7' }]],
+    code: [['path', { d: 'M-4 -6l-6 6l6 6M4 -6l6 6l-6 6' }]],
+    box: [['path', { d: 'M0 -10l9 5v10l-9 5l-9 -5v-10zM-9 -5l9 5l9 -5M0 0v10' }]],
+  };
+
+  function icon(g, n, at) {
+    const name = n.icon || NS.KINDS[n.kind].icon;
+    const where = `translate(${r1(at[0])} ${r1(at[1] + ICON.dy)})`;
+    if (ICONS[name]) {
+      const ig = el('g', { class: 'icon', transform: where }, g);
+      for (const [tag, attrs] of ICONS[name]) el(tag, attrs, ig);
+    }
+    // what an error status shows in place of the icon
+    el('path', { class: 'icon icon-x', transform: where, d: 'M-7 -7l14 14M7 -7l-14 14' }, g);
+  }
+
+  /* ---------- node shapes ---------- */
+
+  const corners = (n, z) => [iso(n.x - n.hx, n.y - n.hy, z), iso(n.x + n.hx, n.y - n.hy, z), iso(n.x + n.hx, n.y + n.hy, z), iso(n.x - n.hx, n.y + n.hy, z)];
+  // The outline of a box seen from the front: back, right, right-bottom, front-bottom, left-bottom, left.
+  function hex(n, top) {
+    const [T, R, , L] = corners(n, top), [, Rb, Fb, Lb] = corners(n, 0);
+    return [T, R, Rb, Fb, Lb, L];
+  }
+  const dropped = (poly) => poly.map(([x, y], i) => (i >= 2 && i <= 4 ? [x, y + SHADOW] : [x, y]));
+
+  // A rounded block: shadow, sides (the right one a little darker), top, a light rim, ink outline.
+  function body(g, n, cls) {
+    const [T, R, F, L] = corners(n, n.h), [, Rb, Fb] = corners(n, 0);
+    const outline = roundPath(hex(n, n.h), ROUND);
+    el('path', { class: 'blk-shadow', d: outline, transform: `translate(0 ${SHADOW})` }, g);
+    el('path', { class: 'blk-side ' + (cls || ''), d: outline }, g);
+    el('path', { class: 'blk-shade', d: roundPath([F, R, Rb, Fb], ROUND) }, g);
+    el('path', { class: 'blk-top ' + (cls || ''), d: roundPath([T, R, F, L], ROUND) }, g);
+    el('path', { class: 'blk-rim', d: roundPath([mix(L, F, 0.16), F, mix(R, F, 0.16)], ROUND, false), transform: 'translate(0 1.4)' }, g);
+    el('path', { class: 'blk-line', d: outline }, g);
+  }
+
+  function drawBlock(g, n) {
+    body(g, n);
+    icon(g, n, iso(n.x, n.y, n.h));
+  }
+
+  const drum = (n) => ({ rx: Math.SQRT2 * n.r * KX, ry: Math.SQRT2 * n.r * KY, cx: iso(n.x, n.y, 0)[0], yb: iso(n.x, n.y, 0)[1], yt: iso(n.x, n.y, n.h)[1] });
+
+  function drawDb(g, n) {
+    const { rx, ry, cx, yb, yt } = drum(n);
+    const outline = `M${r1(cx - rx)} ${r1(yt)}V${r1(yb)}A${r1(rx)} ${r1(ry)} 0 0 0 ${r1(cx + rx)} ${r1(yb)}V${r1(yt)}A${r1(rx)} ${r1(ry)} 0 0 0 ${r1(cx - rx)} ${r1(yt)}Z`;
+    el('path', { class: 'blk-shadow', d: outline, transform: `translate(0 ${SHADOW})` }, g);
+    el('path', { class: 'blk-side', d: outline }, g);
+    el('path', { class: 'blk-shade', d: `M${r1(cx)} ${r1(yt + ry)}V${r1(yb + ry)}A${r1(rx)} ${r1(ry)} 0 0 0 ${r1(cx + rx)} ${r1(yb)}V${r1(yt)}A${r1(rx)} ${r1(ry)} 0 0 1 ${r1(cx)} ${r1(yt + ry)}Z` }, g);
+    el('ellipse', { class: 'blk-top', cx: r1(cx), cy: r1(yt), rx: r1(rx), ry: r1(ry) }, g);
+    const a = 0.94;   // the rim stops short of the sides
+    el('path', { class: 'blk-rim', d: `M${r1(cx - rx * a)} ${r1(yt + ry * 0.34)}A${r1(rx)} ${r1(ry)} 0 0 0 ${r1(cx + rx * a)} ${r1(yt + ry * 0.34)}`, transform: 'translate(0 1.4)' }, g);
+    el('path', { class: 'blk-line', d: outline + `M${r1(cx - rx)} ${r1(yt)}A${r1(rx)} ${r1(ry)} 0 0 0 ${r1(cx + rx)} ${r1(yt)}` }, g);
+    icon(g, n, [cx, yt]);
+  }
+
+  /*
+   * A queue is a dashed lane on the floor. Waiting messages are dots in a row along it, and its
+   * name is written along its edge, with the number waiting when there is room
+   * ("EXPORT QUEUE · 1,200"). More messages than fit fill the row: the caption carries the count.
+   */
+  const LANE = { step: 0.44, row: -0.2, text: 0.42, font: 9.5, track: 1.2, inset: 0.32 };
+  const laneLong = (n) => (n.hy >= n.hx ? 'y' : 'x');
+  function laneCaption(n, depth) {
+    const room = 2 * Math.max(n.hx, n.hy) * U - 2 * LANE.inset * U;
+    const label = String(n.label).toUpperCase();
+    const tries = depth > 0 ? [label + ' · ' + Number(depth).toLocaleString('en-US'), label] : [label];
+    for (const text of tries) if (text.length * (LANE.font * 0.6 + LANE.track) <= room) return text;
+    return null;
+  }
+  function drawLane(g, n, state) {
+    const { x, y, hx, hy } = n;
+    el('path', { class: 'lane', d: roundPath(corners(n, 0), 9) }, g);
+    const depth = (state.queues && state.queues[n.id]) || 0;
+    const along = laneLong(n), half = Math.max(hx, hy);
+    const cap = Math.max(1, Math.floor((2 * half - 0.5) / LANE.step));
+    // the next message out sits at the near end; the rest queue up behind it
+    for (let i = Math.min(depth, cap) - 1; i >= 0; i--) {
+      const d = half - 0.34 - i * LANE.step;
+      const at = along === 'y' ? iso(x + LANE.row, y + d) : iso(x + d, y + LANE.row);
+      el('circle', { class: 'msg', cx: r1(at[0]), cy: r1(at[1]), r: 4.6 }, g);
+    }
+    if (n.name && n.name.mode !== 'lane') return;
+    const text = laneCaption(n, depth);
+    if (!text) return;
+    const a = KX / U, b = KY / U;
+    // written flat on the floor, reading left to right on screen
+    const at = along === 'y' ? iso(x + LANE.text, y + hy - LANE.inset) : iso(x - hx + LANE.inset, y + LANE.text);
+    const m = along === 'y' ? [a, -b, a, b] : [a, b, -a, b];
+    el('text', { class: 'lane-name', transform: `matrix(${m.map((v) => Math.round(v * 1000) / 1000).join(' ')} ${r1(at[0])} ${r1(at[1])})` }, g).textContent = text;
+  }
+
+  // A laptop: a thin slab with a screen standing on its back edge, leaning back a little.
+  function drawClient(g, n) {
+    body(g, n);
+    const Q = screenQuad(n);
+    const quad = (u0, u1, v0, v1) => [Q(u0, v0), Q(u1, v0), Q(u1, v1), Q(u0, v1)];
+    el('path', { class: 'screen-frame', d: roundPath(quad(0, 1, 0, 1), 4) }, g);
+    el('path', { class: 'screen', d: roundPath(quad(0.08, 0.92, 0.1, 0.9), 2) }, g);
+    el('polygon', { class: 'screen-line', points: pts(quad(0.16, 0.62, 0.7, 0.79)) }, g);
+    el('polygon', { class: 'screen-line', points: pts(quad(0.16, 0.48, 0.54, 0.63)) }, g);
+    el('polygon', { class: 'screen-btn', points: pts(quad(0.5, 0.84, 0.2, 0.38)) }, g);
+  }
+
+  // A point on the laptop screen: u across, v up.
+  function screenQuad(n) {
+    const x0 = n.x - n.hx + 0.1, x1 = n.x - n.hx - 0.2;
+    const ya = n.y - n.hy + 0.1, yb = n.y + n.hy - 0.1;
+    const z0 = n.h, z1 = n.h + 1.2;
+    return (u, v) => iso(lerp(x0, x1, v), lerp(ya, yb, u), lerp(z0, z1, v));
+  }
+
+  // A standing figure: a rounded body and a head. `s` scales it; feet at world (x, y, z).
+  function figure(g, x, y, z, s, color) {
+    const [cx, cy] = iso(x, y, z);
+    const w = PERSON_W * s, top = cy - 26 * s;
+    const fg = el('g', { class: 'fig c-' + color }, g);
+    el('path', { class: 'fig-body', d: `M${r1(cx - w)} ${r1(cy - 3 * s)}V${r1(top + w)}Q${r1(cx - w)} ${r1(top)} ${r1(cx)} ${r1(top)}Q${r1(cx + w)} ${r1(top)} ${r1(cx + w)} ${r1(top + w)}V${r1(cy - 3 * s)}Q${r1(cx + w)} ${r1(cy + 3 * s)} ${r1(cx)} ${r1(cy + 3 * s)}Q${r1(cx - w)} ${r1(cy + 3 * s)} ${r1(cx - w)} ${r1(cy - 3 * s)}Z` }, fg);
+    el('circle', { class: 'fig-head', cx: r1(cx), cy: r1(top - 4.5 * s), r: r1(6.2 * s) }, fg);
+  }
+  const figureBox = (x, y, z, s) => { const [cx, cy] = iso(x, y, z); return { x: cx - PERSON_W * s - 1, y: cy - 38 * s, w: 2 * PERSON_W * s + 2, h: 42 * s }; };
+  const boxPoly = (r) => [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]];
+
+  function drawPerson(g, n) {
+    const [cx, cy] = iso(n.x, n.y, 0);
+    el('ellipse', { class: 'fig-shadow', cx: r1(cx), cy: r1(cy + 2), rx: 13, ry: 6 }, g);
+    figure(g, n.x, n.y, 0, 1, n.color || 'violet');
+  }
+
+  // Several people on a slab: the many users of a system.
+  const CROWD_COLORS = ['violet', 'blue', 'orange', 'green', 'sand', 'pink'];
+  function crowdSpots(n) {
+    const count = Math.max(1, Math.min(9, n.count || 9)), cols = Math.min(3, count), rows = Math.ceil(count / cols);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const c = i % cols, r = Math.floor(i / cols);
+      out.push({ x: n.x + (cols > 1 ? lerp(-0.62, 0.62, c / (cols - 1)) : 0) * n.hx, y: n.y + (rows > 1 ? lerp(-0.62, 0.62, r / (rows - 1)) : 0) * n.hy, color: CROWD_COLORS[(c * 2 + r * 3) % CROWD_COLORS.length] });
+    }
+    return out.sort((a, b) => a.x + a.y - (b.x + b.y));
+  }
+  function drawCrowd(g, n) {
+    body(g, n);
+    for (const p of crowdSpots(n)) figure(g, p.x, p.y, n.h, 0.8, p.color);
+  }
+
+  /* ---------- trays and cubes: counting things ---------- */
+
+  // One cell of a tray is `cell` wide; its cube is `cube` wide and `rise` tall.
+  const TRAY = { cell: 0.7, margin: 0.3, min: 0.9, cube: 0.24, rise: 0.44 };
+  // Half the width and depth of a tray with that many cells. Its left face is never too short for a name.
+  const traySize = (cols, rows) => ({ hx: Math.max(TRAY.min, (cols * TRAY.cell) / 2 + TRAY.margin), hy: (rows * TRAY.cell) / 2 + TRAY.margin });
+
+  // A box with flat faces: the left face plain, the right face striped, the top light.
+  // The faces are cut to the rounded outline, so no colour shows past a corner.
+  function facedBox(g, n, cls, clipId) {
+    const [T, R, F, L] = corners(n, n.h), [, Rb, Fb, Lb] = corners(n, 0);
+    const outline = roundPath(hex(n, n.h), n.round == null ? ROUND : n.round);
+    let faces = g;
+    if (clipId) {
+      el('path', { d: outline }, el('clipPath', { id: clipId }, g));
+      faces = el('g', { 'clip-path': `url(#${clipId})` }, g);
+    }
+    el('polygon', { class: cls + '-left', points: pts([L, F, Fb, Lb]) }, faces);
+    el('polygon', { class: cls + '-right', points: pts([F, R, Rb, Fb]) }, faces);
+    el('polygon', { class: 'hatch', fill: 'url(#hatch)', points: pts([F, R, Rb, Fb]) }, faces);
+    el('polygon', { class: cls + '-top', points: pts([T, R, F, L]) }, faces);
+    return { outline, T, R, F, L, Fb };
+  }
+
+  // A small cube standing at world (x, y, z): white, with a striped right face.
+  function unitCube(g, x, y, z) {
+    const c = { x, y, hx: TRAY.cube, hy: TRAY.cube, h: z + TRAY.rise, round: 0 };
+    const [T, R, F, L] = corners(c, c.h), [, Rb, Fb, Lb] = corners(c, z);
+    const cg = el('g', { class: 'cube' }, g);
+    el('polygon', { class: 'cube-left', points: pts([L, F, Fb, Lb]) }, cg);
+    el('polygon', { class: 'cube-right', points: pts([F, R, Rb, Fb]) }, cg);
+    el('polygon', { class: 'hatch', fill: 'url(#hatch)', points: pts([F, R, Rb, Fb]) }, cg);
+    el('polygon', { class: 'cube-top', points: pts([T, R, F, L]) }, cg);
+    el('path', { class: 'cube-line', d: `M${P(T)}L${P(R)}L${P(Rb)}L${P(Fb)}L${P(Lb)}L${P(L)}ZM${P(L)}L${P(F)}L${P(R)}M${P(F)}L${P(Fb)}` }, cg);
+  }
+
+  // Where each cell of a tray is, back row first.
+  function trayCells(n) {
+    const out = [];
+    for (let r = 0; r < n.rows; r++) for (let c = 0; c < n.cols; c++) out.push({ x: n.x + (c - (n.cols - 1) / 2) * TRAY.cell, y: n.y + (r - (n.rows - 1) / 2) * TRAY.cell });
+    return out;
+  }
+  const trayCount = (n, state) => {
+    const set = state && state.counts && state.counts[n.id];
+    return Math.max(0, Math.min(n.cols * n.rows, set != null ? set : n.count != null ? n.count : n.cols * n.rows));
+  };
+
+  // A tray: a slab whose top carries one small cube per thing counted.
+  function drawTray(g, n, state) {
+    const b = facedBox(g, n, 'tray', 'clip-' + n.id);
+    el('path', { class: 'blk-shadow', d: b.outline, transform: `translate(0 ${SHADOW})` }, g);
+    g.insertBefore(g.lastChild, g.firstChild);
+    el('path', { class: 'tray-edge', d: `M${P(b.F)}L${P(mix(b.R, b.F, 0.04))}` }, g);
+    el('path', { class: 'blk-line', d: b.outline }, g);
+    const cubes = el('g', { class: 'cubes' }, g);
+    trayCells(n).slice(0, trayCount(n, state)).forEach((c) => unitCube(cubes, c.x, c.y, n.h));
+  }
+
+  // One cube with its value on the left face: an array item, a tree or graph node.
+  function drawCube(g, n) {
+    const b = facedBox(g, n, 'cube', 'clip-' + n.id);
+    el('path', { class: 'blk-shadow', d: b.outline, transform: `translate(0 ${SHADOW})` }, g);
+    g.insertBefore(g.lastChild, g.firstChild);
+    el('path', { class: 'cube-line', d: b.outline + `M${P(b.L)}L${P(b.F)}L${P(b.R)}M${P(b.F)}L${P(b.Fb)}` }, g);
+  }
+
+  // The stripes of a striped face. Each renderer puts this in its <defs> once.
+  function defs(parent) {
+    const pat = el('pattern', { id: 'hatch', width: 6.4, height: 6.4, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-52)' }, parent);
+    el('line', { class: 'hatch-line', x1: 0, y1: 3.2, x2: 6.4, y2: 3.2 }, pat);
+  }
+
+  /*
+   * Draw order, back to front. A node is in front of another when it lies wholly beyond it
+   * along x or along y; the middle of a long node says nothing about that, so the order is
+   * worked out from the footprints.
+   */
+  function paintOrder(list) {
+    const front = (a, b) => a.x - a.hx >= b.x + b.hx - 0.01 || a.y - a.hy >= b.y + b.hy - 0.01;
+    const rest = list.slice().sort((a, b) => a.x + a.y - (b.x + b.y)), out = [];
+    while (rest.length) {
+      let i = rest.findIndex((a) => !rest.some((b) => b !== a && front(a, b) && !front(b, a)));
+      if (i < 0) i = 0;
+      out.push(rest.splice(i, 1)[0]);
+    }
+    return out;
+  }
+
+  /*
+   * Node kinds. `face` says where the node's own name is written: 'front' (on the front of a
+   * block, under the icon on its top), 'drum' (the same on a cylinder), 'lane' (along a queue)
+   * or 'left' (slanted along the left face of a tray or a cube).
+   * Kinds without a face, and names that do not fit, get a name tag beside the node, tried in the
+   * order of `chipSides` (default: above, below, right, left). `top` is how high the node reaches.
+   * `sil` is what the node covers on screen, as convex polygons: the overlap audit works on these.
+   */
+  const boxSil = (n) => [dropped(hex(n, Math.max(n.h, n.top)))];
+  const KINDS = {
+    client: { hx: 0.95, hy: 0.75, h: 0.16, top: 1.45, color: 'grey', draw: drawClient, sil: (n) => { const Q = screenQuad(n); return [dropped(hex(n, n.h)), [Q(0, 0), Q(1, 0), Q(1, 1), Q(0, 1)]]; } },
+    person: { hx: 0.3, hy: 0.3, h: 1.1, top: 1.15, color: 'violet', draw: drawPerson, sil: (n) => [boxPoly(figureBox(n.x, n.y, 0, 1))] },
+    crowd: { hx: 1.45, hy: 1.45, h: 0.16, top: 1.12, color: 'grey', chipSides: ['below', 'left', 'right', 'above'], draw: drawCrowd, sil: boxSil },
+    service: { hx: 1.15, hy: 1.15, h: 1.05, face: 'front', icon: 'server', color: 'blue', draw: drawBlock, sil: boxSil },
+    worker: { hx: 1.0, hy: 1.0, h: 0.9, face: 'front', icon: 'gear', color: 'green', draw: drawBlock, sil: boxSil },
+    external: { hx: 1.15, hy: 1.15, h: 1.05, face: 'front', icon: 'cloud', color: 'sand', draw: drawBlock, sil: boxSil },
+    cache: { hx: 1.0, hy: 1.0, h: 0.7, face: 'front', icon: 'bolt', color: 'orange', draw: drawBlock, sil: boxSil },
+    db: { r: 1.15, h: 1.25, face: 'drum', icon: 'db', color: 'violet', draw: drawDb, sil: (n) => {
+      const { rx, ry, cx, yb, yt } = drum(n), p = [];
+      for (let i = 0; i <= 8; i++) p.push([cx + rx * Math.cos(Math.PI + (i * Math.PI) / 8), yt + ry * Math.sin(Math.PI + (i * Math.PI) / 8)]);
+      for (let i = 0; i <= 8; i++) p.push([cx + rx * Math.cos((i * Math.PI) / 8), yb + SHADOW + ry * Math.sin((i * Math.PI) / 8)]);
+      return [p];
+    } },
+    queue: { hx: 0.62, hy: 1.9, h: 0, top: 0.16, face: 'lane', color: 'grey', chipSides: ['below', 'left', 'right', 'above'], draw: drawLane, sil: (n) => [hex(n, n.top)] },
+    dlq: { hx: 0.62, hy: 1.55, h: 0, top: 0.16, face: 'lane', color: 'red', chipSides: ['below', 'left', 'right', 'above'], draw: drawLane, sil: (n) => [hex(n, n.top)] },
+    tray: { cols: 1, rows: 1, h: 0.9, face: 'left', color: 'grey', pad: 0, noteAt: 'corners', draw: drawTray, sil: boxSil },
+    cube: { hx: 0.5, hy: 0.5, h: 1.0, round: 4, face: 'left', color: 'grey', pad: 0, draw: drawCube, sil: boxSil },
+  };
+  const COLORS = ['blue', 'green', 'sand', 'orange', 'violet', 'pink', 'grey', 'red'];
+
+  function normalizeNode(id, raw) {
+    const kind = KINDS[raw.kind] ? raw.kind : 'service';
+    const k = KINDS[kind];
+    const n = Object.assign({ id, kind }, k, raw);
+    if (kind === 'tray') {
+      // a tray is as large as its cells
+      n.cols = Math.max(1, Math.round(n.cols));
+      n.rows = Math.max(1, Math.round(n.rows));
+      const size = traySize(n.cols, n.rows);
+      n.hx = raw.hx || size.hx;
+      n.hy = raw.hy || size.hy;
+      n.top = raw.top != null ? raw.top : n.h + TRAY.rise;
+      return n;
+    }
+    n.r = n.r || 0.85;
+    n.hx = n.hx || n.r;
+    n.hy = n.hy || n.r;
+    n.top = raw.top != null ? raw.top : k.top != null ? k.top : n.h;
+    return n;
+  }
+
+  // The floor under a node, a little wider than its footprint: the highlight of an active node.
+  // Kinds that show "active" on themselves (trays, cubes) have no highlight: `pad: 0`.
+  const padPoly = (n) => {
+    const m = NS.KINDS[n.kind].pad === 0 ? 0 : PAD;
+    return [iso(n.x - n.hx - m, n.y - n.hy - m), iso(n.x + n.hx + m, n.y - n.hy - m), iso(n.x + n.hx + m, n.y + n.hy + m), iso(n.x - n.hx - m, n.y + n.hy + m)];
+  };
+
+  /* ---------- parts every renderer draws the same way ---------- */
+
+  // A paper tag: the box every name, note and packet label is written in, on a hard ink shadow.
+  function tag(parent, r, cls, rx) {
+    const g = el('g', { class: 'tag ' + (cls || '') }, parent);
+    const a = { x: r1(r.x), width: r1(r.w), height: r1(r.h), rx: rx == null ? r1(r.h / 2) : rx };
+    el('rect', Object.assign({ class: 'tag-shadow', y: r1(r.y + 2) }, a), g);
+    el('rect', Object.assign({ class: 'tag-box', y: r1(r.y) }, a), g);
+    return g;
+  }
+
+  // An arrow head whose tip is the end (or the start) of a line.
+  function arrowHead(parent, l, atStart) {
+    const total = line.length(l);
+    const { p, u } = line.at(l, atStart ? 0 : total);
+    const d = atStart ? [-u[0], -u[1]] : u, len = 8.5, half = 3.7;
+    const bx = p[0] - d[0] * len, by = p[1] - d[1] * len;
+    return el('path', { class: 'link-head', d: `M${P(p)}L${r1(bx - d[1] * half)} ${r1(by + d[0] * half)}L${r1(bx + d[1] * half)} ${r1(by - d[0] * half)}Z` }, parent);
+  }
+
+  // A packet: requests and responses are dots, events and dead letters are squares.
+  function packetShape(parent, kind, s = 1) {
+    if (kind === 'event' || kind === 'dead') return el('rect', { class: 'dot', x: r1(-4.9 * s), y: r1(-4.9 * s), width: r1(9.8 * s), height: r1(9.8 * s), rx: r1(2.4 * s) }, parent);
+    return el('circle', { class: 'dot', r: r1(5 * s) }, parent);
+  }
+
+  /*
+   * seq(...flows): lay packets out one after another.
+   * Each item: { from, to, kind, label, dur } or { burst: nodeId, kind }.
+   * `with: true` starts an item together with the previous one; `wait` adds a pause before it.
+   */
+  function seq(...items) {
+    let cursor = 0, prevStart = 0;
+    return items.map((it) => {
+      const dur = it.dur || (it.burst ? 700 : 1100);
+      const start = it.with ? prevStart : cursor + (it.wait != null ? it.wait : 140);
+      cursor = Math.max(cursor, start + dur + (it.kind === 'error' || it.kind === 'dead' ? 450 : 0));
+      prevStart = start;
+      return Object.assign({}, it, { at: start, dur });
+    });
+  }
+
+  /*
+   * Steps are cumulative: `add` / `remove` change which nodes are on screen, `metrics`, `queues`
+   * (messages waiting in a queue) and `counts` (cubes on a tray) carry forward.
+   * `status`, `notes` and `flows` belong to one step only.
+   */
+  function foldStates(steps) {
+    const out = [];
+    let visible = new Set(), metrics = {}, queues = {}, counts = {};
+    for (const s of steps) {
+      visible = new Set(visible);
+      (s.add || []).forEach((id) => visible.add(id));
+      (s.remove || []).forEach((id) => visible.delete(id));
+      metrics = Object.assign({}, metrics, s.metrics || {});
+      queues = Object.assign({}, queues, s.queues || {});
+      counts = Object.assign({}, counts, s.counts || {});
+      out.push({ visible, metrics, queues, counts, status: s.status || {}, notes: s.notes || [], flows: s.flows || [] });
+    }
+    return out;
+  }
+
+  Object.assign(NS, {
+    U, KX, KY, ROUND, SHADOW, ICON, PERSON_W,
+    PACKET_Z: 0.02,   /* packets ride the link line, so "beside the path" is beside the link too */
+    iso, r1, pts, lerp, el, roundPath, line, corners, drum,
+    KINDS, COLORS, ICONS, normalizeNode, padPoly, laneLong, laneCaption, LANE, screenQuad,
+    TRAY, traySize, trayCells, trayCount, defs, paintOrder,
+    tag, arrowHead, packetShape, seq, foldStates,
+  });
+})();
+
+</script>
+<script>
+/*
+ * Text placement, link routes and the overlap audit for system lessons. Pure geometry, no DOM:
+ * the interactive page, the video renderer and the build check all call the same code,
+ * so what the check passes is exactly what gets drawn.
+ *
+ * The rules (learned from lessons that never overlap):
+ *   - a node's name is written ON the node when it fits (on the front of a block, along a queue's
+ *     lane, slanted along the left face of a tray or cube); otherwise it becomes a tag in the
+ *     first free spot beside the node;
+ *   - a link follows the grid: straight when both ends share a grid line, one corner otherwise;
+ *   - a note sits beside its node, on the side the lesson names, or the first free side;
+ *   - a packet travels along its link from the edge of one node to the edge of the next, never
+ *     across a node, so it cannot run over a name; its label is a fixed tag beside that path;
+ *   - no text may touch a node, another text, a link or a packet's path.
+ *
+ * Layout.create(lesson, metrics) -> layout;  layout.step(state) -> { notes, pills, issues }
+ * Layout.audit(lesson, font)     -> [{ step, level, message }]  for every step of the lesson
+ */
+(function () {
+  'use strict';
+  const NS = window.Lessons;
+  const { iso, U, KX, KY, PACKET_Z, ICON, SHADOW, line, normalizeNode, padPoly, foldStates, paintOrder } = NS;
+
+  const TOL = 1.5;          // overlaps shallower than this (px) are treated as touching
+  const CLEAR = 4;          // breathing room every note and label keeps from what is around it
+  const SIDES = ['right', 'left', 'above', 'below'];
+  const CHIP_SIDES = ['above', 'below', 'right', 'left'];
+
+  // Every size derives from the font size, so a renderer only chooses that. Text is measured by
+  // its widest likely letters: the monospaced face of the paper look, or the sans of the coral look.
+  function metrics(font, lesson) {
+    font = font || 11;
+    const em = lesson && lesson.theme === 'coral' ? 0.58 : 0.61;
+    return {
+      font, em, ch: font * em, line: font * 1.22, nameFont: font * 1.15,
+      chipH: font + 10, chipPad: font * 0.85, pillDot: font * 1.15,
+      noteLine: font * 1.4, notePadX: font, notePadY: font * 0.62,
+      gap: font * 0.9,
+    };
+  }
+
+  /* ---------- geometry ---------- */
+
+  const rectPoly = (r) => [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]];
+  const grow = (r, m) => ({ x: r.x - m, y: r.y - m, w: r.w + 2 * m, h: r.h + 2 * m });
+
+  function bboxOf(polys) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const p of polys) for (const [x, y] of p) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    return { x0, y0, x1, y1 };
+  }
+
+  // How deep two convex polygons overlap (separating-axis test); 0 when they do not.
+  function depth(a, b) {
+    let min = Infinity;
+    for (const poly of [a, b]) {
+      for (let i = 0; i < poly.length; i++) {
+        const p = poly[i], q = poly[(i + 1) % poly.length];
+        let nx = q[1] - p[1], ny = p[0] - q[0];
+        const len = Math.hypot(nx, ny);
+        if (!len) continue;
+        nx /= len; ny /= len;
+        let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+        for (const [x, y] of a) { const d = x * nx + y * ny; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+        for (const [x, y] of b) { const d = x * nx + y * ny; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+        const o = Math.min(a1, b1) - Math.max(a0, b0);
+        if (o <= 0) return 0;
+        min = Math.min(min, o);
+      }
+    }
+    return min;
+  }
+
+  function inside(poly, [x, y]) {
+    let sign = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length];
+      const c = (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
+      if (c === 0) continue;
+      if (sign && Math.sign(c) !== sign) return false;
+      sign = Math.sign(c);
+    }
+    return true;
+  }
+
+  // A thin quad along one straight stretch of a path.
+  function pathPoly(p, q) {
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const ux = (q[0] - p[0]) / len, uy = (q[1] - p[1]) / len, w = 1.5;
+    return [[p[0] - uy * w, p[1] + ux * w], [q[0] - uy * w, q[1] + ux * w], [q[0] + uy * w, q[1] - ux * w], [p[0] + uy * w, p[1] - ux * w]];
+  }
+  const stretches = (l) => l.slice(1).map((q, i) => pathPoly(l[i], q));
+
+  /* ---------- names ---------- */
+
+  // One line, or the most even two-line split at a space.
+  function wraps(label) {
+    const words = String(label).split(/\s+/).filter(Boolean);
+    const out = [[words.join(' ')]];
+    let best = null;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+      const m = Math.max(a.length, b.length);
+      if (!best || m < best.m) best = { m, lines: [a, b] };
+    }
+    if (best) out.push(best.lines);
+    return out;
+  }
+
+  /*
+   * A node's name on the node itself. On a block or a drum it is centred on the front, under the
+   * icon on the top face, and may ride up over the front edge when the front alone is too small.
+   * A queue writes its name along its lane (shapes.js draws that). Null when it does not fit.
+   */
+  function faceName(n, M) {
+    const face = NS.KINDS[n.kind].face;
+    if (face === 'lane') return NS.laneCaption(n, 0) ? { mode: 'lane' } : null;
+    if (face === 'left') return leftName(n, M);
+    if (face !== 'front' && face !== 'drum') return null;
+    const c = iso(n.x, n.y, n.h);
+    const frontTop = face === 'drum' ? c[1] + NS.drum(n).ry : NS.corners(n, n.h)[2][1];
+    const frontBot = frontTop + n.h * U;
+    const hasIcon = !!NS.ICONS[n.icon || NS.KINDS[n.kind].icon];
+    const ceiling = hasIcon ? c[1] + ICON.dy + ICON.size / 2 + 3 : c[1] - 8;
+    for (const scale of [1, 0.9, 0.8]) {
+      const f = M.nameFont * scale, ch = f * 0.61, lh = f * 1.2;
+      for (const lines of wraps(n.label)) {
+        const h = lines.length * lh, w = Math.max(...lines.map((s) => s.length)) * ch;
+        // the outline's lower edge is drawn SHADOW px above the silhouette's
+        const fits = (top) => rectPoly(grow({ x: c[0] - w / 2, y: top, w, h: h + SHADOW }, 2.5)).every((p) => inside(n.sil[0], p));
+        let top = (frontTop + frontBot) / 2 - h / 2;
+        while (top > ceiling && !fits(top)) top -= 1;
+        if (top < ceiling || !fits(top)) continue;
+        return {
+          mode: 'face', font: f, rect: { x: c[0] - w / 2, y: top, w, h },
+          lines: lines.map((text, i) => ({ text, x: c[0], y: top + i * lh + lh / 2 + f * 0.35 })),
+        };
+      }
+    }
+    return null;
+  }
+
+  /*
+   * A name slanted along the left face (the face toward the lower left of the screen). It sits
+   * in the middle of the face's length and near its top edge, where a lower node standing in
+   * front leaves it readable. `matrix` maps the text's own flat coordinates onto the face.
+   */
+  function leftName(n, M) {
+    const L = NS.corners(n, n.h)[3];
+    const k = KX / U, sl = KY / U;
+    const room = 2 * n.hx * U, tall = n.h * U;
+    const text = String(n.label);
+    for (const scale of [1.2, 1.08, 1, 0.9, 0.8]) {
+      const f = M.nameFont * scale, w = text.length * f * M.em;
+      if (w + 8 > room || f + 5 > tall) continue;
+      const u = (room - w) / 2, v = Math.min((tall - f) / 2, 5);
+      const at = (a, b) => [L[0] + a * k, L[1] + a * sl + b];
+      const poly = [at(u, v), at(u + w, v), at(u + w, v + f), at(u, v + f)];
+      const b = bboxOf([poly]);
+      return {
+        mode: 'face', font: f, poly, rect: { x: b.x0, y: b.y0, w: b.x1 - b.x0, h: b.y1 - b.y0 },
+        matrix: [k, sl, 0, 1, L[0], L[1]].map((x) => Math.round(x * 1000) / 1000),
+        lines: [{ text, x: u + w / 2, y: v + f * 0.84 }],
+      };
+    }
+    return null;
+  }
+
+  function chipRect(n, side, M) {
+    const w = n.label.length * M.ch + 2 * M.chipPad, h = M.chipH;
+    const b = n.pbox, cx = iso(n.x, n.y, 0)[0], my = (n.sbox.y0 + n.sbox.y1) / 2;
+    if (side === 'below') return { x: cx - w / 2, y: b.y1 + 7, w, h };
+    if (side === 'right') return { x: b.x1 + 7, y: my - h / 2, w, h };
+    if (side === 'left') return { x: b.x0 - 7 - w, y: my - h / 2, w, h };
+    const rect = { x: cx - w / 2, y: iso(n.x, n.y, n.top)[1] - 11 - h, w, h };
+    // long or wide shapes rise above their centre: lift the tag clear of the node's own outline
+    while (n.sil.some((s) => depth(rectPoly(rect), s) > TOL)) rect.y -= 2;
+    return rect;
+  }
+
+  /* ---------- layout ---------- */
+
+  function create(lesson, M) {
+    M = M || metrics(null, lesson);
+    const nodes = {};
+    for (const id in lesson.nodes) {
+      const n = (nodes[id] = normalizeNode(id, lesson.nodes[id]));
+      n.sil = NS.KINDS[n.kind].sil(n);
+      n.sbox = bboxOf(n.sil);
+      n.pad = padPoly(n);                       // the highlight under the node while it is active
+      n.pbox = bboxOf(n.sil.concat([n.pad]));
+    }
+    const all = Object.values(nodes);
+    const issues = [];
+    // which nodes are ever on screen in the same step (a lesson may swap one node for another)
+    const together = new Set();
+    for (const st of foldStates(lesson.steps || [])) { const v = [...st.visible]; for (const a of v) for (const b of v) together.add(a + '|' + b); }
+    const meet = (a, b) => !(lesson.steps || []).length || together.has(a.id + '|' + b.id);
+    const hitsNode = (poly, skip) => all.filter((o) => o !== skip && o.sil.some((s) => depth(poly, s) > TOL));
+
+    // names: on the node where they fit, otherwise a tag in the first free spot
+    for (const n of all) {
+      const want = n.labelAt;
+      n.name = (!want || want === 'face') && faceName(n, M);
+      if (want === 'face' && !n.name) issues.push({ level: 'error', message: `the name "${n.label}" does not fit on the ${n.kind} "${n.id}"; shorten it or drop labelAt` });
+    }
+    for (const n of all) {
+      if (n.name) continue;
+      const sides = n.labelAt && n.labelAt !== 'face' ? [n.labelAt] : NS.KINDS[n.kind].chipSides || CHIP_SIDES;
+      let pick = null;
+      for (const side of sides) {
+        const rect = chipRect(n, side, M), poly = rectPoly(rect);
+        const hit = hitsNode(poly, n).filter((o) => meet(n, o)).map((o) => `"${o.label}"`)
+          .concat(all.filter((o) => o !== n && meet(n, o) && o.name && o.name.mode === 'chip' && depth(poly, rectPoly(o.name.rect)) > TOL).map((o) => `the name of "${o.label}"`));
+        if (!pick || hit.length < pick.hit.length) pick = { side, rect, hit };
+        if (!hit.length) break;
+      }
+      n.name = { mode: 'chip', side: pick.side, rect: pick.rect, text: n.label };
+      if (pick.hit.length) issues.push({ level: 'error', message: `the name of "${n.label}" overlaps ${pick.hit.join(' and ')}; move the nodes apart` });
+    }
+    for (const n of all) {
+      const polys = n.sil.concat([n.pad], n.name.mode === 'chip' ? [rectPoly(n.name.rect)] : []);
+      n.box = bboxOf(polys);
+      n.cx = iso(n.x, n.y, 0)[0];
+      n.my = (n.sbox.y0 + n.sbox.y1) / 2;
+      // status badge: on the back edge of the top, short of the corner where arrows arrive; or on the corner of the name tag
+      const [back, right] = NS.corners(n, n.h);
+      const d = NS.KINDS[n.kind].face === 'drum' ? NS.drum(n) : null;
+      n.badge = n.name.mode === 'chip' ? [n.name.rect.x + n.name.rect.w - 1, n.name.rect.y + 1] : d ? [d.cx + d.rx * 0.5, d.yt - d.ry * 0.9] : [back[0] + (right[0] - back[0]) * 0.3, back[1] + (right[1] - back[1]) * 0.3 - 6];
+      // where a burst ring is centred: around the icon, or on the middle of the node
+      n.burst = n.name.mode === 'face' ? [n.cx, iso(n.x, n.y, n.h)[1] + ICON.dy] : [n.cx, n.my];
+    }
+    // two nodes standing on the same ground
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      const a = all[i], b = all[j];
+      if (meet(a, b) && Math.abs(a.x - b.x) < a.hx + b.hx && Math.abs(a.y - b.y) < a.hy + b.hy) issues.push({ level: 'error', message: `"${a.label}" and "${b.label}" stand on the same ground; move one` });
+    }
+
+    function noteRect(n, note, side) {
+      const lines = String(note.text).split('\n');
+      const w = Math.max(...lines.map((s) => s.length)) * M.ch + 2 * M.notePadX;
+      const h = lines.length * M.noteLine + 2 * M.notePadY;
+      const b = n.box, s = n.sbox;
+      // the leader starts just inside the node's own edge, on the side facing the note, where no name is written
+      const edge = (dx, dy, fallback) => {
+        let px = n.cx, py = n.my;
+        const within = (qx, qy) => n.sil.some((poly) => inside(poly, [qx, qy]));
+        if (!within(px, py)) return fallback;
+        while (within(px + dx * 2, py + dy * 2)) { px += dx * 2; py += dy * 2; }
+        return [px - dx, py - dy];
+      };
+      let x, y, ax, ay, ex, ey;
+      if (NS.KINDS[n.kind].noteAt === 'corners') {
+        // a long slab: the note hangs off the corner on that side, its leader starts on the face there
+        const [T, R, F, L] = NS.corners(n, n.h), [, Rb, Fb, Lb] = NS.corners(n, 0);
+        if (side === 'left') { x = L[0] - M.gap - w; y = Lb[1] + 4; ax = F[0] + (L[0] - F[0]) * 0.72; ay = Fb[1] + (Lb[1] - Fb[1]) * 0.72 - Math.min(n.h * U * 0.4, 14); ex = x + w; ey = y + h / 2; }
+        else if (side === 'above') { x = T[0] - w / 2; y = iso(n.x - n.hx, n.y - n.hy, n.top)[1] - M.gap - 8 - h; [ax, ay] = iso(n.x - n.hx + 0.2, n.y - n.hy + 0.2, n.h); ex = T[0]; ey = y + h; }
+        else if (side === 'below') { x = F[0] - w / 2; y = Fb[1] + SHADOW + M.gap; [ax, ay] = [Fb[0], Fb[1] - 6]; ex = F[0]; ey = y; }
+        else { x = R[0] + M.gap; y = Rb[1] + 4; ax = F[0] + (R[0] - F[0]) * 0.72; ay = Fb[1] + (Rb[1] - Fb[1]) * 0.72 - Math.min(n.h * U * 0.4, 14); ex = x; ey = y + h / 2; }
+      } else if (side === 'left') { x = b.x0 - M.gap - w; y = n.my - h / 2; [ax, ay] = edge(-1, 0, [s.x0 + 3, n.my]); ex = x + w; ey = n.my; }
+      else if (side === 'above') { x = n.cx - w / 2; y = b.y0 - M.gap - h; [ax, ay] = edge(0, -1, [n.cx, s.y0 + 3]); ex = n.cx; ey = y + h; }
+      else if (side === 'below') { x = n.cx - w / 2; y = b.y1 + M.gap; [ax, ay] = edge(0, 1, [n.cx, s.y1 - 6]); ex = n.cx; ey = y; }
+      else { x = b.x1 + M.gap; y = n.my - h / 2; [ax, ay] = edge(1, 0, [s.x1 - 3, n.my]); ex = x; ey = n.my; }
+      const dx = note.dx || 0, dy = note.dy || 0;
+      return { x: x + dx, y: y + dy, w, h, lines, ax, ay, ex: ex + dx, ey: ey + dy, side };
+    }
+
+    /*
+     * A link's path over the floor, in world coordinates. Two nodes on one grid line are joined
+     * straight. Otherwise the path follows the grid and turns one corner: the corner that passes
+     * fewer other nodes, then the one nearer the viewer (a line there is hidden least). A link can
+     * choose with `bend`: 'x' leaves its `from` along x first, 'y' along y first, 'none' cuts
+     * straight across. Both directions of a pair use the same path.
+     */
+    const over = (o, p, q) => Math.max(p[0], q[0]) > o.x - o.hx - 0.1 && Math.min(p[0], q[0]) < o.x + o.hx + 0.1 && Math.max(p[1], q[1]) > o.y - o.hy - 0.1 && Math.min(p[1], q[1]) < o.y + o.hy + 0.1;
+    const routes = {};
+    function route(fromId, toId) {
+      const first = fromId < toId ? fromId : toId, second = first === fromId ? toId : fromId;
+      const key = first + '|' + second;
+      if (!routes[key]) {
+        const a = nodes[first], b = nodes[second];
+        const link = (lesson.links || []).find((l) => (l.from === first && l.to === second) || (l.from === second && l.to === first));
+        const bend = (link && link.bend) || (lesson.routing === 'straight' ? 'none' : 'auto');
+        let mid = null;
+        if (bend !== 'none' && Math.abs(a.x - b.x) > 0.05 && Math.abs(a.y - b.y) > 0.05) {
+          if (bend === 'x' || bend === 'y') {
+            const f = nodes[link.from], t = nodes[link.to];
+            mid = bend === 'x' ? [t.x, f.y] : [f.x, t.y];
+          } else {
+            const cost = (c) => all.filter((o) => o !== a && o !== b && (over(o, [a.x, a.y], c) || over(o, c, [b.x, b.y]))).length;
+            const c1 = [b.x, a.y], c2 = [a.x, b.y], k1 = cost(c1), k2 = cost(c2);
+            const near = (c) => c[0] + c[1], left = (c) => c[1] - c[0];
+            mid = k1 !== k2 ? (k1 < k2 ? c1 : c2) : near(c1) !== near(c2) ? (near(c1) > near(c2) ? c1 : c2) : left(c1) >= left(c2) ? c1 : c2;
+          }
+        }
+        routes[key] = [[a.x, a.y]].concat(mid ? [mid] : [], [[b.x, b.y]]);
+      }
+      return first === fromId ? routes[key] : routes[key].slice().reverse();
+    }
+
+    // The visible stretch of that path on screen: from the edge of one node to the edge of the other.
+    const hops = {};
+    function hop(fromId, toId) {
+      const key = fromId + '>' + toId;
+      if (hops[key]) return hops[key];
+      const a = nodes[fromId], b = nodes[toId];
+      const full = route(fromId, toId).map(([x, y]) => iso(x, y, PACKET_Z));
+      const total = line.length(full) || 1;
+      const within = (n, pt) => n.sil.some((s) => inside(s, pt));
+      let d0 = 0, d1 = total;
+      while (d0 < total * 0.45 && within(a, line.at(full, d0).p)) d0 += 2;
+      while (d1 > total * 0.55 && within(b, line.at(full, d1).p)) d1 -= 2;
+      const gap = Math.min(5, total * 0.04);
+      const pts = line.slice(full, Math.min(d0 + gap, total * 0.48), Math.max(d1 - gap, total * 0.52));
+      return (hops[key] = { p: pts[0], q: pts[pts.length - 1], pts, len: line.length(pts) });
+    }
+
+    // Everything text must stay clear of in one step.
+    function step(state) {
+      const vis = [...state.visible].map((id) => nodes[id]).filter(Boolean);
+      const out = { notes: [], pills: [], paths: [], issues: [] };
+      const fixed = [];
+      for (const n of vis) {
+        for (const s of n.sil) fixed.push({ poly: s, what: `"${n.label}"` });
+        if (n.name.mode === 'chip') fixed.push({ poly: rectPoly(n.name.rect), what: `the name of "${n.label}"` });
+        if (state.status && state.status[n.id] === 'active') fixed.push({ poly: n.pad, what: `the highlight under "${n.label}"`, floor: true });
+      }
+      // the lines text must stay off: every visible link, and every packet's path in this step
+      const lanes = {};
+      const lane = (from, to) => {
+        const key = [from, to].sort().join('|');
+        if (lanes[key] || !nodes[from] || !nodes[to]) return;
+        const pts = hop(from, to).pts;
+        out.paths.push(pts);
+        lanes[key] = stretches(pts).map((poly) => ({ poly, what: `the line ${from} - ${to}`, line: true }));
+      };
+      for (const l of lesson.links || []) if (state.visible.has(l.from) && state.visible.has(l.to)) lane(l.from, l.to);
+      for (const f of state.flows || []) if (f.from && f.to) lane(f.from, f.to);
+      for (const list of Object.values(lanes)) fixed.push(...list);
+      const placed = [];
+      const clashes = (rect, slot) => {
+        const poly = rectPoly(grow(rect, CLEAR)), hit = [];
+        let total = 0;
+        // a label's leader must not run under a node or under other text
+        if (rect.ax != null) {
+          const leader = pathPoly([rect.ax, rect.ay], [rect.cx, rect.cy]);
+          for (const o of fixed.concat(placed)) {
+            if (o.line || o.floor) continue;
+            const d = depth(leader, o.poly);
+            if (d > TOL) { hit.push('has a leader that would cross ' + o.what); total += d; }
+          }
+        }
+        for (const o of fixed.concat(placed)) {
+          if (slot && o.slot === slot) continue;
+          const d = depth(poly, o.poly);
+          if (d > TOL) { hit.push('overlaps ' + o.what); total += d; }
+        }
+        return { hit: [...new Set(hit)], total };
+      };
+      const choose = (candidates, slot) => {
+        let pick = null;
+        for (const c of candidates) {
+          const r = clashes(c, slot);
+          if (!pick || r.total < pick.r.total) pick = { c, r };
+          if (!r.hit.length) break;
+        }
+        return pick;
+      };
+
+      // names hidden by a node in front (one drawn later)
+      const order = paintOrder(vis);
+      for (const n of vis) {
+        const poly = n.name.mode === 'face' ? n.name.poly || rectPoly(n.name.rect) : n.name.mode === 'lane' ? n.sil[0] : null;
+        if (!poly) continue;
+        for (const o of order.slice(order.indexOf(n) + 1)) if (o.sil.some((s) => depth(poly, s) > TOL)) out.issues.push({ level: 'error', message: `"${o.label}" covers ${n.name.mode === 'lane' ? 'the lane of' : 'the name on'} "${n.label}"; move them apart` });
+      }
+
+      for (const note of state.notes || []) {
+        const n = nodes[note.node];
+        if (!n) continue;
+        // notes that replace each other over time share a `slot`, and so may share a spot
+        const pick = choose((note.side ? [note.side] : SIDES).map((side) => noteRect(n, note, side)), note.slot);
+        const box = Object.assign({ note }, pick.c);
+        out.notes.push(box);
+        placed.push({ poly: rectPoly(box), what: `the note "${box.lines[0]}"`, slot: note.slot });
+        if (pick.r.hit.length) out.issues.push({ level: 'error', message: `the note "${box.lines[0]}" on "${n.label}" ${pick.r.hit.join(' and ')}; ${note.side ? 'try another side, or dx / dy' : 'no side is free: move the nodes apart or shorten the note'}` });
+      }
+
+      const seen = {};
+      (state.flows || []).forEach((f, index) => {
+        if (!f.from || !f.to) return;
+        const a = nodes[f.from], b = nodes[f.to];
+        if (!a || !b) return;
+        const path = hop(f.from, f.to);
+        // a packet flying through an unrelated node
+        for (const o of vis) if (o !== a && o !== b && stretches(path.pts).some((s) => o.sil.some((sil) => depth(s, sil) > 4))) {
+          const key = [f.from, f.to].sort().join('|') + o.id;
+          if (!seen[key]) out.issues.push({ level: 'warn', message: `the path ${f.from} -> ${f.to} passes through "${o.label}"; move one of them, or give the link a bend` });
+          seen[key] = true;
+        }
+        if (!f.label) return;
+        const key = f.from + '>' + f.to + '|' + f.label;
+        if (seen[key]) { out.pills.push(Object.assign({}, seen[key], { index })); return; }
+        const w = f.label.length * M.ch + 2 * M.chipPad + M.pillDot, h = M.chipH;
+        // nearest spot first: beside the middle of the path, then along it, then further out
+        const candidates = [];
+        for (const extra of [0, 16, 34, 54, 78, 104]) for (const t of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+          const { p: m, u } = line.at(path.pts, path.len * t);
+          let nx = u[1], ny = -u[0];
+          if (ny > 0) { nx = -nx; ny = -ny; }   // the upper side first
+          const off = (Math.abs(nx) * w) / 2 + (Math.abs(ny) * h) / 2 + 9;
+          for (const s of [1, -1]) {
+            const cx = m[0] + nx * (off + extra) * s, cy = m[1] + ny * (off + extra) * s;
+            candidates.push({ x: cx - w / 2, y: cy - h / 2, w, h, ax: m[0], ay: m[1], cx, cy, far: extra >= 54 });
+          }
+        }
+        const pick = choose(candidates);
+        const pill = Object.assign({ index, label: f.label, kind: f.kind || 'req' }, pick.c);
+        seen[key] = pill;
+        out.pills.push(pill);
+        placed.push({ poly: rectPoly(pill), what: `the label "${f.label}"` });
+        placed.push({ poly: pathPoly([pill.ax, pill.ay], [pill.cx, pill.cy]), what: `the leader of "${f.label}"`, line: true });
+        if (pick.r.hit.length) out.issues.push({ level: 'error', message: `the label "${f.label}" (${f.from} -> ${f.to}) has no free spot beside its path: the best one ${pick.r.hit.join(' and ')}; move the nodes apart, shorten or drop the label` });
+        else if (pill.far) out.issues.push({ level: 'warn', message: `the label "${f.label}" (${f.from} -> ${f.to}) only fits far from its path, on a long leader; give the path more room or put the label on another hop` });
+      });
+      return out;
+    }
+
+    // Screen box around these nodes, the links between them, and a step's notes, labels and paths.
+    function bounds(ids, stepLayout, pad) {
+      const polys = [], among = new Set(ids);
+      for (const l of lesson.links || []) if (among.has(l.from) && among.has(l.to) && nodes[l.from] && nodes[l.to]) polys.push(hop(l.from, l.to).pts);
+      for (const id of ids) {
+        const n = nodes[id];
+        if (!n) continue;
+        polys.push(...n.sil, n.pad);
+        if (n.name.mode === 'chip') polys.push(rectPoly(n.name.rect));
+      }
+      if (stepLayout) for (const r of stepLayout.notes.concat(stepLayout.pills)) polys.push(rectPoly(r));
+      if (stepLayout) polys.push(...(stepLayout.paths || []));
+      if (!polys.length) return null;
+      const b = bboxOf(polys), m = pad == null ? 26 : pad;
+      return { x: b.x0 - m, y: b.y0 - m, w: b.x1 - b.x0 + 2 * m, h: b.y1 - b.y0 + 2 * m };
+    }
+
+    return { M, nodes, issues, step, bounds, hop };
+  }
+
+  // Every overlap in a lesson, step by step. An empty list means every step is clean.
+  function audit(lesson, font) {
+    const layout = create(lesson, metrics(font, lesson));
+    const found = layout.issues.map((i) => Object.assign({ step: 0 }, i));
+    const said = new Set();
+    foldStates(lesson.steps || []).forEach((state, i) => {
+      for (const issue of layout.step(state).issues) {
+        const repeat = issue.message.includes('" covers ') || issue.message.includes('passes through');
+        if (repeat && said.has(issue.message)) continue;
+        said.add(issue.message);
+        found.push(Object.assign({ step: i + 1 }, issue));
+      }
+    });
+    return found;
+  }
+
+  NS.Layout = { metrics, create, audit, rectPoly, depth };
+})();
+
+</script>
+<script>
+/*
+ * Interactive scene for step-by-step system lessons: renders one step at a time and loops its
+ * packet timeline. Shapes come from shapes.js; every position (names, notes, labels, link routes)
+ * comes from layout.js, which is also what the build check audits for overlaps.
+ */
+(function () {
+  'use strict';
+  const NS = (window.Lessons = window.Lessons || {});
+  const { iso, r1, lerp, el, line } = NS;
+  const LOOP_PAUSE = 1600;
+
+  const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
+  const clamp01 = (t) => Math.max(0, Math.min(1, t));
+  const at = (g, p) => g.setAttribute('transform', `translate(${r1(p[0])} ${r1(p[1])})`);
+
+  function chip(parent, text, rect, cls) {
+    const g = NS.tag(parent, rect, 'chip ' + (cls || ''));
+    el('text', { x: r1(rect.x + rect.w / 2), y: r1(rect.y + rect.h / 2 + 3.8), 'text-anchor': 'middle' }, g).textContent = text;
+    return g;
+  }
+
+  class Scene {
+    constructor(svg, lesson) {
+      this.svg = svg;
+      this.lesson = lesson;
+      this.layout = NS.Layout.create(lesson, NS.Layout.metrics(11, lesson));
+      this.nodes = this.layout.nodes;
+      this.links = (lesson.links || []).map((l) => Object.assign({ style: 'sync' }, l));
+      this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.playing = true;
+      this.elapsed = 0;
+      this.lastNow = null;
+      this.flows = [];
+      this.period = 1;
+      this.build();
+      this.loop = this.loop.bind(this);
+      requestAnimationFrame(this.loop);
+    }
+
+    // The frame keeps one aspect ratio (the whole lesson's) so the page never reflows;
+    // each step's camera fits what is on screen, never zoomed in past 55% of the full width.
+    fitCamera(box) {
+      const full = this.full;
+      const aspect = full.w / full.h;
+      const w = Math.max(box.w, box.h * aspect, full.w * 0.55);
+      const h = w / aspect;
+      const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+      return { x: cx - w / 2, y: cy - h / 2, w, h };
+    }
+
+    build() {
+      const svg = this.svg;
+      svg.innerHTML = '';
+      // the full view holds every node and every step's notes and labels
+      const ids = Object.keys(this.nodes);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const state of NS.foldStates(this.lesson.steps)) {
+        const b = this.layout.bounds(ids, this.layout.step(state));
+        x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
+      }
+      const b = (this.full = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+      this.cam = Object.assign({}, b);
+      this.camFrom = this.camTo = null;
+      this.applyCamera(b);
+      svg.style.aspectRatio = `${r1(b.w)} / ${r1(b.h)}`;
+      const defs = el('defs', null, svg);
+      NS.defs(defs);
+      // a fine grid: four cells to a world unit
+      const pat = el('pattern', { id: 'iso-grid', width: r1(NS.KX), height: r1(NS.KY), patternUnits: 'userSpaceOnUse' }, defs);
+      el('path', { class: 'grid-line', d: `M0 ${r1(NS.KY / 2)} L${r1(NS.KX / 2)} 0 L${r1(NS.KX)} ${r1(NS.KY / 2)} L${r1(NS.KX / 2)} ${r1(NS.KY)} Z` }, pat);
+      el('rect', { class: 'grid', x: r1(b.x - b.w), y: r1(b.y - b.h), width: r1(b.w * 3), height: r1(b.h * 3), fill: 'url(#iso-grid)' }, svg);
+      this.gFloor = el('g', { class: 'floor' }, svg);
+      this.gLinks = el('g', { class: 'links' }, svg);
+      this.gNodes = el('g', { class: 'nodes' }, svg);
+      this.gPills = el('g', { class: 'pills' }, svg);
+      this.gPackets = el('g', { class: 'packets' }, svg);
+      this.gNotes = el('g', { class: 'notes' }, svg);
+    }
+
+    applyCamera(c) {
+      this.cam = c;
+      this.svg.setAttribute('viewBox', `${r1(c.x)} ${r1(c.y)} ${r1(c.w)} ${r1(c.h)}`);
+    }
+
+    moveCamera(target, instant) {
+      if (instant || this.reduced) { this.camFrom = null; this.applyCamera(target); return; }
+      this.camFrom = Object.assign({}, this.cam);
+      this.camTo = target;
+      this.camStart = null;
+    }
+
+    stepCamera(now) {
+      if (!this.camFrom) return;
+      if (this.camStart == null) this.camStart = now;
+      const t = clamp01((now - this.camStart) / 750);
+      const e = 1 - Math.pow(1 - t, 3);
+      const a = this.camFrom, b = this.camTo;
+      this.applyCamera({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), w: lerp(a.w, b.w, e), h: lerp(a.h, b.h, e) });
+      if (t >= 1) this.camFrom = null;
+    }
+
+    show(state, prev) {
+      this.state = state;
+      const visible = state.visible;
+      const placed = this.layout.step(state);
+      const M = this.layout.M;
+      this.svg.classList.toggle('static', !prev);
+      this.svg.classList.toggle('reduced', !!this.reduced);
+      const box = this.layout.bounds([...visible], placed);
+      if (box) this.moveCamera(this.fitCamera(box), !prev);
+      const was = prev ? prev.visible : new Set();
+      const hotLinks = new Set();
+      for (const f of state.flows) if (f.from && f.to) { hotLinks.add(f.from + '>' + f.to); hotLinks.add(f.to + '>' + f.from); }
+
+      // links: along the grid, with an arrow head where the traffic goes
+      this.gLinks.innerHTML = '';
+      for (const l of this.links) {
+        if (!visible.has(l.from) || !visible.has(l.to)) continue;
+        const path = this.layout.hop(l.from, l.to);
+        const fresh = !was.has(l.from) || !was.has(l.to);
+        const arrows = l.arrows || (l.style === 'sync' || l.style === 'external' ? 'both' : 'end');
+        const g = el('g', { class: `link link-${l.style}${hotLinks.has(l.from + '>' + l.to) ? ' hot' : ''}${fresh ? ' enter' : ''}` }, this.gLinks);
+        const body = line.slice(path.pts, arrows === 'both' ? 5 : 0, path.len - (arrows === 'none' ? 0 : 5));
+        el('path', { class: 'link-line', d: NS.roundPath(body, 9, false) }, g);
+        if (arrows !== 'none') NS.arrowHead(g, path.pts, false);
+        if (arrows === 'both') NS.arrowHead(g, path.pts, true);
+      }
+
+      // nodes, back to front; the name sits on the node, or in a tag where the layout put it
+      this.gFloor.innerHTML = '';
+      this.gNodes.innerHTML = '';
+      const order = NS.paintOrder([...visible].map((id) => this.nodes[id]).filter(Boolean));
+      for (const n of order) {
+        const status = (state.status && state.status[n.id]) || '';
+        if (status === 'active' && NS.KINDS[n.kind].pad !== 0) el('path', { class: 'pad', d: NS.roundPath(n.pad, 12) }, this.gFloor);
+        const g = el('g', { class: `node k-${n.kind} c-${n.color}${status ? ' is-' + status : ''}${was.has(n.id) ? '' : ' enter'}`, 'data-id': n.id }, this.gNodes);
+        n.draw(el('g', { class: 'shape' }, g), n, state);
+        if (n.name.mode === 'face') {
+          const name = el('g', { class: 'name', style: `font-size:${r1(n.name.font)}px`, transform: n.name.matrix ? `matrix(${n.name.matrix.join(' ')})` : null }, g);
+          for (const row of n.name.lines) el('text', { x: r1(row.x), y: r1(row.y), 'text-anchor': 'middle' }, name).textContent = row.text;
+        } else if (n.name.mode === 'chip') {
+          chip(g, n.name.text, n.name.rect, 'label');
+        }
+        // an error on a block shows as a cross in place of its icon; other nodes get a badge
+        if (status === 'ok' || (status === 'error' && n.name.mode !== 'face')) {
+          const [bx, by] = n.badge;
+          const badge = el('g', { class: 'badge badge-' + status }, g);
+          el('circle', { cx: r1(bx), cy: r1(by), r: 7.5 }, badge);
+          el('path', { d: status === 'ok' ? `M${r1(bx - 3.2)} ${r1(by + 0.2)} l2.3 2.5 l4.2 -4.9` : `M${r1(bx - 2.7)} ${r1(by - 2.7)} l5.4 5.4 M${r1(bx + 2.7)} ${r1(by - 2.7)} l-5.4 5.4` }, badge);
+        }
+      }
+
+      // notes
+      this.gNotes.innerHTML = '';
+      for (const b of placed.notes) {
+        const g = el('g', { class: 'note tone-' + (b.note.tone || 'plain') }, this.gNotes);
+        el('line', { class: 'leader', x1: r1(b.ax), y1: r1(b.ay), x2: r1(b.ex), y2: r1(b.ey) }, g);
+        el('circle', { class: 'leader-dot', cx: r1(b.ax), cy: r1(b.ay), r: 2.6 }, g);
+        const box = NS.tag(g, b, 'note-box', b.lines.length > 1 ? 9 : null);
+        b.lines.forEach((row, i) => {
+          el('text', { x: r1(b.x + M.notePadX), y: r1(b.y + M.notePadY + M.noteLine * (i + 0.72)) }, box).textContent = row;
+        });
+      }
+
+      // packet labels: fixed tags beside the path, lit while their packet travels
+      this.gPills.innerHTML = '';
+      const pillOf = {};
+      const drawn = new Map();
+      for (const p of placed.pills) {
+        const key = p.x + ',' + p.y + p.label;
+        if (!drawn.has(key)) {
+          const g = el('g', { class: 'pill kind-' + p.kind }, this.gPills);
+          el('line', { class: 'leader', x1: r1(p.ax), y1: r1(p.ay), x2: r1(p.cx), y2: r1(p.cy) }, g);
+          const box = NS.tag(g, p, 'chip pill-chip');
+          at(NS.packetShape(el('g', null, box), p.kind, 0.7).parentNode, [p.x + M.chipPad + 3, p.y + p.h / 2]);
+          const room = p.w - 2 * M.chipPad - M.pillDot;
+          el('text', { x: r1(p.x + M.chipPad + M.pillDot + room / 2), y: r1(p.y + p.h / 2 + 3.8), 'text-anchor': 'middle' }, box).textContent = p.label;
+          drawn.set(key, g);
+        }
+        pillOf[p.index] = drawn.get(key);
+      }
+
+      // packets
+      this.gPackets.innerHTML = '';
+      this.flows = state.flows.map((f, i) => this.makeFlow(f, pillOf[i])).filter(Boolean);
+      const byEdge = {};
+      for (const f of this.flows) if (!f.burst) (byEdge[[f.from, f.to].sort().join('|')] = byEdge[[f.from, f.to].sort().join('|')] || []).push(f);
+      for (const list of Object.values(byEdge)) list.forEach((f, k) => { f.restAt = (k + 1) / (list.length + 1); });
+      this.period = Math.max(1, ...this.flows.map((f) => f.at + f.dur + (f.burstMs || 0))) + LOOP_PAUSE;
+      this.elapsed = 0;
+      this.render(this.reduced ? null : 0);
+    }
+
+    makeFlow(f, pill) {
+      const kind = f.kind || 'req';
+      const g = el('g', { class: 'packet kind-' + kind }, this.gPackets);
+      const flow = Object.assign({ kind, g, pill }, f);
+      if (f.burst) {
+        const n = this.nodes[f.burst];
+        if (!n) return null;
+        flow.target = n.burst;
+        flow.dur = f.dur || 700;
+        flow.ring = el('circle', { class: 'burst', r: 10 }, g);
+        return flow;
+      }
+      const a = this.nodes[f.from], b = this.nodes[f.to];
+      if (!a || !b) return null;
+      // edge to edge along the link: the packet never crosses a node, so it never runs over a name
+      flow.path = this.layout.hop(f.from, f.to);
+      flow.dot = el('g', { class: 'mover' }, g);
+      NS.packetShape(flow.dot, kind);
+      if (kind === 'error' || kind === 'dead') {
+        flow.hit = b.burst;
+        flow.burstMs = 650;
+        flow.ring = el('circle', { class: 'burst', r: 10 }, g);
+      }
+      return flow;
+    }
+
+    render(t) {
+      const lit = new Set();
+      for (const f of this.flows) {
+        if (t == null) { this.renderStatic(f); continue; }
+        const local = (t - f.at) / f.dur;
+        if (f.burst) { this.renderBurst(f, f.target, local); continue; }
+        const visible = local >= 0 && local <= 1;
+        if (visible) {
+          at(f.dot, line.at(f.path.pts, f.path.len * ease(clamp01(local))).p);
+          f.dot.style.opacity = r1(Math.min(1, local / 0.1, (1 - local) / 0.1));
+          if (f.pill) lit.add(f.pill);
+        } else {
+          f.dot.style.opacity = 0;
+        }
+        if (f.ring) this.renderBurst(f, f.hit, (t - f.at - f.dur) / f.burstMs);
+      }
+      if (t != null) for (const f of this.flows) if (f.pill) f.pill.classList.toggle('on', lit.has(f.pill));
+    }
+
+    renderBurst(f, where, local) {
+      if (local < 0 || local > 1) { f.ring.style.opacity = 0; return; }
+      f.ring.setAttribute('cx', r1(where[0]));
+      f.ring.setAttribute('cy', r1(where[1]));
+      f.ring.setAttribute('r', r1(8 + 22 * ease(local)));
+      f.ring.style.opacity = r1(1 - local);
+    }
+
+    // Reduced motion: every packet rests on its path, spread out where several share one.
+    renderStatic(f) {
+      if (f.burst) { f.ring.setAttribute('cx', r1(f.target[0])); f.ring.setAttribute('cy', r1(f.target[1])); f.ring.setAttribute('r', 16); f.ring.style.opacity = 0.7; return; }
+      at(f.dot, line.at(f.path.pts, f.path.len * (f.restAt != null ? f.restAt : 0.5)).p);
+      if (f.ring) f.ring.style.opacity = 0;
+    }
+
+    loop(now) {
+      if (this.lastNow == null) this.lastNow = now;
+      const dt = Math.min(100, now - this.lastNow);
+      this.lastNow = now;
+      this.stepCamera(now);
+      if (this.playing && !this.reduced && this.flows.length) {
+        this.elapsed = (this.elapsed + dt) % this.period;
+        this.render(this.elapsed);
+      }
+      requestAnimationFrame(this.loop);
+    }
+
+    replay() { this.elapsed = 0; this.playing = true; if (!this.reduced) this.render(0); }
+    setPlaying(on) { this.playing = on; }
+  }
+
+  NS.Scene = Scene;
+})();
+
+</script>
+<script>
+/*
+ * How an agent uses a tool. Text from script.json, pictures from scene-plan.json.
+ * Lesson format: see references/lesson-format.md in the system-lessons skill.
+ */
+(function () {
+  'use strict';
+  const seq = window.Lessons.seq;
+
+  const BACK = -5.6;    // the row of tools behind the agent
+  const FRONT = 5;      // the row in front: the retries tray and the messages lane
+
+  window.LESSON = {
+    title: 'How an agent uses a tool',
+    eyebrow: 'Pydantic AI - How agents work',
+    summary: 'How does an agent get something done that a model cannot do by itself?',
+    level: 'Beginner',
+    theme: 'coral',
+    changes: false,
+
+    nodes: {
+      program: { kind: 'client', x: 0, y: 0, label: 'Dice game' },
+      agent: { kind: 'service', x: 6, y: 0, label: 'Agent' },
+      model: { kind: 'external', x: 14.4, y: 0, label: 'Model (LLM)' },
+      roll: { kind: 'worker', x: 6, y: BACK, label: 'roll_dice()' },
+      name: { kind: 'worker', x: 11.2, y: BACK, label: 'get_player_name()' },
+      messages: { kind: 'queue', x: 10.2, y: FRONT, hx: 2.5, hy: 0.62, label: 'Messages of this run' },
+      retries: { kind: 'tray', x: 4.4, y: FRONT, cols: 1, rows: 1, h: 0.6, label: 'Retries' },
+    },
+
+    links: [
+      { from: 'program', to: 'agent' },
+      { from: 'agent', to: 'model', style: 'external' },
+      { from: 'agent', to: 'roll' },
+      { from: 'agent', to: 'name', bend: 'none' },
+    ],
+
+    code: {
+      title: 'The dice tool',
+      keywords: ['def'],
+      lines: [
+        '@agent.tool_plain',
+        'def roll_dice():',
+        '    """Roll a die and return the result."""',
+        '    ...',
+      ],
+    },
+
+    table: { title: 'Facts so far' },
+    metrics: [
+      { id: 'tool', label: 'Tool' },
+      { id: 'registered', label: 'Registered with' },
+      { id: 'model', label: 'Model' },
+      { id: 'agent', label: 'Agent' },
+      { id: 'toolreturn', label: 'Tool return' },
+      { id: 'retries', label: 'Retries' },
+    ],
+
+    learn: [
+      { text: 'Which decorator registers a tool that does not need the agent context', step: 3 },
+      { text: 'Who runs a tool: the model or the agent', step: 5 },
+      { text: 'The default retry count', step: 8 },
+    ],
+
+    steps: [
+      {
+        title: 'The model has no dice',
+        short: 'No dice',
+        tag: 'Problem',
+        add: ['program', 'agent', 'model'],
+        body: '<p>The dice game from the last lesson has a problem. The player guessed a number, and now a die must be rolled.</p>'
+          + '<p>The model can only write a reply. If it wrote a roll itself, nothing would really have been rolled.</p>'
+          + '<p><em>General background, not from the documentation:</em> A language model produces text. It cannot run your code or look anything up unless something does that for it.</p>',
+        status: { program: 'active', model: 'error' },
+        notes: [{ node: 'model', text: 'can only write a reply', tone: 'bad' }],
+      },
+      {
+        title: 'A tool is a function',
+        short: 'A tool',
+        tag: 'Concept',
+        add: ['roll'],
+        body: '<p>Function tools are the answer. They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.</p>'
+          + '<p>They are functions that the LLM may call. For the dice game, a small Python function rolls the die.</p>',
+        metrics: { tool: 'a function the LLM may call' },
+        row: 'tool',
+        status: { roll: 'active' },
+        notes: [{ node: 'roll', text: 'a Python function', tone: 'accent' }],
+      },
+      {
+        title: 'Register the tool',
+        short: 'Register',
+        tag: 'How it works',
+        body: '<p>The dice function does not need access to the agent context, so it is registered with the <code>@agent.tool_plain</code> decorator.</p>'
+          + '<p>The docstring of a tool is passed to the LLM as the description of the tool. That is how the model learns what the dice function is for.</p>'
+          + '<p><em>General background, not from the documentation:</em> A docstring is the short description written as text at the top of a Python function.</p>',
+        code: [1, 3],
+        metrics: { registered: '@agent.tool_plain' },
+        row: 'registered',
+        status: { roll: 'active', program: 'dim' },
+        notes: [{ node: 'roll', text: 'docstring = description', tone: 'accent' }],
+        flows: seq(
+          { from: 'roll', to: 'agent', kind: 'event', label: 'description', dur: 1300 },
+          { from: 'agent', to: 'model', kind: 'event', label: 'description', dur: 1500 },
+        ),
+      },
+      {
+        title: 'The model asks',
+        short: 'Model asks',
+        tag: 'How it works',
+        add: ['messages'],
+        body: '<p>The run starts as before: the agent sends the prompts to the LLM, including the user\'s message.</p>'
+          + '<p>This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call <code>roll_dice()</code>.</p>',
+        key: { label: 'Key idea', text: 'The model decides. The agent does the work.' },
+        metrics: { model: 'decides to use a tool' },
+        row: 'model',
+        queues: { messages: 2 },
+        status: { model: 'active' },
+        notes: [{ node: 'model', text: 'decides to use a tool', tone: 'accent' }],
+        flows: seq(
+          { from: 'program', to: 'agent', dur: 1000 },
+          { from: 'agent', to: 'model', label: 'prompts + user message', dur: 1400 },
+          { from: 'model', to: 'agent', kind: 'event', label: 'call roll_dice()', dur: 1400, wait: 500 },
+        ),
+      },
+      {
+        title: 'The agent rolls',
+        short: 'Agent rolls',
+        tag: 'How it works',
+        body: '<p>The agent runs the tool. The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.</p>'
+          + '<p>In the dice game the tool return is "4". Now the model knows a real roll.</p>',
+        metrics: { agent: 'runs the tool', toolreturn: '4' },
+        row: ['agent', 'toolreturn'],
+        queues: { messages: 3 },
+        status: { agent: 'active', program: 'dim' },
+        notes: [{ node: 'agent', text: 'runs the tool', tone: 'accent' }],
+        flows: seq(
+          { from: 'agent', to: 'roll', dur: 1100 },
+          { from: 'roll', to: 'agent', kind: 'res', label: '4', dur: 1100, wait: 400 },
+          { from: 'agent', to: 'model', kind: 'res', label: 'tool return: 4', dur: 1400 },
+        ),
+      },
+      {
+        title: 'Round again',
+        short: 'Round again',
+        tag: 'Concept',
+        add: ['name'],
+        body: '<p>After receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for a second tool the game has, <code>get_player_name()</code>.</p>'
+          + '<p>The agent runs that tool as well and returns its result. The same loop turns again: the model asks, the agent runs, the result goes back.</p>',
+        queues: { messages: 5 },
+        status: { name: 'active', roll: 'dim', program: 'dim' },
+        notes: [{ node: 'model', text: 'may use another tool', tone: 'accent' }],
+        flows: seq(
+          { from: 'model', to: 'agent', kind: 'event', label: 'call get_player_name()', dur: 1300 },
+          { from: 'agent', to: 'name', dur: 1200 },
+          { from: 'name', to: 'agent', kind: 'res', dur: 1200, wait: 400 },
+          { from: 'agent', to: 'model', kind: 'res', label: 'tool return', dur: 1300 },
+        ),
+      },
+      {
+        title: 'The final response',
+        short: 'Final response',
+        tag: 'How it works',
+        body: '<p>In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.</p>'
+          + '<p>The dice game reads it as the output of the run, as in the last lesson. The player sees a reply built on a real roll.</p>',
+        queues: { messages: 6 },
+        status: { program: 'ok', roll: 'dim', name: 'dim' },
+        notes: [{ node: 'program', text: 'reads the output', tone: 'ok' }],
+        flows: seq(
+          { from: 'model', to: 'agent', kind: 'res', label: 'final response', dur: 1400 },
+          { from: 'agent', to: 'program', kind: 'res', label: 'output', dur: 1200 },
+        ),
+      },
+      {
+        title: 'When a call goes wrong',
+        short: 'A bad call',
+        tag: 'Failure',
+        add: ['retries'],
+        body: '<p>The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1.</p>'
+          + '<p>So the dice game gets a real roll: the model asks, the agent runs the tool. The model\'s decisions are stochastic, which compounds through the loop.</p>'
+          + '<p><em>General background, not from the documentation:</em> To validate data is to check that it has the expected form before it is used. Stochastic means involving chance.</p>',
+        metrics: { retries: '1' },
+        row: 'retries',
+        status: { agent: 'active', retries: 'active', program: 'dim', name: 'dim' },
+        notes: [
+          { node: 'agent', text: 'validates the arguments', tone: 'accent' },
+          { node: 'agent', text: 'arguments invalid', tone: 'bad' },
+        ],
+        flows: seq(
+          { from: 'model', to: 'agent', kind: 'event', label: 'call roll_dice()', dur: 1300 },
+          { burst: 'agent', kind: 'error' },
+          { from: 'agent', to: 'model', kind: 'error', label: 'retry', dur: 1300, wait: 300 },
+          { from: 'model', to: 'agent', kind: 'event', label: 'call roll_dice()', dur: 1300, wait: 300 },
+          { from: 'agent', to: 'roll', dur: 1000 },
+          { burst: 'roll', kind: 'res' },
+        ),
+      },
+    ],
+  };
+})();
+
+</script>
+<script>
+/*
+ * Lesson player: step card, step rail, metrics (a strip above the diagram, or a table beside
+ * it), the code panel, keyboard and #step-N links.
+ * Reads window.LESSON (see lesson.js) and drives Lessons.Scene.
+ * How steps accumulate is in shapes.js (foldStates).
+ */
+(function () {
+  'use strict';
+  const NS = window.Lessons;
+  const lesson = window.LESSON;
+  const $ = (sel) => document.querySelector(sel);
+
+  const states = NS.foldStates(lesson.steps);
+  const total = lesson.steps.length;
+  let current = -1;
+
+  /* ---------- static parts ---------- */
+
+  // the look: 'paper' (monospaced, ink outlines) or 'coral' (sans, coral accent)
+  const root = document.documentElement;
+  root.dataset.look = lesson.theme === 'coral' ? 'coral' : 'paper';
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  document.title = lesson.title;
+  $('#eyebrow').textContent = lesson.eyebrow || '';
+  $('#title').textContent = lesson.title;
+  $('#summary').textContent = lesson.summary || '';
+  const facts = [];
+  if (lesson.minutes) facts.push(lesson.minutes + ' min');
+  if (lesson.level) facts.push(lesson.level);
+  facts.push(total + ' steps');
+  $('#facts').innerHTML = facts.map((f) => `<span class="fact">${f}</span>`).join('');
+
+  const legend = lesson.legend || [
+    { kind: 'req', label: 'request' },
+    { kind: 'res', label: 'response' },
+    { kind: 'event', label: 'event' },
+    { kind: 'error', label: 'failure' },
+  ];
+  $('#legend').hidden = !lesson.legend && !lesson.steps.some((s) => (s.flows || []).length);
+  $('#legend').innerHTML = legend.map((l) => `<span class="legend-item"><i class="swatch kind-${l.kind}${l.kind === 'event' || l.kind === 'dead' ? ' sq' : ''}"></i>${l.label}</span>`).join('');
+
+  // metrics: chips above the diagram, or with `table` the rows of a table beside it
+  const metricDefs = lesson.metrics || [];
+  const table = lesson.table && metricDefs.length ? lesson.table : null;
+  const metricsEl = table ? $('#table-rows') : $('#metrics');
+  $('#metrics').hidden = !!table || metricDefs.length === 0;
+  $('#table').hidden = !table;
+  if (table) {
+    $('#table-title').textContent = table.title || 'Numbers';
+    metricsEl.innerHTML = metricDefs
+      .map((m) => `<div class="row" data-id="${m.id}"><dt><span>${m.label}</span>${m.sub ? `<small>${m.sub}</small>` : ''}</dt><dd><b>-</b>${m.unit ? `<small>${m.unit}</small>` : ''}</dd></div>`)
+      .join('');
+  } else {
+    metricsEl.innerHTML = metricDefs
+      .map((m) => `<div class="metric" data-id="${m.id}"><span class="metric-label">${m.label}</span><span class="metric-value"><b>-</b><small>${m.unit || ''}</small></span></div>`)
+      .join('');
+  }
+  // the table's footnote carries forward until a step replaces it
+  const tableNotes = [];
+  lesson.steps.forEach((s, i) => tableNotes.push(s.tableNote != null ? s.tableNote : i ? tableNotes[i - 1] : (table && table.note) || ''));
+
+  // the code panel: every line numbered; a step lights the lines it is about
+  const code = lesson.code && (lesson.code.lines || []).length ? lesson.code : null;
+  $('#code').hidden = !code;
+  if (code) {
+    $('#code-title').textContent = code.title || 'Code';
+    const words = (code.keywords || ['for each', 'for', 'while', 'repeat', 'if', 'else', 'return', 'function']).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const kw = new RegExp('\\b(' + words.join('|') + ')\\b', 'g');
+    $('#code-lines').innerHTML = code.lines.map((line, i) => {
+      const indent = /^ */.exec(line)[0].length, cut = line.indexOf('//');
+      const src = cut < 0 ? line.slice(indent) : line.slice(indent, cut), note = cut < 0 ? '' : line.slice(cut);
+      const html = esc(src).replace(kw, '<span class="kw">$1</span>') + (note ? `<span class="cm">${esc(note)}</span>` : '');
+      return `<span class="code-line${/^\S.*:\s*$/.test(line) ? ' head' : ''}" data-line="${i + 1}"><i>${i + 1}</i><span style="padding-left:${indent}ch">${html || ' '}</span></span>`;
+    }).join('');
+  }
+
+  // packets: with none in the whole lesson, replay, pause and the legend have nothing to do.
+  // "Play all" stays: it walks the steps, with or without packets.
+  const moving = lesson.steps.some((s) => (s.flows || []).length);
+  $('#replay').hidden = !moving;
+  $('#pause').hidden = !moving;
+  document.querySelector('.keys-motion').hidden = !moving;
+
+  const rail = $('#rail-steps');
+  rail.innerHTML = lesson.steps
+    .map((s, i) => `<li><button type="button" class="rail-step" data-step="${i}" aria-label="Step ${i + 1}: ${s.title.replace(/"/g, '&quot;')}"><span class="rail-dot">${i + 1}</span><span class="rail-label">${s.short || s.title}</span></button></li>`)
+    .join('');
+  $('#rail-inner').style.setProperty('--n', total);
+  rail.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-step]');
+    if (b) go(+b.dataset.step);
+  });
+
+  const learn = lesson.learn || [];
+  $('#learn').hidden = learn.length === 0;
+  $('#learn-list').innerHTML = learn
+    .map((l, i) => `<li><button type="button" class="learn-item" data-learn="${i}" data-step="${l.step - 1}"><span class="tick" aria-hidden="true"></span><span>${l.text}</span></button></li>`)
+    .join('');
+  $('#learn-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-step]');
+    if (b) go(+b.dataset.step);
+  });
+
+  const scene = new NS.Scene($('#scene'), lesson);
+
+  /* ---------- per step ---------- */
+
+  function go(i, opts = {}) {
+    i = Math.max(0, Math.min(total - 1, i));
+    if (!opts.auto) stopAuto();   // any move the reader makes takes the wheel back
+    if (i === current && !opts.force) return;
+    const first = current < 0;
+    const prev = first ? null : states[current];
+    // jumping more than one step: treat everything as already on screen except this step's additions
+    const from = prev && Math.abs(i - current) === 1 ? prev : i > 0 ? states[i - 1] : null;
+    current = i;
+    const s = lesson.steps[i];
+    const st = states[i];
+
+    fillCard(i);
+    // The first render is static so the page reads complete even where animations never run (thumbnails, hidden tabs).
+    const card = $('#step-card');
+    card.classList.remove('swap');
+    if (!first) {
+      void card.offsetWidth;
+      card.classList.add('swap');
+    }
+
+    $('#back').disabled = i === 0;
+    const next = $('#next-label');
+    next.textContent = i === total - 1 ? 'Start over' : 'Next: ' + (lesson.steps[i + 1].short || lesson.steps[i + 1].title);
+
+    rail.querySelectorAll('.rail-step').forEach((b, j) => {
+      b.classList.toggle('done', j < i);
+      b.classList.toggle('current', j === i);
+      if (j === i) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+    $('#rail-title').textContent = `Step ${i + 1} of ${total}`;
+    $('#rail-inner').style.setProperty('--p', total > 1 ? i / (total - 1) : 1);
+
+    document.querySelectorAll('.learn-item').forEach((b) => b.classList.toggle('checked', i >= +b.dataset.step));
+
+    if (code) {
+      const lit = new Set(s.code || []);
+      const pre = $('#code-lines');
+      pre.classList.toggle('lit', lit.size > 0);
+      let firstOn = null;
+      pre.querySelectorAll('.code-line').forEach((row) => {
+        const on = lit.has(+row.dataset.line);
+        row.classList.toggle('on', on);
+        if (on && !firstOn) firstOn = row;
+      });
+      // keep the lit lines in view inside the panel (never scrolls the page)
+      pre.scrollTop = firstOn ? Math.max(0, firstOn.getBoundingClientRect().top - pre.getBoundingClientRect().top + pre.scrollTop - 8) : 0;
+    }
+    if (table) {
+      const rows = [].concat(s.row || []);
+      metricsEl.querySelectorAll('.row').forEach((row) => row.classList.toggle('on', rows.includes(row.dataset.id)));
+      const note = $('#table-note');
+      note.textContent = tableNotes[i];
+      note.hidden = !tableNotes[i];
+    }
+
+    for (const m of metricDefs) {
+      const box = metricsEl.querySelector(`[data-id="${m.id}"]`);
+      const v = st.metrics[m.id];
+      const b = box.querySelector('b');
+      const text = v == null ? '-' : String(v);
+      const prevText = b.textContent;
+      b.textContent = text;
+      box.classList.toggle('empty', v == null);
+      box.classList.toggle('changed', v != null && (i === 0 || states[i - 1].metrics[m.id] !== v));
+      if (!first && prevText !== text && v != null) {
+        box.classList.remove('flash');
+        void box.offsetWidth;
+        box.classList.add('flash');
+      }
+    }
+
+    scene.show(st, first ? null : from);
+    setPlaying(true);
+    try { history.replaceState(null, '', '#step-' + (i + 1)); } catch (e) { /* sandboxed frames may refuse */ }
+  }
+
+  // The words of one step in the step card.
+  function fillCard(i) {
+    const s = lesson.steps[i];
+    $('#step-count').textContent = `Step ${i + 1} / ${total}`;
+    const tag = $('#step-tag');
+    tag.textContent = s.tag || '';
+    tag.hidden = !s.tag;
+    tag.className = 'chapter tone-' + (s.tone || toneFor(s.tag));
+    $('#step-title').textContent = s.title;
+    $('#step-body').innerHTML = s.body || '';
+    const key = $('#step-key');
+    key.hidden = !s.key;
+    if (s.key) {
+      $('#step-key-label').textContent = s.key.label || 'Key idea';
+      $('#step-key-text').innerHTML = s.key.text;
+    }
+    const changes = changesFor(i);
+    $('#step-changes').hidden = changes.length === 0;
+    $('#step-changes-list').innerHTML = changes.map((c) => `<li class="${c.sign === '+' ? 'plus' : c.sign === '-' ? 'minus' : ''}"><i aria-hidden="true">${c.sign || ''}</i><span>${c.text}</span></li>`).join('');
+  }
+
+  // The card is as tall as its longest step, so Back and Next stay where they are from step to step.
+  function fitCard() {
+    const card = $('#step-card');
+    card.style.minHeight = '';
+    let tallest = 0;
+    for (let i = 0; i < total; i++) { fillCard(i); tallest = Math.max(tallest, card.offsetHeight); }
+    if (current >= 0) fillCard(current);
+    if (tallest) card.style.minHeight = tallest + 'px';
+  }
+  let fitTimer = 0, fitWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === fitWidth) return;
+    fitWidth = window.innerWidth;
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitCard, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCard);
+
+  // "What changed": the step's own list (`changed`), or what the step added, removed and set.
+  function changesFor(i) {
+    const s = lesson.steps[i];
+    if (s.changed) return s.changed.map((text) => ({ text }));
+    if (lesson.changes === false) return [];
+    const names = (ids) => ids.map((id) => lesson.nodes[id] && lesson.nodes[id].label).filter(Boolean).join(', ');
+    const value = (m, v) => String(v) + (m.unit ? ' ' + m.unit : '');
+    const out = [];
+    if (i > 0 && (s.add || []).length) out.push({ sign: '+', text: 'New: ' + names(s.add) });
+    if ((s.remove || []).length) out.push({ sign: '-', text: 'Gone: ' + names(s.remove) });
+    for (const m of metricDefs) {
+      const was = i > 0 ? states[i - 1].metrics[m.id] : undefined, now = states[i].metrics[m.id];
+      if (now != null && was !== now) out.push({ text: `${m.label}: ${was == null ? '' : value(m, was) + ' → '}${value(m, now)}` });
+    }
+    return out.slice(0, 5);
+  }
+
+  function toneFor(tag) {
+    const t = (tag || '').toLowerCase();
+    if (/problem|failure|risk|bug/.test(t)) return 'bad';
+    if (/fix|technique|how/.test(t)) return 'accent';
+    if (/key|idea|concept/.test(t)) return 'event';
+    if (/recap|summary/.test(t)) return 'ok';
+    return 'plain';
+  }
+
+  /* ---------- controls ---------- */
+
+  let playing = true;
+  function setPlaying(on) {
+    playing = on;
+    scene.setPlaying(on);
+    const b = $('#pause');
+    b.setAttribute('aria-label', on ? 'Pause animation' : 'Resume animation');
+    b.classList.toggle('paused', !on);
+    $('#pause-label').textContent = on ? 'Pause' : 'Resume';
+  }
+
+  // Replay brings the step in again: what it added re-enters and its packets start over.
+  function replay() {
+    scene.show(states[current], current > 0 ? states[current - 1] : { visible: new Set() });
+    setPlaying(true);
+    if (auto) armAuto();
+  }
+
+  /* ---------- play all: walks the steps without a click ---------- */
+
+  // A step stays up for one pass of its packets or the time it takes to read its card, whichever is longer.
+  const AUTO_TICK = 100;
+  let auto = false, autoLeft = 0, autoTotal = 1, autoTimer = 0;
+  function dwell(i) {
+    const s = lesson.steps[i];
+    const text = [s.title, s.body, s.key && s.key.text].filter(Boolean).join(' ').replace(/<[^>]+>/g, ' ');
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const read = Math.max(6000, Math.min(25000, 2000 + words * 240));
+    return Math.max(read, scene.flows.length ? scene.period : 0);
+  }
+  function paintAuto() {
+    const b = $('#auto');
+    b.classList.toggle('on', auto);
+    b.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    b.setAttribute('aria-label', auto ? 'Stop playing the lesson' : 'Play the whole lesson step by step');
+    $('#auto-label').textContent = auto ? 'Stop' : 'Play all';
+    b.style.setProperty('--auto-p', auto ? (1 - autoLeft / autoTotal).toFixed(3) : '0');
+  }
+  function armAuto() { autoTotal = autoLeft = dwell(current); paintAuto(); }
+  function startAuto() {
+    if (auto) return;
+    auto = true;
+    if (current === total - 1) go(0, { auto: true });   // at the end, play starts over
+    setPlaying(true);
+    armAuto();
+    autoTimer = setInterval(tickAuto, AUTO_TICK);
+  }
+  function stopAuto() {
+    if (!auto) return;
+    auto = false;
+    clearInterval(autoTimer);
+    paintAuto();
+  }
+  // Pause holds the countdown too, and so does a tab nobody is looking at.
+  function tickAuto() {
+    if (!playing || document.hidden) return;
+    autoLeft -= AUTO_TICK;
+    if (autoLeft > 0) { paintAuto(); return; }
+    if (current === total - 1) { stopAuto(); return; }
+    go(current + 1, { auto: true });
+    armAuto();
+  }
+
+  $('#back').addEventListener('click', () => go(current - 1));
+  $('#next').addEventListener('click', () => go(current === total - 1 ? 0 : current + 1));
+  $('#auto').addEventListener('click', () => (auto ? stopAuto() : startAuto()));
+  $('#replay').addEventListener('click', replay);
+  $('#pause').addEventListener('click', () => setPlaying(!playing));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'r' || e.key === 'R') replay();
+    else if (e.key === 'p' || e.key === 'P') { if (auto) stopAuto(); else startAuto(); }
+    else if (e.key === ' ' && tag !== 'button') { e.preventDefault(); setPlaying(!playing); }
+  });
+
+  function fromHash() {
+    const m = /^#step-(\d+)$/.exec(location.hash || '');
+    return m ? +m[1] - 1 : 0;
+  }
+  window.addEventListener('hashchange', () => go(fromHash()));
+
+  /* ---------- theme ---------- */
+
+  try {
+    const saved = localStorage.getItem('lesson-theme');
+    if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  } catch (e) { /* storage blocked */ }
+  $('#theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('lesson-theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
+  });
+
+  go(fromHash(), { force: true });
+  fitCard();
+})();
+
+</script>

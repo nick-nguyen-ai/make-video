@@ -1,0 +1,586 @@
+[
+  {
+    "id": "1.1",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Where the failing tests sit",
+    "cites": [
+      "context-window-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.2",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The agent is fixing the failing tests.",
+    "cites": [
+      "context-window-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.3",
+    "scope": "sentence",
+    "step": 1,
+    "text": "It runs tests, reads files and writes replies.",
+    "cites": [
+      "context-window-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.4",
+    "scope": "sentence",
+    "step": 1,
+    "text": "Where does all of that go?",
+    "cites": [
+      "context-window-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "1.5",
+    "scope": "sentence",
+    "step": 1,
+    "text": "The context window is the total amount of information available to Claude during a session, and it does not reset between turns within a session.",
+    "cites": [
+      "context-window-001"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.1",
+    "scope": "sentence",
+    "step": 2,
+    "text": "What fills the window",
+    "cites": [
+      "context-window-002",
+      "context-window-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.2",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Everything accumulates in the context window: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs.",
+    "cites": [
+      "context-window-002",
+      "context-window-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.3",
+    "scope": "sentence",
+    "step": 2,
+    "text": "Large tool outputs consume significant context, and reading a big file or running a command with verbose output can use thousands of tokens in a single turn.",
+    "cites": [
+      "context-window-002",
+      "context-window-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "2.4",
+    "scope": "sentence",
+    "step": 2,
+    "text": "A long report from the failing tests can be such an output.",
+    "cites": [
+      "context-window-002",
+      "context-window-009"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "answers": {
+      "G6": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.1",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Curate what goes in",
+    "cites": [
+      "context-engineering-004",
+      "context-engineering-011"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.2",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Context engineering is the art and science of curating what will go into the limited context window from a constantly evolving universe of possible information.",
+    "cites": [
+      "context-engineering-004",
+      "context-engineering-011"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.3",
+    "scope": "sentence",
+    "step": 3,
+    "text": "Good context engineering means finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome.",
+    "cites": [
+      "context-engineering-004",
+      "context-engineering-011"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "3.4",
+    "scope": "sentence",
+    "step": 3,
+    "text": "For the failing tests, the desired outcome is passing tests.",
+    "cites": [
+      "context-engineering-004",
+      "context-engineering-011"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.1",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Compaction for long sessions",
+    "cites": [
+      "context-engineering-030",
+      "context-engineering-034"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.2",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary.",
+    "cites": [
+      "context-engineering-030",
+      "context-engineering-034"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.3",
+    "scope": "sentence",
+    "step": 4,
+    "text": "Overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later.",
+    "cites": [
+      "context-engineering-030",
+      "context-engineering-034"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "4.4",
+    "scope": "sentence",
+    "step": 4,
+    "text": "A long session on the failing tests can reach that limit.",
+    "cites": [
+      "context-engineering-030",
+      "context-engineering-034"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.1",
+    "scope": "sentence",
+    "step": 5,
+    "text": "The failing tests, tomorrow",
+    "cites": [
+      "claude-md-memory-001",
+      "claude-md-memory-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.2",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Tomorrow you start a new session on the failing tests.",
+    "cites": [
+      "claude-md-memory-001",
+      "claude-md-memory-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.3",
+    "scope": "sentence",
+    "step": 5,
+    "text": "Each Claude Code session begins with a fresh context window, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+    "cites": [
+      "claude-md-memory-001",
+      "claude-md-memory-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "5.4",
+    "scope": "sentence",
+    "step": 5,
+    "text": "CLAUDE.md files are instructions you write to give Claude persistent context.",
+    "cites": [
+      "claude-md-memory-001",
+      "claude-md-memory-002"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.1",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Notes Claude writes itself",
+    "cites": [
+      "claude-md-memory-003",
+      "auto-memory-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.2",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Auto memory is notes Claude writes itself based on your corrections and preferences.",
+    "cites": [
+      "claude-md-memory-003",
+      "auto-memory-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.3",
+    "scope": "sentence",
+    "step": 6,
+    "text": "A correction about the failing tests can become such a note.",
+    "cites": [
+      "claude-md-memory-003",
+      "auto-memory-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "6.4",
+    "scope": "sentence",
+    "step": 6,
+    "text": "Claude does not save something every session, and it decides what is worth remembering based on whether the information would be useful in a future conversation.",
+    "cites": [
+      "claude-md-memory-003",
+      "auto-memory-008"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.1",
+    "scope": "sentence",
+    "step": 7,
+    "text": "Context, not rules",
+    "cites": [
+      "context-window-001",
+      "claude-md-memory-001",
+      "claude-md-memory-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.2",
+    "scope": "sentence",
+    "step": 7,
+    "text": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+    "cites": [
+      "context-window-001",
+      "claude-md-memory-001",
+      "claude-md-memory-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "7.3",
+    "scope": "sentence",
+    "step": 7,
+    "text": "Claude treats CLAUDE.md files and auto memory as context, and they are not enforced configuration.",
+    "cites": [
+      "context-window-001",
+      "claude-md-memory-001",
+      "claude-md-memory-010"
+    ],
+    "statement": "",
+    "answers": {
+      "G1": "",
+      "G2": "",
+      "G3": "",
+      "G4": "",
+      "G5": "",
+      "G12": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "answers": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "quotes": {
+      "G8": "",
+      "G9": "",
+      "G10": "",
+      "G11": ""
+    },
+    "problems": []
+  }
+]

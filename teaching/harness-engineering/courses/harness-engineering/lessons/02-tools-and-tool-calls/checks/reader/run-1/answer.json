@@ -1,0 +1,115 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "02-tools-and-tool-calls",
+  "run": 1,
+  "reader_file": "3-02-tools-and-tool-calls.txt",
+  "units": [
+    {
+      "id": "step 1",
+      "scope": "step",
+      "step": 1,
+      "title": "Text is not enough",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 2",
+      "scope": "step",
+      "step": 2,
+      "title": "Built-in tools for failing tests",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "npm test",
+          "fix": "Never said what npm is or that npm test runs the project's tests."
+        }
+      ]
+    },
+    {
+      "id": "step 3",
+      "scope": "step",
+      "step": 3,
+      "title": "Claude asks, the SDK runs",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 4",
+      "scope": "step",
+      "step": 4,
+      "title": "Descriptions steer the calls",
+      "answers": {
+        "R2": "yes",
+        "R3": "no"
+      },
+      "problems": [
+        {
+          "q": "R3",
+          "quote": "Avoid ambiguity",
+          "fix": "The word ambiguity is not explained; plain wording such as unclear meaning would help."
+        }
+      ]
+    },
+    {
+      "id": "step 5",
+      "scope": "step",
+      "step": 5,
+      "title": "Clear, distinct tools",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 6",
+      "scope": "step",
+      "step": 6,
+      "title": "Return what matters",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "step 7",
+      "scope": "step",
+      "step": 7,
+      "title": "How the failing tests get fixed",
+      "answers": {
+        "R2": "yes",
+        "R3": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "opening_answer": "The agent uses tools: Claude asks for tool calls such as running the tests or editing files, the SDK runs them, and the results go back to Claude until the tests are fixed.",
+      "check_answers": [
+        "Bash runs shell commands, scripts and git operations.",
+        "Tool results feed back to Claude for its next decision.",
+        "A tool should return only high signal information that fits the task."
+      ],
+      "answers": {
+        "R1": "yes"
+      },
+      "quotes": {
+        "R1": "The agent acts on the failing tests through tool calls: Claude requests them, the SDK runs each requested tool, and the results feed back to Claude."
+      },
+      "problems": []
+    }
+  ]
+}

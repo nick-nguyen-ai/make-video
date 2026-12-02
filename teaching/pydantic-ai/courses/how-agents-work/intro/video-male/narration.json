@@ -1,0 +1,38 @@
+{
+  "engine": "kokoro",
+  "voice": "am_puck",
+  "speed": 0.92,
+  "gap": 0.3,
+  "loudness": -17.5,
+  "say": {},
+  "scenes": [
+    [
+      "Your program has a question for a language model.",
+      "Something has to carry it there, and bring an answer back.",
+      "This course shows how an agent does that, how it uses tools, and how it returns an answer your program can rely on."
+    ],
+    [
+      "In Pydantic AI, that something is an agent.",
+      "Agents are the primary interface for interacting with language models.",
+      "Running an agent means conducting a conversation with the model, until a final response is reached.",
+      "The first lesson follows a run from start to finish."
+    ],
+    [
+      "Function tools provide a mechanism for models to perform actions, and retrieve extra information.",
+      "The model decides to use a tool, and asks the agent to call it.",
+      "The agent runs the tool, and sends the result back.",
+      "The second lesson shows this loop turning."
+    ],
+    [
+      "You can give the agent an output type.",
+      "If validation of the output fails, the agent is prompted to try again.",
+      "And a run that hits a limit raises an error, instead of returning a result.",
+      "The last lesson shows how these guards work, and what they cost."
+    ],
+    [
+      "Every fact in this course is tied to an exact passage of the Pydantic AI documentation.",
+      "Each lesson shows the version it was built from, and lists its sources.",
+      "Let us begin."
+    ]
+  ]
+}

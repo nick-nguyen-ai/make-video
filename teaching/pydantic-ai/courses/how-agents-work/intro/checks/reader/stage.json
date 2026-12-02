@@ -1,0 +1,18 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "intro",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "script.json": "4bcf13cc953877701b75e8a3506ae16443f25b6d2fee513330ad523642728b9e",
+    "cited statements": "1569000ac8881cf7f05c7dca02cea922fc1a9ab3dd74dbcbb39436e80337c1a7",
+    "reader/1-intro.txt": "89a015e6c3fa05d9a8daaea2de15187c3b37fe096cf31b4e9d4c8e47a916739c"
+  },
+  "units": 6,
+  "extra": {
+    "reader_file": "1-intro.txt"
+  },
+  "skeleton_sha256": "43208d8060a1ee77750278c602c6c2de5cf3f61ec21fbea2d36a45237fcc9b19"
+}

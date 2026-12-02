@@ -1,0 +1,253 @@
+[
+  {
+    "id": "q01",
+    "question": "How many ways to run an agent does the Agents page list?",
+    "answer": "Five",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "There are five ways to run an agent:\n\n1. [`agent.run()`][pydantic_ai.agent.AbstractAgent.run]"
+  },
+  {
+    "id": "q02",
+    "question": "What is the default retry count for an agent when you do not set `retries`?",
+    "answer": "1",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "The default retry count is **1** but can be altered for the [entire agent][pydantic_ai.agent.Agent.__init__] with `retries`"
+  },
+  {
+    "id": "q03",
+    "question": "If you run an agent without passing `usage_limits`, what is the `request_limit` of the default UsageLimits?",
+    "answer": "50",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "With no `usage_limits`, a run gets the default [`UsageLimits`][pydantic_ai.usage.UsageLimits], whose `request_limit` is 50."
+  },
+  {
+    "id": "q04",
+    "question": "How many types of instructions (by when they are specified) can be added to a single agent?",
+    "answer": "Three (static, dynamic and runtime instructions)",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "All three types of instructions can be added to a single agent, and they are appended in the order they are defined at runtime."
+  },
+  {
+    "id": "q05",
+    "question": "How many different methods (output modes) does Pydantic AI implement to get a model to output structured data?",
+    "answer": "Three (Tool Output, Native Output, Prompted Output)",
+    "kind": "number",
+    "critical": true,
+    "source_id": "docs-output",
+    "source_version": "v2.70.0",
+    "quote": "Pydantic AI implements three different methods to get a model to output structured data:"
+  },
+  {
+    "id": "q06",
+    "question": "From which docstring styles does Pydantic AI extract tool parameter descriptions?",
+    "answer": "google, numpy, and sphinx style docstrings",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-tools",
+    "source_version": "v2.70.0",
+    "quote": "extracting parameter descriptions from `google`, `numpy`, and `sphinx` style docstrings",
+    "revision_note": "Revised after round 2: the original asked for a count the source never states."
+  },
+  {
+    "id": "q07",
+    "question": "Which decorator registers a function tool that does NOT need access to the agent context?",
+    "answer": "@agent.tool_plain",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-tools",
+    "source_version": "v2.70.0",
+    "quote": "via the [`@agent.tool_plain`][pydantic_ai.agent.Agent.tool_plain] decorator"
+  },
+  {
+    "id": "q08",
+    "question": "Which argument of the Agent constructor receives the type of the dependencies?",
+    "answer": "deps_type",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-dependencies",
+    "source_version": "v2.70.0",
+    "quote": "Pass the dataclass type to the `deps_type` argument of the [`Agent` constructor][pydantic_ai.agent.Agent.__init__]."
+  },
+  {
+    "id": "q09",
+    "question": "Which exception do you raise from within a tool to tell the model it should retry generating a response?",
+    "answer": "ModelRetry",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "You can also raise [`ModelRetry`][pydantic_ai.exceptions.ModelRetry] from within a [tool](tools.md) or [output function](output.md#output-functions) to tell the model it should retry generating a response."
+  },
+  {
+    "id": "q10",
+    "question": "Which exception does a run raise when it hits a usage limit?",
+    "answer": "UsageLimitExceeded",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "A run that hits a limit raises [`UsageLimitExceeded`][pydantic_ai.exceptions.UsageLimitExceeded] instead of returning a result."
+  },
+  {
+    "id": "q11",
+    "question": "Which decorator adds an output validation function to an agent?",
+    "answer": "agent.output_validator",
+    "corrected": "Answer shortened to the name exactly as written in the quote (removed the added @); the question still fits.",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-output",
+    "source_version": "v2.70.0",
+    "quote": "Pydantic AI provides a way to add validation functions via the [`agent.output_validator`][pydantic_ai.agent.Agent.output_validator] decorator."
+  },
+  {
+    "id": "q12",
+    "question": "Through which type are dependencies accessed inside instructions functions and tools?",
+    "answer": "RunContext",
+    "corrected": "Answer cut to the name alone as in the quote; removed the explanation, including the .deps claim which the quote does not state.",
+    "kind": "name",
+    "critical": true,
+    "source_id": "docs-dependencies",
+    "source_version": "v2.70.0",
+    "quote": "Dependencies are accessed through the [`RunContext`][pydantic_ai.tools.RunContext] type, this should be the first parameter of instructions functions etc."
+  },
+  {
+    "id": "q13",
+    "question": "How is `run_sync` related to `run`?",
+    "answer": "`run_sync` is just a wrapper around `run`; agents are always run in an async context.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-dependencies",
+    "source_version": "v2.70.0",
+    "quote": "`run_sync` is just a wrapper around `run` and agents are always run in an async context."
+  },
+  {
+    "id": "q14",
+    "question": "What happens when the arguments the LLM supplies for a tool call fail Pydantic validation?",
+    "answer": "The validation errors are passed back to the LLM so it can retry.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-index",
+    "source_version": "v2.70.0",
+    "quote": "Pydantic is used to validate these arguments, and errors are passed back to the LLM so it can retry."
+  },
+  {
+    "id": "q15",
+    "question": "What is a tool function's docstring used for when the tool is sent to the LLM?",
+    "answer": "It is passed to the LLM as the description of the tool.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-index",
+    "source_version": "v2.70.0",
+    "quote": "The docstring of a tool is also passed to the LLM as the description of the tool."
+  },
+  {
+    "id": "q16",
+    "question": "From what is a function tool's schema built, and which parameter is left out of it?",
+    "answer": "From the function signature: all parameters except `RunContext` are used to build the schema for the tool call.",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-tools",
+    "source_version": "v2.70.0",
+    "quote": "Function parameters are extracted from the function signature, and all parameters except `RunContext` are used to build the schema for that tool call."
+  },
+  {
+    "id": "q17",
+    "question": "What is the output of an agent run wrapped in, so that other data such as usage and message history can be accessed?",
+    "answer": "AgentRunResult or StreamedRunResult",
+    "kind": "relationship",
+    "critical": false,
+    "source_id": "docs-output",
+    "source_version": "v2.70.0",
+    "quote": "The output is wrapped in [`AgentRunResult`][pydantic_ai.agent.AgentRunResult] or [`StreamedRunResult`][pydantic_ai.result.StreamedRunResult] so that you can access other data"
+  },
+  {
+    "id": "q18",
+    "question": "Under what condition does a plain text response from the model end a run?",
+    "answer": "Only if no output type is specified or `str` is one of the allowed output types; otherwise the run ends when the model responds with one of the output types.",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-output",
+    "source_version": "v2.70.0",
+    "quote": "A run ends when the model responds with one of the output types, or, if no output type is specified or `str` is one of the allowed options, when a plain text response is received."
+  },
+  {
+    "id": "q19",
+    "question": "When an explicit `message_history` is passed to a run, are the instructions from the existing messages in that history included in the request to the model?",
+    "answer": "No. Only the instructions of the current agent are included (this is the main difference from system prompts).",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "The main difference is that when an explicit `message_history` is provided\nin a call to `Agent.run` and similar methods, _instructions_ from any existing messages in the history are not included\nin the request to the model"
+  },
+  {
+    "id": "q20",
+    "question": "With a `tool_calls_limit` set, what happens if the model returns parallel tool calls that would exceed the limit?",
+    "answer": "No tools are executed (the limit is checked before executing tool calls).",
+    "kind": "condition",
+    "critical": true,
+    "source_id": "docs-agent",
+    "source_version": "v2.70.0",
+    "quote": "The `tool_calls_limit` is checked before executing tool calls. If the model returns parallel tool calls that would exceed the limit, no tools will be executed."
+  },
+  {
+    "id": "q21",
+    "question": "Which tool decorator is considered the default, and why?",
+    "answer": "`@agent.tool`, because in the majority of cases tools need access to the agent context (RunContext).",
+    "kind": "condition",
+    "critical": true,
+    "source_id": "docs-tools",
+    "source_version": "v2.70.0",
+    "quote": "`@agent.tool` is considered the default decorator since in the majority of cases tools will need access to the agent [context][pydantic_ai.tools.RunContext]."
+  },
+  {
+    "id": "q22",
+    "question": "Is the value passed to `deps_type` a type or an instance, and is it used at runtime?",
+    "answer": "The type, not an instance; it is not actually used at runtime, it is there for type checking of the agent.",
+    "kind": "condition",
+    "critical": false,
+    "source_id": "docs-dependencies",
+    "source_version": "v2.70.0",
+    "quote": "we're passing the type here, NOT an instance, this parameter is not actually used at runtime, it's here so we can get full type checking of the agent."
+  },
+  {
+    "id": "q23",
+    "question": "What is the default value of `tool_calls_limit` in UsageLimits?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  },
+  {
+    "id": "q24",
+    "question": "What is the minimum Python version required to use Pydantic AI?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  },
+  {
+    "id": "q25",
+    "question": "What is the maximum number of function tools that can be registered on a single agent?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  },
+  {
+    "id": "q26",
+    "question": "Which exception is raised when a function tool returns a value that Pydantic cannot serialize to JSON?",
+    "answer": "not stated",
+    "kind": "unanswerable",
+    "critical": false
+  }
+]

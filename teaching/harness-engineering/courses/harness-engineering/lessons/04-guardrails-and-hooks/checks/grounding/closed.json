@@ -1,0 +1,490 @@
+{
+  "1.1": {
+    "unit": "1.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.2": {
+    "unit": "1.2",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "1.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "what-is-an-agent-018",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "step 1": {
+    "unit": "step 1",
+    "answers": {
+      "G6": "yes"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.1": {
+    "unit": "2.1",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-014",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "2.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-014",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "permission-system-007",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "2.4": {
+    "unit": "2.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.1": {
+    "unit": "3.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "permission-system-008",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "3.3": {
+    "unit": "3.3",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "permission-system-010",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "3.4": {
+    "unit": "3.4",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "no"
+    },
+    "statement": "permission-system-008",
+    "quotes": {},
+    "problems": [
+      {
+        "q": "G12",
+        "quote": "Reading the failing tests and changing the code fall in different tiers.",
+        "fix": ""
+      }
+    ],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.1": {
+    "unit": "4.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "4.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "tool-calling-017",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "4.3": {
+    "unit": "4.3",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "no"
+    },
+    "statement": "tool-calling-017",
+    "quotes": {},
+    "problems": [
+      {
+        "q": "G12",
+        "quote": "Such a rule lets the agent run `npm test` for the failing tests without asking.",
+        "fix": ""
+      }
+    ],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.1": {
+    "unit": "5.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "5.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "permission-system-003",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "5.3": {
+    "unit": "5.3",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "6.1": {
+    "unit": "6.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "6.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "permission-modes-016",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "6.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "permission-modes-020",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "6.4": {
+    "unit": "6.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "7.1": {
+    "unit": "7.1",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "7.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "hooks-010",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "7.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "hooks-017",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "7.4": {
+    "unit": "7.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "8.1": {
+    "unit": "8.1",
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "hooks-042",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "8.2": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "claude-md-memory-011",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "8.3": {
+    "answers": {
+      "G1": "yes",
+      "G2": "yes",
+      "G3": "yes",
+      "G4": "yes",
+      "G5": "yes",
+      "G12": "yes"
+    },
+    "statement": "hooks-042",
+    "problems": [],
+    "quotes": {},
+    "by": "script: settled"
+  },
+  "8.4": {
+    "unit": "8.4",
+    "answers": {
+      "G1": "no",
+      "G2": "n/a",
+      "G3": "n/a",
+      "G4": "n/a",
+      "G5": "n/a",
+      "G12": "n/a"
+    },
+    "statement": "",
+    "quotes": {},
+    "problems": [],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  },
+  "lesson": {
+    "unit": "lesson",
+    "answers": {
+      "G8": "yes",
+      "G9": "no",
+      "G10": "yes",
+      "G11": "yes"
+    },
+    "statement": "",
+    "quotes": {
+      "G8": "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.",
+      "G9": "The last step answers the opening question and names a limit or cost.",
+      "G10": "model (Claude; LLM on first use), tool, tool call, tool result, built-in tools, loop, turn, session, context window, token, compaction, CLAUDE.md, auto memory, permission mode, hook, eval, task.",
+      "G11": "The same example appears in every step."
+    },
+    "problems": [
+      {
+        "q": "G9",
+        "quote": "The last step answers the opening question and names a limit or cost.",
+        "fix": "Add a closing sentence to step 8 that names a limit of hooks, for example that a hook only blocks the tool calls it is set up to match."
+      }
+    ],
+    "by": "kept: checker, 1 run(s), 2026-12-01",
+    "date": "2026-12-01"
+  }
+}

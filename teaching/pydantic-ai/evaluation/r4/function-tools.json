@@ -1,0 +1,152 @@
+{
+  "lesson": "function-tools",
+  "story_style": "note",
+  "question": "What is a function tool in Pydantic AI, and how do I register one?",
+  "steps": [
+    {
+      "step": 1,
+      "title": "What it is",
+      "body": [
+        "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+        "They are functions that the LLM may call while generating a response."
+      ],
+      "background": null,
+      "cited": [
+        {
+          "id": "function-tools-001",
+          "text": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+          "source_id": "docs-tools",
+          "quote": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response."
+        },
+        {
+          "id": "agent-003",
+          "text": "One component of an agent is its function tools: functions that the LLM may call to get information while generating a response.",
+          "source_id": "docs-agent",
+          "quote": "Functions that the LLM may call to get information while generating a response."
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "How to register it",
+      "body": [
+        "Use the `@agent.tool` decorator for tools that need access to the agent context, and `@agent.tool_plain` for tools that do not.",
+        "Tools can also be registered via the `tools` keyword argument to `Agent`, which takes plain functions or instances of `Tool`."
+      ],
+      "background": null,
+      "cited": [
+        {
+          "id": "function-tools-002",
+          "text": "The `@agent.tool` decorator registers tools that need access to the agent context.",
+          "source_id": "docs-tools",
+          "quote": "via the [`@agent.tool`][pydantic_ai.agent.Agent.tool] decorator — for tools that need access to the agent [context][pydantic_ai.tools.RunContext]"
+        },
+        {
+          "id": "function-tools-003",
+          "text": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.",
+          "source_id": "docs-tools",
+          "quote": "via the [`@agent.tool_plain`][pydantic_ai.agent.Agent.tool_plain] decorator — for tools that do not need access to the agent [context][pydantic_ai.tools.RunContext]"
+        },
+        {
+          "id": "function-tools-004",
+          "text": "Tools can also be registered via the `tools` keyword argument to `Agent`, which can take either plain functions or instances of `Tool`.",
+          "source_id": "docs-tools",
+          "quote": "via the [`tools`][pydantic_ai.agent.Agent.__init__] keyword argument to `Agent` which can take either plain functions, or instances of [`Tool`][pydantic_ai.tools.Tool]"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Which decorator to pick",
+      "body": [
+        "Pydantic AI can provide data and services, called dependencies, to your tools. They are accessed through the `RunContext` type, and to pass `RunContext` to a tool you use the `tool` decorator.",
+        "`@agent.tool` is considered the default decorator, since in the majority of cases tools need access to the agent context. Tools that do not can use `@agent.tool_plain`."
+      ],
+      "background": null,
+      "cited": [
+        {
+          "id": "dependencies-001",
+          "text": "Pydantic AI uses a dependency injection system to provide data and services to your agent's instructions, tools and output validators.",
+          "source_id": "docs-dependencies",
+          "quote": "Pydantic AI uses a dependency injection system to provide data and services to your agent's [instructions](agent.md#instructions), [tools](tools.md) and [output validators](output.md#output-validator-functions)."
+        },
+        {
+          "id": "dependencies-005",
+          "text": "Dependencies are accessed through the `RunContext` type, which should be the first parameter of instructions functions etc.",
+          "source_id": "docs-dependencies",
+          "quote": "Dependencies are accessed through the [`RunContext`][pydantic_ai.tools.RunContext] type, this should be the first parameter of instructions functions etc."
+        },
+        {
+          "id": "dependencies-007",
+          "text": "To pass `RunContext` to a tool, use the `tool` decorator.",
+          "source_id": "docs-dependencies",
+          "quote": "To pass `RunContext` to a tool, use the [`tool`][pydantic_ai.agent.Agent.tool] decorator."
+        },
+        {
+          "id": "function-tools-010",
+          "text": "`@agent.tool` is considered the default decorator, since in the majority of cases tools will need access to the agent context.",
+          "source_id": "docs-tools",
+          "quote": "`@agent.tool` is considered the default decorator since in the majority of cases tools will need access to the agent [context][pydantic_ai.tools.RunContext]."
+        },
+        {
+          "id": "function-tools-003",
+          "text": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.",
+          "source_id": "docs-tools",
+          "quote": "via the [`@agent.tool_plain`][pydantic_ai.agent.Agent.tool_plain] decorator — for tools that do not need access to the agent [context][pydantic_ai.tools.RunContext]"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "What the model sees",
+      "body": [
+        "The docstring of a tool is passed to the LLM as the description of the tool.",
+        "Function parameters are extracted from the function signature. All parameters except `RunContext` are used to build the schema for that tool call."
+      ],
+      "background": "A schema is a precise description of the fields that data must have.",
+      "cited": [
+        {
+          "id": "function-tools-007",
+          "text": "The docstring of a tool is passed to the LLM as the description of the tool.",
+          "source_id": "docs-index",
+          "quote": "The docstring of a tool is also passed to the LLM as the description of the tool."
+        },
+        {
+          "id": "function-tools-006",
+          "text": "Function parameters are extracted from the function signature, and all parameters except `RunContext` are used to build the schema for that tool call.",
+          "source_id": "docs-tools",
+          "quote": "Function parameters are extracted from the function signature, and all parameters except `RunContext` are used to build the schema for that tool call."
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "What to remember",
+      "body": [
+        "Tools can return anything that Pydantic can serialize to JSON.",
+        "Pydantic validates the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1."
+      ],
+      "background": null,
+      "cited": [
+        {
+          "id": "function-tools-005",
+          "text": "Tools can return anything that Pydantic can serialize to JSON.",
+          "source_id": "docs-tools",
+          "quote": "Tools can return anything that Pydantic can serialize to JSON."
+        },
+        {
+          "id": "function-tools-008",
+          "text": "Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry.",
+          "source_id": "docs-index",
+          "quote": "Pydantic is used to validate these arguments, and errors are passed back to the LLM so it can retry."
+        },
+        {
+          "id": "tool-retries-003",
+          "text": "The default retry count is 1.",
+          "source_id": "docs-agent",
+          "quote": "The default retry count is **1** but can be altered for the [entire agent]"
+        }
+      ]
+    }
+  ]
+}

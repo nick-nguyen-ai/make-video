@@ -1,0 +1,39 @@
+{
+ "note": "spoken only, between the step cards; checked by page_voice.py (bridge_problems)",
+ "steps": [
+  {
+   "step": 1,
+   "after": "Next, we see what fills the window."
+  },
+  {
+   "step": 2,
+   "before": "We just saw where the failing tests sit in the context window.",
+   "after": "Now let's see how to curate what goes in."
+  },
+  {
+   "step": 3,
+   "before": "Earlier, we saw what fills the window.",
+   "after": "Let's turn to compaction for long sessions."
+  },
+  {
+   "step": 4,
+   "before": "So far we saw that we should curate what goes in.",
+   "after": "Coming up, the failing tests come back tomorrow."
+  },
+  {
+   "step": 5,
+   "before": "We just saw compaction help with long sessions.",
+   "after": "Next, we look at notes Claude writes itself."
+  },
+  {
+   "step": 6,
+   "before": "Earlier, we saw the failing tests come back tomorrow.",
+   "after": "Finally, we see that this is context, not rules."
+  },
+  {
+   "step": 7,
+   "before": "We just saw notes that Claude writes itself.",
+   "after": "That's the end of this lesson."
+  }
+ ]
+}

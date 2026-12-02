@@ -1,0 +1,25 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "03-memory-and-context",
+  "run": 1,
+  "units": [
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "quotes": {
+        "G8": "For the failing tests, the context window holds the work of a session, and CLAUDE.md files and auto memory carry knowledge across sessions.",
+        "G9": "The agent is fixing the failing tests. It runs tests, reads files and writes replies. Where does all of that go?",
+        "G10": "One spelling per term: agent, agent harness (short: harness), model (Claude; LLM on first use), tool, tool call, tool result, built-in tools, loop, turn, session, context window, token, compaction, CLAUDE.md, auto memory, permission mode, hook, eval, task.",
+        "G11": "The dice game's run was a conversation the agent held for it, from message to output."
+      },
+      "problems": []
+    }
+  ]
+}

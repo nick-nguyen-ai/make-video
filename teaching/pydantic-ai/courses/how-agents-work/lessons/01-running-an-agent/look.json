@@ -1,0 +1,312 @@
+{
+  "checked": "2026-12-01T18:00:41",
+  "engine": "D:\\Project\\make-video\\system-lessons\\skills\\system-lessons\\scripts",
+  "audit": {
+    "passed": true,
+    "warnings": 0,
+    "output": "lesson OK: 5 nodes, 8 steps, no overlaps"
+  },
+  "steps": 8,
+  "build": {
+    "passed": true,
+    "output": "lesson OK: 5 nodes, 8 steps, no overlaps\nbuilt D:\\Project\\make-video\\teaching\\pydantic-ai\\courses\\how-agents-work\\lessons\\01-running-an-agent\\page\\dist\\page.html (737 KB)"
+  },
+  "lesson_js_sha256": "6c17bd66d138849a28580a4737d2aa0e26f16af0dfd6bb80dc21c6ce8699b705",
+  "dist": [
+    {
+      "file": "page/dist/page.html",
+      "sha256": "b2a23d0fd095c8bce03609d601068f34c97a3af4cfff2b9562e02a656142b371"
+    }
+  ],
+  "shots": [
+    {
+      "file": "look/1440x900-light/step-01.png",
+      "step": 1,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6471b1d7b7c167c60d122f38aea3c67f7fedba28ad5776b1aefd393009b6b32a"
+    },
+    {
+      "file": "look/1440x900-light/step-02.png",
+      "step": 2,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "8c517bfd8ba3111917f10f3c8aa5d520ed6fa31db22b6a87bdfae498c110fc74"
+    },
+    {
+      "file": "look/1440x900-light/step-03.png",
+      "step": 3,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "7f32112839857b5d3d37e44d3df61dd1865d1d8aaac15292f93f2d4b133c1c9d"
+    },
+    {
+      "file": "look/1440x900-light/step-04.png",
+      "step": 4,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "ae90b460f93048d7de6bd0a7b3698b37b9a68d30dd4f8f891a3c7edd99d5a4db"
+    },
+    {
+      "file": "look/1440x900-light/step-05.png",
+      "step": 5,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "9bb4795356f28ffd4916a828c4f241c46fdc52eda599b7f9d323916b9432dfd9"
+    },
+    {
+      "file": "look/1440x900-light/step-06.png",
+      "step": 6,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "5e446ee396ad2121ab6f7ea5500cbb4232930f602424c282dc783a619fff6492"
+    },
+    {
+      "file": "look/1440x900-light/step-07.png",
+      "step": 7,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "768593a5c651ea31759d9fa83893adb71a846e2fe2cf380425f65bb74661714d"
+    },
+    {
+      "file": "look/1440x900-light/step-08.png",
+      "step": 8,
+      "size": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "sha256": "9a19e82a6ca1b6edfff1582797944e2ed29cd0accc5f47bfb27e8496d7f7e2e5"
+    },
+    {
+      "file": "look/1440x900-dark/step-01-dark.png",
+      "step": 1,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e7d80dafb1dc584920ee62955398b4b864b64787d6cd45ff36756577ddaa03a2"
+    },
+    {
+      "file": "look/1440x900-dark/step-02-dark.png",
+      "step": 2,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "451084f6af2f42044332245a5f8489685e94ff99425e41e5c8d0efa3efe1a1e9"
+    },
+    {
+      "file": "look/1440x900-dark/step-03-dark.png",
+      "step": 3,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "ffaf96273aa9a8ec763078ba1d9c364cc42f7c20cd4ccf8afd49058764a54d56"
+    },
+    {
+      "file": "look/1440x900-dark/step-04-dark.png",
+      "step": 4,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "82400ba0f6b58bf0e7daa1b663438580445c6b2befa561a177bb74a315ce1f8c"
+    },
+    {
+      "file": "look/1440x900-dark/step-05-dark.png",
+      "step": 5,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "34fef161d23d650b4a8900e8516f5b031fc4e01176ca79b1caf0740e37dfcc02"
+    },
+    {
+      "file": "look/1440x900-dark/step-06-dark.png",
+      "step": 6,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "fcd73519366de906c026b7f01697120700ffac5ba704e03128598872607ae1a7"
+    },
+    {
+      "file": "look/1440x900-dark/step-07-dark.png",
+      "step": 7,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "35929de8f4bb71df065af35cb8e0474d75c97fa611620ce83ba55679ba508f35"
+    },
+    {
+      "file": "look/1440x900-dark/step-08-dark.png",
+      "step": 8,
+      "size": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "sha256": "224d0431e482d55a8688b0a3800c729e945194f705d187b6b607249e1a8f585b"
+    },
+    {
+      "file": "look/1280x720-light/step-01.png",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6937a6ac8d684bd537aeb987562ef6b05f43d11ff15a0ed556ee02eab2b179c0"
+    },
+    {
+      "file": "look/1280x720-light/step-02.png",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5a927db3950939d5118e1d66c782967bab0bb97ff71e9ff202a8d77556629139"
+    },
+    {
+      "file": "look/1280x720-light/step-03.png",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "58ca761ecef4f7bd60882ffab1b144409a15be3e0dfd77e27fe2f18a56a26e8d"
+    },
+    {
+      "file": "look/1280x720-light/step-04.png",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2a1ac75d9a2647b7d5e1948c5e5ba7933c1511e618146275e3bf73d8448f20ca"
+    },
+    {
+      "file": "look/1280x720-light/step-05.png",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c566b133748c82f8dbf9e73c075b72c8aa6e9fe7cd9b4411a4350564f2a95d4a"
+    },
+    {
+      "file": "look/1280x720-light/step-06.png",
+      "step": 6,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c7283b0ddab4df32d37bf46b50dff00355db70d01df6ca76e044037476665b7b"
+    },
+    {
+      "file": "look/1280x720-light/step-07.png",
+      "step": 7,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cc65256425467ded0691b72f3e721b0393a40f2b059e8045aa08d5ddb437695a"
+    },
+    {
+      "file": "look/1280x720-light/step-08.png",
+      "step": 8,
+      "size": "1280x720",
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a1947e806e97ce6f931f37094c488515edbd6b39a66a129debc3aa1d8bb16e81"
+    },
+    {
+      "file": "look/1280x720-dark/step-01-dark.png",
+      "step": 1,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cb365a7ef12bd671d76f4e2f26f5ed86b46f0fc907ee03b3022a337e9faf9278"
+    },
+    {
+      "file": "look/1280x720-dark/step-02-dark.png",
+      "step": 2,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e821ee34d27fd0074803e103efb5b2d46f1e5e2cb362cbc348fe82040a4a9c9e"
+    },
+    {
+      "file": "look/1280x720-dark/step-03-dark.png",
+      "step": 3,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "91cfff3e097ecaf394b5882c73425f3c02890a14f3c8284ea832b273169dc0ed"
+    },
+    {
+      "file": "look/1280x720-dark/step-04-dark.png",
+      "step": 4,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "3eeb7b8e434e3d3dc0bffb79660a853fc48671903649ee74fd7abed615b56880"
+    },
+    {
+      "file": "look/1280x720-dark/step-05-dark.png",
+      "step": 5,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b5b6d677487af4ca91e91f3d827ba8e743141d791379335bae6ec56288e8e78d"
+    },
+    {
+      "file": "look/1280x720-dark/step-06-dark.png",
+      "step": 6,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4c408a18e7358e750e354c8229d63a7f5bd6e77f8fff4ccd2200d2d3033af9c1"
+    },
+    {
+      "file": "look/1280x720-dark/step-07-dark.png",
+      "step": 7,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "1b72c9440637ec0e663622b91315f355d2819fcb8168c97f2c0c09da2cba1b0b"
+    },
+    {
+      "file": "look/1280x720-dark/step-08-dark.png",
+      "step": 8,
+      "size": "1280x720",
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7e35de98c491f2f88f7cd444da2c10e3b322c4c826bd262e980a6db64e5813a2"
+    }
+  ],
+  "missing": []
+}

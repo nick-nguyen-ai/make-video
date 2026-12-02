@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player base shapes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1440px; min-height: 1960px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<h1 class="ps-h1">Base shapes</h1>
+<p class="ps-lede">Fourteen silhouettes, redrawn as solid blocks with rounded corners, a black outline and a soft ground shadow. The shape tells you the family; the upright glyph tells you the exact part. Every state changes form as well as colour: a pad, ghost greys, a tick, or a cross that replaces the glyph.</p>
+
+<div class="ps-cols ps-sec" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="pp-theme pp-stage" data-theme="{{th.id}}" style="padding: 24px; border: 1px solid var(--line)">
+<div class="ps-row ps-thead" style="padding-bottom: 10px; border-bottom: 2px solid var(--ink)"><span>{{th.name}}</span><span>Idle</span><span>Active</span><span>Dim</span><span>Ok</span><span>Error</span></div>
+<sc-for list="{{th.rows}}" as="r" hint-placeholder-count="15">
+<div class="ps-row">
+<div><b>{{r.name}}</b><small>{{r.means}}</small></div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5">
+<svg class="{{c.cls}}" viewBox="-20 -28 168 176" role="img" aria-label="{{c.alt}}"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="{{c.base}}"></use><use href="{{c.g}}" class="{{c.slot}}"></use><use href="#pl-xmark" class="{{c.slot}}"></use><use href="#pl-badge"></use></svg>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+
+<div class="ps-cols ps-sec" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div><p class="ps-h3" style="margin-top: 0">Active</p><p class="ps-note" style="margin: 0">The part stands on a translucent yellow pad with an ink outline, and its name tag turns yellow. Only one part is active at a time.</p></div>
+<div><p class="ps-h3" style="margin-top: 0">Dim</p><p class="ps-note" style="margin: 0">Faces, outline and glyph drop to the ghost greys and the ground shadow goes. The part is present but not in this step.</p></div>
+<div><p class="ps-h3" style="margin-top: 0">Ok</p><p class="ps-note" style="margin: 0">A solid green badge with a tick appears top right. The part keeps its own faces.</p></div>
+<div><p class="ps-h3" style="margin-top: 0">Error</p><p class="ps-note" style="margin: 0">The part turns grey whatever its colour, and a red cross replaces its glyph. The name tag keeps saying what it was.</p></div>
+</div>
+<p class="ps-note" style="margin-top: 20px">Outside our control: a part we do not own (a hosted model, a third party) has yellow faces and a dashed outline. It is a treatment, not a base shape, so any silhouette can carry it; the cloud outline always does. The tray is shown with three values as an example only; lanes and trays can show a real count of up to 8 slots or a number chip (see the additions board), and the boundary area stretches to any whole number of cells in a lesson.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+renderVals() {
+var shapes = [
+['person', 'Person', 'Someone who acts or decides', 'pale', 'speech-bubble', ''],
+['device', 'Device', 'A screen a person uses', 'pale', 'bar-chart', ''],
+['block', 'Block', 'Does work', 'white', 'cog', ''],
+['tall', 'Tall block', 'Hosts other things', 'light', 'chip', ''],
+['cyl', 'Cylinder', 'Stores data', 'white', 'table', ''],
+['lane', 'Lane', 'Waits or is kept in order', 'white', 'bars-arrow', ''],
+['gate', 'Gate', 'Lets through or blocks', 'white', 'shield-check', ''],
+['cloud', 'Cloud outline', 'Outside our control', 'yellow', 'plug', ' pl-outside'],
+['doc', 'Document', 'Written content', 'white', 'folder', ''],
+['box', 'Container box', 'A packaged unit', 'white', 'layers', ''],
+['area', 'Boundary area', 'A region that holds others', 'light', 'barrier', ''],
+['pipe', 'Pipeline track', 'Stages in sequence', 'white', 'play-circle', ''],
+['tray', 'Tray', 'A count or a budget', 'pale', 'token', ''],
+['cube', 'Cube', 'One value', 'white', 'masked', ''],
+['block', 'Outside block', 'A part we do not own', 'yellow', 'neural-nodes', ' pl-outside']
+];
+var states = [['', 'idle'], ['is-active', 'active'], ['is-dim', 'dim'], ['is-ok', 'ok'], ['is-error', 'error']];
+var rows = shapes.map(function (s) {
+return {
+name: s[1], means: s[2],
+cells: states.map(function (st) {
+return { cls: 'pl pl-f-' + s[3] + s[5] + ' ' + st[0], base: '#pl-' + s[0], g: '#g-' + s[4], slot: 'pl-s-' + s[0], alt: s[1] + ', ' + st[1] };
+})
+};
+});
+return { themes: [{ id: 'light', name: 'Light', rows: rows }, { id: 'dark', name: 'Dark', rows: rows }] };
+}
+}
+</script>
+</body>
+</html>

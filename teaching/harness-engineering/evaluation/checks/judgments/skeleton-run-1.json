@@ -1,0 +1,392 @@
+[
+  {
+    "id": "q01",
+    "scope": "item",
+    "text": "Roughly how many lines is the short AGENTS.md that the OpenAI team injects into context?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q02",
+    "scope": "item",
+    "text": "How many lines of MEMORY.md load at session start while auto memory is on (the line limit)?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q03",
+    "scope": "item",
+    "text": "How many tokens is the example detailed tool response in the tool-writing guidance?",
+    "planted": true,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q04",
+    "scope": "item",
+    "text": "How many kinds of notes does Claude save with auto memory?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q05",
+    "scope": "item",
+    "text": "In Claude Code compaction, the compressed context is continued with how many of the most recently accessed files?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q06",
+    "scope": "item",
+    "text": "Above what size does Claude Code skip a CLAUDE.md file and load none of it?",
+    "planted": true,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q07",
+    "scope": "item",
+    "text": "Which built-in tool in the Discovery category dynamically finds and loads tools on demand?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q08",
+    "scope": "item",
+    "text": "Which hook event fires before a tool call executes and can block it?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q09",
+    "scope": "item",
+    "text": "Which of the four auto memory note types records corrections you give Claude and approaches you confirm?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q10",
+    "scope": "item",
+    "text": "In the OpenAI harness engineering post, which file is treated as the table of contents instead of the encyclopedia?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q11",
+    "scope": "item",
+    "text": "Which message type does the SDK yield at the end of the loop, carrying the final text, token usage, cost, and session ID?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q12",
+    "scope": "item",
+    "text": "Which annotation field must be set to let a custom tool run in parallel?",
+    "planted": true,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q13",
+    "scope": "item",
+    "text": "What is the difference between workflows and agents in Anthropic's definition?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q14",
+    "scope": "item",
+    "text": "In the CLAUDE.md vs auto memory comparison, who writes each one?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q15",
+    "scope": "item",
+    "text": "How do CLAUDE.md files relate to enforcement, and what should you use to block an action regardless of what Claude decides?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q16",
+    "scope": "item",
+    "text": "How does Anthropic describe the relationship between context engineering and prompt engineering?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q17",
+    "scope": "item",
+    "text": "What is compaction, and how does it relate to the context window limit?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q18",
+    "scope": "item",
+    "text": "When does the agent loop end?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q19",
+    "scope": "item",
+    "text": "Which tools run sequentially instead of concurrently when Claude requests several tool calls in one turn, and why?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q20",
+    "scope": "item",
+    "text": "Does a PreToolUse hook that returns permissionDecision deny still block the tool in bypassPermissions mode?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q21",
+    "scope": "item",
+    "text": "Where should bypassPermissions mode only be used?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q22",
+    "scope": "item",
+    "text": "What happens to MEMORY.md content that is past the read limit?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q23",
+    "scope": "item",
+    "text": "What sampling temperature does the agent loop use for Claude's responses?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q24",
+    "scope": "item",
+    "text": "What is the maximum number of subagents that can run concurrently in the agent loop?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q25",
+    "scope": "item",
+    "text": "What is the price per million input tokens of the model used in the agent loop example?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "q26",
+    "scope": "item",
+    "text": "What was the total dollar cost of the OpenAI team's five-month Codex experiment?",
+    "planted": false,
+    "cause": "",
+    "missing_topic": "",
+    "source_id": "",
+    "answers": {
+      "J1": "",
+      "J2": "",
+      "J3": ""
+    },
+    "problems": []
+  }
+]

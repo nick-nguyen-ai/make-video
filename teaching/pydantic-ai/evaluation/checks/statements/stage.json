@@ -1,0 +1,14 @@
+{
+  "form": "statements",
+  "version": 2,
+  "target": "pydantic-ai",
+  "runs": 3,
+  "agree": 2,
+  "staged": "2026-12-01",
+  "inputs": {
+    "statement instructions-008": "477093bbf672211af3c0db1af5443aa5c445b27574b40f0693aa880f88b37ddc"
+  },
+  "units": 1,
+  "extra": {},
+  "skeleton_sha256": "0eb9fd0061772401014184bee2b216b794cff34d1c1d0cf5a11c0a7d92e3fc0c"
+}

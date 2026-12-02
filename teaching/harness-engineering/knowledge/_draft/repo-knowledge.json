@@ -1,0 +1,162 @@
+{
+  "id": "repo-knowledge",
+  "title": "Repository knowledge for agents",
+  "description": "Giving agents a map in the repo instead of a giant instruction file.",
+  "understand_before": [
+    "architecture-enforcement"
+  ],
+  "statements": [
+    {
+      "id": "repo-knowledge-001",
+      "text": "The team built and shipped an internal beta of a software product with 0 lines of manually-written code.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Harness engineering: leveraging Codex in an agent-first world",
+      "quote": "building and shipping an internal beta of a software product with 0 lines of manually-written code.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-002",
+      "text": "The team estimates they built the product in about 1/10th the time it would have taken to write the code by hand.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Harness engineering: leveraging Codex in an agent-first world",
+      "quote": "We estimate that we built this in about 1/10th the time it would have taken to write the code by hand.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-003",
+      "text": "In this experiment, humans steer and agents execute.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Harness engineering: leveraging Codex in an agent-first world",
+      "quote": "the code by hand. Humans steer. Agents execute.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-004",
+      "text": "The team's primary job became designing environments, specifying intent, and building feedback loops that allow Codex agents to do reliable work.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Harness engineering: leveraging Codex in an agent-first world",
+      "quote": "to design environments, specify intent, and build feedback loops that allow Codex agents to do reliable work.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-005",
+      "text": "The scarce resource the team aims to maximize is human time and attention.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "Harness engineering: leveraging Codex in an agent-first world",
+      "quote": "how to maximize our one truly scarce resource: human time and attention.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-006",
+      "text": "Context management is one of the biggest challenges in making agents effective at large and complex tasks.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "Context management is one of the biggest challenges in making agents effective at large and complex tasks.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-007",
+      "text": "The lesson was to give Codex a map, not a 1,000-page instruction manual.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "give Codex a map, not a 1,000-page instruction manual.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-008",
+      "text": "A giant instruction file crowds out the task, the code, and the relevant docs.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "A giant instruction file crowds out the task, the code, and the relevant docs",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-009",
+      "text": "Too much guidance becomes non-guidance, because when everything is important, nothing is.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "Too much guidance becomes non-guidance. When everything is “important,” nothing is.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-010",
+      "text": "A monolithic manual turns into a graveyard of stale rules, so agents cannot tell what is still true and humans stop maintaining it.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "A monolithic manual turns into a graveyard of stale rules. Agents can’t tell what’s still true, humans stop maintaining it",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-011",
+      "text": "A single instruction blob does not lend itself to mechanical checks such as coverage, freshness, ownership, and cross-links, so drift is inevitable.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "A single blob doesn’t lend itself to mechanical checks (coverage, freshness, ownership, cross-links), so drift is inevitable.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-012",
+      "text": "Instead of treating `AGENTS.md` as the encyclopedia, the team treats it as the table of contents.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "So instead of treating `AGENTS.md` as the encyclopedia, we treat it as the table of contents.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-013",
+      "text": "The repository's knowledge base lives in a structured `docs/` directory treated as the system of record.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "The repository’s knowledge base lives in a structured `docs/` directory treated as the system of record.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-014",
+      "text": "A short `AGENTS.md` of roughly 100 lines is injected into context and serves primarily as a map, with pointers to deeper sources of truth elsewhere.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "A short `AGENTS.md` (roughly 100 lines) is injected into context and serves primarily as a map, with pointers to deeper sources of truth elsewhere.",
+      "critical": true
+    },
+    {
+      "id": "repo-knowledge-015",
+      "text": "Plans are treated as first-class artifacts.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "Plans are treated as first-class artifacts.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-016",
+      "text": "Active plans, completed plans, and known technical debt are all versioned and co-located, allowing agents to operate without relying on external context.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "Active plans, completed plans, and known technical debt are all versioned and co-located, allowing agents to operate without relying on external context.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-017",
+      "text": "This enables progressive disclosure: agents start with a small, stable entry point and are taught where to look next, rather than being overwhelmed up front.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "This enables progressive disclosure: agents start with a small, stable entry point and are taught where to look next, rather than being overwhelmed up front.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-018",
+      "text": "Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly.",
+      "critical": false
+    },
+    {
+      "id": "repo-knowledge-019",
+      "text": "A recurring doc-gardening agent scans for stale or obsolete documentation that does not reflect the real code behavior and opens fix-up pull requests.",
+      "source_id": "docs-harness-engineering-openai",
+      "heading": "We made repository knowledge the system of record",
+      "quote": "A recurring “doc-gardening” agent scans for stale or obsolete documentation that does not reflect the real code behavior and opens fix-up pull requests.",
+      "critical": false
+    }
+  ]
+}

@@ -1,0 +1,1985 @@
+[
+  {
+    "id": "team",
+    "name": "Team",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "person",
+    "glyph": "two-people",
+    "summary": "A small named group of people who share ownership of some work.",
+    "description": "A group of colleagues who act as one unit in a flow. Work is handed to the group, and the group answers, without the lesson naming a single member. It owns a service, a decision or a stage of a process. Picture one upright figure carrying a mark of two small people side by side.",
+    "represents": [
+      "team",
+      "engineering team",
+      "squad",
+      "working group",
+      "department",
+      "owning team"
+    ],
+    "aliases": [
+      "group",
+      "colleagues",
+      "crew",
+      "staff",
+      "owners"
+    ],
+    "suits": [
+      "showing who owns a component",
+      "handing work from one group to another",
+      "receiving an alert or a request as a group",
+      "explaining responsibilities across groups"
+    ],
+    "not_for": [
+      "one person asking the system for something (use user)",
+      "a large number of unnamed people creating load (use crowd)",
+      "the one person answering alerts right now (use on-call-person)",
+      "one person who writes the code (use developer)"
+    ],
+    "confused_with": [
+      {
+        "id": "crowd",
+        "choose_this_when": "the people know each other, share a job and can be named as one group"
+      },
+      {
+        "id": "user",
+        "choose_this_when": "the group as a whole acts or owns something, not one individual"
+      },
+      {
+        "id": "on-call-person",
+        "choose_this_when": "responsibility belongs to the whole group, not to whoever is on duty now"
+      },
+      {
+        "id": "developer",
+        "choose_this_when": "the lesson is about group ownership, not about one person writing a change"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "developer",
+        "reviewer",
+        "approver",
+        "on-call-person",
+        "repository",
+        "alert"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "event",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response"
+      ]
+    },
+    "states": {
+      "active": "the group is acting on or receiving something now",
+      "dim": "present but not part of this step",
+      "ok": "the group finished its part of the work",
+      "error": "the group could not complete or accept the work"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "Needs nothing first. Introduce user before it so a single person and a group are easy to tell apart.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An alert sends an event to the team that owns the service. The team becomes active, then sends a request to the developer to prepare a fix.",
+    "alt_text": "Team: an upright figure with a mark of two small people side by side",
+    "tags": [
+      "people",
+      "governance"
+    ]
+  },
+  {
+    "id": "crowd",
+    "name": "Crowd",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "person",
+    "glyph": "three-people",
+    "summary": "Many unnamed people using the system at the same time.",
+    "description": "A large number of people treated as one source of traffic. Nobody in it is named and none of them coordinate, yet together they send many requests at once. It is used to show load, scale and peaks. Picture one upright figure carrying a mark of three small people, the middle one in front.",
+    "represents": [
+      "crowd",
+      "many users",
+      "user base",
+      "audience",
+      "general public",
+      "concurrent users"
+    ],
+    "aliases": [
+      "traffic source",
+      "population",
+      "site visitors",
+      "the public",
+      "mass of people"
+    ],
+    "suits": [
+      "showing heavy or rising load",
+      "explaining why a system must scale",
+      "a traffic peak arriving at once",
+      "many people reaching the same entry point"
+    ],
+    "not_for": [
+      "one person asking for something (use user)",
+      "a small group that owns work together (use team)",
+      "software that sends many calls (use external-system)"
+    ],
+    "confused_with": [
+      {
+        "id": "team",
+        "choose_this_when": "the people are anonymous, do not work together and matter only as volume"
+      },
+      {
+        "id": "user",
+        "choose_this_when": "the point is the number of people at once, not one person's request"
+      },
+      {
+        "id": "external-system",
+        "choose_this_when": "the load comes from people, not from another program"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "browser",
+        "mobile-app",
+        "cdn",
+        "load-balancer",
+        "rate-limiter",
+        "autoscaling-group"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "many requests are leaving the crowd now",
+      "dim": "present but not part of this step",
+      "ok": "the crowd is being served without delay",
+      "error": "many people are receiving failures or waiting too long"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user. Introduce it when the lesson moves from one request to many.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The crowd becomes active and a burst of requests travels to the load balancer. The load balancer spreads them across three services, and responses return to the crowd, which shows ok.",
+    "alt_text": "Crowd: an upright figure with a mark of three small people, the middle one in front",
+    "tags": [
+      "people",
+      "client",
+      "input"
+    ]
+  },
+  {
+    "id": "developer",
+    "name": "Developer",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "person",
+    "glyph": "code-brackets",
+    "summary": "A person who writes code and proposes changes to the system.",
+    "description": "The human who changes the software. They write code, save it as commits and open a pull request so the change can be checked and released. They are the usual starting point of a delivery flow. Picture one upright figure carrying a mark of two angle brackets with a slash between them.",
+    "represents": [
+      "developer",
+      "software engineer",
+      "programmer",
+      "engineer",
+      "code author",
+      "change author"
+    ],
+    "aliases": [
+      "coder",
+      "contributor",
+      "committer",
+      "dev",
+      "builder"
+    ],
+    "suits": [
+      "writing or changing code",
+      "opening a pull request",
+      "starting a delivery flow",
+      "fixing a failed build",
+      "running a command locally"
+    ],
+    "not_for": [
+      "a person who uses the finished product (use user)",
+      "a person who reads a change and comments on it (use reviewer)",
+      "a person who grants permission to release (use approver)",
+      "an automated program that writes code (use agent)"
+    ],
+    "confused_with": [
+      {
+        "id": "reviewer",
+        "choose_this_when": "the person creates the change, and does not examine someone else's"
+      },
+      {
+        "id": "approver",
+        "choose_this_when": "the person proposes the change and has no authority to permit it"
+      },
+      {
+        "id": "user",
+        "choose_this_when": "the person builds or changes the system, not just uses it"
+      },
+      {
+        "id": "on-call-person",
+        "choose_this_when": "the person is doing planned work, not answering an alert"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "repository",
+        "commit",
+        "pull-request",
+        "branch",
+        "command-line",
+        "reviewer",
+        "workflow"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure",
+        "event"
+      ],
+      "emits": [
+        "request",
+        "event"
+      ]
+    },
+    "states": {
+      "active": "writing or submitting a change now",
+      "dim": "present but not part of this step",
+      "ok": "the change was accepted or the build passed",
+      "error": "the change was rejected or the build failed"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "Needs nothing first. Introduce it before repository, commit and pull-request.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The developer becomes active and an event travels to the repository as a new commit. The workflow runs and a failure returns to the developer, who shows error.",
+    "alt_text": "Developer: an upright figure with a mark of two angle brackets and a slash between them",
+    "tags": [
+      "people",
+      "input",
+      "delivery"
+    ]
+  },
+  {
+    "id": "reviewer",
+    "name": "Reviewer",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "person",
+    "glyph": "eye",
+    "summary": "A person who examines a proposed change and gives feedback on it.",
+    "description": "A second person who reads work someone else produced. They look for mistakes, ask questions and say whether the change looks right, but their opinion alone does not grant permission to release. Picture one upright figure carrying an open eye mark.",
+    "represents": [
+      "reviewer",
+      "code reviewer",
+      "peer reviewer",
+      "second reader",
+      "review assignee"
+    ],
+    "aliases": [
+      "checker",
+      "inspector",
+      "commenter",
+      "second pair of eyes",
+      "peer"
+    ],
+    "suits": [
+      "reading a pull request",
+      "leaving comments on a change",
+      "asking for a change to be reworked",
+      "checking work before a decision is made"
+    ],
+    "not_for": [
+      "the person with authority to permit the change (use approver)",
+      "an automated score against a standard (use evaluator)",
+      "an automated check that blocks content (use guardrail)",
+      "the pause in a flow that waits for a person (use human-approval-step)"
+    ],
+    "confused_with": [
+      {
+        "id": "approver",
+        "choose_this_when": "the person gives an opinion on quality, and someone else holds the authority to permit"
+      },
+      {
+        "id": "evaluator",
+        "choose_this_when": "a human reads and comments, not an automated scorer"
+      },
+      {
+        "id": "developer",
+        "choose_this_when": "the person examines a change they did not write"
+      },
+      {
+        "id": "human-approval-step",
+        "choose_this_when": "you mean the person, not the waiting point in the flow"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "developer",
+        "pull-request",
+        "approver",
+        "test-suite",
+        "feedback"
+      ],
+      "sits_between": [
+        [
+          "developer",
+          "approver"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "reading the change now",
+      "dim": "present but not part of this step",
+      "ok": "found the change acceptable",
+      "error": "asked for the change to be reworked"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know developer and pull-request.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request travels from the pull request to the reviewer, who becomes active. The reviewer sends a failure back to the developer asking for rework.",
+    "alt_text": "Reviewer: an upright figure with an open eye mark",
+    "tags": [
+      "people",
+      "validation",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "approver",
+    "name": "Approver",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "person",
+    "glyph": "check-circle",
+    "summary": "A person with authority to permit or refuse a change or action.",
+    "description": "The human whose decision lets something proceed. A request to release, spend or act waits until they say yes or no, and their answer is recorded. They are accountable for the decision, whether or not they examined the details. Picture one upright figure carrying a mark of a tick inside a circle.",
+    "represents": [
+      "approver",
+      "sign-off owner",
+      "change approver",
+      "release approver",
+      "authoriser",
+      "accountable owner"
+    ],
+    "aliases": [
+      "decision maker",
+      "manager",
+      "gatekeeper",
+      "signatory",
+      "release owner"
+    ],
+    "suits": [
+      "granting permission to release",
+      "refusing a risky action",
+      "signing off a change",
+      "deciding on a request an agent cannot decide alone"
+    ],
+    "not_for": [
+      "a person who only comments on quality (use reviewer)",
+      "the waiting point in a flow where a person is asked (use human-approval-step)",
+      "the stored record that permission was given (use approval)",
+      "an automatic check with no person (use guardrail)"
+    ],
+    "confused_with": [
+      {
+        "id": "reviewer",
+        "choose_this_when": "the person's yes or no is binding, not just an opinion on quality"
+      },
+      {
+        "id": "human-approval-step",
+        "choose_this_when": "you mean the person who decides, not the pause in the flow that waits for them"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "you mean the person, not the record their decision leaves behind"
+      },
+      {
+        "id": "user",
+        "choose_this_when": "the person grants permission, and does not merely ask and read"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "human-approval-step",
+        "approval",
+        "reviewer",
+        "change-record",
+        "deployment",
+        "audit-log"
+      ],
+      "sits_between": [
+        [
+          "reviewer",
+          "deployment"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "deciding on a request now",
+      "dim": "present but not part of this step",
+      "ok": "permission was granted",
+      "error": "permission was refused"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user. For delivery lessons, introduce reviewer first.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request from the workflow reaches the approver, who becomes active. The approver shows ok and a response travels on, letting the deployment start.",
+    "alt_text": "Approver: an upright figure with a mark of a tick inside a circle",
+    "tags": [
+      "people",
+      "governance",
+      "safety"
+    ]
+  },
+  {
+    "id": "browser",
+    "name": "Browser",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "device",
+    "glyph": "window",
+    "summary": "The program on a person's computer that loads and shows web pages.",
+    "description": "The client a person uses to reach a website. It turns a click or an address into requests, receives pages and data back, and draws them on screen. It runs on the person's own machine, outside the system. Picture an upright screen panel carrying a mark of a window frame with a title bar and three dots.",
+    "represents": [
+      "browser",
+      "web browser",
+      "browser tab",
+      "browser window",
+      "web client"
+    ],
+    "aliases": [
+      "client",
+      "user agent",
+      "desktop client",
+      "tab",
+      "page viewer"
+    ],
+    "suits": [
+      "sending a page request",
+      "showing a returned page",
+      "starting a request path from a person's computer",
+      "holding a session cookie or cached files"
+    ],
+    "not_for": [
+      "the application code that runs inside it (use web-app)",
+      "an app installed on a phone (use mobile-app)",
+      "typed text commands (use command-line)",
+      "the person themselves (use user)"
+    ],
+    "confused_with": [
+      {
+        "id": "web-app",
+        "choose_this_when": "you mean the program that loads pages, not the application it displays"
+      },
+      {
+        "id": "mobile-app",
+        "choose_this_when": "the client is a general page viewer, not an installed app on a phone"
+      },
+      {
+        "id": "user",
+        "choose_this_when": "you mean the software, not the person operating it"
+      },
+      {
+        "id": "dashboard",
+        "choose_this_when": "the screen shows any web page, not specifically monitoring charts"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "web-app",
+        "static-site",
+        "cdn",
+        "dns",
+        "api-gateway"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "web-app"
+        ],
+        [
+          "user",
+          "api-gateway"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "sending a request or drawing a page now",
+      "dim": "present but not part of this step",
+      "ok": "the page or data loaded",
+      "error": "the page failed to load"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user. It is a common second component in a request path.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user clicks and the browser becomes active. A request leaves the browser toward the CDN, a response returns, and the browser shows ok.",
+    "alt_text": "Browser: an upright screen panel with a mark of a window frame with a title bar and three dots",
+    "tags": [
+      "client",
+      "input"
+    ]
+  },
+  {
+    "id": "mobile-app",
+    "name": "Mobile app",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "device",
+    "glyph": "phone",
+    "summary": "An app installed on a phone that calls the system over the network.",
+    "description": "A client that lives on a person's phone or tablet. It is installed ahead of time, so its screens are already on the device and only data travels over the network. Connections can be slow or drop, and old versions stay in use for a long time. Picture an upright screen panel carrying a mark of a phone outline with a home bar.",
+    "represents": [
+      "mobile app",
+      "phone app",
+      "native app",
+      "mobile client",
+      "tablet app"
+    ],
+    "aliases": [
+      "smartphone app",
+      "handset",
+      "installed app",
+      "device app"
+    ],
+    "suits": [
+      "calling an API from a phone",
+      "working on a slow or dropped connection",
+      "receiving a push notice",
+      "showing two kinds of client side by side"
+    ],
+    "not_for": [
+      "pages loaded in a general page viewer (use browser)",
+      "the page application served from the system (use web-app)",
+      "the person holding the phone (use user)"
+    ],
+    "confused_with": [
+      {
+        "id": "browser",
+        "choose_this_when": "the client is installed on a phone and is not a general page viewer"
+      },
+      {
+        "id": "web-app",
+        "choose_this_when": "the code is installed on the device, not served fresh on each visit"
+      },
+      {
+        "id": "user",
+        "choose_this_when": "you mean the software on the phone, not the person holding it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "api-gateway",
+        "cdn",
+        "identity-provider",
+        "token"
+      ],
+      "sits_between": [
+        [
+          "user",
+          "api-gateway"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure",
+        "event"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "sending a request or updating its screen now",
+      "dim": "present but not part of this step",
+      "ok": "the data arrived and the screen updated",
+      "error": "the call failed or the connection dropped"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user. Introduce api-gateway or service next as the thing it calls.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user taps and the mobile app becomes active. A request travels to the API gateway, but a failure returns and the mobile app shows error.",
+    "alt_text": "Mobile app: an upright screen panel with a mark of a phone outline with a home bar",
+    "tags": [
+      "client",
+      "input"
+    ]
+  },
+  {
+    "id": "command-line",
+    "name": "Command line",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "people-clients",
+    "base": "device",
+    "glyph": "prompt",
+    "summary": "A text window where a person types commands to run tools.",
+    "description": "A client driven by typed text instead of clicks. A person, usually a developer or operator, types a command, a tool runs it and prints the result as text. It is how many build, deploy and admin actions are started by hand. Picture an upright screen panel carrying a mark of a chevron prompt followed by an underscore.",
+    "represents": [
+      "command line",
+      "terminal",
+      "shell",
+      "CLI",
+      "command prompt",
+      "console"
+    ],
+    "aliases": [
+      "terminal window",
+      "command-line tool",
+      "text interface",
+      "prompt window"
+    ],
+    "suits": [
+      "running a command by hand",
+      "starting a build or deploy manually",
+      "calling an API from a script",
+      "showing printed output or an error message"
+    ],
+    "not_for": [
+      "pages a person clicks through (use browser)",
+      "a command that runs on a schedule with no person (use scheduler)",
+      "one automated command inside a pipeline (use step)",
+      "the instructions given to a language model (use prompt)"
+    ],
+    "confused_with": [
+      {
+        "id": "browser",
+        "choose_this_when": "the person types text commands and reads text output, not pages"
+      },
+      {
+        "id": "prompt",
+        "choose_this_when": "you mean a typed command to a tool, not instructions given to a language model"
+      },
+      {
+        "id": "step",
+        "choose_this_when": "a person runs the command by hand, not a pipeline"
+      },
+      {
+        "id": "developer",
+        "choose_this_when": "you mean the tool being typed into, not the person typing"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "developer",
+        "repository",
+        "workflow",
+        "service",
+        "secret"
+      ],
+      "sits_between": [
+        [
+          "developer",
+          "repository"
+        ],
+        [
+          "developer",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "running a typed command now",
+      "dim": "present but not part of this step",
+      "ok": "the command finished and printed its result",
+      "error": "the command exited with an error"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know developer.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "grey",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The developer types a command and the command line becomes active. A request travels to the service, a response returns and the command line shows ok.",
+    "alt_text": "Command line: an upright screen panel with a mark of a chevron prompt followed by an underscore",
+    "tags": [
+      "client",
+      "input"
+    ]
+  },
+  {
+    "id": "web-app",
+    "name": "Web app",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "block",
+    "glyph": "layout",
+    "summary": "The application a person sees and uses through their browser.",
+    "description": "The interactive front of a product. Its pages and scripts are delivered to the browser, where they show screens, react to clicks and call the backend for data. It decides what the person sees, while the backend decides what is true. Picture a wide block carrying a mark of a page split into a header, a side column and a main area.",
+    "represents": [
+      "web app",
+      "web application",
+      "single-page app",
+      "front end",
+      "user interface",
+      "web front end"
+    ],
+    "aliases": [
+      "UI",
+      "website",
+      "client-side app",
+      "web portal",
+      "front-end app"
+    ],
+    "suits": [
+      "showing a screen to a person",
+      "turning a click into a backend call",
+      "rendering returned data",
+      "a form being submitted"
+    ],
+    "not_for": [
+      "the program that displays it (use browser)",
+      "fixed pages with no backend calls (use static-site)",
+      "backend code that answers the calls (use service)",
+      "an app installed on a phone (use mobile-app)"
+    ],
+    "confused_with": [
+      {
+        "id": "browser",
+        "choose_this_when": "you mean the application itself, not the program that displays it"
+      },
+      {
+        "id": "static-site",
+        "choose_this_when": "the pages change with the person's data and call a backend"
+      },
+      {
+        "id": "service",
+        "choose_this_when": "the code builds what the person sees, and does not own the business rules or data"
+      },
+      {
+        "id": "dashboard",
+        "choose_this_when": "the screen is a general product interface, not a monitoring chart view"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "browser",
+        "api-gateway",
+        "service",
+        "cdn",
+        "identity-provider"
+      ],
+      "sits_between": [
+        [
+          "browser",
+          "api-gateway"
+        ],
+        [
+          "browser",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "response"
+      ]
+    },
+    "states": {
+      "active": "rendering a screen or calling the backend now",
+      "dim": "present but not part of this step",
+      "ok": "the screen shows the data it asked for",
+      "error": "the screen shows an error or could not load data"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user and browser.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The browser loads the web app, which becomes active and sends a request to the API gateway. A response returns and the web app shows ok.",
+    "alt_text": "Web app: a wide block with a mark of a page split into a header, a side column and a main area",
+    "tags": [
+      "client",
+      "compute",
+      "input"
+    ]
+  },
+  {
+    "id": "static-site",
+    "name": "Static site",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "document",
+    "glyph": "pages",
+    "summary": "A set of prebuilt pages served exactly as stored.",
+    "description": "Pages that are built once, ahead of time, and then handed out unchanged to every visitor. No code runs on a server when a request arrives, so it is cheap, fast and easy to cache. Content changes only when the site is built and published again. Picture a flat stack of sheets carrying a mark of two overlapping pages with text lines.",
+    "represents": [
+      "static site",
+      "static website",
+      "static pages",
+      "prebuilt pages",
+      "landing page",
+      "documentation site"
+    ],
+    "aliases": [
+      "static assets",
+      "HTML files",
+      "brochure site",
+      "generated site",
+      "marketing pages"
+    ],
+    "suits": [
+      "serving the same page to everyone",
+      "publishing documentation",
+      "placing content behind a cache at the edge",
+      "showing the simplest possible website"
+    ],
+    "not_for": [
+      "pages that change per person and call a backend (use web-app)",
+      "the bucket the built files are kept in (use object-storage)",
+      "the network of copies that hands the files out (use cdn)",
+      "one stored item of content (use file)"
+    ],
+    "confused_with": [
+      {
+        "id": "web-app",
+        "choose_this_when": "every visitor gets the same prebuilt pages and no backend is called"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "you mean the published pages, not the place their files are kept"
+      },
+      {
+        "id": "cdn",
+        "choose_this_when": "you mean the content itself, not the network that delivers copies of it"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "you mean a whole published set of pages, not one stored item"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "browser",
+        "cdn",
+        "object-storage",
+        "build-artifact",
+        "workflow",
+        "dns"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response"
+      ]
+    },
+    "states": {
+      "active": "a page is being read from it now",
+      "dim": "present but not part of this step",
+      "ok": "the page was served as stored",
+      "error": "the requested page does not exist"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know browser.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "none"
+    },
+    "example_scene": "A request from the browser reaches the CDN, which has no copy yet and asks the static site. The static site returns a response and the CDN keeps a copy.",
+    "alt_text": "Static site: a flat stack of sheets with a mark of two overlapping pages with text lines",
+    "tags": [
+      "delivery",
+      "storage"
+    ]
+  },
+  {
+    "id": "cdn",
+    "name": "CDN",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "block",
+    "glyph": "globe",
+    "summary": "A network of caches that serves copies of content from near each visitor.",
+    "description": "A content delivery network keeps copies of pages, images and other files in many places around the world. A request goes to the nearest copy, so the answer is fast and the origin behind it receives far less traffic. When it has no fresh copy, it fetches one from the origin and keeps it for a set time. Picture a wide block carrying a globe mark.",
+    "represents": [
+      "CDN",
+      "content delivery network",
+      "edge cache",
+      "edge network",
+      "edge location",
+      "point of presence"
+    ],
+    "aliases": [
+      "edge",
+      "asset cache",
+      "content cache",
+      "global cache",
+      "delivery network"
+    ],
+    "suits": [
+      "serving files close to the visitor",
+      "taking load off the origin",
+      "a cache hit or a cache miss at the edge",
+      "absorbing a traffic peak",
+      "clearing outdated copies after a release"
+    ],
+    "not_for": [
+      "a fast store for application data (use key-value-cache)",
+      "the place the original files are kept (use object-storage)",
+      "spreading requests across copies of a service (use load-balancer)",
+      "the prebuilt pages themselves (use static-site)"
+    ],
+    "confused_with": [
+      {
+        "id": "key-value-cache",
+        "choose_this_when": "the cached items are whole responses served to clients at the edge, not values an application looks up"
+      },
+      {
+        "id": "reverse-proxy",
+        "choose_this_when": "the point is many cache locations near visitors, not one forwarding point in front of servers"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "you mean the copies near visitors, not the original store"
+      },
+      {
+        "id": "load-balancer",
+        "choose_this_when": "requests are answered from a stored copy where possible, not always passed to a server"
+      },
+      {
+        "id": "static-site",
+        "choose_this_when": "you mean the network that delivers copies, not the pages being delivered"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "browser",
+        "mobile-app",
+        "static-site",
+        "object-storage",
+        "web-app",
+        "dns",
+        "web-application-firewall"
+      ],
+      "sits_between": [
+        [
+          "browser",
+          "static-site"
+        ],
+        [
+          "browser",
+          "object-storage"
+        ],
+        [
+          "browser",
+          "web-app"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "answering from a copy or fetching from the origin now",
+      "dim": "present but not part of this step",
+      "ok": "served the content, from a stored copy or a fresh fetch",
+      "error": "had no copy and the origin could not be reached"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know browser and static-site or web-app. It helps to know key-value-cache.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request from the browser reaches the CDN, which answers with a response from its stored copy. The static site behind it stays dim because it was never asked.",
+    "alt_text": "CDN: a wide block with a globe mark on top",
+    "tags": [
+      "delivery",
+      "infrastructure",
+      "reliability",
+      "external"
+    ]
+  },
+  {
+    "id": "dns",
+    "name": "DNS",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "block",
+    "glyph": "signpost",
+    "summary": "The lookup service that turns a domain name into a network address.",
+    "description": "The domain name system is the directory of the internet. Before a client can connect, it asks for the address behind a name and receives one or more addresses, which it remembers for a set time. It only answers the lookup, and the real traffic never flows through it. Picture a wide block carrying a mark of a post with two direction signs pointing opposite ways.",
+    "represents": [
+      "DNS",
+      "domain name system",
+      "name resolution",
+      "name server",
+      "DNS resolver",
+      "DNS record"
+    ],
+    "aliases": [
+      "domain lookup",
+      "name lookup",
+      "address lookup",
+      "domain name",
+      "hostname lookup"
+    ],
+    "suits": [
+      "finding the address before the first request",
+      "pointing a name at a new address",
+      "explaining why a change takes time to spread",
+      "the first step of a request path"
+    ],
+    "not_for": [
+      "forwarding the traffic itself (use load-balancer or reverse-proxy)",
+      "choosing between models or agents (use router)",
+      "proving that a site is who it claims to be (use certificate)"
+    ],
+    "confused_with": [
+      {
+        "id": "load-balancer",
+        "choose_this_when": "the component only answers where to go, and the traffic itself does not pass through it"
+      },
+      {
+        "id": "router",
+        "choose_this_when": "the lookup maps a name to a network address, not a request to a model or agent"
+      },
+      {
+        "id": "cdn",
+        "choose_this_when": "you mean the name lookup, not the network that serves the content"
+      },
+      {
+        "id": "ingress",
+        "choose_this_when": "the lookup happens before any connection, outside the cluster"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "browser",
+        "mobile-app",
+        "cdn",
+        "load-balancer",
+        "certificate",
+        "region"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "answering a name lookup now",
+      "dim": "present but not part of this step",
+      "ok": "returned the address for the name",
+      "error": "the name could not be resolved"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know browser and service. Skip it in beginner lessons unless names are the topic.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The browser sends a request to DNS and a response returns with an address. Only then does the browser send its real request to the load balancer.",
+    "alt_text": "DNS: a wide block with a mark of a post with two direction signs pointing opposite ways",
+    "tags": [
+      "routing",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "load-balancer",
+    "name": "Load balancer",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "gate",
+    "glyph": "split-equal",
+    "summary": "A gate that spreads incoming requests across identical copies of a service.",
+    "description": "One address in front of several copies of the same service. Each request is handed to one copy, chosen so that work is shared evenly, and copies that stop answering are skipped. It lets a system add copies to handle more traffic and lose one without an outage. Picture a gate carrying a mark of one line dividing into two equal arrows.",
+    "represents": [
+      "load balancer",
+      "traffic distributor",
+      "request distributor",
+      "balancer",
+      "server pool front",
+      "traffic spreader"
+    ],
+    "aliases": [
+      "LB",
+      "traffic splitter",
+      "round robin",
+      "virtual address",
+      "balancing layer"
+    ],
+    "suits": [
+      "sharing requests across copies of one service",
+      "skipping an unhealthy copy",
+      "scaling out by adding copies",
+      "surviving the loss of one copy"
+    ],
+    "not_for": [
+      "sending requests to different services by path (use api-gateway)",
+      "plain forwarding in front of one server (use reverse-proxy)",
+      "the entry into a container cluster (use ingress)",
+      "adding or removing copies as load changes (use autoscaling-group)",
+      "choosing between models or agents (use router)"
+    ],
+    "confused_with": [
+      {
+        "id": "api-gateway",
+        "choose_this_when": "every target is an equal copy of the same service and any of them could answer"
+      },
+      {
+        "id": "reverse-proxy",
+        "choose_this_when": "the point of the step is sharing load across several copies, not hiding or fronting one server"
+      },
+      {
+        "id": "ingress",
+        "choose_this_when": "the lesson is not specific to a container cluster"
+      },
+      {
+        "id": "autoscaling-group",
+        "choose_this_when": "the component shares requests among the copies, and does not create or remove them"
+      },
+      {
+        "id": "dns",
+        "choose_this_when": "the traffic itself passes through the component"
+      },
+      {
+        "id": "cdn",
+        "choose_this_when": "every request is passed to a server, not answered from a stored copy"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "health-check",
+        "autoscaling-group",
+        "replica",
+        "dns",
+        "crowd",
+        "availability-zone"
+      ],
+      "sits_between": [
+        [
+          "browser",
+          "service"
+        ],
+        [
+          "api-gateway",
+          "service"
+        ],
+        [
+          "crowd",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "choosing a copy and forwarding a request now",
+      "dim": "present but not part of this step",
+      "ok": "the request went to a healthy copy",
+      "error": "no healthy copy was available"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. Introduce it when the scene shows two or more copies of one service.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "Three requests leave the crowd and reach the load balancer. It sends one to each of three services. One service shows error, and the next request goes only to the other two.",
+    "alt_text": "Load balancer: a gate with a mark of one line dividing into two equal arrows",
+    "tags": [
+      "routing",
+      "reliability",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "reverse-proxy",
+    "name": "Reverse proxy",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "gate",
+    "glyph": "relay",
+    "summary": "A gate that receives requests on behalf of servers and relays them.",
+    "description": "A server that stands in front of other servers. Clients talk only to it, and it passes each request to a server behind it and relays the answer back, so the servers stay hidden. It is a common place to end encrypted connections, compress responses and serve several sites from one address. Picture a gate carrying a mark of two arrows pointing in opposite directions, one above the other.",
+    "represents": [
+      "reverse proxy",
+      "proxy",
+      "proxy server",
+      "front proxy",
+      "TLS termination point"
+    ],
+    "aliases": [
+      "intermediary",
+      "edge proxy",
+      "relay",
+      "web server front",
+      "forwarding layer"
+    ],
+    "suits": [
+      "hiding servers behind one address",
+      "ending encrypted connections before the service",
+      "relaying a request and its response",
+      "serving several sites from one entry"
+    ],
+    "not_for": [
+      "sharing load across equal copies (use load-balancer)",
+      "an API entry with routes, callers and keys (use api-gateway)",
+      "code that runs inside the service on each request (use middleware)",
+      "a helper that runs beside one container (use sidecar)",
+      "blocking malicious requests (use web-application-firewall)"
+    ],
+    "confused_with": [
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the step is plain forwarding, with no API routes, callers or keys to explain"
+      },
+      {
+        "id": "load-balancer",
+        "choose_this_when": "there is one server behind it, or sharing load is not the point of the step"
+      },
+      {
+        "id": "middleware",
+        "choose_this_when": "the forwarding happens in a separate server in front, not inside the service's own code"
+      },
+      {
+        "id": "sidecar",
+        "choose_this_when": "one shared entry fronts the servers, not a helper attached to each one"
+      },
+      {
+        "id": "cdn",
+        "choose_this_when": "there is one forwarding point near the servers, not many caches near visitors"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "web-app",
+        "certificate",
+        "load-balancer",
+        "web-application-firewall",
+        "static-site"
+      ],
+      "sits_between": [
+        [
+          "browser",
+          "service"
+        ],
+        [
+          "browser",
+          "web-app"
+        ],
+        [
+          "cdn",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "relaying a request or a response now",
+      "dim": "present but not part of this step",
+      "ok": "the request was passed on and the answer relayed back",
+      "error": "the server behind it did not answer"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know browser and service. Use load-balancer or api-gateway instead in beginner lessons.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request from the browser reaches the reverse proxy, which becomes active and passes it to the service. The response travels back through the reverse proxy to the browser.",
+    "alt_text": "Reverse proxy: a gate with a mark of two arrows pointing in opposite directions, one above the other",
+    "tags": [
+      "routing",
+      "infrastructure",
+      "security"
+    ]
+  },
+  {
+    "id": "web-application-firewall",
+    "name": "Web application firewall",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "frontend-edge",
+    "base": "gate",
+    "glyph": "brick-wall",
+    "summary": "A gate that inspects web requests and blocks ones that look like attacks.",
+    "description": "A filter in front of a website or API. It reads the content of each web request, compares it with known attack patterns and rules, and stops the ones that match before they reach the application. It protects against things like injected database commands and malicious scripts, not against a service being unreachable. Picture a gate carrying a mark of a wall of offset bricks.",
+    "represents": [
+      "web application firewall",
+      "WAF",
+      "web attack filter",
+      "request filter",
+      "application-layer firewall",
+      "attack pattern filter"
+    ],
+    "aliases": [
+      "web firewall",
+      "attack blocker",
+      "edge filter",
+      "request inspection",
+      "web shield"
+    ],
+    "suits": [
+      "blocking an injection attempt",
+      "filtering requests before the application",
+      "stopping abusive automated traffic",
+      "letting a normal request through"
+    ],
+    "not_for": [
+      "rules on which network addresses and ports may connect (use firewall)",
+      "checking what a language model reads or writes (use guardrail)",
+      "capping how many requests a caller may send (use rate-limiter)",
+      "deciding whether a known caller may do an action (use permission)"
+    ],
+    "confused_with": [
+      {
+        "id": "firewall",
+        "choose_this_when": "the check reads the content of web requests, not only network addresses and ports"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "the traffic is web requests to an application, not messages to or from a language model"
+      },
+      {
+        "id": "rate-limiter",
+        "choose_this_when": "a request is blocked for what it contains, not for how many were sent"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "the only job of the step is to block attacks, not to route requests to services"
+      },
+      {
+        "id": "reverse-proxy",
+        "choose_this_when": "the step inspects and blocks requests, and does not just relay them"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "cdn",
+        "load-balancer",
+        "api-gateway",
+        "reverse-proxy",
+        "web-app",
+        "service",
+        "audit-log",
+        "policy"
+      ],
+      "sits_between": [
+        [
+          "browser",
+          "web-app"
+        ],
+        [
+          "cdn",
+          "load-balancer"
+        ],
+        [
+          "browser",
+          "api-gateway"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "inspecting a request now",
+      "dim": "present but not part of this step",
+      "ok": "the request matched no attack rule and passed",
+      "error": "the request matched an attack rule and was blocked"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know browser and service. It helps to know api-gateway or load-balancer.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request leaves the browser carrying an injected command. The web application firewall shows error and the request stops there. A failure returns to the browser and the service stays dim.",
+    "alt_text": "Web application firewall: a gate with a mark of a wall of offset bricks",
+    "tags": [
+      "security",
+      "safety",
+      "validation"
+    ]
+  }
+]

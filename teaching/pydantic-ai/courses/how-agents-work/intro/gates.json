@@ -1,0 +1,51 @@
+{
+  "script": {
+    "passed": false,
+    "exact_checks": "passed",
+    "grounding_judgement": "0 blocking, 0 advisory; 10 sentences traced",
+    "blocking_problems": [],
+    "advisory_problems": [],
+    "first_time_reader": "answered opening question: True; blocking items: 4",
+    "reader_blocking_items": [
+      "step 2: interface",
+      "step 4: UsageLimitExceeded",
+      "step 4: class",
+      "step 4: output_type"
+    ],
+    "reader_items_declared_assumed": [],
+    "by": "checker (fresh subagent)",
+    "date": "2026-12-01"
+  },
+  "scene": {
+    "passed": false,
+    "scene_plan": "missing",
+    "scene_plan_problems": [],
+    "result": "failed or missing",
+    "date": ""
+  },
+  "build": {
+    "passed": false,
+    "result": "lesson OK: 5 nodes, 5 steps, no overlaps",
+    "page_text_matches_script": false,
+    "text_mismatches": [
+      "step 2: \"Agents are Pydantic AI's primary interface for interacting w...\"",
+      "step 3: \"Tools let the model act...\"",
+      "step 4: \"A constructor is the function that creates an object, and an...\"",
+      "step 5: \"Every fact in this course is tied to an exact passage of the...\""
+    ],
+    "pictures_reviewed": null,
+    "could_not_do": [
+      "Network use I did not intend: during snapshot/render the HyperFrames compiler fetched 10 font faces for 'JetBrains Mono' from Google Fonts on its own (render.log line 13). No voice, text or project data was sent. Everything else ran offline: npx in offline mode from the cached CLI, telemetry and update check switched off, Kokoro model already on disk, GSAP from a local copy.",
+      "GSAP: build.mjs writes a CDN link; I replaced it in the generated index.html with a local copy (video/assets/vendor/gsap.min.js, GSAP 3.15.0, copied from D:\\Project\\evals-harness\\.agents\\skills\talking-head-recut\u0007ssets\u000bendor). Re-running build.mjs restores the CDN link.",
+      "Title card with the course title: the video template has no title card, so it was skipped as instructed.",
+      "The video shows each step's title and the diagram; the template does not show the step body text (the page does, exactly).",
+      "Length is 83.2 s, above the 60 to 80 s target: the approved narration alone is 75.9 s at speed 0.92.",
+      "Sound was measured, not heard: nobody has listened to check pronunciation.",
+      "Every scene is 32 to 48 words; make_voice.py warns above 26. Kept, because the narration may not be changed.",
+      "HyperFrames 'check' (lint, motion, contrast) was not run.",
+      "Look: the page is now in the kit look; the video (intro.mp4, intro-male-player.mp4) was made from the earlier coral and player pages and does not match it",
+      "Page: 5 desktop snapshots reviewed; phone width checked on step 3 only; dark theme not checked"
+    ],
+    "date": "2026-12-01"
+  }
+}

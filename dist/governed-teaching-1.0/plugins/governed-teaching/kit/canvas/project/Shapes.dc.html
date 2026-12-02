@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson Kit base shapes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="lessonkit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="lk-root lks" data-theme="light" style="width: 1440px; min-height: 1800px">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<g id="lk-person"><path class="lk-l" d="M24 104V76A40 34 0 0 1 104 76V104A40 20 0 0 1 24 104Z"></path><circle class="lk-t" cx="64" cy="26" r="17"></circle></g>
+<g id="lk-device"><path class="lk-t" d="M13 3L102 48L112 43L23 -2Z"></path><path class="lk-r" d="M102 118L112 113V43L102 48Z"></path><path class="lk-l" d="M13 73L102 118V48L13 3Z"></path><path class="lk-t" d="M21 15L94 51.5V105.5L21 69Z"></path></g>
+<g id="lk-block"><path class="lk-l" d="M0 52L64 84V124L0 92Z"></path><path class="lk-r" d="M128 52L64 84V124L128 92Z"></path><path class="lk-t" d="M64 20L128 52L64 84L0 52Z"></path></g>
+<g id="lk-tall"><path class="lk-l" d="M16 28L64 52V116L16 92Z"></path><path class="lk-r" d="M112 28L64 52V116L112 92Z"></path><path class="lk-t" d="M64 4L112 28L64 52L16 28Z"></path><path class="lk-k" d="M16 49L64 73M16 70L64 94"></path></g>
+<g id="lk-cyl"><path class="lk-l lk-nos" d="M12 34V96A52 26 0 0 0 116 96V34Z"></path><path class="lk-r lk-nos" d="M64 60A52 26 0 0 0 116 34V96A52 26 0 0 1 64 122Z"></path><path class="lk-k" d="M12 34V96A52 26 0 0 0 116 96V34M12 64A52 26 0 0 0 116 64"></path><ellipse class="lk-t" cx="64" cy="34" rx="52" ry="26"></ellipse></g>
+<g id="lk-lane"><path class="lk-l" d="M0 70L80 110V124L0 84Z"></path><path class="lk-r" d="M128 86L80 110V124L128 100Z"></path><path class="lk-t" d="M48 46L128 86L80 110L0 70Z"></path><path class="lk-k" d="M69 56L21 80M107 76L59 100"></path></g>
+<g id="lk-gate"><path class="lk-l" d="M0 80L64 112V124L0 92Z"></path><path class="lk-r" d="M128 80L64 112V124L128 92Z"></path><path class="lk-t" d="M64 48L128 80L64 112L0 80Z"></path><path class="lk-l" d="M8 20H120V84H106V34H22V84H8Z"></path><path class="lk-t" d="M8 13H120V20H8Z"></path></g>
+<g id="lk-cloud"><path class="lk-r lk-nos" transform="translate(5 6)" d="M34 100H96A23 23 0 0 0 100 56A30 30 0 0 0 44 46A28 28 0 0 0 34 100Z"></path><path class="lk-t lk-dash" d="M34 100H96A23 23 0 0 0 100 56A30 30 0 0 0 44 46A28 28 0 0 0 34 100Z"></path></g>
+<g id="lk-doc"><path class="lk-l" d="M6 85L58 111V121L6 95Z"></path><path class="lk-r" d="M122 79L58 111V121L122 89Z"></path><path class="lk-t" d="M70 53L122 79L58 111L6 85Z"></path><path class="lk-l" d="M109 73L122 79L109 85Z"></path><path class="lk-k" d="M6 90L58 116L122 84"></path></g>
+<g id="lk-box"><path class="lk-l" d="M10 58L64 85V119L10 92Z"></path><path class="lk-r" d="M118 58L64 85V119L118 92Z"></path><path class="lk-k" d="M28 72V101M46 81V110M100 72V101M82 81V110"></path><path class="lk-l" d="M0 46L64 78V90L0 58Z"></path><path class="lk-r" d="M128 46L64 78V90L128 58Z"></path><path class="lk-t" d="M64 14L128 46L64 78L0 46Z"></path></g>
+<g id="lk-area"><path class="lk-area" d="M64 44L128 76L64 108L0 76Z"></path></g>
+<g id="lk-pipe"><path class="lk-l" d="M10 65L106 113V119L10 71Z"></path><path class="lk-r" d="M118 107L106 113V119L118 113Z"></path><path class="lk-t" d="M22 59L118 107L106 113L10 65Z"></path><path class="lk-l" d="M6 58L26 68V86L6 76Z"></path><path class="lk-r" d="M51 55L26 68V86L51 73Z"></path><path class="lk-t" d="M32 45L51 55L26 68L6 58Z"></path><path class="lk-l" d="M24 76L59 94V112L24 94Z"></path><path class="lk-r" d="M104 72L59 94V112L104 90Z"></path><path class="lk-t" d="M69 54L104 72L59 94L24 76Z"></path><path class="lk-l" d="M77 93L96 103V121L77 111Z"></path><path class="lk-r" d="M122 90L96 103V121L122 108Z"></path><path class="lk-t" d="M102 80L122 90L96 103L77 93Z"></path></g>
+<g id="lk-tray"><path class="lk-l" d="M0 82L64 114V124L0 92Z"></path><path class="lk-r" d="M128 82L64 114V124L128 92Z"></path><path class="lk-t" d="M64 50L128 82L64 114L0 82Z"></path><path class="lk-l" d="M64 55L118 82L64 109L10 82Z"></path></g>
+<g id="lk-cubelet"><path class="lk-l" d="M-11.5 5.8L0 11.6V23.6L-11.5 17.8Z"></path><path class="lk-r" d="M11.5 5.8L0 11.6V23.6L11.5 17.8Z"></path><path class="lk-t" d="M0 0L11.5 5.8L0 11.6L-11.5 5.8Z"></path></g>
+<g id="lk-tray-demo"><use href="#lk-tray"></use><use href="#lk-cubelet" class="lk-sand" transform="translate(64 44.4)"></use><use href="#lk-cubelet" class="lk-sand" transform="translate(77.4 51.1)"></use><use href="#lk-cubelet" class="lk-sand" transform="translate(50.6 51.1)"></use></g>
+<g id="lk-cube"><path class="lk-l" d="M26 58L64 77V115L26 96Z"></path><path class="lk-r" d="M102 58L64 77V115L102 96Z"></path><path class="lk-t" d="M64 39L102 58L64 77L26 58Z"></path></g>
+<g id="lk-state"><path class="lk-ring" d="M22 108L64 129L106 108"></path><g class="lk-b-ok"><circle cx="116" cy="-11" r="10"></circle><path d="M111 -11l3.5 3.5 6.5-7"></path></g><g class="lk-b-err"><circle cx="116" cy="-11" r="10"></circle><path d="M112 -15l8 8M120 -15l-8 8"></path></g></g>
+</defs></svg>
+
+<h1 class="lks-h1">Base shapes</h1>
+<p class="lks-lede">Fourteen silhouettes, each meaning one kind of thing. A component is one of these plus a glyph plus a fill. The silhouette gives the family, the glyph gives the exact meaning. A state changes the outline, the ground mark and the badge together, so it never depends on colour alone.</p>
+
+<div class="lks-cols lks-sec" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="lk-theme lks-panel" data-theme="{{th.id}}">
+<div class="lks-row lks-thead" style="padding-bottom: 10px"><span>{{th.name}}</span><span>Idle</span><span>Active</span><span>Dim</span><span>Ok</span><span>Error</span></div>
+<sc-for list="{{th.rows}}" as="r" hint-placeholder-count="14">
+<div class="lks-row">
+<div><b>{{r.name}}</b><small>{{r.means}}</small></div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5">
+<svg class="{{c.cls}}" viewBox="-4 -24 136 156" role="img" aria-label="{{c.alt}}"><use href="{{c.href}}"></use><use href="#lk-state"></use></svg>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+
+<p class="lks-note" style="margin-top: 20px; max-width: 110ch">Reading the states: active has a coral outline and ground mark. Dim fades toward the canvas but stays opaque. Ok adds a solid ground mark and a tick badge. Error adds a dotted ground mark and a cross badge. The tray is shown with three cubes as an example only: the lesson decides how many cubes it holds. The boundary area stretches to any whole number of cells and is drawn under the components it holds.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+renderVals() {
+var shapes = [
+['person', 'Person', 'Someone who acts or decides', 'lk-pink'],
+['device', 'Device', 'A screen a person uses', 'lk-grey'],
+['block', 'Block', 'Does work', 'lk-blue'],
+['tall', 'Tall block', 'Hosts other things', 'lk-violet'],
+['cyl', 'Cylinder', 'Stores data', 'lk-green'],
+['lane', 'Lane', 'Things wait in order', 'lk-sand'],
+['gate', 'Gate', 'Lets through or blocks', 'lk-red'],
+['cloud', 'Cloud outline', 'Outside our control', 'lk-grey'],
+['doc', 'Document', 'Written content', 'lk-sand'],
+['box', 'Container box', 'A packaged unit', 'lk-blue'],
+['area', 'Boundary area', 'A region that holds others', 'lk-grey'],
+['pipe', 'Pipeline track', 'Stages in sequence', 'lk-violet'],
+['tray-demo', 'Tray', 'A count or a budget', 'lk-grey'],
+['cube', 'Cube', 'One value', 'lk-orange']
+];
+var states = [['', 'idle'], ['is-active', 'active'], ['is-dim', 'dim'], ['is-ok', 'ok'], ['is-error', 'error']];
+var rows = shapes.map(function (s) {
+return {
+name: s[1], means: s[2],
+cells: states.map(function (st) {
+return { cls: 'lk ' + s[3] + ' ' + st[0], href: '#lk-' + s[0], alt: s[1] + ', ' + st[1] };
+})
+};
+});
+return { themes: [{ id: 'light', name: 'Light', rows: rows }, { id: 'dark', name: 'Dark', rows: rows }] };
+}
+}
+</script>
+</body>
+</html>

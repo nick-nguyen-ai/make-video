@@ -1,0 +1,7 @@
+{
+  "problems": [
+    "grounding: step 2 uses the name `result_type`, not found as code in its cited statements"
+  ],
+  "warnings": [],
+  "passed_exact": false
+}

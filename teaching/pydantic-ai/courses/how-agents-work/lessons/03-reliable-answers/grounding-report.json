@@ -1,0 +1,157 @@
+{
+  "lesson": "03-reliable-answers",
+  "exact_checks": {
+    "problems": [
+      "grounding: step 4 qualifier: drops \"structured outputs\" from structured-output-008 (\"Structured outputs, like tools, use Pydantic to build the JSON schema used for the tool, a\") in \"Pydantic validates the data returned by the model.\""
+    ],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "SupportOutput",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "output_type",
+        "supported": true
+      },
+      {
+        "step": 3,
+        "kind": "name",
+        "value": "str",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "SupportOutput",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "ModelRetry",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "agent.output_validator",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "number",
+        "value": "1",
+        "sentence": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "1",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "ModelRetry",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "50",
+        "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "UsageLimitExceeded",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "request_limit",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "usage_limits",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "SupportOutput",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "UsageLimitExceeded",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "request_limit",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "structured-output-003": 1,
+        "structured-output-001": 1,
+        "structured-output-002": 2,
+        "output-validation-001": 1,
+        "agent-004": 2,
+        "structured-output-004": 1,
+        "structured-output-005": 1,
+        "structured-output-007": 1,
+        "structured-output-008": 1,
+        "output-validation-002": 1,
+        "output-validation-003": 1,
+        "output-validation-004": 1,
+        "output-validation-005": 1,
+        "output-validation-006": 1,
+        "usage-limits-004": 1,
+        "usage-limits-006": 1,
+        "usage-limits-003": 1,
+        "usage-limits-005": 1,
+        "usage-limits-008": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    }
+  },
+  "passed_exact": false,
+  "inputs": {
+    "script": "8bbe80a75f2193c9f1de52db37657f5cda740fdbe25ebd3398ee17bbd49dddcc",
+    "statements": "3358a2ef6faa41bf4cfdf3681b88d2eac0b7c1c435b263817a5a44c359599509",
+    "common words": "8cc098c7f7d41def84c109c83635f89f46681149254ccc467e52e07594062719",
+    "style": "3ca4423ecb9399418cc9397226aba65c29fe1b61a76ff915169e27c2cf1d6ab4",
+    "course plan": "9970ebb54c99bdedffa043296c8e506f10164920073ee3de64f6f30bee4455b3",
+    "qualifiers": "faea9d0f5f546e249b898cda57c1406f8d9a4e95244022cde1a8e3504bbb07f7",
+    "check code": "bf5acf5c7e55e9c170e752824c6ff447a1148a41537c7590cbe4e53551ab0e17"
+  },
+  "sentences": {
+    "settled": 6,
+    "course-meta": 1,
+    "judge": 33
+  }
+}

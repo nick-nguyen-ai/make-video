@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 4,
+        "dimension": "CONDITIONS",
+        "sentence": "Pydantic validates the data returned by the model.",
+        "problem": "The cited statement (structured-output-008) is scoped to structured outputs: 'Structured outputs (like tools) use Pydantic ... to validate the data returned by the model.' The sentence drops that qualifier and reads as if every model reply is validated, which contradicts step 1, where plain text is used as the output as is.",
+        "fix": "For structured output like the support agent's, Pydantic validates the data returned by the model."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`.",
+        "problem": "The step never says what raising `ModelRetry` does, so a beginner cannot tell whether it rejects the reply, aborts the run or asks again. The source paragraph (docs-output, Output validators) says plainly: 'Raise `ModelRetry` to ask the model for another output.' Step 6 then talks about 'a single retry' without the mechanism ever having been stated.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output Output validators sentence 'Raise `ModelRetry` to ask the model for another output.')"
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement says this. The source paragraph only says that the limit that stops you differs (the global budget on the text path, the per-tool limit on the tool path) and points to 'How output retries are enforced'. It says nothing about exhaustion being handled differently, so the sentence states an uncited fact about the subject.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "sentence": "The tokens a cut-short run used are still billed.",
+        "problem": "None of the cited statements (usage-limits-008, output-validation-001, usage-limits-003) mentions billing. The only nearby source text ('Token and cost limits are checked once a response has arrived and been billed') is about token and cost limits, not about a run stopped by `request_limit`, so this sentence adds an uncited claim and generalises it.",
+        "fix": "Delete the sentence. The cost is already stated in the sentence before it: 'a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.'"
+      }
+    ],
+    "notes": "Story (walkthrough): step 1 shows a situation, not a definition. The bank support agent appears in every step. The problem of plain text comes before output types. Step 8 answers the opening question (a trusted `SupportOutput`, and a run that cannot go on forever because it raises `UsageLimitExceeded`) and names a cost. Step 8 does not mention the custom validator from the stated answer, but the question is still answered. Background passages (steps 2, 3 and 5) are general, have no numbers or API names and contradict nothing. Every step's narration is null, so the narration check (rule 5) could not be run. Re-check it once narration exists. Minor points not flagged: steps 5 and 6 repeat the same retry-budget sentence, which weakens 'one new idea per step'. Step 6 says the budget 'can be set on the agent' but leaves out that it can also be set per run or per output tool, which is incomplete but not misleading. 'The picture changes first' cannot be checked from the packs. The step 2 claim that `SupportOutput` is a Pydantic model is backed by the docs-index annotation ('This Pydantic model is used to constrain the structured data returned by the agent'), not by the cited statement. Consider citing it."
+  }
+}

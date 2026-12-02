@@ -1,0 +1,41 @@
+/* Sample step 1 - layout only. Positions are ground centres on the isometric grid.
+   Compact stage: 336 x 392, node 76 wide, 7 cell pitch = 125.2 x 62.6.
+   Wide stage:    806 x 522, node 104 wide, 7 cell pitch = 171.5 x 85.75. */
+
+/* compact (phone and narrow columns): the chain zigzags down */
+.n-user{left:42px;top:70px}
+.n-agent{left:167.2px;top:132.6px}
+.n-guard{left:42px;top:195.2px}
+.n-tool{left:167.2px;top:257.8px}
+.n-ext{left:42px;top:320.4px}
+.n-budget{left:292.4px;top:195.2px}
+.c-1{left:104.6px;top:82px}
+.c-2{left:104px;top:142px}
+.c-3{left:114px;top:208px}
+.c-4{left:106px;top:270px}
+.m1{--fx:64px;--fy:81px;--tx:126.2px;--ty:112.1px}
+.m2{--fx:145.2px;--fy:143.6px;--tx:83px;--ty:174.7px}
+.m3{--fx:64px;--fy:206.2px;--tx:126.2px;--ty:237.3px}
+.m4{--fx:145.2px;--fy:268.8px;--tx:83px;--ty:299.9px}
+.m5{--fx:83px;--fy:299.9px;--tx:145.2px;--ty:268.8px}
+.m6{--fx:126.2px;--fy:112.1px;--tx:64px;--ty:81px}
+.d1{--fx:90px;--fy:112px;--tx:175.5px;--ty:154.75px}
+.d2{--fx:261.5px;--fy:197.75px;--tx:347px;--ty:240.5px}
+.d3{--fx:433px;--fy:283.5px;--tx:518.5px;--ty:326.25px}
+.d4{--fx:604.5px;--fy:369.25px;--tx:690px;--ty:412px}
+.d5{--fx:690px;--fy:412px;--tx:604.5px;--ty:369.25px}
+.d6{--fx:175.5px;--fy:154.75px;--tx:90px;--ty:112px}
+
+/* wide (desktop): one straight chain, budget behind the agent */
+@container lkstage (min-width:830px){
+  .n-user{left:60px;top:97px}
+  .n-agent{left:231.5px;top:182.75px}
+  .n-guard{left:403px;top:268.5px}
+  .n-tool{left:574.5px;top:354.25px}
+  .n-ext{left:746px;top:440px}
+  .n-budget{left:403px;top:97px}
+  .c-1{left:145.75px;top:118px}
+  .c-2{left:317.25px;top:203.6px}
+  .c-3{left:488.75px;top:289.4px}
+  .c-4{left:660.25px;top:375.1px}
+}

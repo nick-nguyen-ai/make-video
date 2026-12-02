@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player page components</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/85b41bbf803fd8953ab10b3a7150e68e") format("truetype");font-weight:700;font-style:normal}
+.pc-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pc-col>.ps-thead{margin-top:16px}
+.pc-col>.ps-thead:first-child{margin-top:0}
+.pc-panel{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1440px; min-height: 3300px">
+<h1 class="ps-h1">Page components</h1>
+<p class="ps-lede">Everything in the explanation column, redrawn for the Player layout: square panels, thin grey lines, black or yellow fills for emphasis. Each one works at the 384 px desktop column and at phone width, with no script. Freshness states differ by icon and border, not by colour alone.</p>
+
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div class="pp-theme ps-sec" data-theme="{{th.id}}" style="padding: 28px; border: 1px solid var(--line)">
+<p class="pp-label" style="margin-bottom: 18px">{{th.name}}</p>
+<div class="ps-cols" style="grid-template-columns: repeat(3, minmax(0, 384px)); gap: 40px; justify-content: start; align-items: start">
+
+<div class="pc-col">
+<p class="ps-thead">Step card and Back / Next</p>
+<div class="pc-panel" style="display: flex; flex-direction: column; gap: 12px">
+<div class="pp-guidehead"><p class="pp-label" style="color: var(--ink)">Step 3 / 4</p><span class="pp-tagk">How it works</span></div>
+<h2 class="pp-title">The guardrail checks the call</h2>
+<div class="pp-body"><p>The call goes to the guardrail before anything runs.</p><p>It is allowed, so it may go on.</p></div>
+<div class="pp-key"><p class="pp-label">Key idea</p><p>Check before acting, not after.</p></div>
+<div class="pp-nav"><button class="pp-btn" type="button"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button><button class="pp-btn pp-btn-next" type="button">Next: No answer<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button></div>
+</div>
+<p class="ps-thead">Background passage</p>
+<p class="pp-bg" style="margin: 0"><b>General background, not from the source</b>Checking a request before the part that acts on it is an old pattern.</p>
+<p class="ps-thead">Callouts - key idea, warning, example</p>
+<div class="pp-key" style="margin-top: 0"><p class="pp-label">Key idea</p><p>A tool call is a proposal until something lets it through.</p></div>
+<div class="pc-panel" style="border: 2px solid var(--ink); padding: 12px 14px; display: flex; gap: 10px"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="color: var(--fail); margin-top: 2px"><path d="M8 2.5L14.5 13.5h-13zM8 6.5v3.5M8 11.8v.2"></path></svg><div><p class="pp-label" style="color: var(--ink)">Warning</p><p style="margin: 2px 0 0; font-size: 15px; color: var(--body)">Checking only the reply is too late for a tool that has already changed something.</p></div></div>
+<div class="pc-panel" style="padding: 12px 14px; display: flex; gap: 10px; border-left: 4px solid var(--ink)"><div><p class="pp-label">Example</p><p style="margin: 2px 0 0; font-size: 15px; color: var(--body)">The agent asks to delete a record. The rule says this tool may only read, so the call stops.</p></div></div>
+</div>
+
+<div class="pc-col">
+<p class="ps-thead">Code panel with highlighted lines</p>
+<div><p class="pp-label" style="margin-bottom: 8px">The guardrail rule</p>
+<pre class="pp-code"><span class="pp-cl"><i>1</i><span><span class="pp-kw">def</span> check(call, rules):</span></span><span class="pp-cl"><i>2</i><span>    <span class="pp-kw">if</span> call.tool <span class="pp-kw">not in</span> rules.allowed:</span></span><span class="pp-cl"><i>3</i><span>        <span class="pp-kw">return</span> Blocked(<span class="pp-cm">"not allowed"</span>)</span></span><span class="pp-cl is-on"><i>4</i><span>    <span class="pp-kw">return</span> Allowed()</span></span></pre></div>
+<p class="ps-thead">Terminal panel</p>
+<div><p class="pp-label" style="margin-bottom: 8px">Terminal</p>
+<pre class="pp-code"><span class="pp-cl"><span><span class="pp-cm">$</span> run-example --step 4</span></span><span class="pp-cl"><span><span class="pp-cm">guardrail</span>  allowed</span></span><span class="pp-cl"><span><span class="pp-cm">tool</span>       fetching order</span></span><span class="pp-cl"><span><span class="pp-cm">tool</span>       <span class="pp-kw">failed: no answer</span></span></span></pre></div>
+<p class="ps-thead">Configuration file panel</p>
+<div><p class="pp-label" style="margin-bottom: 8px">guardrail.yaml</p>
+<pre class="pp-code"><span class="pp-cl"><i>1</i><span><span class="pp-kw">guardrail</span>:</span></span><span class="pp-cl"><i>2</i><span>  <span class="pp-kw">allowed_tools</span>:</span></span><span class="pp-cl"><i>3</i><span>    - lookup_order</span></span><span class="pp-cl is-on"><i>4</i><span>  <span class="pp-kw">on_block</span>: tell_agent</span></span><span class="pp-cl"><i>5</i><span>  <span class="pp-kw">timeout</span>: 5</span></span></pre></div>
+<p class="ps-thead">Facts table</p>
+<table class="pp-facts">
+<tr><th>Proposed by</th><td><b>the agent</b></td></tr>
+<tr><th>Checked by</th><td><b>the guardrail</b></td></tr>
+<tr class="is-new"><th>Decision</th><td><b>allowed</b></td></tr>
+<tr><th>Tool result</th><td><b class="is-empty">-</b></td></tr>
+</table>
+<p class="ps-thead">Metrics strip</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--panel)">
+<div style="padding: 10px 12px"><b style="display: block; font: 700 22px/1.2 var(--mono)">[N]</b><span style="font-size: 12px; color: var(--muted)">Model requests</span></div>
+<div style="padding: 10px 12px; border-left: 1px solid var(--line); background: var(--yellow-tint)"><b style="display: block; font: 700 22px/1.2 var(--mono)">[N]</b><span style="font-size: 12px; color: var(--muted)">Tool calls</span></div>
+<div style="padding: 10px 12px; border-left: 1px solid var(--line)"><b style="display: block; font: 700 22px/1.2 var(--mono)">[N]</b><span style="font-size: 12px; color: var(--muted)">Checks passed</span></div>
+</div>
+<p class="ps-thead">"You'll learn" checklist</p>
+<ul class="pp-learn">
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>Who proposes a tool call</li>
+<li><span class="pp-tick"></span>What happens when an outside part fails</li>
+</ul>
+</div>
+
+<div class="pc-col">
+<p class="ps-thead">Course sidebar (desktop rail)</p>
+<ol class="pp-steps" style="display: block; background: var(--panel); border: 1px solid var(--line)">
+<li class="is-done"><button type="button"><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The request</button></li>
+<li class="is-here"><button type="button" aria-current="step"><span class="pp-num">2</span>A tool call</button></li>
+<li><button type="button"><span class="pp-num">3</span>The check</button></li>
+</ol>
+<p class="ps-thead">Step progress (phone)</p>
+<div class="pp-prog" style="margin: 0"><span class="is-done"></span><span class="is-here"></span><span></span><span></span></div>
+<p class="ps-thead">Source stamp</p>
+<div class="pp-stamp"><b>Source</b><span>[SOURCE NAME] - version [VERSION] - checked [DATE]</span></div>
+<p class="ps-thead">Freshness badges</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="pp-badge pp-badge-current"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.3 8.2l1.9 1.9 3.5-3.8"></path></svg>Current</span>
+<span class="pp-badge pp-badge-review"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 5v3l2 1.2"></path></svg>Under review</span>
+<span class="pp-badge pp-badge-partly"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 2.5v11"></path><path class="pp-ic-fill" d="M8 2.5a5.5 5.5 0 0 1 0 11z"></path></svg>Partly outdated</span>
+<span class="pp-badge pp-badge-withdrawn"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4"></path></svg><span>Withdrawn</span></span>
+</div>
+<p class="ps-thead">Quarantine notice</p>
+<div class="pp-quar" role="alert"><div class="pp-quar-h"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M4.2 4.2l7.6 7.6"></path></svg>This step is quarantined</div><p>Its source was withdrawn on [DATE]. Learners do not see it until someone checks it against [SOURCE NAME].</p></div>
+<p class="ps-thead">Sources drawer</p>
+<section class="pp-drawer" aria-label="Source for this step">
+<div class="pp-drawer-h"><b>Where this step comes from</b><button class="pp-btn" type="button" aria-label="Close" style="height: 36px; padding: 0 10px"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button></div>
+<blockquote class="pp-quote">[QUOTED PASSAGE FROM THE SOURCE. The words this step relies on are <mark>marked like this</mark>.]</blockquote>
+<div style="padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px"><div class="pp-stamp"><b>Source</b><span>[SOURCE NAME] - [SECTION] - checked [DATE]</span></div><a class="pp-link" href="#source" style="font-size: 14px">Open the full source</a></div>
+</section>
+<p class="ps-thead">Quiz item</p>
+<form class="pp-quiz pc-panel">
+<fieldset>
+<legend>What does the tool return when the outside system does not answer?</legend>
+<label class="pp-opt"><input type="radio" name="{{th.q}}">The last result it saw</label>
+<label class="pp-opt is-right"><input type="radio" name="{{th.q}}" checked>A failure, with the reason</label>
+<label class="pp-opt"><input type="radio" name="{{th.q}}">Nothing, it waits for ever</label>
+</fieldset>
+<p class="pp-fb"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5"></path></svg>Right. The agent gets a failure it can act on.</p>
+</form>
+</div>
+
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+return { themes: [{ id: 'light', name: 'Light theme', q: 'quiz-light' }, { id: 'dark', name: 'Dark theme', q: 'quiz-dark' }] };
+}
+}
+</script>
+</body>
+</html>

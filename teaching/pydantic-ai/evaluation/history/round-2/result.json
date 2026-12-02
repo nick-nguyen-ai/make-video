@@ -1,0 +1,44 @@
+{
+  "accuracy": {
+    "count": 18,
+    "of": 18,
+    "rate": 1.0
+  },
+  "coverage": {
+    "count": 18,
+    "of": 19,
+    "rate": 0.9473684210526315
+  },
+  "abstention": {
+    "count": 4,
+    "of": 4,
+    "rate": 1.0
+  },
+  "end_to_end": {
+    "count": 18,
+    "of": 19,
+    "rate": 0.9473684210526315
+  },
+  "critical": {
+    "count": 10,
+    "of": 11,
+    "rate": 0.9090909090909091
+  },
+  "planted": {
+    "count": 3,
+    "of": 3,
+    "rate": 1.0
+  },
+  "misses": [
+    "q06"
+  ],
+  "checks": {
+    "accuracy": "pass",
+    "coverage": "fail",
+    "abstention": "pass",
+    "critical": "fail",
+    "planted": "pass"
+  },
+  "scored": "2026-11-28",
+  "passed": false
+}

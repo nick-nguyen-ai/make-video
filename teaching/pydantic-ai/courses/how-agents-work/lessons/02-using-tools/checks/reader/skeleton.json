@@ -1,0 +1,107 @@
+[
+  {
+    "id": "step 1",
+    "scope": "step",
+    "step": 1,
+    "title": "The model has no dice",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 2",
+    "scope": "step",
+    "step": 2,
+    "title": "A tool is a function",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 3",
+    "scope": "step",
+    "step": 3,
+    "title": "Register the tool",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 4",
+    "scope": "step",
+    "step": 4,
+    "title": "The model asks",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 5",
+    "scope": "step",
+    "step": 5,
+    "title": "The agent rolls",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 6",
+    "scope": "step",
+    "step": 6,
+    "title": "Round again",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 7",
+    "scope": "step",
+    "step": 7,
+    "title": "The final response",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "step 8",
+    "scope": "step",
+    "step": 8,
+    "title": "When a dice call goes wrong",
+    "answers": {
+      "R2": "",
+      "R3": ""
+    },
+    "problems": []
+  },
+  {
+    "id": "lesson",
+    "scope": "once",
+    "opening_answer": "",
+    "check_answers": [
+      "",
+      "",
+      ""
+    ],
+    "answers": {
+      "R1": ""
+    },
+    "quotes": {
+      "R1": ""
+    },
+    "problems": []
+  }
+]

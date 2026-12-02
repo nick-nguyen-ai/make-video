@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson Kit usage guide</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+.gd-rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.gd-rules b{color:var(--ink)}
+.gd-pair{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--panel);border:1px solid var(--line)}
+.gd-pair h3{margin:0;font-size:17px}
+.gd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gd-mini{position:relative;height:190px;border:1px solid var(--line)}
+.gd-cap{display:flex;align-items:center;gap:6px;font:700 12px/1 var(--font);letter-spacing:.08em;text-transform:uppercase}
+.gd-cap.is-do{color:var(--ok)}
+.gd-cap.is-dont{color:var(--fail)}
+.gd-pair p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+.gd-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.gd-num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--on-ink);font:700 13px/28px var(--font);text-align:center}
+.gd-step p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:var(--body)}
+.gd-step code,.gd-rules code{font:12.5px/1.4 var(--mono);color:var(--ink)}
+.gd-mini .nd .tag{font-size:10.5px;padding:2px 7px}
+</style>
+</helmet>
+<div class="pp-root ps" data-theme="light" style="width: 1440px; min-height: 2280px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<h1 class="ps-h1">Usage guide</h1>
+<p class="ps-lede">How to build a lesson step from the kit: where parts go, how text sits, what moves and when, how to choose parts and lines, and how to add a component without inventing a new shape.</p>
+
+<div class="ps-cols ps-sec" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px">
+<section>
+<h2 class="ps-h2">Grid</h2>
+<ol class="gd-rules">
+<li><b>One footprint.</b> Every part stands on a 2 by 2 cell footprint. Lanes and pipeline tracks take 3 by 2; boundary areas stretch to whole cells and sit under what they hold.</li>
+<li><b>Two ground directions.</b> Neighbours sit along the 2 to 1 diagonals. On desktop the step between neighbours is 190 by 95 px, on a phone 130 by 65 px.</li>
+<li><b>Room for text.</b> Leave a full step between parts joined by a labelled line, so the label has its own space.</li>
+<li><b>Reading order.</b> The story runs from upper left to lower right. Whoever starts the step sits furthest up and left.</li>
+<li><b>Keep the map.</b> A part never moves between steps. It enters, goes idle, or leaves; its place stays the same.</li>
+</ol>
+</section>
+<section>
+<h2 class="ps-h2">Labels and text</h2>
+<ol class="gd-rules">
+<li><b>Name tags</b> sit under the part, centred, one line, at most 18 characters. Use the lesson's word, not the component id.</li>
+<li><b>Line labels</b> are pills 16 px off the line, a third of the way along, on the side with free space. Never on the line, a corner or a crossing.</li>
+<li><b>Notes</b> are solid pills beside a part: left, right or above. Black by default, green for success, red for failure. Three to five words.</li>
+<li><b>Phone text is shorter.</b> Write a short form for every label and note: "call" for "call lookup_order".</li>
+<li><b>Nothing touches.</b> Text keeps at least 6 px from any part, line, badge or other text, in every state. The check is done at both widths.</li>
+</ol>
+</section>
+<section>
+<h2 class="ps-h2">Motion</h2>
+<ol class="gd-rules">
+<li><b>One thing moves at a time.</b> A step brings parts in, or it sends packets. Never both at once.</li>
+<li><b>One pad.</b> Exactly one part is active. When a packet arrives, the pad moves to the receiver.</li>
+<li><b>Packets ride lines.</b> A packet never crosses open canvas. A reply waits until the request has arrived.</li>
+<li><b>Failure is slower.</b> A failure packet takes 300 ms a cell instead of 220, and the part it reaches shakes once.</li>
+<li><b>Reduced motion.</b> Packets appear at the receiver and states switch without travel, rise or shake.</li>
+</ol>
+</section>
+</div>
+
+<div class="ps-cols ps-sec" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<section>
+<h2 class="ps-h2">Choosing parts and lines</h2>
+<ol class="gd-rules">
+<li><b>Start from the nouns.</b> Match each thing the source names against <code>represents</code> and <code>aliases</code> in components.json, and product names such as Redis or Kafka against <code>known_as</code>. If two match, read <code>confused_with</code>: its sentence says which one to pick.</li>
+<li><b>Then the verbs.</b> Match what happens against <code>suits</code>, and check <code>not_for</code> before you commit.</li>
+<li><b>Lines from how the sender waits.</b> Waits for an answer: call and reply. Does not wait: one-way message. Keeps flowing: stream. Leaves our system: call to outside our control. Only needs the other part to be up, nothing sent: depends on. Keeps a second copy of the data: copy.</li>
+<li><b>Numbers go on lanes and trays.</b> When the source gives a count (1 of 3 tries used, 5 messages so far), set <code>count</code> and <code>of</code> on the lane or tray: up to 8 show as slots, more as a chip in the name tag.</li>
+<li><b>Yellow is earned.</b> Use the yellow, dashed treatment only for parts the source says someone else runs.</li>
+<li><b>Introduce in order.</b> <code>level_note</code> names what the reader must know first. Do not show a part before its prerequisites.</li>
+</ol>
+</section>
+<section>
+<h2 class="ps-h2">Adding a component</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="gd-step"><span class="gd-num">1</span><div><b>Pick the base shape by meaning.</b><p>Does work: block. Hosts others: tall block. Stores: cylinder. Waits or is kept in order: lane. Counts or budgets: tray. Lets through or blocks: gate. Written content: document. One value: cube. If none fits, stop and raise it: a new base shape needs a review.</p></div></div>
+<div class="gd-step"><span class="gd-num">2</span><div><b>Draw one glyph.</b><p>24 unit grid, 2 unit margin, one stroke weight, round joins, no fills except dots. It must read in black at 24 px and differ from every glyph in the same domain.</p></div></div>
+<div class="gd-step"><span class="gd-num">3</span><div><b>Add it to the library and the catalogue.</b><p>Put the glyph in PlayerDefs as <code>g-name</code> and add one row to catalogue.json: id, domain, base, glyph, face, and what the glyph looks like.</p></div></div>
+<div class="gd-step"><span class="gd-num">4</span><div><b>Write its metadata.</b><p>One entry in the shape of the others, written for a reader who cannot see it. Link close neighbours both ways in <code>confused_with</code>.</p></div></div>
+<div class="gd-step"><span class="gd-num">5</span><div><b>Run the checks.</b><p><code>python merge.py --write --back</code> must end with no missing links and no rule problems. Then look at the card in the catalogue in both themes.</p></div></div>
+</div>
+</section>
+</div>
+
+<section class="ps-sec">
+<h2 class="ps-h2">Do and don't</h2>
+<div class="ps-cols" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<div class="gd-pair">
+<h3>One part is active</h3>
+<div class="gd-two">
+<div><p class="gd-cap is-do">Do</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call is-on"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g></svg>
+<div class="nd is-active" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Agent, active"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Tool"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-wrench" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Tool</span></div>
+</div></div>
+<div><p class="gd-cap is-dont">Don't</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call is-on"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g></svg>
+<div class="nd is-active" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Agent, active"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+<div class="nd is-active" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white is-active" viewBox="-20 -28 168 176" role="img" aria-label="Tool, also active"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-wrench" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Tool</span></div>
+</div></div>
+</div>
+<p>Two pads split the reader's eye. Move the pad to the receiver when the packet lands.</p>
+</div>
+
+<div class="gd-pair">
+<h3>Labels sit beside the line</h3>
+<div class="gd-two">
+<div><p class="gd-cap is-do">Do</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call is-on"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Service"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Service</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Database"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-table" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Database</span></div>
+<span class="lbl" style="left: 168px; top: 86px"><i></i>query</span>
+</div></div>
+<div><p class="gd-cap is-dont">Don't</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call is-on"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Service"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Service</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Database"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-table" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Database</span></div>
+<span class="lbl" style="left: 142px; top: 108px"><i></i>query</span>
+</div></div>
+</div>
+<p>A label on top of its line hides the line style and the packet. Keep it 16 px off, on the side with room.</p>
+</div>
+
+<div class="gd-pair">
+<h3>Yellow means "not ours"</h3>
+<div class="gd-two">
+<div><p class="gd-cap is-do">Do</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-ext"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Agent"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-yellow pl-outside" viewBox="-20 -28 168 176" role="img" aria-label="Hosted model, outside our control"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-neural-nodes" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Hosted model</span></div>
+</div></div>
+<div><p class="gd-cap is-dont">Don't</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-yellow" viewBox="-20 -28 168 176" role="img" aria-label="Agent painted yellow for emphasis"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Hosted model drawn as our own"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-neural-nodes" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Hosted model</span></div>
+</div></div>
+</div>
+<p>Yellow faces say someone else runs this part. To make our own part stand out, make it active instead.</p>
+</div>
+
+<div class="gd-pair">
+<h3>Keep unused lines as ghosts</h3>
+<div class="gd-two">
+<div><p class="gd-cap is-do">Do</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln is-ghost"><path class="ln-p" d="M106 90.5L178 126.5"></path></g></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Service"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Service</span></div>
+<div class="nd is-dim" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white is-dim" viewBox="-20 -28 168 176" role="img" aria-label="Cache, not in this step"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-bolt" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Cache</span></div>
+</div></div>
+<div><p class="gd-cap is-dont">Don't</p><div class="pp-stage gd-mini">
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Service"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-cog" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Service</span></div>
+<div class="nd is-dim" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white is-dim" viewBox="-20 -28 168 176" role="img" aria-label="Cache, with its line removed"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cyl"></use><use href="#g-bolt" class="pl-s-cyl"></use><use href="#pl-xmark" class="pl-s-cyl"></use><use href="#pl-badge"></use></svg><span class="tag">Cache</span></div>
+</div></div>
+</div>
+<p>Deleting a line between steps makes the system look as if it changed. Fade it to a ghost and keep the map stable.</p>
+</div>
+
+<div class="gd-pair">
+<h3>Short name tags</h3>
+<div class="gd-two">
+<div><p class="gd-cap is-do">Do</p><div class="pp-stage gd-mini">
+<div class="nd" style="--nw: 84px; left: 150px; top: 110px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Guardrail"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-gate"></use><use href="#g-shield-check" class="pl-s-gate"></use><use href="#pl-xmark" class="pl-s-gate"></use><use href="#pl-badge"></use></svg><span class="tag">Guardrail</span></div>
+</div></div>
+<div><p class="gd-cap is-dont">Don't</p><div class="pp-stage gd-mini">
+<div class="nd" style="--nw: 84px; left: 150px; top: 110px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Guardrail with a long name"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-gate"></use><use href="#g-shield-check" class="pl-s-gate"></use><use href="#pl-xmark" class="pl-s-gate"></use><use href="#pl-badge"></use></svg><span class="tag">The guardrail that checks every call</span></div>
+</div></div>
+</div>
+<p>A tag names the part in one or two words. Explanations belong in the step card, where there is room for them.</p>
+</div>
+
+<div class="gd-pair">
+<h3>Packets ride the line</h3>
+<div class="gd-two">
+<div><p class="gd-cap is-do">Do</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call is-on"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g><use href="#pk-req" transform="translate(142 108.5)"></use></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-pale" viewBox="-20 -28 168 176" role="img" aria-label="User"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-person"></use><use href="#g-speech-bubble" class="pl-s-person"></use><use href="#pl-xmark" class="pl-s-person"></use><use href="#pl-badge"></use></svg><span class="tag">User</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Agent"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+</div></div>
+<div><p class="gd-cap is-dont">Don't</p><div class="pp-stage gd-mini">
+<svg class="links" viewBox="0 0 300 190" aria-hidden="true"><g class="ln ln-call"><path class="ln-p" d="M114.9 95L169.1 122"></path><use href="#ah" transform="translate(178 126.5) rotate(26.57)"></use><use href="#ah" transform="translate(106 90.5) rotate(-153.43)"></use></g><use href="#pk-req" transform="translate(212 52)"></use></svg>
+<div class="nd" style="--nw: 84px; left: 85px; top: 80px"><svg class="pl pl-f-pale" viewBox="-20 -28 168 176" role="img" aria-label="User"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-person"></use><use href="#g-speech-bubble" class="pl-s-person"></use><use href="#pl-xmark" class="pl-s-person"></use><use href="#pl-badge"></use></svg><span class="tag">User</span></div>
+<div class="nd" style="--nw: 84px; left: 215px; top: 145px"><svg class="pl pl-f-white" viewBox="-20 -28 168 176" role="img" aria-label="Agent"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+</div></div>
+</div>
+<p>A packet that cuts across the canvas suggests a link that does not exist. It always travels along a drawn line.</p>
+</div>
+
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2280}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

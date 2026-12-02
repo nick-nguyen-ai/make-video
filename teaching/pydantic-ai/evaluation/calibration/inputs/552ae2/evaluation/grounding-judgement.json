@@ -1,0 +1,36 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "MEANING",
+        "sentence": "In the dice game, after the tool results are returned, the agent constructs the final response and sends it to the LLM.",
+        "problem": "The roles are reversed. The cited statement tool-call-loop-005 and the source diagram (docs-tools lines 84-86: 'Note over LLM: LLM constructs final response', 'LLM ->> Agent: ModelResponse') say the LLM constructs the final response and sends it to the agent. As written, the sentence teaches the opposite of the mechanism the lesson is about and contradicts the step 4 note 'The model decides. The agent does the work.'",
+        "fix": "In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent."
+      },
+      {
+        "step": 3,
+        "dimension": "MEANING",
+        "sentence": "That is how the model learns what the dice function is for.",
+        "problem": "Added inference. The cited statement function-tools-007 says only that the docstring is passed to the LLM as the tool's description. 'That is how' presents the docstring as the one way the model learns about the tool. The source paragraph (docs-index lines 35-36) also says the function's arguments become the tool schema passed to the LLM, and parameter descriptions are taken from the docstring.",
+        "fix": "So the docstring of the dice function becomes the description the model receives for that tool."
+      },
+      {
+        "step": 8,
+        "dimension": "CONDITIONS",
+        "sentence": "The default retry count is 1.",
+        "problem": "A qualifier was dropped. The source (docs-agent line 59) says 'The default retry count is **1** but can be altered', and the quote cited in tool-retries-003 itself ends with 'but can be altered for the [entire agent]'. Without it a beginner reads 1 as a fixed limit.",
+        "fix": "The default retry count is 1, but it can be changed."
+      },
+      {
+        "step": 8,
+        "dimension": "OMISSIONS",
+        "sentence": "The model's decisions are stochastic, which compounds through the loop.",
+        "problem": "This sentence is the lesson's closing limit, but it leaves out what the limit means. The source paragraph (docs-agent line 67) says that because of this, behaviour is much harder to predict by reading the code, and you need to actually see what happened. A beginner is not told what 'compounds through the loop' costs, so the walkthrough rule 'names a limit or cost' is only half met. The fix needs the cited statement extended to cover the prediction sentence of the same paragraph.",
+        "fix": "The model's decisions are stochastic, and that compounds through the loop as it calls tools and reasons again. So you cannot predict a run just by reading the code; you need to see what happened."
+      }
+    ],
+    "notes": "Every other cited sentence matches its statement and source paragraph. Background passages (steps 1, 3, 8) are general, have no numbers or API names, and contradict nothing. Narration is null for every step, so there was nothing to check under NARRATION; it will need checking once it is written. Story: step 1 shows a situation (the dice game needs a real roll), the problem comes before tools are introduced, and the dice game is carried through all eight steps. After the step 7 and step 8 fixes, the last step answers the opening question (the model asks, the agent runs the tool) and names a limit with its cost. The 'picture changes first' rule could not be checked because the pack contains no visual description."
+  }
+}

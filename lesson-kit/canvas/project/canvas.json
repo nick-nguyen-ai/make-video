@@ -1,0 +1,49 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-28T09:00:00Z"},
+  "title": "Lesson Kit",
+  "launch": {"view": "canvas", "page": "player"},
+  "pages": [
+    {"id": "player", "name": "Player (current direction)"},
+    {"id": "paper", "name": "Paper and coral (withdrawn)"}
+  ],
+  "boards": {
+    "PTokens.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 2480, "title": "Player foundations - tokens, fonts, shape language, motion", "page": "player"},
+    "PShapes.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1960, "title": "Base shapes - 14 silhouettes, every state, both themes", "page": "player"},
+    "PSamples.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1480, "title": "Fifteen sample components, one per domain", "page": "player"},
+    "PConnections.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 2160, "title": "Connections and packets", "page": "player"},
+    "Player.dc.html": {"x": 0, "y": 2840, "w": 1440, "h": 900, "title": "Player page - desktop, normal step", "page": "player", "is_interactive": true},
+    "PlayerFail.dc.html": {"x": 1520, "y": 2840, "w": 1440, "h": 900, "title": "Player page - desktop, failure step", "page": "player", "is_interactive": true},
+    "PlayerPhone.dc.html": {"x": 3040, "y": 2840, "w": 400, "h": 1760, "title": "Player page - phone, normal step", "page": "player", "is_interactive": true},
+    "PlayerPhoneFail.dc.html": {"x": 3520, "y": 2840, "w": 400, "h": 1760, "title": "Player page - phone, failure step", "page": "player", "is_interactive": true},
+    "PlayerDark.dc.html": {"x": 4000, "y": 2840, "w": 1440, "h": 900, "title": "Player page - desktop, dark theme", "page": "player", "is_interactive": true},
+    "SampleCI.dc.html": {"x": 5520, "y": 2840, "w": 1440, "h": 900, "title": "Sample step 2 - pull request to production, desktop", "page": "player", "is_interactive": true},
+    "SampleCIPhone.dc.html": {"x": 7040, "y": 2840, "w": 400, "h": 1760, "title": "Sample step 2 - phone", "page": "player", "is_interactive": true},
+    "SampleReq.dc.html": {"x": 7520, "y": 2840, "w": 1440, "h": 900, "title": "Sample step 3 - one request end to end, desktop", "page": "player", "is_interactive": true},
+    "SampleReqPhone.dc.html": {"x": 9040, "y": 2840, "w": 400, "h": 1760, "title": "Sample step 3 - phone", "page": "player", "is_interactive": true},
+    "PGuide.dc.html": {"x": 3200, "y": 4980, "w": 1440, "h": 2280, "title": "Usage guide", "page": "player"},
+    "PPages.dc.html": {"x": 0, "y": 4980, "w": 1440, "h": 3300, "title": "Page components - both themes", "page": "player"},
+    "PNote.dc.html": {"x": 1520, "y": 4980, "w": 1040, "h": 1500, "title": "What changed from the first direction, and why", "page": "player"},
+    "PlayerDefs.dc.html": {"x": 2640, "y": 4980, "w": 480, "h": 160, "title": "Shared drawing library", "page": "player"},
+    "PAdditions.dc.html": {"x": 4720, "y": 4980, "w": 1440, "h": 4500, "title": "Additions - four components, count on lanes and trays, two lines, product names", "page": "player"},
+    "PGallery.dc.html": {"x": 0, "y": 9900, "w": 2880, "h": 5600, "title": "Catalogue - domains 1 to 8, both themes", "page": "player"},
+    "PGallery2.dc.html": {"x": 2960, "y": 9900, "w": 2880, "h": 5100, "title": "Catalogue - domains 9 to 15, both themes", "page": "player"},
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 2420, "title": "Foundations - tokens, type, grid, motion", "page": "paper"},
+    "Shapes.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1800, "title": "Base shapes - 14 silhouettes, all states", "page": "paper"},
+    "Gallery.dc.html": {"x": 3040, "y": 0, "w": 2880, "h": 3900, "title": "Gallery - domains 1 to 8, glyphs and components", "page": "paper"},
+    "Gallery2.dc.html": {"x": 6000, "y": 0, "w": 2880, "h": 4000, "title": "Gallery - domains 9 to 15, glyphs and components", "page": "paper"},
+    "Pages.dc.html": {"x": 8960, "y": 0, "w": 2880, "h": 1660, "title": "Page components - both themes", "page": "paper"},
+    "Step1.dc.html": {"x": 0, "y": 2840, "w": 1400, "h": 684, "title": "Sample step 1 - desktop", "expand": "fill", "is_interactive": true, "page": "paper"},
+    "Step1Phone.dc.html": {"x": 1480, "y": 2840, "w": 400, "h": 1200, "title": "Sample step 1 - phone", "is_interactive": true, "page": "paper"}
+  },
+  "order": ["PTokens.dc.html", "PShapes.dc.html", "PSamples.dc.html", "PConnections.dc.html", "Player.dc.html", "PlayerFail.dc.html", "PlayerPhone.dc.html", "PlayerPhoneFail.dc.html", "PlayerDark.dc.html", "SampleCI.dc.html", "SampleCIPhone.dc.html", "SampleReq.dc.html", "SampleReqPhone.dc.html", "PPages.dc.html", "PNote.dc.html", "PlayerDefs.dc.html", "PGuide.dc.html", "PAdditions.dc.html", "PGallery.dc.html", "PGallery2.dc.html", "Main.dc.html", "Shapes.dc.html", "Gallery.dc.html", "Gallery2.dc.html", "Pages.dc.html", "Step1.dc.html", "Step1Phone.dc.html"],
+  "notes": {
+    "p1": {"x": 0, "y": -300, "text": "Player - foundations, base shapes, samples, connections", "kind": "title1", "maxW": 6000, "page": "player"},
+    "p2": {"x": 0, "y": 2540, "text": "Sample steps - guardrail (normal and failure), pull request to production, one request end to end", "kind": "title1", "maxW": 9440, "page": "player"},
+    "p3": {"x": 0, "y": 4680, "text": "Page components, change note, drawing library, usage guide, additions", "kind": "title1", "maxW": 6160, "page": "player"},
+    "p4": {"x": 0, "y": 9600, "text": "The full catalogue - 156 components", "kind": "title1", "maxW": 5840, "page": "player"},
+    "t1": {"x": 0, "y": -300, "text": "Lesson Kit - foundations, base shapes, gallery, page components", "kind": "title1", "maxW": 11840, "page": "paper"},
+    "t2": {"x": 0, "y": 2540, "text": "Sample step 1 - an agent calling a tool behind a guardrail", "kind": "title1", "maxW": 1880, "page": "paper"}
+  },
+  "designSystems": []
+}

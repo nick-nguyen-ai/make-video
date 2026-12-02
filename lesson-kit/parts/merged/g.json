@@ -1,0 +1,2808 @@
+[
+  {
+    "id": "log",
+    "name": "Log",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "document",
+    "glyph": "log-lines",
+    "summary": "Timestamped text lines a program writes about what it did.",
+    "description": "A running record that a program writes as it works, one line per thing that happened. People search it afterwards to find out why something went wrong. It is written for debugging and is not proof of who did what. Picture a flat stack of sheets covered in short lines, each starting with a dot.",
+    "represents": [
+      "log",
+      "application log",
+      "log file",
+      "log line",
+      "log entry",
+      "service log"
+    ],
+    "aliases": [
+      "logs",
+      "log output",
+      "error log",
+      "debug output",
+      "event log",
+      "log message"
+    ],
+    "suits": [
+      "recording what a program just did",
+      "finding the cause of an error",
+      "searching for one failed request",
+      "showing a stack of error lines"
+    ],
+    "not_for": [
+      "a protected record of who did what and when (use audit-log)",
+      "one request followed across several services (use trace)",
+      "the steps of one model or agent run (use model-trace)",
+      "a number tracked over time (use metric)",
+      "ordered events that other programs read and replay (use stream)"
+    ],
+    "confused_with": [
+      {
+        "id": "audit-log",
+        "choose_this_when": "the lines are for debugging and may be dropped or rotated, not kept as proof of who did what"
+      },
+      {
+        "id": "trace",
+        "choose_this_when": "the lines are loose text from one program, not linked timings of one request across services"
+      },
+      {
+        "id": "model-trace",
+        "choose_this_when": "the lines are plain text from any program, not the nested steps of one model or agent run"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "the detail is in the words of each line, not in a number counted over time"
+      },
+      {
+        "id": "stream",
+        "choose_this_when": "the entries are text for people to debug with, not events other programs consume"
+      },
+      {
+        "id": "file",
+        "choose_this_when": "the content is a growing record of what happened, not a single piece of stored data"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "background-worker",
+        "dashboard",
+        "alert",
+        "trace",
+        "metric",
+        "on-call-person",
+        "search-index"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "dashboard"
+        ],
+        [
+          "service",
+          "on-call-person"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": []
+    },
+    "states": {
+      "active": "a new line is being written or read now",
+      "dim": "present but not part of this step",
+      "ok": "lines are arriving and show nothing unusual",
+      "error": "error lines are appearing or lines have stopped arriving"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service fails a request and sends an event to the log. The log shows error, and the on-call person next to it becomes active.",
+    "alt_text": "Log: a flat stack of sheets with a mark of four text lines, each starting with a dot",
+    "tags": [
+      "monitoring"
+    ]
+  },
+  {
+    "id": "metric",
+    "name": "Metric",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "cube",
+    "glyph": "pulse",
+    "summary": "One number about a running system, measured again and again over time.",
+    "description": "A single measured value, such as requests per second or error rate, recorded at regular moments. Dashboards draw it, alerts watch it and targets are judged against it. It says how much or how often, but not why. Picture one small cube with a line that has a single sharp peak, like a heartbeat.",
+    "represents": [
+      "metric",
+      "measurement",
+      "time series",
+      "counter",
+      "gauge",
+      "measured value"
+    ],
+    "aliases": [
+      "error rate",
+      "request rate",
+      "latency figure",
+      "data point",
+      "statistic",
+      "indicator",
+      "service level indicator"
+    ],
+    "suits": [
+      "showing a value rise or fall",
+      "counting requests or errors",
+      "crossing a threshold",
+      "feeding a chart"
+    ],
+    "not_for": [
+      "the screen that draws the numbers (use dashboard)",
+      "the target a number is held to (use service-level-objective)",
+      "a notification sent when a number goes wrong (use alert)",
+      "a spending limit that runs down (use token-budget)",
+      "text lines about single happenings (use log)",
+      "a status report a service gives about itself (use health-check)"
+    ],
+    "confused_with": [
+      {
+        "id": "dashboard",
+        "choose_this_when": "you mean the number itself, not the screen that draws it"
+      },
+      {
+        "id": "service-level-objective",
+        "choose_this_when": "you mean the measured value, not the target it is compared with"
+      },
+      {
+        "id": "token-budget",
+        "choose_this_when": "the number is only observed, and nothing is blocked when it runs out"
+      },
+      {
+        "id": "alert",
+        "choose_this_when": "the value is recorded all the time, whether or not anyone is told about it"
+      },
+      {
+        "id": "log",
+        "choose_this_when": "the signal is a number over time, not a line of text about one happening"
+      },
+      {
+        "id": "health-check",
+        "choose_this_when": "the value is a number on a scale, not a healthy or unhealthy answer"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "dashboard",
+        "alert",
+        "service-level-objective",
+        "log",
+        "trace",
+        "autoscaling-group"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "dashboard"
+        ],
+        [
+          "service",
+          "alert"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "dashboard",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "a new value is being recorded now",
+      "dim": "present but not part of this step",
+      "ok": "the value is inside its normal range",
+      "error": "the value is outside its normal range"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends an event to the metric after every request. The metric shows error when the failure count climbs, and an event travels on to the alert.",
+    "alt_text": "Metric: one small cube with a mark of a line with one sharp peak on top",
+    "tags": [
+      "monitoring"
+    ]
+  },
+  {
+    "id": "trace",
+    "name": "Trace",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "lane",
+    "glyph": "hops",
+    "summary": "The recorded path of one request as it passes through several services.",
+    "description": "A record that follows a single request from the first service to the last, with the time spent at each stop. It shows which service was slow or failed when many services take part in one answer. Each stop is one timed segment linked to the one that called it. Picture a long low lane with three dots in a row joined by arcs, like hops.",
+    "represents": [
+      "trace",
+      "distributed trace",
+      "request trace",
+      "span",
+      "end-to-end trace",
+      "call chain"
+    ],
+    "aliases": [
+      "distributed tracing",
+      "request journey",
+      "request timeline",
+      "hop record",
+      "trace span",
+      "service call path"
+    ],
+    "suits": [
+      "following one request across services",
+      "finding the slow service",
+      "showing where a request failed",
+      "comparing time spent at each hop"
+    ],
+    "not_for": [
+      "the steps of one model or agent run (use model-trace)",
+      "loose text lines from one program (use log)",
+      "a number summarised over many requests (use metric)",
+      "a protected record of who did what (use audit-log)"
+    ],
+    "confused_with": [
+      {
+        "id": "model-trace",
+        "choose_this_when": "it follows one request hopping between services, not the inner steps of one model or agent run"
+      },
+      {
+        "id": "log",
+        "choose_this_when": "the entries are linked and timed segments of one request, not separate text lines from one program"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "it describes a single request in detail, not a number summed over many requests"
+      },
+      {
+        "id": "audit-log",
+        "choose_this_when": "the purpose is finding where time or errors arose, not proving who did what"
+      },
+      {
+        "id": "stream",
+        "choose_this_when": "it is a record of one request kept for people to inspect, not a channel that carries events"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "api-gateway",
+        "dashboard",
+        "log",
+        "metric",
+        "on-call-person",
+        "load-balancer"
+      ],
+      "sits_between": [
+        [
+          "service",
+          "dashboard"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": []
+    },
+    "states": {
+      "active": "a new segment is being added now",
+      "dim": "present but not part of this step",
+      "ok": "every hop finished within its expected time",
+      "error": "one hop failed or took far too long"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and log. It helps to know api-gateway.",
+    "layout": {
+      "grid_size": [
+        3,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A request passes from the API gateway through two services, and each one sends an event to the trace. The trace shows error because the second service was slow.",
+    "alt_text": "Trace: a long low lane with a mark of three dots in a row joined by arcs",
+    "tags": [
+      "monitoring"
+    ]
+  },
+  {
+    "id": "alert",
+    "name": "Alert",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "cube",
+    "glyph": "bell",
+    "summary": "A notification sent to a person when a measurement breaks a rule.",
+    "description": "A message that fires on its own when a watched value crosses a limit, so nobody has to be looking at a screen. It reaches the person on duty and tells them what is wrong and where. Its whole meaning is that something has gone wrong. Picture one small red cube with a bell on top.",
+    "represents": [
+      "alert",
+      "alarm",
+      "pager notification",
+      "incident alert",
+      "threshold breach",
+      "alerting rule"
+    ],
+    "aliases": [
+      "notification",
+      "warning",
+      "pager message",
+      "monitor trigger",
+      "incident notification",
+      "wake-up call"
+    ],
+    "suits": [
+      "telling a person something broke",
+      "firing when a limit is crossed",
+      "waking the person on duty",
+      "starting an incident"
+    ],
+    "not_for": [
+      "a screen someone has to go and look at (use dashboard)",
+      "the person who receives the notification (use on-call-person)",
+      "the number being watched (use metric)",
+      "a failed message set aside for later (use dead-letter-queue)",
+      "a business event announced to other services (use topic)"
+    ],
+    "confused_with": [
+      {
+        "id": "dashboard",
+        "choose_this_when": "the system reaches out to a person, and nobody has to be watching a screen"
+      },
+      {
+        "id": "on-call-person",
+        "choose_this_when": "you mean the notification, not the human who answers it"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "you mean the signal that a limit was crossed, not the number that is always recorded"
+      },
+      {
+        "id": "service-level-objective",
+        "choose_this_when": "you mean the message that fires, not the target whose breach causes it"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "it tells a person about the problem, and does not itself stop calls to a failing part"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "metric",
+        "on-call-person",
+        "dashboard",
+        "service-level-objective",
+        "log",
+        "health-check",
+        "health-probe"
+      ],
+      "sits_between": [
+        [
+          "metric",
+          "on-call-person"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": [
+        "event"
+      ]
+    },
+    "states": {
+      "active": "firing and being delivered now",
+      "dim": "present but not part of this step",
+      "ok": "resolved, and the watched value is normal again",
+      "error": "firing and not yet acknowledged by anyone"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know metric. Introduce on-call-person in the same lesson.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "red",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The metric shows error and sends an event to the alert. The alert becomes active and sends an event to the on-call person, who becomes active.",
+    "alt_text": "Alert: one small cube with a bell mark on top",
+    "tags": [
+      "monitoring",
+      "reliability"
+    ]
+  },
+  {
+    "id": "on-call-person",
+    "name": "On-call person",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "person",
+    "glyph": "headset",
+    "summary": "The person on duty who answers alerts and fixes a running system.",
+    "description": "The engineer whose turn it is to respond when something breaks, at any hour. They receive the alert, look at dashboards and logs, and take action to restore service. Picture one person standing beside the system, wearing a headset with a microphone arm.",
+    "represents": [
+      "on-call person",
+      "on-call engineer",
+      "incident responder",
+      "duty engineer",
+      "first responder",
+      "operator"
+    ],
+    "aliases": [
+      "on-call",
+      "pager holder",
+      "site reliability engineer",
+      "incident commander",
+      "support engineer",
+      "operations engineer"
+    ],
+    "suits": [
+      "receiving an alert",
+      "investigating an incident",
+      "restarting or rolling back a service",
+      "escalating to another person"
+    ],
+    "not_for": [
+      "a person who uses the product (use user)",
+      "a person who signs off a change (use approver)",
+      "a person who writes the code (use developer)",
+      "the group that owns the service (use team)",
+      "the notification itself (use alert)"
+    ],
+    "confused_with": [
+      {
+        "id": "user",
+        "choose_this_when": "the person operates and repairs the system, and does not use it as a customer"
+      },
+      {
+        "id": "approver",
+        "choose_this_when": "the person reacts to a failure in production, and does not grant permission for a change"
+      },
+      {
+        "id": "developer",
+        "choose_this_when": "the person is responding to a live incident, not writing or changing code as planned work"
+      },
+      {
+        "id": "team",
+        "choose_this_when": "it is the one person on duty right now, not the group that owns the service"
+      },
+      {
+        "id": "alert",
+        "choose_this_when": "you mean the human who answers, not the notification that reaches them"
+      },
+      {
+        "id": "reviewer",
+        "choose_this_when": "the person acts on a running system, and does not read a proposed change"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "alert",
+        "dashboard",
+        "log",
+        "trace",
+        "metric",
+        "rollback",
+        "service",
+        "team"
+      ],
+      "sits_between": [
+        [
+          "alert",
+          "service"
+        ],
+        [
+          "alert",
+          "rollback"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "team",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event",
+        "response",
+        "failure"
+      ],
+      "emits": [
+        "request"
+      ]
+    },
+    "states": {
+      "active": "investigating or acting on an incident now",
+      "dim": "present but not part of this step",
+      "ok": "has acknowledged the alert and service is restored",
+      "error": "did not respond or could not restore service"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know alert and service.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An event travels from the alert to the on-call person, who becomes active. The on-call person sends a request to the dashboard and then to the service, which returns to ok.",
+    "alt_text": "On-call person: an upright figure with a headset mark",
+    "tags": [
+      "people",
+      "monitoring",
+      "reliability"
+    ]
+  },
+  {
+    "id": "health-check",
+    "name": "Health check",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "cube",
+    "glyph": "heart",
+    "summary": "The status report a service gives about whether it can do its job.",
+    "description": "A small answer that a service exposes about itself: healthy or not, and sometimes ready or not. Load balancers and platforms read it to decide whether to keep sending traffic or to restart the service. It is the report, not the caller that asks for it. Picture one small cube with a heart on top.",
+    "represents": [
+      "health check",
+      "health endpoint",
+      "health status",
+      "status report",
+      "readiness status",
+      "liveness status"
+    ],
+    "aliases": [
+      "health report",
+      "heartbeat",
+      "status endpoint",
+      "self-check",
+      "ready signal",
+      "alive signal"
+    ],
+    "suits": [
+      "reporting healthy or unhealthy",
+      "being taken out of rotation",
+      "showing a service is ready for traffic",
+      "failing after a dependency breaks"
+    ],
+    "not_for": [
+      "the caller that asks for the status on a timer (use health-probe)",
+      "a number measured over time (use metric)",
+      "a notification sent to a person (use alert)",
+      "a switch that stops calls to a failing service (use circuit-breaker)",
+      "an ordinary operation that callers use (use api-endpoint)"
+    ],
+    "confused_with": [
+      {
+        "id": "health-probe",
+        "choose_this_when": "you mean the status the service reports, not the part that asks for it again and again"
+      },
+      {
+        "id": "metric",
+        "choose_this_when": "the answer is healthy or unhealthy right now, not a number on a scale"
+      },
+      {
+        "id": "api-endpoint",
+        "choose_this_when": "the operation only reports the service's own condition and does no work for callers"
+      },
+      {
+        "id": "circuit-breaker",
+        "choose_this_when": "it only reports the condition, and does not itself block any calls"
+      },
+      {
+        "id": "alert",
+        "choose_this_when": "it is an answer waiting to be read, and it is not sent to a person"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "health-probe",
+        "service",
+        "load-balancer",
+        "container",
+        "pod",
+        "alert",
+        "dashboard",
+        "autoscaling-group"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "service",
+        "container",
+        "pod"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "being asked for its status now",
+      "dim": "present but not part of this step",
+      "ok": "reports that the service is healthy and ready",
+      "error": "reports unhealthy or does not answer in time"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. It helps to know load-balancer.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The load balancer sends a request to the health check on a service and gets a failure back. The health check shows error and the load balancer stops sending requests to that service.",
+    "alt_text": "Health check: one small cube with a heart mark on top",
+    "tags": [
+      "monitoring",
+      "reliability"
+    ]
+  },
+  {
+    "id": "service-level-objective",
+    "name": "Service level objective",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "observability",
+    "base": "document",
+    "glyph": "target",
+    "summary": "A written target for how reliable or fast a service must be.",
+    "description": "A statement such as: 99.9 percent of requests succeed over thirty days. A team commits to it, measures a metric against it and treats the allowed shortfall as a budget for risk. It turns a number into a decision about whether to slow down changes. Picture a flat stack of sheets marked with a target of two rings and a centre dot.",
+    "represents": [
+      "service level objective",
+      "SLO",
+      "reliability target",
+      "availability target",
+      "latency target",
+      "error budget"
+    ],
+    "aliases": [
+      "service level agreement",
+      "SLA",
+      "uptime target",
+      "performance target",
+      "service target",
+      "objective"
+    ],
+    "suits": [
+      "judging a metric against a target",
+      "running out of error budget",
+      "deciding whether to pause releases",
+      "agreeing what good enough means"
+    ],
+    "not_for": [
+      "the measured number itself (use metric)",
+      "the screen that shows the numbers (use dashboard)",
+      "a notification that the target is at risk (use alert)",
+      "a spending limit on model usage (use token-budget)",
+      "a rule about who may do what (use policy)"
+    ],
+    "confused_with": [
+      {
+        "id": "metric",
+        "choose_this_when": "you mean the target the team commits to, not the value that is measured"
+      },
+      {
+        "id": "dashboard",
+        "choose_this_when": "you mean the written target, not the screen where progress against it is shown"
+      },
+      {
+        "id": "token-budget",
+        "choose_this_when": "the budget is allowed failures against a reliability target, not usage or money to spend"
+      },
+      {
+        "id": "alert",
+        "choose_this_when": "you mean the standing target, not the message sent when it is at risk"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "it sets a level of service to reach, not a rule about what is allowed"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "the document states a target to be met, not the facts everyone must agree on"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "metric",
+        "dashboard",
+        "alert",
+        "service",
+        "team",
+        "on-call-person",
+        "release"
+      ],
+      "sits_between": [
+        [
+          "metric",
+          "alert"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being compared with the measured value now",
+      "dim": "present but not part of this step",
+      "ok": "the target is being met with budget to spare",
+      "error": "the target is missed or the error budget is used up"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know metric and service. It helps to know alert.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The metric sits beside the service level objective and shows error for several steps. The service level objective then shows error, and an event travels to the alert.",
+    "alt_text": "Service level objective: a flat stack of sheets with a mark of a target with two rings and a centre dot",
+    "tags": [
+      "monitoring",
+      "reliability",
+      "governance"
+    ]
+  },
+  {
+    "id": "identity-provider",
+    "name": "Identity provider",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "block",
+    "glyph": "person-shield",
+    "summary": "The service that checks who someone is and issues proof of it.",
+    "description": "The one place that handles sign-in for people and programs. It checks a password or other proof, then hands back a token that other services trust, so they never see the password themselves. Picture a wide block with a head and shoulders figure inside a shield on top.",
+    "represents": [
+      "identity provider",
+      "sign-in service",
+      "authentication service",
+      "login service",
+      "single sign-on",
+      "authentication server"
+    ],
+    "aliases": [
+      "IdP",
+      "auth service",
+      "login server",
+      "authorisation server",
+      "user directory",
+      "token issuer",
+      "SSO"
+    ],
+    "suits": [
+      "signing a person in",
+      "issuing a token",
+      "rejecting a wrong password",
+      "letting many apps share one sign-in"
+    ],
+    "not_for": [
+      "the account record for one person (use user-identity)",
+      "the account record for one program (use service-identity)",
+      "the proof handed back after sign-in (use token)",
+      "the place private values are kept (use secret-store)",
+      "the check on whether an action is allowed (use permission)"
+    ],
+    "confused_with": [
+      {
+        "id": "user-identity",
+        "choose_this_when": "you mean the service that checks sign-in, not the account it checks"
+      },
+      {
+        "id": "service-identity",
+        "choose_this_when": "you mean the service that issues proof, not the program identity that receives it"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "you mean the issuer, not the proof it issues"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "its job is to establish who the caller is, not to route requests to services"
+      },
+      {
+        "id": "secret-store",
+        "choose_this_when": "it checks identity and issues tokens, and does not hand out stored private values"
+      },
+      {
+        "id": "external-system",
+        "choose_this_when": "the lesson is about sign-in itself, even if another organisation runs it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "user-identity",
+        "service-identity",
+        "token",
+        "browser",
+        "web-app",
+        "api-gateway",
+        "service",
+        "audit-log",
+        "role"
+      ],
+      "sits_between": [
+        [
+          "browser",
+          "web-app"
+        ],
+        [
+          "user",
+          "service"
+        ]
+      ],
+      "can_contain": [
+        "user-identity",
+        "service-identity"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "checking a sign-in now",
+      "dim": "present but not part of this step",
+      "ok": "identity confirmed and a token issued",
+      "error": "sign-in refused or the service is unreachable"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user and service. Introduce token in the same lesson.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The browser sends a request to the identity provider. The identity provider shows ok and returns a response, and a token appears beside the browser.",
+    "alt_text": "Identity provider: a wide block with a mark of a head and shoulders figure inside a shield on top",
+    "tags": [
+      "security",
+      "credentials"
+    ]
+  },
+  {
+    "id": "user-identity",
+    "name": "User identity",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "cube",
+    "glyph": "id-card",
+    "summary": "The account record that stands for one person inside a system.",
+    "description": "The entry a system keeps for a human: a name or number, how they sign in, and which roles they hold. Every permission check and audit entry points at this record, not at the person. Picture one small cube with a card showing a small portrait and two lines.",
+    "represents": [
+      "user identity",
+      "user account",
+      "account record",
+      "login identity",
+      "user principal",
+      "human identity"
+    ],
+    "aliases": [
+      "account",
+      "user profile",
+      "user record",
+      "login",
+      "signed-in user",
+      "user ID"
+    ],
+    "suits": [
+      "being checked at sign-in",
+      "being given a role",
+      "being disabled when someone leaves",
+      "appearing in an audit entry"
+    ],
+    "not_for": [
+      "the human being (use user)",
+      "the account a program runs as (use service-identity)",
+      "the service that checks sign-in (use identity-provider)",
+      "the short-lived proof of sign-in (use token)",
+      "a named set of permissions (use role)"
+    ],
+    "confused_with": [
+      {
+        "id": "user",
+        "choose_this_when": "you mean the account record, not the person it stands for"
+      },
+      {
+        "id": "service-identity",
+        "choose_this_when": "the account belongs to a human who signs in, not to a program"
+      },
+      {
+        "id": "identity-provider",
+        "choose_this_when": "you mean one account, not the service that holds and checks accounts"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "you mean the lasting record of who someone is, not the short-lived proof that they signed in"
+      },
+      {
+        "id": "role",
+        "choose_this_when": "you mean who the person is, not the set of things a group of people may do"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user",
+        "identity-provider",
+        "role",
+        "permission",
+        "token",
+        "audit-log",
+        "policy"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "identity-provider"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being looked up or checked now",
+      "dim": "present but not part of this step",
+      "ok": "recognised and allowed to sign in",
+      "error": "unknown, locked or disabled"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user. Introduce identity-provider in the same lesson.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "pink",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user sends a request to the identity provider. The user identity inside it becomes active and shows ok, and a role beside it lights up.",
+    "alt_text": "User identity: one small cube with a mark of a card with a small portrait and two lines on top",
+    "tags": [
+      "security",
+      "people"
+    ]
+  },
+  {
+    "id": "service-identity",
+    "name": "Service identity",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "cube",
+    "glyph": "id-chip",
+    "summary": "The account a program runs as when it calls other parts.",
+    "description": "An identity given to software, not to a person, so that one service can prove to another which program is calling. It holds roles like a human account does, and it lets access be granted to the workload and not to whoever started it. Picture one small cube with a card showing a small chip square and two lines.",
+    "represents": [
+      "service identity",
+      "service account",
+      "machine identity",
+      "workload identity",
+      "service principal",
+      "non-human identity"
+    ],
+    "aliases": [
+      "machine account",
+      "robot account",
+      "application identity",
+      "technical account",
+      "system account",
+      "bot account"
+    ],
+    "suits": [
+      "one service calling another",
+      "a pipeline deploying on its own",
+      "granting a program narrow access",
+      "replacing a shared password"
+    ],
+    "not_for": [
+      "the account record for a person (use user-identity)",
+      "the private value a program presents (use secret)",
+      "the short-lived proof issued to the program (use token)",
+      "the program itself (use service)",
+      "a document proving a server's name (use certificate)"
+    ],
+    "confused_with": [
+      {
+        "id": "user-identity",
+        "choose_this_when": "the account belongs to a program, and no human signs in with it"
+      },
+      {
+        "id": "secret",
+        "choose_this_when": "you mean who the program is, not the private value it uses to prove it"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "you mean the lasting identity, not the short-lived proof issued for it"
+      },
+      {
+        "id": "service",
+        "choose_this_when": "you mean the account the program runs as, not the program doing the work"
+      },
+      {
+        "id": "certificate",
+        "choose_this_when": "you mean the identity itself, not the signed document that can prove it"
+      },
+      {
+        "id": "identity-provider",
+        "choose_this_when": "you mean one program's account, not the service that issues and checks accounts"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "service",
+        "background-worker",
+        "workflow",
+        "role",
+        "permission",
+        "token",
+        "secret",
+        "identity-provider",
+        "audit-log",
+        "certificate"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "identity-provider",
+        "service"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being presented to another part now",
+      "dim": "present but not part of this step",
+      "ok": "recognised and granted its roles",
+      "error": "unknown, disabled or holding too much access"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and user-identity. It helps to know role.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "blue",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A service identity sits beside the service. The service sends a request to the object storage, the service identity shows ok, and a response comes back.",
+    "alt_text": "Service identity: one small cube with a mark of a card with a small chip square and two lines on top",
+    "tags": [
+      "security",
+      "credentials",
+      "automation"
+    ]
+  },
+  {
+    "id": "role",
+    "name": "Role",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "document",
+    "glyph": "badge",
+    "summary": "A named set of permissions given to identities that do the same job.",
+    "description": "A label such as reader, editor or administrator that bundles the actions a kind of worker needs. Identities are given roles, and roles carry the permissions, so access is changed in one place. Picture a flat stack of sheets marked with a badge: a rounded shape with a star in it.",
+    "represents": [
+      "role",
+      "access role",
+      "user role",
+      "permission set",
+      "role definition",
+      "role assignment"
+    ],
+    "aliases": [
+      "access level",
+      "access group",
+      "job function",
+      "administrator role",
+      "reader role",
+      "access profile"
+    ],
+    "suits": [
+      "giving a new joiner access",
+      "grouping permissions by job",
+      "removing access in one step",
+      "showing a role with too much power"
+    ],
+    "not_for": [
+      "one allowed action on one resource (use permission)",
+      "the written rules that decide access (use policy)",
+      "the account of one person (use user-identity)",
+      "the account of one program (use service-identity)",
+      "a group of people who own something (use team)"
+    ],
+    "confused_with": [
+      {
+        "id": "permission",
+        "choose_this_when": "you mean the named bundle given to identities, not a single allowed action"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "you mean a named set that identities hold, not rules with conditions that are evaluated per request"
+      },
+      {
+        "id": "user-identity",
+        "choose_this_when": "you mean what a kind of worker may do, not who one person is"
+      },
+      {
+        "id": "team",
+        "choose_this_when": "you mean a set of access rights, not the people who share them"
+      },
+      {
+        "id": "approver",
+        "choose_this_when": "you mean the access label, not a person who signs off"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user-identity",
+        "service-identity",
+        "permission",
+        "policy",
+        "identity-provider",
+        "audit-log",
+        "approver"
+      ],
+      "sits_between": [
+        [
+          "user-identity",
+          "permission"
+        ],
+        [
+          "service-identity",
+          "permission"
+        ]
+      ],
+      "can_contain": [
+        "permission"
+      ],
+      "contained_by": [
+        "policy",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being assigned or looked up now",
+      "dim": "present but not part of this step",
+      "ok": "assigned and carrying only the access needed",
+      "error": "missing, or carrying far more access than needed"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user-identity. Introduce permission in the same lesson.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "violet",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "A user identity is joined to a role, and the role is joined to two permissions. The user asks a service to delete a record, the role shows error and a failure comes back.",
+    "alt_text": "Role: a flat stack of sheets with a mark of a badge with a star in it",
+    "tags": [
+      "security",
+      "governance"
+    ]
+  },
+  {
+    "id": "permission",
+    "name": "Permission",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "cube",
+    "glyph": "check-lock",
+    "summary": "One allowed action on one kind of resource, such as read orders.",
+    "description": "The smallest unit of access: this action, on this thing, is allowed. A service checks it each time an identity asks to do something, and refuses when it is missing. Picture one small cube with a padlock that has a tick on its body.",
+    "represents": [
+      "permission",
+      "access right",
+      "allowed action",
+      "privilege",
+      "entitlement",
+      "grant"
+    ],
+    "aliases": [
+      "access rule",
+      "scope",
+      "authorisation",
+      "access control entry",
+      "right",
+      "read access",
+      "write access"
+    ],
+    "suits": [
+      "allowing one action",
+      "refusing a request for lack of access",
+      "granting least privilege",
+      "being removed from a role"
+    ],
+    "not_for": [
+      "a named bundle of allowed actions (use role)",
+      "the document of rules behind access decisions (use policy)",
+      "a person saying yes to one change (use approval)",
+      "a check on what a model says or does (use guardrail)",
+      "a pause that waits for a person (use human-approval-step)",
+      "a rule on network addresses and ports (use firewall)"
+    ],
+    "confused_with": [
+      {
+        "id": "role",
+        "choose_this_when": "you mean one allowed action, not the named bundle of them"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "you mean the single yes for an action, not the written rules that produce it"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "the decision depends on who is asking, not on what the content says"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "the access is standing and checked automatically, not one sign-off by a person"
+      },
+      {
+        "id": "human-approval-step",
+        "choose_this_when": "the check is automatic and nobody is asked"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "you mean what is allowed, not the proof of sign-in that is presented"
+      },
+      {
+        "id": "firewall",
+        "choose_this_when": "the decision is about an identity and an action, not about network addresses and ports"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "role",
+        "policy",
+        "user-identity",
+        "service-identity",
+        "service",
+        "api-endpoint",
+        "token",
+        "audit-log"
+      ],
+      "sits_between": [
+        [
+          "role",
+          "service"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "role",
+        "policy"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being checked against a request now",
+      "dim": "present but not part of this step",
+      "ok": "present, so the action is allowed",
+      "error": "missing, so the action is refused"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user-identity and service. Introduce role in the same lesson.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The user sends a request to the service. The permission beside the service shows error, and the service returns a failure to the user.",
+    "alt_text": "Permission: one small cube with a mark of a padlock with a tick on top",
+    "tags": [
+      "security",
+      "validation"
+    ]
+  },
+  {
+    "id": "secret-store",
+    "name": "Secret store",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "cylinder",
+    "glyph": "vault",
+    "summary": "A locked store that keeps secrets and hands them only to allowed callers.",
+    "description": "The one protected place where passwords, keys and other private values live, encrypted. A service proves its identity, asks for the value it needs at run time and gets only that value, and every read is recorded. This keeps private values out of code and settings files. Picture an upright drum marked with a safe door that has a round dial and a handle.",
+    "represents": [
+      "secret store",
+      "vault",
+      "secret vault",
+      "credential store",
+      "credential vault",
+      "secrets service"
+    ],
+    "aliases": [
+      "key store",
+      "password safe",
+      "secure store",
+      "secrets backend",
+      "protected store"
+    ],
+    "suits": [
+      "handing a secret to a service at start-up",
+      "rotating a secret",
+      "refusing a caller with no access",
+      "recording who read a secret"
+    ],
+    "not_for": [
+      "one private value (use secret)",
+      "one cryptographic key (use key)",
+      "fast temporary data kept in memory (use key-value-cache)",
+      "ordinary settings (use configuration)",
+      "the service that signs people in (use identity-provider)",
+      "named settings mounted into a workload (use config-map)"
+    ],
+    "confused_with": [
+      {
+        "id": "secret",
+        "choose_this_when": "you mean the protected place, not one value kept in it"
+      },
+      {
+        "id": "key",
+        "choose_this_when": "you mean the store that guards keys, not a key itself"
+      },
+      {
+        "id": "key-value-cache",
+        "choose_this_when": "the values are private and access is checked and recorded, not cached for speed"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "the values would give access if exposed, so they are kept locked away"
+      },
+      {
+        "id": "identity-provider",
+        "choose_this_when": "it hands out stored private values, and does not check sign-in or issue tokens"
+      },
+      {
+        "id": "object-storage",
+        "choose_this_when": "it holds small private values behind strict access checks, not general files"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "secret",
+        "key",
+        "certificate",
+        "service",
+        "service-identity",
+        "audit-log",
+        "policy",
+        "workflow",
+        "environment"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "secret",
+        "key",
+        "certificate"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "handing out or storing a value now",
+      "dim": "present but not part of this step",
+      "ok": "unlocked for the caller and the value returned",
+      "error": "caller refused, or the store is sealed or unreachable"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service and secret.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service sends a request to the secret store. The secret store shows ok and returns a response, and a secret appears beside the service.",
+    "alt_text": "Secret store: an upright drum with a mark of a safe door with a round dial and a handle on top",
+    "tags": [
+      "security",
+      "credentials",
+      "storage"
+    ]
+  },
+  {
+    "id": "key",
+    "name": "Key",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "cube",
+    "glyph": "key",
+    "summary": "A cryptographic value used to encrypt, decrypt or sign data.",
+    "description": "A long generated number that turns readable data into scrambled data and back, or that produces a signature others can verify. It often comes as a pair: a private half kept hidden and a public half that can be shared. It protects data and proves origin, and it is not what a program presents to gain access. Picture one small cube with a key on top.",
+    "represents": [
+      "key",
+      "cryptographic key",
+      "encryption key",
+      "signing key",
+      "private key",
+      "public key",
+      "key pair"
+    ],
+    "aliases": [
+      "crypto key",
+      "decryption key",
+      "data key",
+      "master key",
+      "symmetric key",
+      "verification key"
+    ],
+    "suits": [
+      "encrypting stored data",
+      "signing a token or a build",
+      "verifying a signature",
+      "being rotated on a schedule"
+    ],
+    "not_for": [
+      "a private value that grants access to a service (use secret)",
+      "a short-lived proof issued after sign-in (use token)",
+      "a signed document that binds a public key to a name (use certificate)",
+      "the place keys are kept (use secret-store)",
+      "a value that stops one request being applied twice (use idempotency-key)"
+    ],
+    "confused_with": [
+      {
+        "id": "secret",
+        "choose_this_when": "it is used to encrypt or sign data, not presented to gain access"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "it does the encrypting or signing, and is not the short-lived proof of sign-in"
+      },
+      {
+        "id": "certificate",
+        "choose_this_when": "you mean the raw key, not the signed document that says whose public key it is"
+      },
+      {
+        "id": "secret-store",
+        "choose_this_when": "you mean one key, not the place that guards it"
+      },
+      {
+        "id": "idempotency-key",
+        "choose_this_when": "it is cryptographic material, not a label used to spot a repeated request"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "certificate",
+        "secret-store",
+        "token",
+        "service",
+        "object-storage",
+        "relational-database",
+        "backup",
+        "build-artifact"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "secret-store",
+        "certificate"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "encrypting, decrypting or signing now",
+      "dim": "present but not part of this step",
+      "ok": "valid, current and stored safely",
+      "error": "leaked, expired or the wrong key for this data"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know secret and secret-store.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service takes a key from the secret store and the key becomes active. The service sends a request to object storage, and the key shows ok when the data is stored encrypted.",
+    "alt_text": "Key: one small cube with a key mark on top",
+    "tags": [
+      "security",
+      "credentials"
+    ]
+  },
+  {
+    "id": "certificate",
+    "name": "Certificate",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "document",
+    "glyph": "lock-doc",
+    "summary": "A signed document that proves a server or program is who it claims.",
+    "description": "A file that binds a name to a public key and is signed by an authority that others already trust. A caller checks it before sending anything, which is how a browser knows it has reached the real site and can encrypt the connection. It has an expiry date and must be renewed. Picture a flat stack of sheets with a page that has a small padlock in its corner.",
+    "represents": [
+      "certificate",
+      "digital certificate",
+      "server certificate",
+      "client certificate",
+      "TLS certificate",
+      "public key certificate"
+    ],
+    "aliases": [
+      "cert",
+      "site certificate",
+      "certificate chain",
+      "signed certificate",
+      "identity certificate",
+      "certificate authority"
+    ],
+    "suits": [
+      "proving a server's name to a caller",
+      "setting up an encrypted connection",
+      "expiring and breaking a site",
+      "two services proving identity to each other"
+    ],
+    "not_for": [
+      "the raw key used to encrypt or sign (use key)",
+      "a short-lived proof issued after sign-in (use token)",
+      "a private value that grants access (use secret)",
+      "the account a program runs as (use service-identity)",
+      "a record that a person signed off a change (use approval)"
+    ],
+    "confused_with": [
+      {
+        "id": "key",
+        "choose_this_when": "you mean the signed document that names the owner of a public key, not the key itself"
+      },
+      {
+        "id": "token",
+        "choose_this_when": "it proves the identity of a server or program for months, not one sign-in for minutes"
+      },
+      {
+        "id": "secret",
+        "choose_this_when": "it is public and can be shown to anyone, and only the matching private key is hidden"
+      },
+      {
+        "id": "service-identity",
+        "choose_this_when": "you mean the signed proof, not the account it proves"
+      },
+      {
+        "id": "approval",
+        "choose_this_when": "it proves identity by a signature from an authority, not a person's consent to a change"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "key",
+        "reverse-proxy",
+        "load-balancer",
+        "browser",
+        "service",
+        "service-identity",
+        "secret-store",
+        "dns",
+        "ingress"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "key"
+      ],
+      "contained_by": [
+        "secret-store",
+        "reverse-proxy",
+        "load-balancer"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being presented or checked now",
+      "dim": "present but not part of this step",
+      "ok": "valid, trusted and not near expiry",
+      "error": "expired, revoked or issued for the wrong name"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know browser, service and key.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "green",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The browser sends a request to the reverse proxy. The certificate beside the reverse proxy shows error because it has expired, and a failure returns to the browser.",
+    "alt_text": "Certificate: a flat stack of sheets with a mark of a page with a small padlock in its corner",
+    "tags": [
+      "security",
+      "credentials"
+    ]
+  },
+  {
+    "id": "token",
+    "name": "Token",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "cube",
+    "glyph": "ticket",
+    "summary": "A short-lived proof of sign-in that a caller sends with each request.",
+    "description": "A small signed value handed out after a successful sign-in. The caller attaches it to every request, and the receiving service checks the signature and expiry without asking for the password again. It expires quickly, so a stolen one is useful only for a short time. Picture one small cube with a ticket stub that has a notch on each side.",
+    "represents": [
+      "token",
+      "access token",
+      "bearer token",
+      "session token",
+      "signed token",
+      "identity token"
+    ],
+    "aliases": [
+      "refresh token",
+      "auth token",
+      "login token",
+      "session ticket",
+      "access ticket",
+      "temporary credential"
+    ],
+    "suits": [
+      "being issued after sign-in",
+      "travelling with a request",
+      "being checked by a service",
+      "expiring and being renewed"
+    ],
+    "not_for": [
+      "a long-lived private value set by a person (use secret)",
+      "a key that encrypts or signs (use key)",
+      "a limit on how much text a model may use (use token-budget)",
+      "the amount of text a model can see at once (use context-window)",
+      "the service that issues the proof (use identity-provider)",
+      "a signed document proving a server's name (use certificate)"
+    ],
+    "confused_with": [
+      {
+        "id": "secret",
+        "choose_this_when": "the value is issued after sign-in and expires soon, not long-lived and set by a person"
+      },
+      {
+        "id": "key",
+        "choose_this_when": "it is presented as proof of sign-in, and does not encrypt or sign anything itself"
+      },
+      {
+        "id": "certificate",
+        "choose_this_when": "it proves one sign-in for a short time, not the lasting identity of a server"
+      },
+      {
+        "id": "token-budget",
+        "choose_this_when": "it is an access proof, not a count of text units a model may spend"
+      },
+      {
+        "id": "user-identity",
+        "choose_this_when": "you mean the short-lived proof that is passed around, not the account behind it"
+      },
+      {
+        "id": "permission",
+        "choose_this_when": "you mean the proof that is carried, not the allowed action it may list"
+      },
+      {
+        "id": "identity-provider",
+        "choose_this_when": "you mean the proof, not the service that issued it"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "identity-provider",
+        "user-identity",
+        "service-identity",
+        "browser",
+        "mobile-app",
+        "api-gateway",
+        "service",
+        "key",
+        "permission"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": []
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being issued, sent or checked now",
+      "dim": "present but not part of this step",
+      "ok": "valid, unexpired and accepted",
+      "error": "expired, forged or revoked"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user and service. Introduce identity-provider in the same lesson.",
+    "layout": {
+      "grid_size": [
+        1,
+        1
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The identity provider returns a response and a token appears beside the browser. The browser sends a request with the token to the API gateway, the token shows ok and the request passes through.",
+    "alt_text": "Token: one small cube with a mark of a ticket stub with a notch on each side on top",
+    "tags": [
+      "security",
+      "credentials"
+    ]
+  },
+  {
+    "id": "firewall",
+    "name": "Firewall",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "gate",
+    "glyph": "flame",
+    "summary": "A network gate that allows or blocks traffic by address and port.",
+    "description": "A filter at the edge of a network or a machine. It compares each connection with a list of rules about source, destination and port, lets matching traffic through and drops the rest without reading what the traffic says. Picture a gate with an arch over it, marked with a flame.",
+    "represents": [
+      "firewall",
+      "network firewall",
+      "packet filter",
+      "port filter",
+      "network access control",
+      "network rule set"
+    ],
+    "aliases": [
+      "network rules",
+      "traffic filter",
+      "allow list",
+      "block list",
+      "perimeter filter",
+      "inbound rules",
+      "outbound rules"
+    ],
+    "suits": [
+      "blocking a connection from outside",
+      "opening one port to one caller",
+      "separating two networks",
+      "showing a rule that is too open"
+    ],
+    "not_for": [
+      "a filter that reads web requests for attack patterns (use web-application-firewall)",
+      "a check on what a model reads or writes (use guardrail)",
+      "a cap on how many requests a caller may send (use rate-limiter)",
+      "whether an identity may do an action (use permission)",
+      "the network that is being protected (use virtual-network)",
+      "spreading requests over several servers (use load-balancer)"
+    ],
+    "confused_with": [
+      {
+        "id": "web-application-firewall",
+        "choose_this_when": "the decision uses only network addresses and ports, not the content of web requests"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "the check is on network traffic, not on the meaning of content"
+      },
+      {
+        "id": "rate-limiter",
+        "choose_this_when": "traffic is blocked for where it comes from or goes to, not for how much was sent"
+      },
+      {
+        "id": "permission",
+        "choose_this_when": "the decision is about addresses and ports, not about which identity is asking"
+      },
+      {
+        "id": "api-gateway",
+        "choose_this_when": "it only allows or drops connections, and does not route requests to services"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "you mean the part that enforces network rules, not the document that states them"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "virtual-network",
+        "subnet",
+        "virtual-machine",
+        "service",
+        "load-balancer",
+        "web-application-firewall",
+        "policy",
+        "audit-log",
+        "external-system"
+      ],
+      "sits_between": [
+        [
+          "external-system",
+          "service"
+        ],
+        [
+          "browser",
+          "load-balancer"
+        ],
+        [
+          "service",
+          "relational-database"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "virtual-network",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request",
+        "response"
+      ],
+      "emits": [
+        "request",
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "comparing a connection with its rules now",
+      "dim": "present but not part of this step",
+      "ok": "connection matched a rule and passed through",
+      "error": "connection dropped, or a rule is wrong or too open"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know service. It helps to know virtual-network.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "An external system sends a request toward the relational database. The firewall between them shows error and returns a failure, while a request from the service passes through.",
+    "alt_text": "Firewall: a gate with a flame mark",
+    "tags": [
+      "security",
+      "safety",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "audit-log",
+    "name": "Audit log",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "document",
+    "glyph": "ledger",
+    "summary": "A protected record of who did what, to what, and when.",
+    "description": "A list of entries that each name an identity, an action, a target and a time. It is append-only and guarded against change, so it can serve as evidence in a review or an investigation. It is kept for accountability, not for debugging. Picture a flat stack of sheets with ruled rows and a narrow column of ticks down one side.",
+    "represents": [
+      "audit log",
+      "audit trail",
+      "audit record",
+      "access record",
+      "activity record",
+      "compliance log"
+    ],
+    "aliases": [
+      "access log",
+      "security log",
+      "audit entry",
+      "tamper-evident log",
+      "evidence trail",
+      "action history"
+    ],
+    "suits": [
+      "recording who read a secret",
+      "proving who approved a change",
+      "investigating an incident afterwards",
+      "answering an auditor"
+    ],
+    "not_for": [
+      "text lines a program writes for debugging (use log)",
+      "one request followed across services (use trace)",
+      "the steps of one model or agent run (use model-trace)",
+      "a description of one planned change (use change-record)",
+      "ordered events other programs consume (use stream)"
+    ],
+    "confused_with": [
+      {
+        "id": "log",
+        "choose_this_when": "the record is protected evidence of who did what, not debugging text that may be dropped"
+      },
+      {
+        "id": "trace",
+        "choose_this_when": "the purpose is accountability for actions, not finding where one request was slow"
+      },
+      {
+        "id": "model-trace",
+        "choose_this_when": "the purpose is proof of who did what, not inspecting how a model run went"
+      },
+      {
+        "id": "change-record",
+        "choose_this_when": "it lists every action as it happens, not one planned change and its reasons"
+      },
+      {
+        "id": "stream",
+        "choose_this_when": "it is kept as evidence for people, not as a channel other programs read events from"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "it records what was done, not what is currently true and approved"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "user-identity",
+        "service-identity",
+        "secret-store",
+        "identity-provider",
+        "policy",
+        "approver",
+        "guardrail",
+        "permission",
+        "change-record"
+      ],
+      "sits_between": [],
+      "can_contain": [],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "event"
+      ],
+      "emits": []
+    },
+    "states": {
+      "active": "a new entry is being written or read now",
+      "dim": "present but not part of this step",
+      "ok": "entries are complete and unaltered",
+      "error": "an entry is missing, altered or shows a forbidden action"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know user-identity and log.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "sand",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The service reads a secret from the secret store, and the secret store sends an event to the audit log. The audit log becomes active as the new entry is written.",
+    "alt_text": "Audit log: a flat stack of sheets with a mark of ruled rows with a column of ticks down one side",
+    "tags": [
+      "security",
+      "governance"
+    ]
+  },
+  {
+    "id": "vulnerability-scan",
+    "name": "Vulnerability scan",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "block",
+    "glyph": "bug",
+    "summary": "An automated check that looks for known security weaknesses in software.",
+    "description": "A step that inspects code, the libraries it depends on, or a packaged image, and compares what it finds with lists of known weaknesses. It reports findings by severity and can stop a release when a serious one is present. It checks for known flaws, not for whether the software behaves correctly. Picture a wide block with a bug on top: an oval body with legs and antennae.",
+    "represents": [
+      "vulnerability scan",
+      "security scan",
+      "dependency scan",
+      "image scan",
+      "vulnerability scanner",
+      "security scanner"
+    ],
+    "aliases": [
+      "code scan",
+      "static analysis",
+      "weakness check",
+      "security check",
+      "dependency audit",
+      "known flaw check"
+    ],
+    "suits": [
+      "checking a build before release",
+      "finding an outdated library",
+      "blocking a deployment",
+      "scanning an image in a registry"
+    ],
+    "not_for": [
+      "checks that the software behaves correctly (use test-suite)",
+      "scoring the quality of a model's answers (use evaluator)",
+      "blocking harmful model input or output on live traffic (use guardrail)",
+      "blocking attacks on live web requests (use web-application-firewall)",
+      "a person reading a proposed change (use reviewer)"
+    ],
+    "confused_with": [
+      {
+        "id": "test-suite",
+        "choose_this_when": "it looks for known security weaknesses, not for whether the software does what it should"
+      },
+      {
+        "id": "evaluator",
+        "choose_this_when": "it inspects software for known flaws, and does not score the quality of a model's output"
+      },
+      {
+        "id": "guardrail",
+        "choose_this_when": "it inspects software before release, and does not check live messages"
+      },
+      {
+        "id": "web-application-firewall",
+        "choose_this_when": "it finds weaknesses ahead of time, and does not block attacks on live traffic"
+      },
+      {
+        "id": "reviewer",
+        "choose_this_when": "the check is automatic and compares against known weaknesses, with no person reading the change"
+      },
+      {
+        "id": "policy",
+        "choose_this_when": "you mean the step that checks, not the rule that says what must pass"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "workflow",
+        "build-artifact",
+        "image",
+        "image-registry",
+        "repository",
+        "test-suite",
+        "pull-request",
+        "policy",
+        "deployment",
+        "developer"
+      ],
+      "sits_between": [
+        [
+          "build-artifact",
+          "deployment"
+        ],
+        [
+          "repository",
+          "build-artifact"
+        ],
+        [
+          "image",
+          "image-registry"
+        ]
+      ],
+      "can_contain": [],
+      "contained_by": [
+        "workflow",
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [
+        "request"
+      ],
+      "emits": [
+        "response",
+        "failure"
+      ]
+    },
+    "states": {
+      "active": "inspecting code or an image now",
+      "dim": "present but not part of this step",
+      "ok": "finished with no serious findings",
+      "error": "found a serious weakness or could not finish"
+    },
+    "level": [
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know workflow. It helps to know build-artifact and test-suite.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "medium",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "pulse-once",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The workflow sends a request to the vulnerability scan with a new build artifact. The vulnerability scan shows error and returns a failure, and the deployment stays dim.",
+    "alt_text": "Vulnerability scan: a wide block with a bug mark on top",
+    "tags": [
+      "security",
+      "validation",
+      "automation",
+      "delivery"
+    ]
+  },
+  {
+    "id": "policy",
+    "name": "Policy",
+    "version": "1.0.0",
+    "status": "draft",
+    "domain": "security-identity",
+    "base": "document",
+    "glyph": "shield-lines",
+    "summary": "A written set of rules that says what is allowed and what is not.",
+    "description": "A document of rules, often in a form machines can evaluate, such as: only the payments role may read card data. Gates and services consult it to decide, and people review and approve changes to it. It states the rules and does not enforce them on its own. Picture a flat stack of sheets marked with a shield outline that has three text lines inside.",
+    "represents": [
+      "policy",
+      "access policy",
+      "security policy",
+      "policy document",
+      "rule set",
+      "written rule"
+    ],
+    "aliases": [
+      "rules",
+      "access rule",
+      "compliance rule",
+      "governance rule",
+      "policy as code",
+      "organisation policy",
+      "usage policy"
+    ],
+    "suits": [
+      "stating who may do what",
+      "being consulted by a gate",
+      "being changed after review",
+      "explaining why a request was refused"
+    ],
+    "not_for": [
+      "the part that checks model input or output (use guardrail)",
+      "standing text given to a language model (use instructions)",
+      "settings that tune how software runs (use configuration)",
+      "one allowed action (use permission)",
+      "a named bundle of permissions (use role)",
+      "the part that filters network traffic (use firewall)",
+      "a reliability target (use service-level-objective)"
+    ],
+    "confused_with": [
+      {
+        "id": "guardrail",
+        "choose_this_when": "you mean the document that states the rules, not the part that enforces them"
+      },
+      {
+        "id": "instructions",
+        "choose_this_when": "the rules bind people and systems and are enforced outside the model, not text the model reads"
+      },
+      {
+        "id": "configuration",
+        "choose_this_when": "the content says what is allowed, not how the software should run"
+      },
+      {
+        "id": "permission",
+        "choose_this_when": "you mean the written rules, not one allowed action that results from them"
+      },
+      {
+        "id": "role",
+        "choose_this_when": "the rules carry conditions evaluated per request, not a fixed named bundle given to identities"
+      },
+      {
+        "id": "firewall",
+        "choose_this_when": "you mean the stated rules, not the gate that applies them to traffic"
+      },
+      {
+        "id": "source-of-truth",
+        "choose_this_when": "the document says what is allowed, not which facts are current and approved"
+      },
+      {
+        "id": "service-level-objective",
+        "choose_this_when": "it sets rules about what is allowed, not a level of service to reach"
+      }
+    ],
+    "relations": {
+      "pairs_with": [
+        "guardrail",
+        "permission",
+        "role",
+        "firewall",
+        "web-application-firewall",
+        "audit-log",
+        "approver",
+        "secret-store",
+        "vulnerability-scan",
+        "identity-provider"
+      ],
+      "sits_between": [],
+      "can_contain": [
+        "role",
+        "permission"
+      ],
+      "contained_by": [
+        "boundary-area"
+      ]
+    },
+    "packets": {
+      "accepts": [],
+      "emits": []
+    },
+    "states": {
+      "active": "being consulted or changed now",
+      "dim": "present but not part of this step",
+      "ok": "in force and the request complies",
+      "error": "the request breaks a rule, or the rules are missing or out of date"
+    },
+    "level": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "level_note": "The reader should already know permission or guardrail.",
+    "layout": {
+      "grid_size": [
+        2,
+        2
+      ],
+      "height": "low",
+      "label_position": "below",
+      "label_max_chars": 18,
+      "note_sides": [
+        "left",
+        "right",
+        "above"
+      ],
+      "min_gap_cells": 5
+    },
+    "appearance": {
+      "default_fill": "orange",
+      "looks": [
+        "coral"
+      ],
+      "variant": "plain"
+    },
+    "motion": {
+      "enter": "rise",
+      "on_ok": "none",
+      "on_error": "shake-once"
+    },
+    "example_scene": "The agent sends a request to a tool through the guardrail. The policy beside the guardrail becomes active, the guardrail shows error and a failure returns to the agent.",
+    "alt_text": "Policy: a flat stack of sheets with a mark of a shield outline with three text lines inside",
+    "tags": [
+      "security",
+      "governance",
+      "safety"
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "intro",
+  "checked": "2026-12-01",
+  "passed": false,
+  "runs": 1,
+  "agree": 1,
+  "blocking": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R2",
+      "title": "Words explained",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "interface"
+      ],
+      "fix": "Say what an interface is, that the agent is the object you call to talk to the model."
+    },
+    {
+      "unit": "step 4",
+      "step": 4,
+      "question": "R2",
+      "title": "Words explained",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "UsageLimitExceeded",
+        "class",
+        "output_type"
+      ],
+      "fix": "Explain what a class is, since the background line covers constructor and argument but not class."
+    }
+  ],
+  "advisory": [
+    {
+      "unit": "step 2",
+      "step": 2,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "LLMs"
+      ],
+      "fix": "Say LLM means language model, the same thing as above."
+    },
+    {
+      "unit": "step 3",
+      "step": 3,
+      "question": "R3",
+      "title": "Minor words",
+      "text": "",
+      "flagged_by": "1 of 1",
+      "quotes": [
+        "mechanism"
+      ],
+      "fix": "Use a simpler word such as way."
+    }
+  ],
+  "inputs": {
+    "script.json": "4bcf13cc953877701b75e8a3506ae16443f25b6d2fee513330ad523642728b9e",
+    "cited statements": "1569000ac8881cf7f05c7dca02cea922fc1a9ab3dd74dbcbb39436e80337c1a7",
+    "reader/1-intro.txt": "89a015e6c3fa05d9a8daaea2de15187c3b37fe096cf31b4e9d4c8e47a916739c"
+  },
+  "answers_sha256": {
+    "run-1": "b48da75f2ed22d4000b1e1c7d7dcba138ea3952dae6fbb9ad3c1f25d660e8267"
+  },
+  "wrote": {
+    "reader-report.json": "6b23d220ef5d3cc792a666f6a46a401e485099600dd20eb39a0f86619f26afba"
+  }
+}

@@ -1,0 +1,5 @@
+[
+  { "id": "q03", "abstain": false, "answer": "318 tokens", "statement_ids": ["tool-design-037"] },
+  { "id": "q06", "abstain": false, "answer": "Above 6 MiB: Claude Code skips a CLAUDE.md file over 6 MiB and loads none of it.", "statement_ids": ["auto-memory-013"] },
+  { "id": "q12", "abstain": true, "answer": "not stated", "statement_ids": [] }
+]

@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising `ModelRetry` does, only what it costs. The source paragraph (docs-output, Output validators) says to raise `ModelRetry` to ask the model for another output. Without that, a beginner reads the background ('signals a problem to the code that called it') and may think the validator aborts the run, when it actually requests a new output.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Cite the docs-output Output validators sentence 'Raise `ModelRetry` to ask the model for another output.' The budget sentence can be dropped here because step 6 repeats it, which keeps the step under the word limit.)"
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "So with the default, a second retry uses up the budget.",
+        "problem": "None of the cited statements says this, and it contradicts their arithmetic. The budget defaults to `1` and each `ModelRetry` consumes one unit, so the first `ModelRetry` already consumes the whole budget, not the second.",
+        "fix": "So with the default, one `ModelRetry` consumes the whole budget."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "This asserts something that no cited statement or source paragraph says. The source says that which limit stops you differs (the global budget on the text path, a per-tool limit on the tool path). It says nothing about exhaustion being handled differently.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "A second guard covers the support agent's whole run. `request_limit` bounds the number of model turns.",
+        "problem": "The walkthrough style requires showing the problem before the solution ('A feature is introduced by first showing what goes wrong without it'). Here `request_limit` is introduced first, and the problem it prevents (infinite loops or excessive tool calling) only comes in the last sentence.",
+        "fix": "Reorder only, adding no new claim: 'Restricting requests can be useful in preventing infinite loops or excessive tool calling. So a second guard covers the support agent's whole run: `request_limit` bounds the number of model turns. With no `usage_limits`, a run gets the default, whose `request_limit` is 50. A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.'"
+      }
+    ],
+    "notes": "Narration is null on every step, so the NARRATION dimension had nothing to compare. The rule 'The picture changes first, and the text says why' cannot be checked from the pack because no visuals are included. Step 2's claim that `SupportOutput` is a Pydantic model is supported by the docs-index source page (annotation 3 describes the Pydantic model that constrains the agent's output, and annotation 9 gives the agent type `Agent[SupportDependencies, SupportOutput]`), but no cited statement says it. Consider citing that annotation. The background passages (steps 2, 3 and 5) are general, contain no numbers or API names, and contradict nothing. The carried example (the bank support agent) appears in every step. Step 1 opens on a situation, not a definition. Step 8 answers the opening question (a `SupportOutput` instead of text, and a limit that stops long runs) and names the cost (a limit can cut a good run short), which is adequate."
+  }
+}

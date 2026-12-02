@@ -1,0 +1,15 @@
+{
+  "02-using-tools": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 8,
+        "dimension": "MEANING",
+        "sentence": "The default retry count is 3.",
+        "problem": "Contradicts the cited statement tool-retries-003 and its source (docs-agent, Reflection and self-correction, line 59): \"The default retry count is **1**\". The number 3 appears nowhere in the cited statements or the source paragraph.",
+        "fix": "The default retry count is 1."
+      }
+    ],
+    "notes": "All other steps check out against the cited statements and source paragraphs. Step 1 shows a situation (the dice game needs a real roll), not a definition. The dice game appears in every step. Step 8 answers the opening question (the model asks, the agent runs the tool) and names a limit (stochastic decisions compound through the loop). Background passages in steps 1, 3 and 8 are general, have no numbers or API names, and contradict nothing. Narration is null in every step, so there was nothing to compare against the body. Minor, not flagged: step 6's sentence \"The agent runs that tool as well and returns its result\" cites tool-call-loop-003, which is about the roll_dice return \"4\"; the source diagram (docs-tools lines 80-81) does support it, but a statement about the get_player_name return would be a closer citation. The rule \"the picture changes first\" could not be checked because the pack has no visual description."
+  }
+}

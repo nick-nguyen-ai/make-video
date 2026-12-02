@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player page: an agent acts through a guardrail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/74c5e1aca3af53d3486ce1126ac7f0ea") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/1432afc8cc094acf2befe817374a9048") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Instrument Sans";src:url("/_blob/a23938a3b0df80f1e0ccacf68e1b255c") format("truetype");font-weight:400;font-style:italic}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/6f2438ed78ffb669318d60bf7df2d654") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"JetBrains Mono";src:url("/_blob/85b41bbf803fd8953ab10b3a7150e68e") format("truetype");font-weight:700;font-style:normal}
+.pp .is-gone{display:none !important}
+.pp.is-paused .pk,.pp.is-paused .pk-burst{animation-play-state:paused}
+.n-user{left:70px;top:55px;--nw:76px}
+.n-model{left:330px;top:55px;--nw:76px}
+.n-agent{left:200px;top:120px;--nw:76px}
+.n-guard{left:330px;top:185px;--nw:76px}
+.n-tool{left:200px;top:250px;--nw:76px}
+.n-ext{left:70px;top:315px;--nw:76px}
+.n-audit{left:330px;top:315px;--nw:76px}
+.pp .nd .tag{font-size:11px;padding:2px 7px}
+.lbl.only-desk,.note.only-desk{display:none}
+@container player (min-width:1000px){
+  .n-user{left:110px;top:250px;--nw:120px}
+  .n-agent{left:300px;top:345px;--nw:120px}
+  .n-model{left:490px;top:250px;--nw:120px}
+  .n-guard{left:490px;top:440px;--nw:120px}
+  .n-tool{left:680px;top:535px;--nw:120px}
+  .n-audit{left:300px;top:535px;--nw:120px}
+  .n-ext{left:490px;top:630px;--nw:120px}
+  .pp .nd .tag{font-size:12px;padding:3px 9px}
+  .lbl.only-desk{display:inline-flex}
+  .note.only-desk{display:flex}
+  .lbl.only-phone,.note.only-phone{display:none}
+}
+</style>
+</helmet>
+<div class="pp-root pp {{paused}}" data-theme="{{theme}}" style="--pp-h: 900px">
+<dc-import name="PlayerDefs" show-label="{{ false }}" hint-size="0px,0px"></dc-import>
+<div class="pp-shell">
+
+<header class="pp-bar">
+<span class="pp-mark" aria-hidden="true"></span>
+<span class="pp-course">How agents work</span>
+<span class="pp-sep" aria-hidden="true">/</span>
+<h1 class="pp-lesson">How an agent acts through a guardrail</h1>
+<span class="pp-q">How does an agent act on the outside world without doing harm?</span>
+<span class="pp-chips"><span class="pp-chip is-wide">Beginner</span><span class="pp-chip is-wide">4 steps</span><span class="pp-chip is-narrow">{{stepNo}} / 4</span></span>
+</header>
+
+<nav class="pp-rail" aria-label="Lesson steps">
+<div class="pp-railhead">
+<div><p class="pp-label">In this lesson</p><p class="pp-count">Step {{stepNo}} of 4</p></div>
+<button class="pp-btn pp-stepsbtn" type="button" aria-label="Show all steps">Steps</button>
+</div>
+<div class="pp-prog" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="{{prog3}}"></span><span class="{{prog4}}"></span></div>
+<ol class="pp-steps">
+<li class="is-done"><button type="button" disabled><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The request</button></li>
+<li class="is-done"><button type="button" disabled><span class="pp-num"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>A tool call</button></li>
+<li class="{{rail3}}"><button type="button" onClick="{{go3}}"><span class="pp-num"><span class="{{c.s3}}">3</span><svg class="pp-ic {{c.s4}}" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>The check</button></li>
+<li class="{{rail4}}"><button type="button" onClick="{{go4}}"><span class="pp-num">4</span>No answer</button></li>
+</ol>
+</nav>
+
+<section class="pp-stage" aria-label="Diagram">
+<div class="pp-scene">
+
+<svg class="links pp-wide" viewBox="0 0 784 844" aria-hidden="true">
+<g class="ln ln-call"><path class="ln-p" d="M147.9 269L239.1 314.5"></path><use href="#ah" transform="translate(248 319) rotate(26.57)"></use><use href="#ah" transform="translate(139 264.5) rotate(-153.43)"></use></g>
+<g class="ln is-ghost"><path class="ln-p" d="M352 319L461 264.5"></path></g>
+<g class="ln ln-call {{c.l3}}"><path class="ln-p" d="M337.9 364L429.1 409.5"></path><use href="#ah" transform="translate(438 414) rotate(26.57)"></use><use href="#ah" transform="translate(329 359.5) rotate(-153.43)"></use></g>
+<g class="ln ln-cond"><path class="ln-diamond" transform="translate(527 458.5) rotate(26.57)" d="M-8 0l8-6 8 6-8 6z"></path><path class="ln-p" d="M537 463.5L619.1 504.5"></path><use href="#ah" transform="translate(628 509) rotate(26.57)"></use></g>
+<g class="ln ln-oneway {{c.l5}}"><path class="ln-p" d="M461 454.5L360.9 504.5"></path><use href="#ah" transform="translate(352 509) rotate(153.43)"></use></g>
+<g class="ln is-ghost {{c.s3}}"><path class="ln-p" d="M651 549.5L542 604"></path></g>
+<g class="ln ln-ext is-fail {{c.s4}}"><path class="ln-p" d="M642.1 554L550.9 599.5"></path><use href="#ah" transform="translate(542 604) rotate(153.43)"></use><use href="#ah" transform="translate(651 549.5) rotate(-26.57)"></use></g>
+<use href="#ln-xb" class="{{c.s4}}" transform="translate(596.5 576.75)"></use>
+<use href="#pk-req" class="pk {{c.s3}}" style="--fx: 333px; --fy: 361.5px; --tx: 432px; --ty: 411px"></use>
+<use href="#pk-evt" class="pk is-late {{c.s3}}" style="--fx: 457px; --fy: 456.5px; --tx: 360px; --ty: 505px"></use>
+<circle class="pk-burst is-late {{c.s3}}" r="10" style="--tx: 352px; --ty: 509px"></circle>
+<use href="#pk-req" class="pk {{c.s4}}" style="--fx: 647px; --fy: 551.5px; --tx: 552px; --ty: 599px"></use>
+<use href="#pk-fail" class="pk is-late is-slow {{c.s4}}" style="--fx: 552px; --fy: 599px; --tx: 647px; --ty: 551.5px"></use>
+</svg>
+
+<svg class="links pp-compact" viewBox="0 0 400 392" aria-hidden="true">
+<g class="ln ln-call"><path class="ln-p" d="M98.4 69.2L157.1 98.5"></path><use href="#ah" transform="translate(166 103) rotate(26.57)"></use><use href="#ah" transform="translate(89.5 64.75) rotate(-153.43)"></use></g>
+<g class="ln is-ghost"><path class="ln-p" d="M234 103L310.5 64.75"></path></g>
+<g class="ln ln-call {{c.l3}}"><path class="ln-p" d="M228.4 134.2L287.1 163.5"></path><use href="#ah" transform="translate(296 168) rotate(26.57)"></use><use href="#ah" transform="translate(219.5 129.75) rotate(-153.43)"></use></g>
+<g class="ln ln-cond"><path class="ln-diamond" transform="translate(303.4 198.3) rotate(153.43)" d="M-7 0l7-5 7 5-7 5z"></path><path class="ln-p" d="M295.2 201.9L242.9 228.5"></path><use href="#ah" transform="translate(234 233) rotate(153.43)"></use></g>
+<g class="ln ln-oneway {{c.l5}}"><path class="ln-p" d="M330 232L330 281"></path><use href="#ah" transform="translate(330 291) rotate(90)"></use></g>
+<g class="ln is-ghost {{c.s3}}"><path class="ln-p" d="M180.5 259.75L104 298"></path></g>
+<g class="ln ln-ext is-fail {{c.s4}}"><path class="ln-p" d="M171.6 264.2L112.9 293.5"></path><use href="#ah" transform="translate(104 298) rotate(153.43)"></use><use href="#ah" transform="translate(180.5 259.75) rotate(-26.57)"></use></g>
+<use href="#ln-xb" class="{{c.s4}}" transform="translate(142.25 278.9) scale(.85)"></use>
+<use href="#pk-req" class="pk {{c.s3}}" style="--fx: 223px; --fy: 132px; --tx: 292px; --ty: 166px"></use>
+<use href="#pk-evt" class="pk is-late {{c.s3}}" style="--fx: 330px; --fy: 236px; --tx: 330px; --ty: 284px"></use>
+<circle class="pk-burst is-late {{c.s3}}" r="9" style="--tx: 330px; --ty: 291px"></circle>
+<use href="#pk-req" class="pk {{c.s4}}" style="--fx: 176px; --fy: 262px; --tx: 109px; --ty: 295.5px"></use>
+<use href="#pk-fail" class="pk is-late is-slow {{c.s4}}" style="--fx: 109px; --fy: 295.5px; --tx: 176px; --ty: 262px"></use>
+</svg>
+
+<div class="nd n-user {{v.user}}"><svg class="pl pl-f-pale {{v.user}}" viewBox="-20 -28 168 176" role="img" aria-label="User: a person with a speech bubble mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-person"></use><use href="#g-speech-bubble" class="pl-s-person"></use><use href="#pl-xmark" class="pl-s-person"></use><use href="#pl-badge"></use></svg><span class="tag">User</span></div>
+<div class="nd n-model {{v.model}}"><svg class="pl pl-f-yellow pl-outside {{v.model}}" viewBox="-20 -28 168 176" role="img" aria-label="Language model: a yellow block with a dashed outline and a network mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-neural-nodes" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Model</span></div>
+<div class="nd n-agent {{v.agent}}"><svg class="pl pl-f-white {{v.agent}}" viewBox="-20 -28 168 176" role="img" aria-label="Agent: a block with a spark mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-spark" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Agent</span></div>
+<div class="nd n-guard {{v.guard}}"><svg class="pl pl-f-white {{v.guard}}" viewBox="-20 -28 168 176" role="img" aria-label="Guardrail: a gate with a shield mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-gate"></use><use href="#g-shield-check" class="pl-s-gate"></use><use href="#pl-xmark" class="pl-s-gate"></use><use href="#pl-badge"></use></svg><span class="tag">Guardrail</span></div>
+<div class="nd n-tool {{v.tool}}"><svg class="pl pl-f-white {{v.tool}}" viewBox="-20 -28 168 176" role="img" aria-label="Tool: a block with a wrench mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-block"></use><use href="#g-wrench" class="pl-s-block"></use><use href="#pl-xmark" class="pl-s-block"></use><use href="#pl-badge"></use></svg><span class="tag">Tool</span></div>
+<div class="nd n-audit {{v.audit}}"><svg class="pl pl-f-white {{v.audit}}" viewBox="-20 -28 168 176" role="img" aria-label="Audit log: a stack of sheets with a ledger mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-doc"></use><use href="#g-ledger" class="pl-s-doc"></use><use href="#pl-xmark" class="pl-s-doc"></use><use href="#pl-badge"></use></svg><span class="tag">Audit log</span></div>
+<div class="nd n-ext {{v.ext}}"><svg class="pl pl-f-yellow pl-outside {{v.ext}}" viewBox="-20 -28 168 176" role="img" aria-label="External system: a yellow cloud with a dashed outline and a plug mark"><use href="#pl-shadow"></use><use href="#pl-padd"></use><use href="#pl-cloud"></use><use href="#g-plug" class="pl-s-cloud"></use><use href="#pl-xmark" class="pl-s-cloud"></use><use href="#pl-badge"></use></svg><span class="tag">External system</span></div>
+
+<span class="lbl only-desk {{c.s3}}" style="left: 430px; top: 350px"><i></i>call lookup_order</span>
+<span class="lbl only-desk {{c.s3}}" style="left: 445px; top: 520px"><i class="k-evt"></i>decision</span>
+<span class="lbl only-desk {{c.s4}}" style="left: 640px; top: 600px"><i></i>fetch order</span>
+<span class="note note-ok lead-left only-desk {{c.s3}}" style="left: 548px; top: 395px">allowed</span>
+<span class="note note-fail lead-left only-desk {{c.s4}}" style="left: 556px; top: 628px">no answer in time</span>
+<span class="lbl only-phone {{c.s3}}" style="left: 272px; top: 124px"><i></i>call</span>
+<span class="lbl only-phone {{c.s3}}" style="left: 368px; top: 262px"><i class="k-evt"></i>event</span>
+<span class="lbl only-phone {{c.s4}}" style="left: 160px; top: 300px"><i></i>fetch</span>
+<span class="note note-ok lead-none only-phone {{c.s3}}" style="left: 252px; top: 232px">allowed</span>
+<span class="note note-fail lead-none only-phone {{c.s4}}" style="left: 128px; top: 318px">no answer</span>
+</div>
+
+<div class="pp-controls">
+<div class="pp-dock" role="group" aria-label="Playback">
+<button class="pp-tool is-play" type="button" onClick="{{play}}"><svg class="pp-ic pp-ic-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5z"></path></svg>Play all</button>
+<button class="pp-tool" type="button" onClick="{{play}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v3h3"></path></svg>Replay</button>
+<button class="pp-tool" type="button" onClick="{{pause}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"></path></svg>Pause</button>
+</div>
+</div>
+<div class="pp-legend pp-legend-desk"><span><i></i>request</span><span><i class="k-res"></i>response</span><span><i class="k-evt"></i>event</span><span><i class="k-fail"></i>failure</span></div>
+<div class="pp-legend pp-legend-phone"><span><i></i>request</span><span><i class="k-res"></i>response</span><span><i class="k-evt"></i>event</span><span><i class="k-fail"></i>failure</span></div>
+</section>
+
+<aside class="pp-side" aria-label="Explanation">
+<article class="pp-sec pp-guide" aria-live="polite">
+<div class="pp-guidehead"><p class="pp-label" style="color: var(--ink)">Step {{stepNo}} / 4</p><span class="{{tagCls}}">{{tagText}}</span></div>
+<sc-if value="{{is3}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="pp-title">The guardrail checks the call</h2>
+<div class="pp-body"><p>The agent has proposed a tool call: the tool's name and the arguments it wants to pass. Before anything runs, the call goes to the guardrail.</p><p>The guardrail compares it with its rules. This call is allowed, so it may go on, and the decision is written to the audit log.</p></div>
+<p class="pp-bg"><b>General background, not from the source</b>Checking a request before the part that acts on it is an old pattern, much older than AI agents.</p>
+<div class="pp-key"><p class="pp-label">Key idea</p><p>Check before acting, not after.</p></div>
+</div>
+</sc-if>
+<sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="pp-title">The outside system does not answer</h2>
+<div class="pp-body"><p>The call was allowed, so the tool runs and asks the external system for the order.</p><p>No answer comes back in time. The tool cannot finish, so it returns a failure to the agent instead of a result.</p></div>
+<p class="pp-bg"><b>General background, not from the source</b>A part outside your control can fail at any moment, so every call to one needs a time limit.</p>
+<div class="pp-key"><p class="pp-label">Key idea</p><p>A part you do not own can fail. Plan for it.</p></div>
+</div>
+</sc-if>
+<div class="pp-nav pp-navdesk">
+<button class="pp-btn" type="button" onClick="{{back}}" disabled="{{atStart}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button>
+<button class="pp-btn pp-btn-next" type="button" onClick="{{next}}" disabled="{{atEnd}}">{{nextText}}<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+</article>
+
+<section class="pp-sec">
+<p class="pp-label">{{codeTitle}}</p>
+<sc-if value="{{is3}}" hint-placeholder-val="{{ true }}">
+<pre class="pp-code"><span class="pp-cl"><i>1</i><span><span class="pp-kw">def</span> check(call, rules):</span></span><span class="pp-cl"><i>2</i><span>    <span class="pp-kw">if</span> call.tool <span class="pp-kw">not in</span> rules.allowed:</span></span><span class="pp-cl"><i>3</i><span>        <span class="pp-kw">return</span> Blocked(<span class="pp-cm">"not allowed"</span>)</span></span><span class="pp-cl is-on"><i>4</i><span>    <span class="pp-kw">return</span> Allowed()</span></span></pre>
+</sc-if>
+<sc-if value="{{is4}}" hint-placeholder-val="{{ false }}">
+<pre class="pp-code"><span class="pp-cl"><i>1</i><span><span class="pp-kw">def</span> lookup_order(order_id):</span></span><span class="pp-cl"><i>2</i><span>    reply = fetch(order_id, timeout=5)</span></span><span class="pp-cl is-on"><i>3</i><span>    <span class="pp-kw">if</span> reply <span class="pp-kw">is</span> None:</span></span><span class="pp-cl is-on"><i>4</i><span>        <span class="pp-kw">return</span> Failure(<span class="pp-cm">"no answer"</span>)</span></span><span class="pp-cl"><i>5</i><span>    <span class="pp-kw">return</span> reply</span></span></pre>
+</sc-if>
+</section>
+
+<section class="pp-sec">
+<p class="pp-label">Facts so far</p>
+<table class="pp-facts">
+<tr><th>Proposed by</th><td><b>the agent</b></td></tr>
+<tr><th>Checked by</th><td><b>the guardrail</b></td></tr>
+<tr class="{{f3}}"><th>Decision</th><td><b>allowed</b></td></tr>
+<tr class="{{f4}}"><th>Tool result</th><td><b class="{{f4v}}">{{f4t}}</b></td></tr>
+</table>
+</section>
+
+<section class="pp-sec">
+<p class="pp-label">You'll learn</p>
+<ul class="pp-learn">
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>Who proposes a tool call</li>
+<li class="is-done"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>Where the guardrail sits and what it checks</li>
+<li class="{{learn3}}"><span class="pp-tick"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px"><path d="M3 8.5l3 3 7-7.5"></path></svg></span>What happens when a part outside your control fails</li>
+</ul>
+</section>
+
+<section class="pp-sec">
+<div class="pp-stamp"><b>Source</b><span>[SOURCE NAME] - version [VERSION] - checked [DATE]</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px">
+<span class="pp-badge pp-badge-current"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M5.3 8.2l1.9 1.9 3.5-3.8"></path></svg>Current</span>
+<a class="pp-link" href="#sources" style="font-size: 14px">Show the source</a>
+</div>
+</section>
+</aside>
+
+<div class="pp-bottom">
+<button class="pp-btn" type="button" onClick="{{back}}" disabled="{{atStart}}"><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>Back</button>
+<button class="pp-btn pp-btn-next" type="button" onClick="{{next}}" disabled="{{atEnd}}">{{nextText}}<svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["normal","failure"],"default":"normal"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+var self = this;
+var st = this.state || {};
+var s = st.step || ((this.props.step ?? 'normal') === 'failure' ? 4 : 3);
+var is3 = s === 3, is4 = s === 4;
+function show(on) { return on ? '' : 'is-gone'; }
+return {
+theme: this.props.theme ?? 'light',
+paused: st.paused ? 'is-paused' : '',
+stepNo: s, is3: is3, is4: is4,
+tagText: is3 ? 'How it works' : 'Failure',
+tagCls: is3 ? 'pp-tagk' : 'pp-tagk is-fail',
+codeTitle: is3 ? 'The guardrail rule' : 'The tool',
+nextText: is3 ? 'Next: No answer' : 'Next lesson',
+prog3: is3 ? 'is-here' : 'is-done', prog4: is4 ? 'is-here' : '',
+rail3: is3 ? 'is-here' : 'is-done', rail4: is4 ? 'is-here' : '',
+f3: is3 ? 'is-new' : '', f4: is4 ? 'is-new' : '',
+f4t: is4 ? 'no answer' : '-', f4v: is4 ? '' : 'is-empty',
+learn3: is4 ? 'is-done' : '',
+atStart: is3, atEnd: false,
+c: { s3: show(is3), s4: show(is4), l3: is3 ? 'is-on' : '', l5: is3 ? 'is-on' : '' },
+v: {
+user: '', agent: '', model: 'is-dim', audit: '',
+guard: is3 ? 'is-active is-ok' : '',
+tool: is4 ? 'is-active' : '',
+ext: is4 ? 'is-error' : 'is-dim'
+},
+go3: function () { self.setState({ step: 3 }); },
+go4: function () { self.setState({ step: 4 }); },
+back: function () { self.setState({ step: 3 }); },
+next: function () { if (s === 3) self.setState({ step: 4 }); },
+play: function () { self.setState({ paused: false }); },
+pause: function () { self.setState({ paused: true }); }
+};
+}
+}
+</script>
+</body>
+</html>

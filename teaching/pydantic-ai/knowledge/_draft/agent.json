@@ -1,0 +1,75 @@
+{
+  "id": "agent",
+  "title": "Agent",
+  "description": "The central object of Pydantic AI: a container that holds the instructions, tools, output type and model used to talk to an LLM.",
+  "understand_before": [
+    "instructions",
+    "agent-run"
+  ],
+  "statements": [
+    {
+      "id": "agent-001",
+      "text": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+      "source_id": "docs-agent",
+      "heading": "Introduction",
+      "quote": "Agents are Pydantic AI's primary interface for interacting with LLMs.",
+      "critical": false
+    },
+    {
+      "id": "agent-002",
+      "text": "Conceptually, you can think of an agent, the `Agent` class, as a container for a set of components.",
+      "source_id": "docs-agent",
+      "heading": "Introduction",
+      "quote": "The [`Agent`][pydantic_ai.Agent] class has full API documentation, but conceptually you can think of an agent as a container for:",
+      "critical": true
+    },
+    {
+      "id": "agent-003",
+      "text": "A component of an agent is its function tools: functions that the LLM may call to get information while generating a response.",
+      "source_id": "docs-agent",
+      "heading": "Introduction",
+      "quote": "Functions that the LLM may call to get information while generating a response.",
+      "critical": false
+    },
+    {
+      "id": "agent-004",
+      "text": "A component of an agent is its structured output type: the structured datatype the LLM must return at the end of a run, if specified.",
+      "source_id": "docs-agent",
+      "heading": "Introduction",
+      "quote": "The structured datatype the LLM must return at the end of a run, if specified.",
+      "critical": false
+    },
+    {
+      "id": "agent-005",
+      "text": "An agent can have an optional default LLM model, and the model can also be specified when running the agent.",
+      "source_id": "docs-agent",
+      "heading": "Introduction",
+      "quote": "Optional default LLM model associated with the agent. Can also be specified when running the agent.",
+      "critical": true
+    },
+    {
+      "id": "agent-006",
+      "text": "Virtually every model and provider can be used, and they are swappable with a string.",
+      "source_id": "docs-index",
+      "heading": "Why Pydantic AI",
+      "quote": "[Virtually every model and provider](models/overview.md) (OpenAI, Anthropic, Google, Bedrock, Azure AI Foundry, Groq, Mistral, xAI, Ollama, and dozens more), swappable with a string",
+      "critical": false
+    },
+    {
+      "id": "agent-007",
+      "text": "The built-in `'test'` model, used as `Agent('test')`, runs entirely offline without calling an LLM.",
+      "source_id": "docs-index",
+      "heading": "What are you building?",
+      "quote": "Pass the built-in [`'test'` model](testing.md#unit-testing-with-testmodel) (`Agent('test')`), which runs entirely offline without calling an LLM",
+      "critical": true
+    },
+    {
+      "id": "agent-008",
+      "text": "Pydantic AI is the Python AI SDK: a typed, extensible agent loop with every model a string swap away.",
+      "source_id": "docs-index",
+      "heading": "(page introduction)",
+      "quote": "**Pydantic AI** is the Python AI SDK: a typed, [extensible](extensibility.md) agent loop with [every model](models/overview.md) a string swap away",
+      "critical": false
+    }
+  ]
+}

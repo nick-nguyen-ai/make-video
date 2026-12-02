@@ -1,0 +1,691 @@
+{
+  "lesson": "03-reliable-answers",
+  "exact_checks": {
+    "problems": [
+      "grounding: step 3 cites output-validation-001, which shares no meaningful word with any sentence of the step (a wrong or unused citation)"
+    ],
+    "warnings": [],
+    "facts": [
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "Agent",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "SupportOutput",
+        "supported": true
+      },
+      {
+        "step": 2,
+        "kind": "name",
+        "value": "output_type",
+        "supported": true
+      },
+      {
+        "step": 4,
+        "kind": "name",
+        "value": "SupportOutput",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "ModelRetry",
+        "supported": true
+      },
+      {
+        "step": 5,
+        "kind": "name",
+        "value": "agent.output_validator",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "number",
+        "value": "1",
+        "sentence": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "1",
+        "supported": true
+      },
+      {
+        "step": 6,
+        "kind": "name",
+        "value": "ModelRetry",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "number",
+        "value": "50",
+        "sentence": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "UsageLimitExceeded",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "request_limit",
+        "supported": true
+      },
+      {
+        "step": 7,
+        "kind": "name",
+        "value": "usage_limits",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "SupportOutput",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "UsageLimitExceeded",
+        "supported": true
+      },
+      {
+        "step": 8,
+        "kind": "name",
+        "value": "request_limit",
+        "supported": true
+      }
+    ],
+    "built_from": {
+      "statements": {
+        "structured-output-003": 1,
+        "structured-output-001": 1,
+        "structured-output-002": 2,
+        "output-validation-001": 1,
+        "structured-output-004": 1,
+        "structured-output-005": 1,
+        "structured-output-007": 1,
+        "structured-output-008": 1,
+        "output-validation-002": 1,
+        "output-validation-003": 1,
+        "output-validation-004": 1,
+        "output-validation-005": 1,
+        "output-validation-006": 1,
+        "usage-limits-004": 1,
+        "usage-limits-006": 1,
+        "usage-limits-003": 1,
+        "usage-limits-005": 1,
+        "usage-limits-008": 1
+      },
+      "source_versions": [
+        "v2.77.0"
+      ],
+      "checked": "2026-12-01"
+    },
+    "classes": [
+      {
+        "id": "1.1",
+        "step": 1,
+        "text": "Text is hard to use",
+        "cites": [
+          "structured-output-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-003",
+        "cover": 0.2
+      },
+      {
+        "id": "1.2",
+        "step": 1,
+        "text": "A bank support agent answers a customer.",
+        "cites": [
+          "structured-output-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.3",
+        "step": 1,
+        "text": "Your program must then decide what to do next.",
+        "cites": [
+          "structured-output-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "1.4",
+        "step": 1,
+        "text": "So far the support agent has specified no type for its output.",
+        "cites": [
+          "structured-output-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-003",
+        "cover": 0.17
+      },
+      {
+        "id": "1.5",
+        "step": 1,
+        "text": "In that case any plain text response from the model will be used as the output data.",
+        "cites": [
+          "structured-output-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-003",
+        "cover": 0.82
+      },
+      {
+        "id": "1.6",
+        "step": 1,
+        "text": "The support program would have to guess what the text means.",
+        "cites": [
+          "structured-output-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-003",
+        "cover": 0.18
+      },
+      {
+        "id": "2.1",
+        "step": 2,
+        "text": "Ask for a shape",
+        "cites": [
+          "structured-output-001",
+          "structured-output-002",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 0.25
+      },
+      {
+        "id": "2.2",
+        "step": 2,
+        "text": "So give the support agent a shape to fill, called an output type.",
+        "cites": [
+          "structured-output-001",
+          "structured-output-002",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 0.46
+      },
+      {
+        "id": "2.3",
+        "step": 2,
+        "text": "The `Agent` class constructor takes an `output_type` argument.",
+        "cites": [
+          "structured-output-001",
+          "structured-output-002",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-001",
+        "cover": 1.0
+      },
+      {
+        "id": "2.4",
+        "step": 2,
+        "text": "It supports simple scalar types, list and dict types, dataclasses and Pydantic models, as well as type unions.",
+        "cites": [
+          "structured-output-001",
+          "structured-output-002",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-002",
+        "cover": 1.0
+      },
+      {
+        "id": "2.5",
+        "step": 2,
+        "text": "The support agent uses a Pydantic model named `SupportOutput`.",
+        "cites": [
+          "structured-output-001",
+          "structured-output-002",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 0.56
+      },
+      {
+        "id": "3.1",
+        "step": 3,
+        "text": "The model must comply",
+        "cites": [
+          "structured-output-004",
+          "structured-output-005",
+          "structured-output-007",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-004",
+        "cover": 0.5
+      },
+      {
+        "id": "3.2",
+        "step": 3,
+        "text": "The model is forced to return structured data or call an output function, which this course leaves out.",
+        "cites": [
+          "structured-output-004",
+          "structured-output-005",
+          "structured-output-007",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-004",
+        "cover": 0.72
+      },
+      {
+        "id": "3.3",
+        "step": 3,
+        "text": "By default, Pydantic AI leverages the model's tool calling capability, seen last lesson: the output schema is provided to the model as the parameters schema of a special output tool.",
+        "cites": [
+          "structured-output-004",
+          "structured-output-005",
+          "structured-output-007",
+          "output-validation-001"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-007",
+        "cover": 0.63
+      },
+      {
+        "id": "4.1",
+        "step": 4,
+        "text": "Checked on arrival",
+        "cites": [
+          "structured-output-008",
+          "output-validation-001",
+          "output-validation-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "",
+        "cover": 0.0
+      },
+      {
+        "id": "4.2",
+        "step": 4,
+        "text": "Pydantic validates the data returned by the model.",
+        "cites": [
+          "structured-output-008",
+          "output-validation-001",
+          "output-validation-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "structured-output-008",
+        "cover": 0.88
+      },
+      {
+        "id": "4.3",
+        "step": 4,
+        "text": "In the bank support example, the response from the agent is guaranteed to be a `SupportOutput`.",
+        "cites": [
+          "structured-output-008",
+          "output-validation-001",
+          "output-validation-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 1.0
+      },
+      {
+        "id": "4.4",
+        "step": 4,
+        "text": "If validation of the output fails, the agent is prompted to try again.",
+        "cites": [
+          "structured-output-008",
+          "output-validation-001",
+          "output-validation-002"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "output-validation-002",
+        "cover": 1.0
+      },
+      {
+        "id": "4.5",
+        "step": 4,
+        "text": "So the support program can rely on the shape.",
+        "cites": [
+          "structured-output-008",
+          "output-validation-001",
+          "output-validation-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 0.33
+      },
+      {
+        "id": "4.6",
+        "step": 4,
+        "text": "In the bank support example, the response is guaranteed to be a `SupportOutput`.",
+        "cites": [
+          "structured-output-008",
+          "output-validation-001",
+          "output-validation-002"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 1.0
+      },
+      {
+        "id": "5.1",
+        "step": 5,
+        "text": "Add your own check",
+        "cites": [
+          "output-validation-003",
+          "output-validation-004",
+          "output-validation-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-003",
+        "cover": 0.25
+      },
+      {
+        "id": "5.2",
+        "step": 5,
+        "text": "Some checks are inconvenient or impossible in Pydantic validators, in particular when the validation requires IO and is asynchronous.",
+        "cites": [
+          "output-validation-003",
+          "output-validation-004",
+          "output-validation-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-004",
+        "cover": 0.89
+      },
+      {
+        "id": "5.3",
+        "step": 5,
+        "text": "For the support agent, validation functions can be added with the `agent.output_validator` decorator.",
+        "cites": [
+          "output-validation-003",
+          "output-validation-004",
+          "output-validation-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-003",
+        "cover": 0.69
+      },
+      {
+        "id": "5.4",
+        "step": 5,
+        "text": "A validator can raise `ModelRetry`.",
+        "cites": [
+          "output-validation-003",
+          "output-validation-004",
+          "output-validation-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-003",
+        "cover": 0.2
+      },
+      {
+        "id": "5.5",
+        "step": 5,
+        "text": "Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "cites": [
+          "output-validation-003",
+          "output-validation-004",
+          "output-validation-005"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "output-validation-005",
+        "cover": 0.94
+      },
+      {
+        "id": "6.1",
+        "step": 6,
+        "text": "Retries are a budget",
+        "cites": [
+          "output-validation-005",
+          "output-validation-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-005",
+        "cover": 0.25
+      },
+      {
+        "id": "6.2",
+        "step": 6,
+        "text": "For the support agent, each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget, which defaults to `1` and can be set on the agent.",
+        "cites": [
+          "output-validation-005",
+          "output-validation-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-005",
+        "cover": 0.48
+      },
+      {
+        "id": "6.3",
+        "step": 6,
+        "text": "So with the default, a single retry uses up the budget.",
+        "cites": [
+          "output-validation-005",
+          "output-validation-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-005",
+        "cover": 0.27
+      },
+      {
+        "id": "6.4",
+        "step": 6,
+        "text": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "cites": [
+          "output-validation-005",
+          "output-validation-006"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-005",
+        "cover": 0.11
+      },
+      {
+        "id": "7.1",
+        "step": 7,
+        "text": "A ceiling on the run",
+        "cites": [
+          "usage-limits-004",
+          "usage-limits-006",
+          "usage-limits-003",
+          "usage-limits-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-004",
+        "cover": 0.4
+      },
+      {
+        "id": "7.2",
+        "step": 7,
+        "text": "A second guard covers the support agent's whole run.",
+        "cites": [
+          "usage-limits-004",
+          "usage-limits-006",
+          "usage-limits-003",
+          "usage-limits-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-004",
+        "cover": 0.22
+      },
+      {
+        "id": "7.3",
+        "step": 7,
+        "text": "`request_limit` bounds the number of model turns.",
+        "cites": [
+          "usage-limits-004",
+          "usage-limits-006",
+          "usage-limits-003",
+          "usage-limits-005"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "usage-limits-006",
+        "cover": 1.0
+      },
+      {
+        "id": "7.4",
+        "step": 7,
+        "text": "With no `usage_limits`, a run gets the default, whose `request_limit` is 50.",
+        "cites": [
+          "usage-limits-004",
+          "usage-limits-006",
+          "usage-limits-003",
+          "usage-limits-005"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "usage-limits-004",
+        "cover": 1.0
+      },
+      {
+        "id": "7.5",
+        "step": 7,
+        "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "cites": [
+          "usage-limits-004",
+          "usage-limits-006",
+          "usage-limits-003",
+          "usage-limits-005"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "usage-limits-003",
+        "cover": 1.0
+      },
+      {
+        "id": "7.6",
+        "step": 7,
+        "text": "Restricting requests can be useful in preventing infinite loops or excessive tool calling.",
+        "cites": [
+          "usage-limits-004",
+          "usage-limits-006",
+          "usage-limits-003",
+          "usage-limits-005"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-005",
+        "cover": 1.0
+      },
+      {
+        "id": "8.1",
+        "step": 8,
+        "text": "What reliability costs",
+        "cites": [
+          "usage-limits-008",
+          "output-validation-001",
+          "usage-limits-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-008",
+        "cover": 0.33
+      },
+      {
+        "id": "8.2",
+        "step": 8,
+        "text": "The support program now gets a `SupportOutput`, not text it must guess at.",
+        "cites": [
+          "usage-limits-008",
+          "output-validation-001",
+          "usage-limits-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "output-validation-001",
+        "cover": 0.31
+      },
+      {
+        "id": "8.3",
+        "step": 8,
+        "text": "A run that hits a limit raises `UsageLimitExceeded` instead of returning a result.",
+        "cites": [
+          "usage-limits-008",
+          "output-validation-001",
+          "usage-limits-003"
+        ],
+        "class": "settled",
+        "problems": [],
+        "statement": "usage-limits-003",
+        "cover": 1.0
+      },
+      {
+        "id": "8.4",
+        "step": 8,
+        "text": "The cost: a run that reaches its `request_limit` raises instead of returning output, even when the model has already gathered what it needs.",
+        "cites": [
+          "usage-limits-008",
+          "output-validation-001",
+          "usage-limits-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-008",
+        "cover": 0.91
+      },
+      {
+        "id": "8.5",
+        "step": 8,
+        "text": "A limit can cut a good run short.",
+        "cites": [
+          "usage-limits-008",
+          "output-validation-001",
+          "usage-limits-003"
+        ],
+        "class": "judge",
+        "problems": [],
+        "statement": "usage-limits-003",
+        "cover": 0.38
+      }
+    ]
+  },
+  "passed_exact": false
+}

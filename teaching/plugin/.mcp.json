@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lesson-components": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/rank_server.py"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "form": "reader",
+  "version": 2,
+  "target": "02-tools-and-tool-calls",
+  "runs": 1,
+  "agree": 1,
+  "staged": "2026-12-01",
+  "inputs": {
+    "reader/1-intro.txt": "338a59656f9b345b30e8b8db47f307c86b9a65f0c70d317c5c39d86b3a9c6168",
+    "reader/2-01-what-a-harness-is.txt": "7c9b04274afe9e14c76062621c0f8ede12d03bec3c732d8642d58c2a3c969420",
+    "reader/3-02-tools-and-tool-calls.txt": "6a092c67daefc944d4f816a89e449be9d1d7df6227e0c94641b823e2719565f8"
+  },
+  "units": 8,
+  "extra": {
+    "reader_file": "3-02-tools-and-tool-calls.txt"
+  },
+  "skeleton_sha256": "8f0a467eb020f532b37a4626fcb6fb1fc5b64964b5b8d392c568089cb0d57786",
+  "round": 2,
+  "staged_runs": [
+    1
+  ],
+  "dispute": null,
+  "unit_prints": {}
+}

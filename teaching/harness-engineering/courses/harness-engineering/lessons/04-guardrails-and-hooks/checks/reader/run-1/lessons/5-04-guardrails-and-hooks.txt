@@ -1,0 +1,43 @@
+LESSON: Guardrails, permissions and hooks
+
+Before you start: You have read the first three lessons: agent harness, Claude, Claude Code, loop, session, tool call, built-in tools, `Bash`, context window, CLAUDE.md and auto memory.
+
+Opening question: How do you stop the agent that fixes the failing tests from doing what you did not want?
+
+Step 1. More than the failing tests
+While it fixes the failing tests, the agent could also edit a file you never meant it to touch.
+The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails.
+[General background, not from the documentation] A sandbox is a sealed-off place to run code, where it cannot harm the rest of your computer.
+
+Step 2. You decide what may run
+Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.
+Claude Code uses a tiered permission system to balance power and safety. The calls for the failing tests pass through it.
+
+Step 3. Reading and editing the tests
+Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.
+File modification needs approval except files such as Claude Code's own plan and auto memory files. Reading the failing tests and changing the code fall in different tiers.
+
+Step 4. Allow rules
+You can scope individual tools with rules like `"Bash(npm *)"` to auto-approve specific commands.
+Such a rule lets the agent run `npm test` for the failing tests without asking.
+
+Step 5. Deny rules
+`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.
+Picture a tool you never want near the failing tests.
+
+Step 6. Permission modes
+Claude Code supports several permission modes that control how it approves tool calls.
+In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files. Picture the agent studying the failing tests in that mode.
+
+Step 7. Hooks around the failing tests
+Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.
+The `PreToolUse` event fires before a tool call executes and can block it. That includes a call made for the failing tests.
+
+Step 8. PreToolUse hooks fire in every mode
+To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.
+`PreToolUse` hooks fire before any permission-mode check, in every permission mode. Picture such a hook guarding the failing tests.
+
+Check questions:
+- What does `disallowed_tools` do?
+- When does the `PreToolUse` event fire?
+- Does Claude edit your source files in the `plan` mode?

@@ -1,0 +1,70 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 0.92,
+  "gap": 0.3,
+  "loudness": -17.5,
+  "say": {},
+  "scenes": [
+    [
+      "You fixed a bug in the shopping cart, and ran git push.",
+      "Now someone has to test it, build it, and ship it.",
+      "Every single time."
+    ],
+    [
+      "To GitHub, your push is an event.",
+      "GitHub Actions finds every workflow file that listens for it,",
+      "and starts it."
+    ],
+    [
+      "Each job gets a runner:",
+      "a brand-new machine that starts empty, and is thrown away afterwards.",
+      "Test and lint run side by side."
+    ],
+    [
+      "Inside a job, steps run in order.",
+      "Check out the code.",
+      "Set up Node.",
+      "Install.",
+      "Then test."
+    ],
+    [
+      "On an empty machine, installing packages is slow.",
+      "A cache keyed on your lockfile",
+      "brings them back in seconds."
+    ],
+    [
+      "Then a test fails.",
+      "The cart shows forty-two hundred dollars, instead of forty-two.",
+      "The pull request gets a red X,",
+      "and the merge is blocked."
+    ],
+    [
+      "You fix it, and push again.",
+      "Everything reruns on its own,",
+      "and the check turns green.",
+      "That loop is continuous integration."
+    ],
+    [
+      "Merging to main is another event.",
+      "A second workflow builds one Docker image,",
+      "and stores it, tagged with the commit."
+    ],
+    [
+      "That image goes to staging first,",
+      "using a password from the repo's secrets.",
+      "Smoke tests confirm checkout still works."
+    ],
+    [
+      "Production waits for a person to approve.",
+      "That's continuous delivery.",
+      "Let it ship without asking,",
+      "and it's continuous deployment."
+    ],
+    [
+      "So: you push,",
+      "and the robot tests, builds, and ships, the same way every time.",
+      "You just make the decisions."
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "system-lessons",
+  "owner": { "name": "system-lessons" },
+  "metadata": { "description": "Animated step-by-step lessons that explain how a system or process works." },
+  "plugins": [
+    {
+      "name": "system-lessons",
+      "source": "./",
+      "description": "Turn any technical process into an animated, step-by-step isometric lesson page."
+    }
+  ]
+}

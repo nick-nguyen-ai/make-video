@@ -1,0 +1,36 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 7,
+        "dimension": "CONDITIONS",
+        "sentence": "A run's `request_limit` is 50.",
+        "problem": "Drops the qualifier. usage-limits-004 (docs-agent line 177) says 50 is the default `request_limit` a run gets only when no `usage_limits` is passed. As written it reads as a fixed value for every run.",
+        "fix": "With no `usage_limits`, a run gets the default `UsageLimits`, whose `request_limit` is 50."
+      },
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement says how an exhausted budget is handled, or that it differs by kind of output. The nearby source paragraph (docs-output lines 58 and 90) only says which limit applies (a global budget on the text path, a per-tool limit on the tool path). It says nothing about how exhaustion is handled.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`.",
+        "problem": "The step never says what raising `ModelRetry` does. Read next to the step's background (an exception signals a problem to the calling code), a beginner may think the error reaches their own program. The source paragraph (docs-output line 92) says raising `ModelRetry` asks the model for another output. The budget sentence that follows is also repeated almost word for word in step 6.",
+        "fix": "A validator raises `ModelRetry` to ask the model for another output. (This needs a new cited statement from docs-output line 92: \"Raise `ModelRetry` to ask the model for another output.\" Then drop the repeated budget sentence from step 5 and leave it to step 6.)"
+      },
+      {
+        "step": 7,
+        "dimension": "STORY",
+        "sentence": "Restricting requests can be useful in preventing infinite loops or excessive tool calling.",
+        "problem": "The walkthrough rule says a feature is introduced by first showing what goes wrong without it. Step 7 presents `request_limit` first and gives the motivation (infinite loops, excessive tool calling) only as its last sentence.",
+        "fix": "Reorder only, so the step opens with this sentence: \"Restricting the number of requests can be useful in preventing infinite loops or excessive tool calling.\" Then present `request_limit`, its default and `UsageLimitExceeded`."
+      }
+    ],
+    "notes": "Narration is null on every step, so dimension 5 (narration matches body) could not be checked. The rule \"the picture changes first, and the text says why\" cannot be checked from the pack. Citation gap, not counted as a problem: step 2's \"The support agent uses a Pydantic model named `SupportOutput`\" rests on docs-index note 3 (\"This Pydantic model is used to constrain the structured data...\"), not on any cited statement, and the code line that note annotates is not in the excerpt. Consider citing it. Checked and fine: step 3's background (docs-output line 14 says non-object types are wrapped in an object, so \"named fields\" contradicts nothing); step 4's \"guaranteed\" (the source's own wording in docs-index note 11, and step 8 covers runs that raise); step 8's \"A limit can cut a good run short\" (supported by usage-limits-003 and usage-limits-008). The carried example (the bank support agent) appears in every step. The last step answers the opening question and names a cost."
+  }
+}

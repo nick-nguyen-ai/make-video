@@ -1,0 +1,170 @@
+{
+  "id": "04-guardrails-and-hooks",
+  "title": "Guardrails, permissions and hooks",
+  "question": "How do you stop the agent that fixes the failing tests from doing what you did not want?",
+  "answer": "Claude Code uses a tiered permission system, allow and deny rules, and permission modes; to block an action regardless of what Claude decides, use a `PreToolUse` hook, which fires before any permission-mode check, in every permission mode.",
+  "level": "beginner",
+  "story_style": "walkthrough",
+  "prerequisite": "You have read the first three lessons: agent harness, Claude, Claude Code, loop, session, tool call, built-in tools, `Bash`, context window, CLAUDE.md and auto memory.",
+  "assumed_terms": [
+    "agent harness",
+    "Claude Code",
+    "session",
+    "tool call",
+    "built-in tools",
+    "context window",
+    "CLAUDE.md",
+    "auto memory"
+  ],
+  "carried_example": [
+    "failing tests"
+  ],
+  "terms": [
+    {
+      "term": "guardrails",
+      "step": 1
+    },
+    {
+      "term": "permission mode",
+      "step": 6
+    },
+    {
+      "term": "hooks",
+      "step": 7
+    }
+  ],
+  "steps": [
+    {
+      "title": "More than the failing tests",
+      "body": [
+        "While it fixes the failing tests, the agent could also edit a file you never meant it to touch.",
+        "The autonomous nature of agents means higher costs and the potential for compounding errors, so the source recommends extensive testing in sandboxed environments along with the appropriate guardrails."
+      ],
+      "background": "A sandbox is a sealed-off place to run code, where it cannot harm the rest of your computer.",
+      "cites": [
+        "what-is-an-agent-018"
+      ]
+    },
+    {
+      "title": "You decide what may run",
+      "body": [
+        "Claude determines which tools to call based on the task, but you control whether those calls are allowed to execute.",
+        "Claude Code uses a tiered permission system to balance power and safety. The calls for the failing tests pass through it."
+      ],
+      "cites": [
+        "tool-calling-014",
+        "permission-system-007"
+      ]
+    },
+    {
+      "title": "Reading and editing the tests",
+      "body": [
+        "Read-only tools such as file reads and Grep need no approval within the working directory and additional directories.",
+        "File modification needs approval except files such as Claude Code's own plan and auto memory files. Reading the failing tests and changing the code fall in different tiers."
+      ],
+      "cites": [
+        "permission-system-008",
+        "permission-system-010"
+      ]
+    },
+    {
+      "title": "Allow rules",
+      "body": [
+        "You can scope individual tools with rules like `\"Bash(npm *)\"` to auto-approve specific commands.",
+        "Such a rule lets the agent run `npm test` for the failing tests without asking."
+      ],
+      "cites": [
+        "tool-calling-017",
+        "agent-loop-009"
+      ]
+    },
+    {
+      "title": "Deny rules",
+      "body": [
+        "`disallowed_tools` / `disallowedTools` blocks listed tools, regardless of other settings.",
+        "Picture a tool you never want near the failing tests."
+      ],
+      "cites": [
+        "permission-system-003"
+      ]
+    },
+    {
+      "title": "Permission modes",
+      "body": [
+        "Claude Code supports several permission modes that control how it approves tool calls.",
+        "In the `plan` mode, Claude reads files and runs read-only shell commands to explore but does not edit your source files. Picture the agent studying the failing tests in that mode."
+      ],
+      "cites": [
+        "permission-modes-016",
+        "permission-modes-020"
+      ]
+    },
+    {
+      "title": "Hooks around the failing tests",
+      "body": [
+        "Hooks are user-defined shell commands that Claude Code runs at specific points in its lifecycle.",
+        "The `PreToolUse` event fires before a tool call executes and can block it. That includes a call made for the failing tests."
+      ],
+      "cites": [
+        "hooks-010",
+        "hooks-017"
+      ]
+    },
+    {
+      "title": "PreToolUse hooks fire in every mode",
+      "body": [
+        "To block an action regardless of what Claude decides, use a PreToolUse hook instead of CLAUDE.md or auto memory.",
+        "`PreToolUse` hooks fire before any permission-mode check, in every permission mode. Picture such a hook guarding the failing tests."
+      ],
+      "cites": [
+        "claude-md-memory-011",
+        "hooks-042"
+      ]
+    }
+  ],
+  "check_questions": [
+    {
+      "q": "What does `disallowed_tools` do?",
+      "a": "It blocks listed tools, regardless of other settings.",
+      "cites": [
+        "permission-system-003"
+      ]
+    },
+    {
+      "q": "When does the `PreToolUse` event fire?",
+      "a": "Before a tool call executes, and it can block it.",
+      "cites": [
+        "hooks-017"
+      ]
+    },
+    {
+      "q": "Does Claude edit your source files in the `plan` mode?",
+      "a": "No: it reads files and runs read-only shell commands to explore.",
+      "cites": [
+        "permission-modes-020"
+      ]
+    }
+  ],
+  "built_from": {
+    "statements": {
+      "what-is-an-agent-018": 1,
+      "tool-calling-014": 1,
+      "permission-system-007": 1,
+      "permission-system-008": 1,
+      "permission-system-010": 1,
+      "tool-calling-017": 1,
+      "agent-loop-009": 1,
+      "permission-system-003": 1,
+      "permission-modes-016": 1,
+      "permission-modes-020": 1,
+      "hooks-010": 1,
+      "hooks-017": 1,
+      "claude-md-memory-011": 1,
+      "hooks-042": 1
+    },
+    "source_versions": [
+      "2026-12-01"
+    ],
+    "checked": "2026-12-01"
+  }
+}

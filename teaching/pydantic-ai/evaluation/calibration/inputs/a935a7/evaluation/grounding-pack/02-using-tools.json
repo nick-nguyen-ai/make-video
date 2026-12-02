@@ -1,0 +1,226 @@
+{
+  "lesson": "02-using-tools",
+  "story_style": "walkthrough",
+  "question": "How does an agent get something done that a model cannot do by itself?",
+  "answer": "You register a function as a tool. The model asks for it, the agent runs it and sends the result back, and this repeats until the model sends its final response.",
+  "steps": [
+    {
+      "step": 1,
+      "title": "The model has no dice",
+      "body": [
+        "The dice game from the last lesson has a problem. The player guessed a number, and now a die must be rolled.",
+        "The model can only write a reply. If it wrote a roll itself, nothing would really have been rolled."
+      ],
+      "note": null,
+      "background": "A language model produces text. It cannot run your code or look anything up unless something does that for it.",
+      "narration": null,
+      "cited": []
+    },
+    {
+      "step": 2,
+      "title": "A tool is a function",
+      "body": [
+        "Function tools are the answer. They provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+        "They are functions that the LLM may call. For the dice game, a small Python function rolls the die."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "function-tools-001",
+          "text": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response.",
+          "source_id": "docs-tools",
+          "heading": "Function Tools",
+          "quote": "Function tools provide a mechanism for models to perform actions and retrieve extra information to help them generate a response."
+        },
+        {
+          "id": "agent-003",
+          "text": "One component of an agent is its function tools: functions that the LLM may call to get information while generating a response.",
+          "source_id": "docs-agent",
+          "heading": "Introduction",
+          "quote": "Functions that the LLM may call to get information while generating a response."
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Register the tool",
+      "body": [
+        "The dice function does not need access to the agent context, so it is registered with the `@agent.tool_plain` decorator.",
+        "The docstring of a tool is passed to the LLM as the description of the tool. That is how the model learns what the dice function is for."
+      ],
+      "note": null,
+      "background": "A docstring is the short description written as text at the top of a Python function.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "function-tools-003",
+          "text": "The `@agent.tool_plain` decorator registers tools that do not need access to the agent context.",
+          "source_id": "docs-tools",
+          "heading": "Function Tools",
+          "quote": "via the [`@agent.tool_plain`][pydantic_ai.agent.Agent.tool_plain] decorator — for tools that do not need access to the agent [context][pydantic_ai.tools.RunContext]"
+        },
+        {
+          "id": "function-tools-007",
+          "text": "The docstring of a tool is passed to the LLM as the description of the tool.",
+          "source_id": "docs-index",
+          "heading": "Putting it together: a bank support agent",
+          "quote": "The docstring of a tool is also passed to the LLM as the description of the tool."
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "The model asks",
+      "body": [
+        "The run starts as before: the agent sends the prompts to the LLM, including the user's message.",
+        "This time the LLM decides to use a tool. It does not answer yet. It asks the agent to call `roll_dice()`."
+      ],
+      "note": {
+        "title": "Key idea",
+        "text": "The model decides. The agent does the work."
+      },
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-call-loop-001",
+          "text": "At the start of the dice game run, the agent sends the prompts to the LLM: the system text and the user's message.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over Agent: Send prompts\n    Agent ->> LLM: System: \"You're a dice game...\"<br>User: \"My guess is 4\""
+        },
+        {
+          "id": "tool-call-loop-002",
+          "text": "The LLM decides to use a tool and asks the agent to call it, in the example `roll_dice()`.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over LLM: LLM decides to use<br>a tool\n\n    LLM ->> Agent: Call tool<br>roll_dice()"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "The agent rolls",
+      "body": [
+        "The agent runs the tool. The dice function returns its roll, and the agent sends that result back to the LLM as a tool return.",
+        "In the dice game the tool return is \"4\". Now the model knows a real roll."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-call-loop-003",
+          "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over Agent: Rolls a six-sided die\n\n    Agent -->> LLM: ToolReturn<br>\"4\""
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Round again",
+      "body": [
+        "Before receiving a tool result, the LLM may decide to use another tool. In the dice game it asks for a second tool the game has, `get_player_name()`.",
+        "The agent runs that tool as well and returns its result. The same loop turns again: the model asks, the agent runs, the result goes back."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-call-loop-004",
+          "text": "After receiving a tool result, the LLM may decide to use another tool, in the example `get_player_name()`.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over LLM: LLM decides to use<br>another tool\n\n    LLM ->> Agent: Call tool<br>get_player_name()"
+        },
+        {
+          "id": "tool-call-loop-003",
+          "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over Agent: Rolls a six-sided die\n\n    Agent -->> LLM: ToolReturn<br>\"4\""
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "title": "The final response",
+      "body": [
+        "In the dice game, after the tool results are returned, the LLM constructs the final response and sends it to the agent.",
+        "The dice game reads it as the output of the run, as in the last lesson. The player sees a reply built on a real roll."
+      ],
+      "note": null,
+      "background": null,
+      "narration": null,
+      "cited": [
+        {
+          "id": "tool-call-loop-005",
+          "text": "In the dice game example, after the tool results are returned, the LLM constructs the final response and sends it to the agent as a `ModelResponse`.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over LLM: LLM constructs final response\n\n    LLM ->> Agent: ModelResponse<br>\"Congratulations Anne, ...\""
+        },
+        {
+          "id": "agent-run-009",
+          "text": "\"Output\" refers to the final value returned from running an agent.",
+          "source_id": "docs-output",
+          "heading": "(page introduction)",
+          "quote": "\"Output\" refers to the final value returned from [running an agent](agent.md#running-agents)."
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "title": "When a call goes wrong",
+      "body": [
+        "The model can ask with bad arguments. Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry. The default retry count is 1.",
+        "So the dice game gets a real roll: the model asks, the agent runs the tool. The model's decisions are stochastic, which compounds through the loop."
+      ],
+      "note": null,
+      "background": "To validate data is to check that it has the expected form before it is used. Stochastic means involving chance.",
+      "narration": null,
+      "cited": [
+        {
+          "id": "function-tools-008",
+          "text": "Pydantic is used to validate the tool arguments, and errors are passed back to the LLM so it can retry.",
+          "source_id": "docs-index",
+          "heading": "Putting it together: a bank support agent",
+          "quote": "Pydantic is used to validate these arguments, and errors are passed back to the LLM so it can retry."
+        },
+        {
+          "id": "tool-retries-003",
+          "text": "The default retry count is 1.",
+          "source_id": "docs-agent",
+          "heading": "Reflection and self-correction",
+          "quote": "The default retry count is **1** but can be altered for the [entire agent]"
+        },
+        {
+          "id": "tool-call-loop-008",
+          "text": "The model's decisions are stochastic, and that compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again.",
+          "source_id": "docs-agent",
+          "heading": "Debugging and Monitoring",
+          "quote": "that stochasticity compounds through the agentic loop as the agent reasons, calls tools, observes results, and reasons again."
+        },
+        {
+          "id": "tool-call-loop-002",
+          "text": "The LLM decides to use a tool and asks the agent to call it, in the example `roll_dice()`.",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over LLM: LLM decides to use<br>a tool\n\n    LLM ->> Agent: Call tool<br>roll_dice()"
+        },
+        {
+          "id": "tool-call-loop-003",
+          "text": "The agent runs the tool and sends the result back to the LLM as a tool return, in the example \"4\".",
+          "source_id": "docs-tools",
+          "heading": "Registering via Decorator {#registering-function-tools-via-decorator}",
+          "quote": "Note over Agent: Rolls a six-sided die\n\n    Agent -->> LLM: ToolReturn<br>\"4\""
+        }
+      ]
+    }
+  ]
+}

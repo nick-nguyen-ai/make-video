@@ -1,0 +1,17 @@
+{
+  "verdicts": {},
+  "rounds": 0,
+  "history": [
+    {
+      "round": 1,
+      "staged": "2026-12-01",
+      "units": 6,
+      "sent": 6
+    },
+    {
+      "passed": "2026-12-01",
+      "after_rounds": 1
+    }
+  ],
+  "imported": "nothing to import"
+}

@@ -1,0 +1,1973 @@
+[
+ {
+  "case": "b14",
+  "kind": "component",
+  "need": "The S3 bucket where uploaded PDFs get dropped.",
+  "candidates": [
+   {
+    "id": "object-storage",
+    "summary": "A store for whole files of any size, each fetched by its name.",
+    "not_for": [
+     "one file that moves through the flow (use file)",
+     "a disk attached to one machine (use storage-volume)",
+     "records queried by their fields (use relational-database or document-store)",
+     "built packages kept for deployment (use image-registry or build-artifact)",
+     "a saved copy made for recovery (use backup)"
+    ],
+    "versus": [
+     "file: choose object-storage when you mean the place that holds many files, not one file in motion",
+     "storage-volume: choose object-storage when objects are reached by name over the network, not as a disk mounted on one machine",
+     "document-store: choose object-storage when the store treats each item as an opaque whole and cannot query inside it",
+     "data-warehouse: choose object-storage when it only holds the raw files, and does not run analytical queries",
+     "backup: choose object-storage when it is live working storage, not a copy kept for recovery",
+     "static-site: choose object-storage when you mean the place the files are kept, not the pages published from them",
+     "cdn: choose object-storage when you mean the original store, not the copies served from near visitors",
+     "image-registry: choose object-storage when the store keeps opaque files fetched by name, and knows nothing of image tags and layers",
+     "repository: choose object-storage when the content is arbitrary files fetched by name, not code with a tracked history of changes",
+     "build-artifact: choose object-storage when you mean the store that keeps files, not one package kept in it",
+     "secret-store: choose object-storage when it holds general files of any size, not small private values behind strict access checks"
+    ]
+   },
+   {
+    "id": "file",
+    "summary": "One named piece of content saved as a single unit.",
+    "not_for": [
+     "the place that keeps many files (use object-storage)",
+     "the origin of text fed to a model (use document-source)",
+     "the one approved version everyone must follow (use source-of-truth)",
+     "a packaged build ready to deploy (use build-artifact)",
+     "a running record of what happened (use log)",
+     "settings a program reads at start (use configuration)"
+    ],
+    "versus": [
+     "object-storage: choose file when you mean one file in motion, not the place that holds many",
+     "document-source: choose file when it is any single file, not the named origin of text for a model",
+     "source-of-truth: choose file when the file carries no special authority over other copies",
+     "build-artifact: choose file when it is data or content, not the output of a build",
+     "configuration: choose file when the content is data to process, not settings that steer a program",
+     "dataset: choose file when it is one file, not a curated set of examples for evaluation",
+     "static-site: choose file when you mean one stored item, not a whole published set of pages",
+     "document-store: choose file when you mean one document on disk, not a database of many records",
+     "structured-output: choose file when the data is stored as a named item, not a model answer passed onward",
+     "storage-volume: choose file when you mean one named piece of content, not the disk that holds the files",
+     "image: choose file when the content is a document or media file, not a packaged program to start",
+     "config-map: choose file when the content is data moving through the flow, not settings injected by the platform",
+     "repository: choose file when you mean one file, not the whole versioned project",
+     "log: choose file when the content is a single piece of stored data, not a growing record of what happened"
+    ]
+   },
+   {
+    "id": "rate-limiter",
+    "summary": "A gate that allows only a set number of requests per time window.",
+    "not_for": [
+     "stopping calls because the dependency keeps failing (use circuit-breaker)",
+     "a total amount of model usage that runs out (use token-budget)",
+     "keeping separate pools so one failure cannot use everything (use bulkhead)",
+     "blocking requests that look like attacks (use web-application-firewall)",
+     "spreading requests across copies of a service (use load-balancer)"
+    ],
+    "versus": [
+     "circuit-breaker: choose rate-limiter when requests are refused because there are too many of them, not because the far side is failing",
+     "token-budget: choose rate-limiter when the limit is a rate that refills every time window, not a total that is spent once",
+     "bulkhead: choose rate-limiter when the limit is on requests per unit of time, not on a fixed pool of resources set aside for one use",
+     "api-gateway: choose rate-limiter when the lesson is about the limit itself, not about the single entry point that may apply it",
+     "web-application-firewall: choose rate-limiter when requests are refused for their number, not for what they contain",
+     "queue: choose rate-limiter when extra requests are refused at once instead of being kept to wait their turn",
+     "firewall: choose rate-limiter when traffic is refused for how much was sent, not for where it comes from or goes to",
+     "timeout: choose rate-limiter when the limit is on how many calls are allowed, not on how long one call may take"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b15",
+  "kind": "component",
+  "need": "The Kafka topic, an ordered log of every order event.",
+  "candidates": [
+   {
+    "id": "stream",
+    "summary": "An ordered, kept log of events that readers replay from any position.",
+    "not_for": [
+     "a message removed once one worker takes it (use queue)",
+     "live copies to subscribers with no replay (use topic)",
+     "text lines a program writes about what it did (use log)",
+     "a run of work done on stored data at one time (use batch-job)"
+    ],
+    "versus": [
+     "queue: choose stream when messages are kept after reading and each reader tracks its own position",
+     "topic: choose stream when readers can go back and replay history, not only receive new messages",
+     "log: choose stream when the entries are events other programs consume, not text for people to debug with",
+     "event-bus: choose stream when order and replay matter more than routing events by kind",
+     "trace: choose stream when it is a channel that carries events to readers, not a record of one request kept for inspection",
+     "audit-log: choose stream when it is a channel other programs read events from, not evidence kept for people",
+     "stream-flow: choose stream when you mean the place that stores the flow, not the moving flow on a line"
+    ]
+   },
+   {
+    "id": "topic",
+    "summary": "A named channel that copies each message to every subscriber.",
+    "not_for": [
+     "work that one worker should take once (use queue)",
+     "a kept log that readers replay from any position (use stream)",
+     "a shared backbone carrying many kinds of event (use event-bus)",
+     "messages that failed repeatedly (use dead-letter-queue)"
+    ],
+    "versus": [
+     "queue: choose topic when every subscriber should get its own copy, not one worker per message",
+     "stream: choose topic when subscribers only get messages as they arrive and do not replay history",
+     "event-bus: choose topic when you show one named channel for one kind of message, not the shared backbone",
+     "webhook: choose topic when the listeners subscribe inside our system, with no outside system pushing to an address of ours"
+    ]
+   },
+   {
+    "id": "log",
+    "summary": "Timestamped text lines a program writes about what it did.",
+    "not_for": [
+     "a protected record of who did what and when (use audit-log)",
+     "one request followed across several services (use trace)",
+     "the steps of one model or agent run (use model-trace)",
+     "a number tracked over time (use metric)",
+     "ordered events that other programs read and replay (use stream)"
+    ],
+    "versus": [
+     "audit-log: choose log when the lines are for debugging and may be dropped or rotated, not kept as proof of who did what",
+     "trace: choose log when the lines are loose text from one program, not linked timings of one request across services",
+     "model-trace: choose log when the lines are plain text from any program, not the nested steps of one model or agent run",
+     "metric: choose log when the detail is in the words of each line, not in a number counted over time",
+     "stream: choose log when the entries are text for people to debug with, not events other programs consume",
+     "file: choose log when the content is a growing record of what happened, not a single piece of stored data",
+     "dead-letter-queue: choose log when only a text line about the failure is written, and the failed message itself is not kept",
+     "change-record: choose log when it is produced continuously by running software, not written once per change by a person"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b16",
+  "kind": "component",
+  "need": "The worker that pulls jobs off the queue one at a time.",
+  "candidates": [
+   {
+    "id": "queue",
+    "summary": "A waiting line where each message is taken once, in order, by one worker.",
+    "not_for": [
+     "a log many readers replay from any point (use stream)",
+     "one message copied to every subscriber (use topic)",
+     "messages that failed repeatedly (use dead-letter-queue)"
+    ],
+    "versus": [
+     "stream: choose queue when each message is taken once and then removed, not kept for replay",
+     "topic: choose queue when one worker should get each message, not every subscriber",
+     "event-bus: choose queue when the sender targets one specific line of work",
+     "dead-letter-queue: choose queue when the messages are still waiting for their first normal handling and have not failed",
+     "branch: choose queue when the slots hold messages waiting to be processed, not code changes in history order",
+     "rate-limiter: choose queue when extra requests are kept to wait their turn instead of being refused at once"
+    ]
+   },
+   {
+    "id": "background-worker",
+    "summary": "A process that takes work from a queue and handles it out of sight.",
+    "not_for": [
+     "code that answers a caller who is waiting (use service)",
+     "one large run over a whole data set at a set time (use batch-job)",
+     "the thing that decides when work starts (use scheduler)",
+     "the machine that runs build steps (use runner)"
+    ],
+    "versus": [
+     "service: choose background-worker when no caller waits for the result and the work arrives through a queue",
+     "batch-job: choose background-worker when it runs all the time and handles items one by one as they arrive, not one bulk run that ends",
+     "scheduler: choose background-worker when it does the work, and does not decide when the work should start",
+     "consumer-group: choose background-worker when you mean one process, not the set of processes sharing a stream",
+     "runner: choose background-worker when it processes application work, not build and delivery steps",
+     "sub-agent: choose background-worker when fixed code decides its steps, not a language model",
+     "serverless-function: choose background-worker when a long-lived process waits on a queue, and the platform does not start it per event",
+     "sidecar: choose background-worker when it takes work from a queue on its own, and is not tied to one main container",
+     "job: choose background-worker when it waits for queue items all day, not runs once inside a delivery run and ends"
+    ]
+   },
+   {
+    "id": "dead-letter-queue",
+    "summary": "A side line that holds messages that could not be processed.",
+    "not_for": [
+     "normal work waiting its turn (use queue)",
+     "trying the same message again (use retry)",
+     "suspect data held until someone decides on it (use quarantine)",
+     "a written record of what went wrong (use log)"
+    ],
+    "versus": [
+     "queue: choose dead-letter-queue when the messages in it have already failed and are waiting for a person or a fix",
+     "quarantine: choose dead-letter-queue when the items are messages that failed processing, not data held back for review",
+     "retry: choose dead-letter-queue when attempts are used up and the message must be set aside",
+     "log: choose dead-letter-queue when the failed message itself is kept so it can be sent again"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b17",
+  "kind": "component",
+  "need": "The dead letter queue, where messages end up after failing too many times.",
+  "candidates": [
+   {
+    "id": "dead-letter-queue",
+    "summary": "A side line that holds messages that could not be processed.",
+    "not_for": [
+     "normal work waiting its turn (use queue)",
+     "trying the same message again (use retry)",
+     "suspect data held until someone decides on it (use quarantine)",
+     "a written record of what went wrong (use log)"
+    ],
+    "versus": [
+     "queue: choose dead-letter-queue when the messages in it have already failed and are waiting for a person or a fix",
+     "quarantine: choose dead-letter-queue when the items are messages that failed processing, not data held back for review",
+     "retry: choose dead-letter-queue when attempts are used up and the message must be set aside",
+     "log: choose dead-letter-queue when the failed message itself is kept so it can be sent again"
+    ]
+   },
+   {
+    "id": "queue",
+    "summary": "A waiting line where each message is taken once, in order, by one worker.",
+    "not_for": [
+     "a log many readers replay from any point (use stream)",
+     "one message copied to every subscriber (use topic)",
+     "messages that failed repeatedly (use dead-letter-queue)"
+    ],
+    "versus": [
+     "stream: choose queue when each message is taken once and then removed, not kept for replay",
+     "topic: choose queue when one worker should get each message, not every subscriber",
+     "event-bus: choose queue when the sender targets one specific line of work",
+     "dead-letter-queue: choose queue when the messages are still waiting for their first normal handling and have not failed",
+     "branch: choose queue when the slots hold messages waiting to be processed, not code changes in history order",
+     "rate-limiter: choose queue when extra requests are kept to wait their turn instead of being refused at once"
+    ]
+   },
+   {
+    "id": "background-worker",
+    "summary": "A process that takes work from a queue and handles it out of sight.",
+    "not_for": [
+     "code that answers a caller who is waiting (use service)",
+     "one large run over a whole data set at a set time (use batch-job)",
+     "the thing that decides when work starts (use scheduler)",
+     "the machine that runs build steps (use runner)"
+    ],
+    "versus": [
+     "service: choose background-worker when no caller waits for the result and the work arrives through a queue",
+     "batch-job: choose background-worker when it runs all the time and handles items one by one as they arrive, not one bulk run that ends",
+     "scheduler: choose background-worker when it does the work, and does not decide when the work should start",
+     "consumer-group: choose background-worker when you mean one process, not the set of processes sharing a stream",
+     "runner: choose background-worker when it processes application work, not build and delivery steps",
+     "sub-agent: choose background-worker when fixed code decides its steps, not a language model",
+     "serverless-function: choose background-worker when a long-lived process waits on a queue, and the platform does not start it per event",
+     "sidecar: choose background-worker when it takes work from a queue on its own, and is not tied to one main container",
+     "job: choose background-worker when it waits for queue items all day, not runs once inside a delivery run and ends"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b18",
+  "kind": "component",
+  "need": "The browser, running the React app the customer actually sees.",
+  "candidates": [
+   {
+    "id": "web-app",
+    "summary": "The application a person sees and uses through their browser.",
+    "not_for": [
+     "the program that displays it (use browser)",
+     "fixed pages with no backend calls (use static-site)",
+     "backend code that answers the calls (use service)",
+     "an app installed on a phone (use mobile-app)"
+    ],
+    "versus": [
+     "browser: choose web-app when you mean the application itself, not the program that displays it",
+     "static-site: choose web-app when the pages change with the person's data and call a backend",
+     "service: choose web-app when the code builds what the person sees, and does not own the business rules or data",
+     "dashboard: choose web-app when the screen is a general product interface, not a monitoring chart view",
+     "mobile-app: choose web-app when the code is served fresh on each visit through a browser, not installed on the device"
+    ]
+   },
+   {
+    "id": "mobile-app",
+    "summary": "An app installed on a phone that calls the system over the network.",
+    "not_for": [
+     "pages loaded in a general page viewer (use browser)",
+     "the page application served from the system (use web-app)",
+     "the person holding the phone (use user)"
+    ],
+    "versus": [
+     "browser: choose mobile-app when the client is installed on a phone and is not a general page viewer",
+     "web-app: choose mobile-app when the code is installed on the device, not served fresh on each visit",
+     "user: choose mobile-app when you mean the software on the phone, not the person holding it"
+    ]
+   },
+   {
+    "id": "browser",
+    "summary": "The program on a person's computer that loads and shows web pages.",
+    "not_for": [
+     "the application code that runs inside it (use web-app)",
+     "an app installed on a phone (use mobile-app)",
+     "typed text commands (use command-line)",
+     "the person themselves (use user)"
+    ],
+    "versus": [
+     "web-app: choose browser when you mean the program that loads pages, not the application it displays",
+     "mobile-app: choose browser when the client is a general page viewer, not an installed app on a phone",
+     "user: choose browser when you mean the software, not the person operating it",
+     "dashboard: choose browser when the screen shows any web page, not specifically monitoring charts",
+     "command-line: choose browser when the person loads and reads pages, and does not type text commands"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b19",
+  "kind": "component",
+  "need": "The CDN edge that serves images from somewhere close to the user.",
+  "candidates": [
+   {
+    "id": "cdn",
+    "summary": "A network of caches that serves copies of content from near each visitor.",
+    "not_for": [
+     "a fast store for application data (use key-value-cache)",
+     "the place the original files are kept (use object-storage)",
+     "spreading requests across copies of a service (use load-balancer)",
+     "the prebuilt pages themselves (use static-site)"
+    ],
+    "versus": [
+     "key-value-cache: choose cdn when the cached items are whole responses served to clients at the edge, not values an application looks up",
+     "reverse-proxy: choose cdn when the point is many cache locations near visitors, not one forwarding point in front of servers",
+     "object-storage: choose cdn when you mean the copies near visitors, not the original store",
+     "load-balancer: choose cdn when requests are answered from a stored copy where possible, not always passed to a server",
+     "static-site: choose cdn when you mean the network that delivers copies, not the pages being delivered",
+     "dns: choose cdn when you mean the network that serves the content, not the name lookup before it",
+     "region: choose cdn when only cached copies are served from near visitors, and the full system does not run here"
+    ]
+   },
+   {
+    "id": "user-identity",
+    "summary": "The account record that stands for one person inside a system.",
+    "not_for": [
+     "the human being (use user)",
+     "the account a program runs as (use service-identity)",
+     "the service that checks sign-in (use identity-provider)",
+     "the short-lived proof of sign-in (use token)",
+     "a named set of permissions (use role)"
+    ],
+    "versus": [
+     "user: choose user-identity when you mean the account record, not the person it stands for",
+     "service-identity: choose user-identity when the account belongs to a human who signs in, not to a program",
+     "identity-provider: choose user-identity when you mean one account, not the service that holds and checks accounts",
+     "token: choose user-identity when you mean the lasting record of who someone is, not the short-lived proof that they signed in",
+     "role: choose user-identity when you mean who the person is, not the set of things a group of people may do"
+    ]
+   },
+   {
+    "id": "user",
+    "summary": "A person who sends requests to the system and reads its answers.",
+    "not_for": [
+     "a group of people (use team or crowd)",
+     "a person who grants permission (use approver)",
+     "software that calls the system (use external-system)"
+    ],
+    "versus": [
+     "approver: choose user when the person only asks and reads, and does not grant permission",
+     "user-identity: choose user when you mean the human, not the account record that stands for them",
+     "team: choose user when it is one person asking for themselves, not a group that owns something together",
+     "crowd: choose user when the point is one person's request, not the number of people at once",
+     "developer: choose user when the person only uses the system, and does not build or change it",
+     "browser: choose user when you mean the person, not the software they operate",
+     "mobile-app: choose user when you mean the person holding the phone, not the software on it",
+     "on-call-person: choose user when the person uses the system as a customer, and does not operate or repair it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b20",
+  "kind": "component",
+  "need": "The load balancer that spreads traffic across three copies of the API.",
+  "candidates": [
+   {
+    "id": "load-balancer",
+    "summary": "A gate that spreads incoming requests across identical copies of a service.",
+    "not_for": [
+     "sending requests to different services by path (use api-gateway)",
+     "plain forwarding in front of one server (use reverse-proxy)",
+     "the entry into a container cluster (use ingress)",
+     "adding or removing copies as load changes (use autoscaling-group)",
+     "choosing between models or agents (use router)"
+    ],
+    "versus": [
+     "api-gateway: choose load-balancer when every target is an equal copy of the same service and any of them could answer",
+     "reverse-proxy: choose load-balancer when the point of the step is sharing load across several copies, not hiding or fronting one server",
+     "ingress: choose load-balancer when the lesson is not specific to a container cluster",
+     "autoscaling-group: choose load-balancer when the component shares requests among the copies, and does not create or remove them",
+     "dns: choose load-balancer when the traffic itself passes through the component",
+     "cdn: choose load-balancer when every request is passed to a server, not answered from a stored copy",
+     "router: choose load-balancer when the destinations are equal copies sharing load, not different kinds of path",
+     "health-probe: choose load-balancer when you mean the part that spreads traffic and stops sending it to bad copies, not the part that asks"
+    ]
+   },
+   {
+    "id": "api-gateway",
+    "summary": "The single entry point that receives API requests and forwards them to services.",
+    "not_for": [
+     "spreading load across copies of one service (use load-balancer)",
+     "blocking malicious web traffic (use web-application-firewall)",
+     "choosing between models or agents (use router)"
+    ],
+    "versus": [
+     "load-balancer: choose api-gateway when requests go to different services by path or rule, not to equal copies of one service",
+     "reverse-proxy: choose api-gateway when the lesson is about an API with routes and callers, not plain forwarding",
+     "ingress: choose api-gateway when the entry point is not specific to a container cluster",
+     "web-application-firewall: choose api-gateway when the step routes requests to services, and blocking attacks is not its only job",
+     "api-endpoint: choose api-gateway when you mean the shared entry that forwards to many services, not one address on one service",
+     "middleware: choose api-gateway when the layer is a separate entry in front of many services, not code inside one service",
+     "event-bus: choose api-gateway when the traffic is requests from callers that expect a reply, not events between internal parts",
+     "router: choose api-gateway when the choice depends on the address of the request, not on what it means",
+     "identity-provider: choose api-gateway when its job is to route requests to services, not to establish who the caller is",
+     "firewall: choose api-gateway when it routes API requests to services, and does more than allow or drop connections",
+     "rate-limiter: choose api-gateway when the lesson is about the single entry point, not about the limit it may apply"
+    ]
+   },
+   {
+    "id": "api-endpoint",
+    "summary": "One named address on a service that accepts one kind of request.",
+    "not_for": [
+     "the whole program behind the routes (use service)",
+     "the single entry in front of many services (use api-gateway)",
+     "an address that an outside system calls to notify us (use webhook)",
+     "the code that runs for the route (use function)"
+    ],
+    "versus": [
+     "service: choose api-endpoint when the lesson is about one route, not the program that owns all of them",
+     "api-gateway: choose api-endpoint when you mean one address on one service, not the shared entry that forwards to many services",
+     "webhook: choose api-endpoint when our own clients call it and wait for an answer, not an outside system pushing a notification",
+     "function: choose api-endpoint when you mean the public address a caller uses, not the code that runs behind it",
+     "health-check: choose api-endpoint when the operation does real work for callers, not only reports the service's own condition"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b21",
+  "kind": "component",
+  "need": "A Kubernetes pod running two containers side by side.",
+  "candidates": [
+   {
+    "id": "pod",
+    "summary": "One or more containers that a cluster schedules and runs as a single unit.",
+    "not_for": [
+     "one packaged process (use container)",
+     "the machine the unit is placed on (use node)",
+     "a logical partition for many units (use namespace)",
+     "a general grouping of related components (use boundary-area)",
+     "a helper process beside the main one (use sidecar)"
+    ],
+    "versus": [
+     "container: choose pod when you mean the unit the cluster schedules, which may hold more than one container",
+     "node: choose pod when you mean the group of containers that is placed, not the machine it is placed on",
+     "namespace: choose pod when the members run together on one machine and share an address, not just a name scope",
+     "boundary-area: choose pod when the group is one schedulable unit that starts, stops and moves together",
+     "sidecar: choose pod when you mean the whole unit, not the helper inside it",
+     "service: choose pod when the lesson is about how the cluster places and restarts copies, not about what the code does",
+     "replica: choose pod when the copy is of a running program in a cluster, not of a database"
+    ]
+   },
+   {
+    "id": "cluster",
+    "summary": "A set of machines managed as one system that schedules and runs containers.",
+    "not_for": [
+     "a logical partition inside it (use namespace)",
+     "identical machines added and removed to follow load (use autoscaling-group)",
+     "one member machine (use node)",
+     "workers that split one stream of messages (use consumer-group)",
+     "the part of an AI system that hands work to agents (use orchestrator)",
+     "a general grouping of related components (use boundary-area)"
+    ],
+    "versus": [
+     "namespace: choose cluster when you mean the whole set of machines with its control layer, not a named partition inside it",
+     "autoscaling-group: choose cluster when the system decides where each container runs, and does more than keep a count of machines",
+     "node: choose cluster when you mean the whole set acting as one system, not one member machine",
+     "consumer-group: choose cluster when the members are grouped by where they run, not by what they read",
+     "orchestrator: choose cluster when what is coordinated is containers on machines, not agents and model calls",
+     "scheduler: choose cluster when placement of containers on machines is the point, not running tasks at set times",
+     "boundary-area: choose cluster when the area has a control layer that places and restarts what is inside it",
+     "virtual-network: choose cluster when the area is the system that runs containers, not the network around the machines",
+     "environment: choose cluster when you mean the platform itself, not a stage such as test or production"
+    ]
+   },
+   {
+    "id": "container",
+    "summary": "A running, isolated copy of an image with its software inside.",
+    "not_for": [
+     "the stored package before it runs (use image)",
+     "a group of containers scheduled together (use pod)",
+     "a machine with its own operating system (use virtual-machine)"
+    ],
+    "versus": [
+     "image: choose container when it is running now, not a stored package",
+     "pod: choose container when you mean one container, not the group a cluster schedules",
+     "service: choose container when the lesson is about packaging and running, not about what the code does",
+     "virtual-machine: choose container when it is a packaged process that shares the host operating system and has none of its own",
+     "serverless-function: choose container when we package the software and manage its lifecycle, and it keeps running between calls",
+     "sidecar: choose container when the container does the main work itself, and does not exist only to support another one",
+     "runner: choose container when you mean one packaged running process, not the machine that executes jobs",
+     "build-artifact: choose container when you mean a running instance, not the stored package it came from"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b22",
+  "kind": "component",
+  "need": "One trace, the whole path of a single request through every service, stitched together from spans.",
+  "candidates": [
+   {
+    "id": "trace",
+    "summary": "The recorded path of one request as it passes through several services.",
+    "not_for": [
+     "the steps of one model or agent run (use model-trace)",
+     "loose text lines from one program (use log)",
+     "a number summarised over many requests (use metric)",
+     "a protected record of who did what (use audit-log)"
+    ],
+    "versus": [
+     "model-trace: choose trace when it follows one request hopping between services, not the inner steps of one model or agent run",
+     "log: choose trace when the entries are linked and timed segments of one request, not separate text lines from one program",
+     "metric: choose trace when it describes a single request in detail, not a number summed over many requests",
+     "audit-log: choose trace when the purpose is finding where time or errors arose, not proving who did what",
+     "stream: choose trace when it is a record of one request kept for people to inspect, not a channel that carries events",
+     "idempotency-key: choose trace when the value is used to follow a request for viewing, not to refuse duplicate work"
+    ]
+   },
+   {
+    "id": "model-trace",
+    "summary": "The step-by-step record of one model or agent run.",
+    "not_for": [
+     "one request followed across several services (use trace)",
+     "plain timestamped text lines from a program (use log)",
+     "a tamper-evident record of who did what (use audit-log)",
+     "what an agent remembers between runs (use memory)",
+     "a number tracked over time (use metric)"
+    ],
+    "versus": [
+     "trace: choose model-trace when it follows one model or agent run step by step, not one request hopping between services",
+     "log: choose model-trace when the steps are structured and nested under one run, not loose text lines",
+     "memory: choose model-trace when it is kept for people to inspect afterwards and the agent does not read it back",
+     "audit-log: choose model-trace when the purpose is debugging and quality, not proof of who did what",
+     "context-window: choose model-trace when it records the whole run over time, not what the model can see at one moment",
+     "experiment: choose model-trace when it shows the inner steps of one run, not scores summarised over many runs"
+    ]
+   },
+   {
+    "id": "service-level-objective",
+    "summary": "A written target for how reliable or fast a service must be.",
+    "not_for": [
+     "the measured number itself (use metric)",
+     "the screen that shows the numbers (use dashboard)",
+     "a notification that the target is at risk (use alert)",
+     "a spending limit on model usage (use token-budget)",
+     "a rule about who may do what (use policy)"
+    ],
+    "versus": [
+     "metric: choose service-level-objective when you mean the target the team commits to, not the value that is measured",
+     "dashboard: choose service-level-objective when you mean the written target, not the screen where progress against it is shown",
+     "token-budget: choose service-level-objective when the budget is allowed failures against a reliability target, not usage or money to spend",
+     "alert: choose service-level-objective when you mean the standing target, not the message sent when it is at risk",
+     "policy: choose service-level-objective when it sets a level of service to reach, not a rule about what is allowed",
+     "source-of-truth: choose service-level-objective when the document states a target to be met, not the facts everyone must agree on"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b23",
+  "kind": "component",
+  "need": "The image registry, where each built version of the container is kept.",
+  "candidates": [
+   {
+    "id": "image-registry",
+    "summary": "A store that keeps versioned images and serves them to machines.",
+    "not_for": [
+     "one stored package (use image)",
+     "versions of trained models with scores and stages (use model-registry)",
+     "source code and its history (use repository)",
+     "general files of any kind (use object-storage)",
+     "a single build output moving through the flow (use build-artifact)"
+    ],
+    "versus": [
+     "model-registry: choose image-registry when the things stored are packaged software images, not model versions with scores and stages",
+     "repository: choose image-registry when it stores built packages ready to run, not source code and its history",
+     "object-storage: choose image-registry when the store understands names, tags and layers of images, not opaque files",
+     "image: choose image-registry when you mean the store that keeps many packages, not one package",
+     "build-artifact: choose image-registry when you mean the place built packages are kept, not one output of a build",
+     "secret-store: choose image-registry when what it hands out is software packages, not credentials"
+    ]
+   },
+   {
+    "id": "image",
+    "summary": "A stored, read-only package of software from which containers are started.",
+    "not_for": [
+     "the running copy started from it (use container)",
+     "the place that stores and serves images (use image-registry)",
+     "a build output that is not a runnable package, such as a report or a binary (use build-artifact)",
+     "a picture or media file (use file)",
+     "a saved copy of data for recovery (use backup)"
+    ],
+    "versus": [
+     "container: choose image when it is the stored package that does nothing by itself, not the running copy",
+     "build-artifact: choose image when the build output is a complete runnable package that containers or machines start from",
+     "image-registry: choose image when you mean one package, not the store that keeps many",
+     "file: choose image when the content is a packaged program to start, not a document or media file",
+     "backup: choose image when it is a package to start software from, not a copy of data for recovery",
+     "storage-volume: choose image when the content is fixed at build time, not data that changes while running"
+    ]
+   },
+   {
+    "id": "model-registry",
+    "summary": "The catalogue of model versions and which one is approved for use.",
+    "not_for": [
+     "stored container images (use image-registry)",
+     "the model that does the answering (use language-model)",
+     "the outside company that hosts a model (use model-provider)",
+     "versions of a prompt (use prompt-version)",
+     "code and its history (use repository)",
+     "the label showing one version number (use version-stamp)"
+    ],
+    "versus": [
+     "image-registry: choose model-registry when the things stored are model versions with scores and stages, not container images",
+     "model-provider: choose model-registry when it is our own record of versions, not an outside party serving a model",
+     "language-model: choose model-registry when you mean the catalogue of versions, not the model that is running",
+     "version-stamp: choose model-registry when you mean the place that holds every version, not the label on one of them",
+     "repository: choose model-registry when it tracks models and their stages, not source code and commits"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b24",
+  "kind": "component",
+  "need": "The GitHub Actions runner, the machine that actually runs the workflow steps.",
+  "candidates": [
+   {
+    "id": "runner",
+    "summary": "The machine that picks up a job and executes its steps.",
+    "not_for": [
+     "the unit of work it executes (use job)",
+     "the sequence of jobs (use workflow)",
+     "a machine in a cluster that runs application containers (use node)",
+     "a rented machine that runs the application itself (use virtual-machine)",
+     "a process that takes application work from a queue (use background-worker)",
+     "a model-driven actor that decides its own steps (use agent)"
+    ],
+    "versus": [
+     "node: choose runner when the machine executes build and delivery jobs, not hosts the running application in a cluster",
+     "virtual-machine: choose runner when you mean the role of executing delivery jobs, not a general rented machine",
+     "background-worker: choose runner when it executes steps of a delivery run, not application work taken from a queue",
+     "agent: choose runner when it is a machine that runs fixed build steps, not a model that decides what to do next",
+     "job: choose runner when you mean the machine that does the work, not the work itself",
+     "container: choose runner when you mean the machine that executes jobs, not one packaged process"
+    ]
+   },
+   {
+    "id": "workflow",
+    "summary": "An automated sequence of jobs that runs when a code event happens.",
+    "not_for": [
+     "one unit of work inside it (use job)",
+     "one command inside a job (use step)",
+     "the machine that executes it (use runner)",
+     "what starts it (use trigger)"
+    ],
+    "versus": [
+     "job: choose workflow when you mean the whole sequence, not one unit inside it",
+     "deployment: choose workflow when you mean the automation, not the act of putting a version live",
+     "scheduler: choose workflow when it runs because of a code event, not only because of the clock",
+     "batch-job: choose workflow when it is a staged path from a code change to running software, not one data run",
+     "orchestrator: choose workflow when the jobs and their order are fixed in advance, not decided while running",
+     "planner: choose workflow when the steps are fixed in advance, not worked out afresh for each goal",
+     "experiment: choose workflow when the purpose is to build and deliver software, not to measure and compare model behaviour",
+     "trigger: choose workflow when you mean the sequence of jobs that runs, not the condition that starts it",
+     "step: choose workflow when you mean the whole sequence, not the smallest unit inside a job"
+    ]
+   },
+   {
+    "id": "step",
+    "summary": "One command or action inside a job.",
+    "not_for": [
+     "a group of commands that runs on one runner (use job)",
+     "the whole sequence from change to running software (use workflow)",
+     "a command typed by a person (use command-line)",
+     "a named piece of application code (use function)",
+     "a pause where a person must confirm (use human-approval-step)",
+     "one action an agent asks a tool to perform (use tool-call)"
+    ],
+    "versus": [
+     "job: choose step when you mean one single command, not the group of commands around it",
+     "workflow: choose step when you mean the smallest unit, not the whole sequence",
+     "command-line: choose step when the command is run by automation inside a job, not typed by a person",
+     "function: choose step when it is one command in a delivery run, not a piece of application code that is called",
+     "tool-call: choose step when it is fixed in advance in a job, not chosen by a model while it runs"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b25",
+  "kind": "component",
+  "need": "Where the deploy sits and waits until a person says yes.",
+  "candidates": [
+   {
+    "id": "approval",
+    "summary": "The recorded decision that a named person agreed to a specific thing.",
+    "not_for": [
+     "the person who decides (use approver)",
+     "the pause in an agent flow while a person is asked (use human-approval-step)",
+     "a standing rule about what an identity may do (use permission)",
+     "the running list of every action taken (use audit-log)",
+     "a person reading work and leaving comments (use reviewer)"
+    ],
+    "versus": [
+     "approver: choose approval when you mean the decision that was recorded, not the person who made it",
+     "human-approval-step: choose approval when the decision already exists as a record, and the lesson is not about the flow pausing to ask",
+     "permission: choose approval when it is one decision about one specific thing, not a standing right to act",
+     "audit-log: choose approval when you mean a single decision, not the full ordered list of everything that happened",
+     "change-record: choose approval when the record says someone agreed, not what was changed",
+     "version-stamp: choose approval when the value shows agreement, not which edition this is",
+     "policy: choose approval when it is the decision made in one case, not the rule that says a decision is needed",
+     "feedback: choose approval when it is a recorded decision that permits a change, not an informal opinion on quality",
+     "pull-request: choose approval when you mean the yes decision alone, not the whole proposal with its changes and discussion",
+     "certificate: choose approval when it is a person's consent to a change, not proof of identity signed by an authority",
+     "freshness-state: choose approval when the value is a decision made at one moment, not validity tracked over time"
+    ]
+   },
+   {
+    "id": "on-call-person",
+    "summary": "The person on duty who answers alerts and fixes a running system.",
+    "not_for": [
+     "a person who uses the product (use user)",
+     "a person who signs off a change (use approver)",
+     "a person who writes the code (use developer)",
+     "the group that owns the service (use team)",
+     "the notification itself (use alert)"
+    ],
+    "versus": [
+     "user: choose on-call-person when the person operates and repairs the system, and does not use it as a customer",
+     "approver: choose on-call-person when the person reacts to a failure in production, and does not grant permission for a change",
+     "developer: choose on-call-person when the person is responding to a live incident, not writing or changing code as planned work",
+     "team: choose on-call-person when it is the one person on duty right now, not the group that owns the service",
+     "alert: choose on-call-person when you mean the human who answers, not the notification that reaches them",
+     "reviewer: choose on-call-person when the person acts on a running system, and does not read a proposed change"
+    ]
+   },
+   {
+    "id": "timeout",
+    "summary": "The longest time a caller waits for an answer before giving up.",
+    "not_for": [
+     "trying the failed call again (use retry)",
+     "refusing later calls without trying them (use circuit-breaker)",
+     "starting work at a set time (use scheduler)",
+     "allowing only so many requests per second (use rate-limiter)",
+     "a limit on how much model text may be used (use token-budget)"
+    ],
+    "versus": [
+     "retry: choose timeout when the point is when the caller stops waiting, not what it does after the call has failed",
+     "circuit-breaker: choose timeout when each call is still tried and only this one call is given up, with no memory of earlier failures",
+     "scheduler: choose timeout when the clock ends a wait for an answer, it does not start a piece of work",
+     "rate-limiter: choose timeout when the limit is on how long one call may take, not on how many calls are allowed",
+     "fallback: choose timeout when you mean the time limit that declares the failure, not the substitute answer used afterwards",
+     "token-budget: choose timeout when the limit is measured in time, not in units that are spent"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b26",
+  "kind": "component",
+  "need": "The secrets vault, it holds the API keys so they never sit in the code.",
+  "candidates": [
+   {
+    "id": "secret-store",
+    "summary": "A locked store that keeps secrets and hands them only to allowed callers.",
+    "not_for": [
+     "one private value (use secret)",
+     "one cryptographic key (use key)",
+     "fast temporary data kept in memory (use key-value-cache)",
+     "ordinary settings (use configuration)",
+     "the service that signs people in (use identity-provider)",
+     "named settings mounted into a workload (use config-map)"
+    ],
+    "versus": [
+     "secret: choose secret-store when you mean the protected place, not one value kept in it",
+     "key: choose secret-store when you mean the store that guards keys, not a key itself",
+     "key-value-cache: choose secret-store when the values are private and access is checked and recorded, not cached for speed",
+     "configuration: choose secret-store when the values would give access if exposed, so they are kept locked away",
+     "identity-provider: choose secret-store when it hands out stored private values, and does not check sign-in or issue tokens",
+     "object-storage: choose secret-store when it holds small private values behind strict access checks, not general files",
+     "image-registry: choose secret-store when what it hands out is credentials to allowed callers, not software packages",
+     "config-map: choose secret-store when the values are protected credentials behind access checks, not plain settings in the cluster"
+    ]
+   },
+   {
+    "id": "secret",
+    "summary": "A private value, such as a password or API key, that grants access.",
+    "not_for": [
+     "the place secrets are kept (use secret-store)",
+     "a short-lived proof issued after sign-in (use token)",
+     "a key used to encrypt or sign (use key)",
+     "ordinary settings (use configuration)"
+    ],
+    "versus": [
+     "token: choose secret when the value is long-lived and set by a person, not issued after sign-in",
+     "key: choose secret when it is used to gain access, not to encrypt or sign data",
+     "configuration: choose secret when exposing the value would give someone access",
+     "feature-flag: choose secret when the value is sensitive and grants access, and does not just choose a behaviour",
+     "config-map: choose secret when the value is sensitive and would grant access if it leaked",
+     "service-identity: choose secret when you mean the private value used as proof, not who the program is",
+     "secret-store: choose secret when you mean one private value, not the protected place that keeps it",
+     "certificate: choose secret when the value itself must stay hidden, and it is not a public document that can be shown to anyone",
+     "idempotency-key: choose secret when the value is confidential and grants access"
+    ]
+   },
+   {
+    "id": "api-gateway",
+    "summary": "The single entry point that receives API requests and forwards them to services.",
+    "not_for": [
+     "spreading load across copies of one service (use load-balancer)",
+     "blocking malicious web traffic (use web-application-firewall)",
+     "choosing between models or agents (use router)"
+    ],
+    "versus": [
+     "load-balancer: choose api-gateway when requests go to different services by path or rule, not to equal copies of one service",
+     "reverse-proxy: choose api-gateway when the lesson is about an API with routes and callers, not plain forwarding",
+     "ingress: choose api-gateway when the entry point is not specific to a container cluster",
+     "web-application-firewall: choose api-gateway when the step routes requests to services, and blocking attacks is not its only job",
+     "api-endpoint: choose api-gateway when you mean the shared entry that forwards to many services, not one address on one service",
+     "middleware: choose api-gateway when the layer is a separate entry in front of many services, not code inside one service",
+     "event-bus: choose api-gateway when the traffic is requests from callers that expect a reply, not events between internal parts",
+     "router: choose api-gateway when the choice depends on the address of the request, not on what it means",
+     "identity-provider: choose api-gateway when its job is to route requests to services, not to establish who the caller is",
+     "firewall: choose api-gateway when it routes API requests to services, and does more than allow or drop connections",
+     "rate-limiter: choose api-gateway when the lesson is about the single entry point, not about the limit it may apply"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b27",
+  "kind": "component",
+  "need": "The access token, a short-lived pass the service shows on every call.",
+  "candidates": [
+   {
+    "id": "token",
+    "summary": "A short-lived proof of sign-in that a caller sends with each request.",
+    "not_for": [
+     "a long-lived private value set by a person (use secret)",
+     "a key that encrypts or signs (use key)",
+     "a limit on how much text a model may use (use token-budget)",
+     "the amount of text a model can see at once (use context-window)",
+     "the service that issues the proof (use identity-provider)",
+     "a signed document proving a server's name (use certificate)"
+    ],
+    "versus": [
+     "secret: choose token when the value is issued after sign-in and expires soon, not long-lived and set by a person",
+     "key: choose token when it is presented as proof of sign-in, and does not encrypt or sign anything itself",
+     "certificate: choose token when it proves one sign-in for a short time, not the lasting identity of a server",
+     "token-budget: choose token when it is an access proof, not a count of text units a model may spend",
+     "user-identity: choose token when you mean the short-lived proof that is passed around, not the account behind it",
+     "permission: choose token when you mean the proof that is carried, not the allowed action it may list",
+     "identity-provider: choose token when you mean the proof, not the service that issued it",
+     "service-identity: choose token when you mean the short-lived proof that was issued, not the lasting identity behind it",
+     "idempotency-key: choose token when the value says who is asking or what they may do, not which request this is"
+    ]
+   },
+   {
+    "id": "token-budget",
+    "summary": "A limit on how much model usage a task may spend.",
+    "not_for": [
+     "limiting requests per second (use rate-limiter)",
+     "how much text fits in one model request (use context-window)",
+     "a measured signal on a chart (use metric)"
+    ],
+    "versus": [
+     "rate-limiter: choose token-budget when the limit is a total to spend, not a speed",
+     "context-window: choose token-budget when the limit applies across many requests, not inside one",
+     "metric: choose token-budget when the count has a ceiling that stops work",
+     "service-level-objective: choose token-budget when the limit is model usage or money to spend, not allowed failures against a reliability target",
+     "token: choose token-budget when it is a count of text units a model may spend, not an access proof",
+     "timeout: choose token-budget when the limit is measured in units that are spent, not in time"
+    ]
+   },
+   {
+    "id": "on-call-person",
+    "summary": "The person on duty who answers alerts and fixes a running system.",
+    "not_for": [
+     "a person who uses the product (use user)",
+     "a person who signs off a change (use approver)",
+     "a person who writes the code (use developer)",
+     "the group that owns the service (use team)",
+     "the notification itself (use alert)"
+    ],
+    "versus": [
+     "user: choose on-call-person when the person operates and repairs the system, and does not use it as a customer",
+     "approver: choose on-call-person when the person reacts to a failure in production, and does not grant permission for a change",
+     "developer: choose on-call-person when the person is responding to a live incident, not writing or changing code as planned work",
+     "team: choose on-call-person when it is the one person on duty right now, not the group that owns the service",
+     "alert: choose on-call-person when you mean the human who answers, not the notification that reaches them",
+     "reviewer: choose on-call-person when the person acts on a running system, and does not read a proposed change"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b28",
+  "kind": "component",
+  "need": "The identity provider that checks who you are and hands out the login.",
+  "candidates": [
+   {
+    "id": "identity-provider",
+    "summary": "The service that checks who someone is and issues proof of it.",
+    "not_for": [
+     "the account record for one person (use user-identity)",
+     "the account record for one program (use service-identity)",
+     "the proof handed back after sign-in (use token)",
+     "the place private values are kept (use secret-store)",
+     "the check on whether an action is allowed (use permission)"
+    ],
+    "versus": [
+     "user-identity: choose identity-provider when you mean the service that checks sign-in, not the account it checks",
+     "service-identity: choose identity-provider when you mean the service that issues proof, not the program identity that receives it",
+     "token: choose identity-provider when you mean the issuer, not the proof it issues",
+     "api-gateway: choose identity-provider when its job is to establish who the caller is, not to route requests to services",
+     "secret-store: choose identity-provider when it checks identity and issues tokens, and does not hand out stored private values",
+     "external-system: choose identity-provider when the lesson is about sign-in itself, even if another organisation runs it"
+    ]
+   },
+   {
+    "id": "user-identity",
+    "summary": "The account record that stands for one person inside a system.",
+    "not_for": [
+     "the human being (use user)",
+     "the account a program runs as (use service-identity)",
+     "the service that checks sign-in (use identity-provider)",
+     "the short-lived proof of sign-in (use token)",
+     "a named set of permissions (use role)"
+    ],
+    "versus": [
+     "user: choose user-identity when you mean the account record, not the person it stands for",
+     "service-identity: choose user-identity when the account belongs to a human who signs in, not to a program",
+     "identity-provider: choose user-identity when you mean one account, not the service that holds and checks accounts",
+     "token: choose user-identity when you mean the lasting record of who someone is, not the short-lived proof that they signed in",
+     "role: choose user-identity when you mean who the person is, not the set of things a group of people may do"
+    ]
+   },
+   {
+    "id": "model-provider",
+    "summary": "An outside service that hosts language models and answers requests for them.",
+    "not_for": [
+     "the model itself, wherever it runs (use language-model)",
+     "any other outside system we call (use external-system)",
+     "a store of our own model versions (use model-registry)",
+     "a rented database or queue run for us (use managed-service)"
+    ],
+    "versus": [
+     "external-system: choose model-provider when the outside party serves model requests, with usage cost and model limits",
+     "language-model: choose model-provider when the point is who hosts the model and how it can fail, not what the model does",
+     "managed-service: choose model-provider when what is rented is model inference, not general infrastructure",
+     "model-registry: choose model-provider when the models are run by someone else, not versions we store ourselves"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b29",
+  "kind": "component",
+  "need": "The customer's account record, just a row with their email and plan.",
+  "candidates": [
+   {
+    "id": "user-identity",
+    "summary": "The account record that stands for one person inside a system.",
+    "not_for": [
+     "the human being (use user)",
+     "the account a program runs as (use service-identity)",
+     "the service that checks sign-in (use identity-provider)",
+     "the short-lived proof of sign-in (use token)",
+     "a named set of permissions (use role)"
+    ],
+    "versus": [
+     "user: choose user-identity when you mean the account record, not the person it stands for",
+     "service-identity: choose user-identity when the account belongs to a human who signs in, not to a program",
+     "identity-provider: choose user-identity when you mean one account, not the service that holds and checks accounts",
+     "token: choose user-identity when you mean the lasting record of who someone is, not the short-lived proof that they signed in",
+     "role: choose user-identity when you mean who the person is, not the set of things a group of people may do"
+    ]
+   },
+   {
+    "id": "user",
+    "summary": "A person who sends requests to the system and reads its answers.",
+    "not_for": [
+     "a group of people (use team or crowd)",
+     "a person who grants permission (use approver)",
+     "software that calls the system (use external-system)"
+    ],
+    "versus": [
+     "approver: choose user when the person only asks and reads, and does not grant permission",
+     "user-identity: choose user when you mean the human, not the account record that stands for them",
+     "team: choose user when it is one person asking for themselves, not a group that owns something together",
+     "crowd: choose user when the point is one person's request, not the number of people at once",
+     "developer: choose user when the person only uses the system, and does not build or change it",
+     "browser: choose user when you mean the person, not the software they operate",
+     "mobile-app: choose user when you mean the person holding the phone, not the software on it",
+     "on-call-person: choose user when the person uses the system as a customer, and does not operate or repair it"
+    ]
+   },
+   {
+    "id": "change-record",
+    "summary": "A written note of what changed, why, who made it and when.",
+    "not_for": [
+     "an automatic list of every action and who did it (use audit-log)",
+     "one recorded change in a code repository (use commit)",
+     "a script that changes a database structure (use migration)",
+     "a proposed code change waiting for review (use pull-request)",
+     "the decision that the change may go ahead (use approval)"
+    ],
+    "versus": [
+     "audit-log: choose change-record when a person writes it for one change with its reason, instead of the system listing every action",
+     "commit: choose change-record when it explains a change to readers in plain words, and is not the stored code change itself",
+     "migration: choose change-record when it describes a change, it does not carry it out",
+     "pull-request: choose change-record when it is the lasting note about a change, not the place where code is proposed and discussed",
+     "approval: choose change-record when it says what changed and why, not that someone agreed",
+     "version-stamp: choose change-record when it describes the difference between editions, not just which edition this is",
+     "log: choose change-record when it is written once per change by a person, not produced continuously by running software",
+     "infrastructure-plan: choose change-record when you mean the governance record of a change that was allowed, not the technical preview of it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b30",
+  "kind": "component",
+  "need": "The dashboard with the request rate and error rate graphs.",
+  "candidates": [
+   {
+    "id": "metric",
+    "summary": "One number about a running system, measured again and again over time.",
+    "not_for": [
+     "the screen that draws the numbers (use dashboard)",
+     "the target a number is held to (use service-level-objective)",
+     "a notification sent when a number goes wrong (use alert)",
+     "a spending limit that runs down (use token-budget)",
+     "text lines about single happenings (use log)",
+     "a status report a service gives about itself (use health-check)"
+    ],
+    "versus": [
+     "dashboard: choose metric when you mean the number itself, not the screen that draws it",
+     "service-level-objective: choose metric when you mean the measured value, not the target it is compared with",
+     "token-budget: choose metric when the number is only observed, and nothing is blocked when it runs out",
+     "alert: choose metric when the value is recorded all the time, whether or not anyone is told about it",
+     "log: choose metric when the signal is a number over time, not a line of text about one happening",
+     "health-check: choose metric when the value is a number on a scale, not a healthy or unhealthy answer",
+     "feedback: choose metric when it is a number aggregated over time, not one person's signal on one answer",
+     "trace: choose metric when it is a number summed over many requests, not the detailed path of a single one",
+     "health-probe: choose metric when the result is a number kept over time, not a healthy or unhealthy verdict used at once",
+     "freshness-state: choose metric when the value is a number measured over time, not one of a few named states"
+    ]
+   },
+   {
+    "id": "dashboard",
+    "summary": "A screen that shows current measurements of a running system.",
+    "not_for": [
+     "a notification that reaches a person (use alert)",
+     "one measured number (use metric)",
+     "a target the team commits to (use service-level-objective)"
+    ],
+    "versus": [
+     "alert: choose dashboard when a person must come and look, and nothing is sent to them",
+     "metric: choose dashboard when you mean the screen, not the number shown on it",
+     "browser: choose dashboard when the screen is for operators watching the system, not for end users",
+     "web-app: choose dashboard when the screen is a monitoring view of measurements, not a general product interface",
+     "data-warehouse: choose dashboard when you mean the screen that shows the result, not the store that answers the query",
+     "service-level-objective: choose dashboard when you mean the screen that shows the measurements, not the written target they are held to"
+    ]
+   },
+   {
+    "id": "rate-limiter",
+    "summary": "A gate that allows only a set number of requests per time window.",
+    "not_for": [
+     "stopping calls because the dependency keeps failing (use circuit-breaker)",
+     "a total amount of model usage that runs out (use token-budget)",
+     "keeping separate pools so one failure cannot use everything (use bulkhead)",
+     "blocking requests that look like attacks (use web-application-firewall)",
+     "spreading requests across copies of a service (use load-balancer)"
+    ],
+    "versus": [
+     "circuit-breaker: choose rate-limiter when requests are refused because there are too many of them, not because the far side is failing",
+     "token-budget: choose rate-limiter when the limit is a rate that refills every time window, not a total that is spent once",
+     "bulkhead: choose rate-limiter when the limit is on requests per unit of time, not on a fixed pool of resources set aside for one use",
+     "api-gateway: choose rate-limiter when the lesson is about the limit itself, not about the single entry point that may apply it",
+     "web-application-firewall: choose rate-limiter when requests are refused for their number, not for what they contain",
+     "queue: choose rate-limiter when extra requests are refused at once instead of being kept to wait their turn",
+     "firewall: choose rate-limiter when traffic is refused for how much was sent, not for where it comes from or goes to",
+     "timeout: choose rate-limiter when the limit is on how many calls are allowed, not on how long one call may take"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b31",
+  "kind": "component",
+  "need": "The alert that fires when errors go over five percent and pages someone.",
+  "candidates": [
+   {
+    "id": "alert",
+    "summary": "A notification sent to a person when a measurement breaks a rule.",
+    "not_for": [
+     "a screen someone has to go and look at (use dashboard)",
+     "the person who receives the notification (use on-call-person)",
+     "the number being watched (use metric)",
+     "a failed message set aside for later (use dead-letter-queue)",
+     "a business event announced to other services (use topic)"
+    ],
+    "versus": [
+     "dashboard: choose alert when the system reaches out to a person, and nobody has to be watching a screen",
+     "on-call-person: choose alert when you mean the notification, not the human who answers it",
+     "metric: choose alert when you mean the signal that a limit was crossed, not the number that is always recorded",
+     "service-level-objective: choose alert when you mean the message that fires, not the target whose breach causes it",
+     "circuit-breaker: choose alert when it tells a person about the problem, and does not itself stop calls to a failing part",
+     "trigger: choose alert when it warns a person that something is wrong, not starts a delivery run on purpose",
+     "health-check: choose alert when it is sent to a person when a rule breaks, not an answer waiting to be read",
+     "health-probe: choose alert when it notifies a person, and does not only ask and report the result to software"
+    ]
+   },
+   {
+    "id": "static-site",
+    "summary": "A set of prebuilt pages served exactly as stored.",
+    "not_for": [
+     "pages that change per person and call a backend (use web-app)",
+     "the bucket the built files are kept in (use object-storage)",
+     "the network of copies that hands the files out (use cdn)",
+     "one stored item of content (use file)"
+    ],
+    "versus": [
+     "web-app: choose static-site when every visitor gets the same prebuilt pages and no backend is called",
+     "object-storage: choose static-site when you mean the published pages, not the place their files are kept",
+     "cdn: choose static-site when you mean the content itself, not the network that delivers copies of it",
+     "file: choose static-site when you mean a whole published set of pages, not one stored item"
+    ]
+   },
+   {
+    "id": "service-level-objective",
+    "summary": "A written target for how reliable or fast a service must be.",
+    "not_for": [
+     "the measured number itself (use metric)",
+     "the screen that shows the numbers (use dashboard)",
+     "a notification that the target is at risk (use alert)",
+     "a spending limit on model usage (use token-budget)",
+     "a rule about who may do what (use policy)"
+    ],
+    "versus": [
+     "metric: choose service-level-objective when you mean the target the team commits to, not the value that is measured",
+     "dashboard: choose service-level-objective when you mean the written target, not the screen where progress against it is shown",
+     "token-budget: choose service-level-objective when the budget is allowed failures against a reliability target, not usage or money to spend",
+     "alert: choose service-level-objective when you mean the standing target, not the message sent when it is at risk",
+     "policy: choose service-level-objective when it sets a level of service to reach, not a rule about what is allowed",
+     "source-of-truth: choose service-level-objective when the document states a target to be met, not the facts everyone must agree on"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b32",
+  "kind": "component",
+  "need": "The on-call engineer who gets woken up at 3am.",
+  "candidates": [
+   {
+    "id": "on-call-person",
+    "summary": "The person on duty who answers alerts and fixes a running system.",
+    "not_for": [
+     "a person who uses the product (use user)",
+     "a person who signs off a change (use approver)",
+     "a person who writes the code (use developer)",
+     "the group that owns the service (use team)",
+     "the notification itself (use alert)"
+    ],
+    "versus": [
+     "user: choose on-call-person when the person operates and repairs the system, and does not use it as a customer",
+     "approver: choose on-call-person when the person reacts to a failure in production, and does not grant permission for a change",
+     "developer: choose on-call-person when the person is responding to a live incident, not writing or changing code as planned work",
+     "team: choose on-call-person when it is the one person on duty right now, not the group that owns the service",
+     "alert: choose on-call-person when you mean the human who answers, not the notification that reaches them",
+     "reviewer: choose on-call-person when the person acts on a running system, and does not read a proposed change"
+    ]
+   },
+   {
+    "id": "developer",
+    "summary": "A person who writes code and proposes changes to the system.",
+    "not_for": [
+     "a person who uses the finished product (use user)",
+     "a person who reads a change and comments on it (use reviewer)",
+     "a person who grants permission to release (use approver)",
+     "an automated program that writes code (use agent)"
+    ],
+    "versus": [
+     "reviewer: choose developer when the person creates the change, and does not examine someone else's",
+     "approver: choose developer when the person proposes the change and has no authority to permit it",
+     "user: choose developer when the person builds or changes the system, not just uses it",
+     "on-call-person: choose developer when the person is doing planned work, not answering an alert",
+     "team: choose developer when the lesson is about one person writing a change, not about group ownership",
+     "command-line: choose developer when you mean the person typing, not the tool being typed into"
+    ]
+   },
+   {
+    "id": "team",
+    "summary": "A small named group of people who share ownership of some work.",
+    "not_for": [
+     "one person asking the system for something (use user)",
+     "a large number of unnamed people creating load (use crowd)",
+     "the one person answering alerts right now (use on-call-person)",
+     "one person who writes the code (use developer)"
+    ],
+    "versus": [
+     "crowd: choose team when the people know each other, share a job and can be named as one group",
+     "user: choose team when the group as a whole acts or owns something, not one individual",
+     "on-call-person: choose team when responsibility belongs to the whole group, not to whoever is on duty now",
+     "developer: choose team when the lesson is about group ownership, not about one person writing a change",
+     "boundary-area: choose team when you group people who share ownership, not components on the diagram",
+     "namespace: choose team when you mean the people who own the workloads, not the space the workloads live in",
+     "role: choose team when you mean the people themselves, not the set of access rights they share"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b33",
+  "kind": "component",
+  "need": "The circuit breaker, it stops calling the payment service after enough failures in a row.",
+  "candidates": [
+   {
+    "id": "circuit-breaker",
+    "summary": "A switch that stops calls to a failing dependency for a while.",
+    "not_for": [
+     "limiting how many requests are allowed (use rate-limiter)",
+     "trying the same call again (use retry)",
+     "giving up after a set wait (use timeout)",
+     "checking content against rules (use guardrail)"
+    ],
+    "versus": [
+     "rate-limiter: choose circuit-breaker when calls are stopped because the dependency is failing, not because there are too many",
+     "timeout: choose circuit-breaker when later calls are rejected without being tried at all",
+     "guardrail: choose circuit-breaker when the decision depends on failure counts, not on what the message says",
+     "feature-flag: choose circuit-breaker when a count of failures trips it, not a person or a rollout rule",
+     "alert: choose circuit-breaker when it stops calls to the failing part itself, and does not just tell a person about the problem",
+     "health-check: choose circuit-breaker when it blocks calls to the failing part itself, and does not only report a condition",
+     "retry: choose circuit-breaker when all calls are stopped for a while instead of the caller trying a few more times",
+     "fallback: choose circuit-breaker when you mean the switch that decides to stop calling, not what is served instead",
+     "bulkhead: choose circuit-breaker when calls are stopped after failures are seen, instead of work being walled off beforehand",
+     "health-probe: choose circuit-breaker when it judges real calls as they fail, instead of sending its own test requests on a schedule"
+    ]
+   },
+   {
+    "id": "service-level-objective",
+    "summary": "A written target for how reliable or fast a service must be.",
+    "not_for": [
+     "the measured number itself (use metric)",
+     "the screen that shows the numbers (use dashboard)",
+     "a notification that the target is at risk (use alert)",
+     "a spending limit on model usage (use token-budget)",
+     "a rule about who may do what (use policy)"
+    ],
+    "versus": [
+     "metric: choose service-level-objective when you mean the target the team commits to, not the value that is measured",
+     "dashboard: choose service-level-objective when you mean the written target, not the screen where progress against it is shown",
+     "token-budget: choose service-level-objective when the budget is allowed failures against a reliability target, not usage or money to spend",
+     "alert: choose service-level-objective when you mean the standing target, not the message sent when it is at risk",
+     "policy: choose service-level-objective when it sets a level of service to reach, not a rule about what is allowed",
+     "source-of-truth: choose service-level-objective when the document states a target to be met, not the facts everyone must agree on"
+    ]
+   },
+   {
+    "id": "on-call-person",
+    "summary": "The person on duty who answers alerts and fixes a running system.",
+    "not_for": [
+     "a person who uses the product (use user)",
+     "a person who signs off a change (use approver)",
+     "a person who writes the code (use developer)",
+     "the group that owns the service (use team)",
+     "the notification itself (use alert)"
+    ],
+    "versus": [
+     "user: choose on-call-person when the person operates and repairs the system, and does not use it as a customer",
+     "approver: choose on-call-person when the person reacts to a failure in production, and does not grant permission for a change",
+     "developer: choose on-call-person when the person is responding to a live incident, not writing or changing code as planned work",
+     "team: choose on-call-person when it is the one person on duty right now, not the group that owns the service",
+     "alert: choose on-call-person when you mean the human who answers, not the notification that reaches them",
+     "reviewer: choose on-call-person when the person acts on a running system, and does not read a proposed change"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b34",
+  "kind": "component",
+  "need": "The nightly backup, a copy of the database kept somewhere else in case things go wrong.",
+  "candidates": [
+   {
+    "id": "backup",
+    "summary": "A saved copy of data from an earlier time, kept for recovery.",
+    "not_for": [
+     "a live copy that follows the primary (use replica)",
+     "returning the code to an earlier release (use rollback)",
+     "another path taken when a call fails (use fallback)",
+     "the working store for files (use object-storage)",
+     "a permanent record of who did what (use audit-log)"
+    ],
+    "versus": [
+     "replica: choose backup when the copy is frozen at a past moment and kept apart, so a mistake on the primary does not reach it",
+     "rollback: choose backup when it brings data back, not the code or a release",
+     "object-storage: choose backup when you mean the recovery copy, not the working place that may hold it",
+     "storage-volume: choose backup when it is a copy kept for recovery, not the disk a machine works on",
+     "source-of-truth: choose backup when it is an older copy for emergencies, not the current authoritative version",
+     "image: choose backup when it is a copy of data kept for recovery, not a package to start software from",
+     "build-artifact: choose backup when the stored copy is data kept for recovery, not built software to deploy",
+     "fallback: choose backup when it is a stored copy used to restore lost data, not an answer served at once to a live request",
+     "quarantine: choose backup when the items are kept safe so they can be restored, not kept apart so they are not used"
+    ]
+   },
+   {
+    "id": "relational-database",
+    "summary": "A data store that keeps rows in tables and answers queries.",
+    "not_for": [
+     "fast temporary lookups (use key-value-cache)",
+     "files and large binary objects (use object-storage)",
+     "searching by meaning (use vector-store)",
+     "analysis over history (use data-warehouse)"
+    ],
+    "versus": [
+     "document-store: choose relational-database when the data is rows with fixed columns, not free-form records",
+     "key-value-cache: choose relational-database when the data must survive a restart and be the trusted copy",
+     "data-warehouse: choose relational-database when the store serves live requests, not reports",
+     "search-index: choose relational-database when it is the record of truth held in tables, not a searchable copy built for word matching",
+     "schema: choose relational-database when you mean the store that holds the rows, not the definition of the tables",
+     "replica: choose relational-database when you mean the primary that accepts writes, not the copy that follows it",
+     "dataset: choose relational-database when it holds live records that change with each request, not a frozen, versioned set of examples",
+     "managed-service: choose relational-database when the lesson is about the data in tables and its queries, not about who operates the store",
+     "storage-volume: choose relational-database when you mean the rows, tables and queries, not the raw disk underneath"
+    ]
+   },
+   {
+    "id": "batch-job",
+    "summary": "A run that processes a large set of records in one go, then stops.",
+    "not_for": [
+     "a process that handles messages one by one all day (use background-worker)",
+     "the clock that starts the run (use scheduler)",
+     "one unit of work inside a build or delivery run (use job)",
+     "records handled continuously as they arrive (use stream)"
+    ],
+    "versus": [
+     "background-worker: choose batch-job when it handles a whole set in one run that ends, not a steady flow of single messages",
+     "scheduler: choose batch-job when you mean the work itself, not the clock that starts it",
+     "job: choose batch-job when it processes application data, not a unit of a build or delivery run",
+     "workflow: choose batch-job when it is one data run, not a staged path from a code change to running software",
+     "migration: choose batch-job when it processes records and can be repeated, not a one-time change to the structure of a database",
+     "loader: choose batch-job when the lesson is about bulk data processing in general, not document ingestion for retrieval"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b35",
+  "kind": "component",
+  "need": "The audit log, an append-only record of who changed what and when.",
+  "candidates": [
+   {
+    "id": "audit-log",
+    "summary": "A protected record of who did what, to what, and when.",
+    "not_for": [
+     "text lines a program writes for debugging (use log)",
+     "one request followed across services (use trace)",
+     "the steps of one model or agent run (use model-trace)",
+     "a description of one planned change (use change-record)",
+     "ordered events other programs consume (use stream)"
+    ],
+    "versus": [
+     "log: choose audit-log when the record is protected evidence of who did what, not debugging text that may be dropped",
+     "trace: choose audit-log when the purpose is accountability for actions, not finding where one request was slow",
+     "model-trace: choose audit-log when the purpose is proof of who did what, not inspecting how a model run went",
+     "change-record: choose audit-log when it lists every action as it happens, not one planned change and its reasons",
+     "stream: choose audit-log when it is kept as evidence for people, not as a channel other programs read events from",
+     "source-of-truth: choose audit-log when it records what was done, not what is currently true and approved",
+     "citation: choose audit-log when it records an action someone took, and does not support a claim in an answer",
+     "approval: choose audit-log when you mean the full ordered list of everything that happened, not a single decision"
+    ]
+   },
+   {
+    "id": "stream",
+    "summary": "An ordered, kept log of events that readers replay from any position.",
+    "not_for": [
+     "a message removed once one worker takes it (use queue)",
+     "live copies to subscribers with no replay (use topic)",
+     "text lines a program writes about what it did (use log)",
+     "a run of work done on stored data at one time (use batch-job)"
+    ],
+    "versus": [
+     "queue: choose stream when messages are kept after reading and each reader tracks its own position",
+     "topic: choose stream when readers can go back and replay history, not only receive new messages",
+     "log: choose stream when the entries are events other programs consume, not text for people to debug with",
+     "event-bus: choose stream when order and replay matter more than routing events by kind",
+     "trace: choose stream when it is a channel that carries events to readers, not a record of one request kept for inspection",
+     "audit-log: choose stream when it is a channel other programs read events from, not evidence kept for people",
+     "stream-flow: choose stream when you mean the place that stores the flow, not the moving flow on a line"
+    ]
+   },
+   {
+    "id": "log",
+    "summary": "Timestamped text lines a program writes about what it did.",
+    "not_for": [
+     "a protected record of who did what and when (use audit-log)",
+     "one request followed across several services (use trace)",
+     "the steps of one model or agent run (use model-trace)",
+     "a number tracked over time (use metric)",
+     "ordered events that other programs read and replay (use stream)"
+    ],
+    "versus": [
+     "audit-log: choose log when the lines are for debugging and may be dropped or rotated, not kept as proof of who did what",
+     "trace: choose log when the lines are loose text from one program, not linked timings of one request across services",
+     "model-trace: choose log when the lines are plain text from any program, not the nested steps of one model or agent run",
+     "metric: choose log when the detail is in the words of each line, not in a number counted over time",
+     "stream: choose log when the entries are text for people to debug with, not events other programs consume",
+     "file: choose log when the content is a growing record of what happened, not a single piece of stored data",
+     "dead-letter-queue: choose log when only a text line about the failure is written, and the failed message itself is not kept",
+     "change-record: choose log when it is produced continuously by running software, not written once per change by a person"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b36",
+  "kind": "connection",
+  "need": "The backend calls the model and waits for the full answer before doing anything else.",
+  "candidates": [
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   },
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer.",
+    "not_for": [
+     "sending without waiting for an answer (use one-way-message)",
+     "a continuous flow of data (use stream-flow)",
+     "calling a part we do not own (use external-call)"
+    ],
+    "versus": [
+     "one-way-message: choose call-and-reply when the sender needs the answer before it can continue",
+     "external-call: choose call-and-reply when both ends are parts we own and run",
+     "stream-flow: choose call-and-reply when it is one question and one answer, not a flow"
+    ]
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through.",
+    "not_for": [
+     "a route that works but is unused this step (use ghost-link)",
+     "a route taken only sometimes (use conditional-route)"
+    ],
+    "versus": [
+     "ghost-link: choose blocked-route when the route was tried and stopped, not merely unused",
+     "conditional-route: choose blocked-route when the route is closed now, not waiting on a condition",
+     "external-call: choose blocked-route when the stop happens on our side, before the outside part is reached",
+     "failure: choose blocked-route when you mean the closed line, not what travels back along it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b37",
+  "kind": "connection",
+  "need": "The order service drops an event on the topic and moves on without waiting.",
+  "candidates": [
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting.",
+    "not_for": [
+     "a call that needs the answer before continuing (use call-and-reply)",
+     "a continuous flow of data (use stream-flow)",
+     "a route only taken when a condition holds (use conditional-route)"
+    ],
+    "versus": [
+     "stream-flow: choose one-way-message when it is single messages, not a continuous flow",
+     "call-and-reply: choose one-way-message when the sender carries on at once and expects no reply"
+    ]
+   },
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another.",
+    "not_for": [
+     "single separate messages (use one-way-message)",
+     "one question and one answer (use call-and-reply)",
+     "the stored log that keeps the flow (use stream)"
+    ],
+    "versus": [
+     "one-way-message: choose stream-flow when the data keeps coming with no gap between messages",
+     "stream: choose stream-flow when you mean the moving flow on a line, not the place that stores it",
+     "call-and-reply: choose stream-flow when the link stays open and data keeps arriving after the first answer",
+     "batch: choose stream-flow when the data keeps coming with no clear start or end"
+    ]
+   },
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step.",
+    "not_for": [
+     "a route that was refused (use blocked-route)",
+     "a route that may be taken next (use conditional-route)"
+    ],
+    "versus": [
+     "blocked-route: choose ghost-link when the route works; it is just not used now",
+     "conditional-route: choose ghost-link when the route is not part of what this step explains"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b38",
+  "kind": "connection",
+  "need": "Tokens flow back from the model to the browser as they are written.",
+  "candidates": [
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another.",
+    "not_for": [
+     "single separate messages (use one-way-message)",
+     "one question and one answer (use call-and-reply)",
+     "the stored log that keeps the flow (use stream)"
+    ],
+    "versus": [
+     "one-way-message: choose stream-flow when the data keeps coming with no gap between messages",
+     "stream: choose stream-flow when you mean the moving flow on a line, not the place that stores it",
+     "call-and-reply: choose stream-flow when the link stays open and data keeps arriving after the first answer",
+     "batch: choose stream-flow when the data keeps coming with no clear start or end"
+    ]
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through.",
+    "not_for": [
+     "a route that works but is unused this step (use ghost-link)",
+     "a route taken only sometimes (use conditional-route)"
+    ],
+    "versus": [
+     "ghost-link: choose blocked-route when the route was tried and stopped, not merely unused",
+     "conditional-route: choose blocked-route when the route is closed now, not waiting on a condition",
+     "external-call: choose blocked-route when the stop happens on our side, before the outside part is reached",
+     "failure: choose blocked-route when you mean the closed line, not what travels back along it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b39",
+  "kind": "connection",
+  "need": "Our agent calls the weather API, which someone else runs outside our network.",
+  "candidates": [
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   },
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer.",
+    "not_for": [
+     "sending without waiting for an answer (use one-way-message)",
+     "a continuous flow of data (use stream-flow)",
+     "calling a part we do not own (use external-call)"
+    ],
+    "versus": [
+     "one-way-message: choose call-and-reply when the sender needs the answer before it can continue",
+     "external-call: choose call-and-reply when both ends are parts we own and run",
+     "stream-flow: choose call-and-reply when it is one question and one answer, not a flow"
+    ]
+   },
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through.",
+    "not_for": [
+     "a route that works but is unused this step (use ghost-link)",
+     "a route taken only sometimes (use conditional-route)"
+    ],
+    "versus": [
+     "ghost-link: choose blocked-route when the route was tried and stopped, not merely unused",
+     "conditional-route: choose blocked-route when the route is closed now, not waiting on a condition",
+     "external-call: choose blocked-route when the stop happens on our side, before the outside part is reached",
+     "failure: choose blocked-route when you mean the closed line, not what travels back along it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b40",
+  "kind": "connection",
+  "need": "The API cannot start unless the database is up, it depends on it.",
+  "candidates": [
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer.",
+    "not_for": [
+     "sending without waiting for an answer (use one-way-message)",
+     "a continuous flow of data (use stream-flow)",
+     "calling a part we do not own (use external-call)"
+    ],
+    "versus": [
+     "one-way-message: choose call-and-reply when the sender needs the answer before it can continue",
+     "external-call: choose call-and-reply when both ends are parts we own and run",
+     "stream-flow: choose call-and-reply when it is one question and one answer, not a flow"
+    ]
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b41",
+  "kind": "connection",
+  "need": "Every night the warehouse gets a copy of the production tables.",
+  "candidates": [
+   {
+    "id": "blocked-route",
+    "summary": "A route that is refused or broken, so nothing gets through.",
+    "not_for": [
+     "a route that works but is unused this step (use ghost-link)",
+     "a route taken only sometimes (use conditional-route)"
+    ],
+    "versus": [
+     "ghost-link: choose blocked-route when the route was tried and stopped, not merely unused",
+     "conditional-route: choose blocked-route when the route is closed now, not waiting on a condition",
+     "external-call: choose blocked-route when the stop happens on our side, before the outside part is reached",
+     "failure: choose blocked-route when you mean the closed line, not what travels back along it"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b42",
+  "kind": "connection",
+  "need": "The node pulls the new image from the registry when the pod is scheduled.",
+  "candidates": []
+ },
+ {
+  "case": "b43",
+  "kind": "connection",
+  "need": "Logs from every pod get shipped off to the log store.",
+  "candidates": [
+   {
+    "id": "stream-flow",
+    "summary": "Data flows continuously from one part to another.",
+    "not_for": [
+     "single separate messages (use one-way-message)",
+     "one question and one answer (use call-and-reply)",
+     "the stored log that keeps the flow (use stream)"
+    ],
+    "versus": [
+     "one-way-message: choose stream-flow when the data keeps coming with no gap between messages",
+     "stream: choose stream-flow when you mean the moving flow on a line, not the place that stores it",
+     "call-and-reply: choose stream-flow when the link stays open and data keeps arriving after the first answer",
+     "batch: choose stream-flow when the data keeps coming with no clear start or end"
+    ]
+   },
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting.",
+    "not_for": [
+     "a call that needs the answer before continuing (use call-and-reply)",
+     "a continuous flow of data (use stream-flow)",
+     "a route only taken when a condition holds (use conditional-route)"
+    ],
+    "versus": [
+     "stream-flow: choose one-way-message when it is single messages, not a continuous flow",
+     "call-and-reply: choose one-way-message when the sender carries on at once and expects no reply"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b44",
+  "kind": "connection",
+  "need": "The primary database keeps the read replica in the other region up to date, change by change.",
+  "candidates": [
+   {
+    "id": "ghost-link",
+    "summary": "A line that exists but plays no part in this step.",
+    "not_for": [
+     "a route that was refused (use blocked-route)",
+     "a route that may be taken next (use conditional-route)"
+    ],
+    "versus": [
+     "blocked-route: choose ghost-link when the route works; it is just not used now",
+     "conditional-route: choose ghost-link when the route is not part of what this step explains"
+    ]
+   },
+   {
+    "id": "call-and-reply",
+    "summary": "A request is sent and the sender waits for the answer.",
+    "not_for": [
+     "sending without waiting for an answer (use one-way-message)",
+     "a continuous flow of data (use stream-flow)",
+     "calling a part we do not own (use external-call)"
+    ],
+    "versus": [
+     "one-way-message: choose call-and-reply when the sender needs the answer before it can continue",
+     "external-call: choose call-and-reply when both ends are parts we own and run",
+     "stream-flow: choose call-and-reply when it is one question and one answer, not a flow"
+    ]
+   },
+   {
+    "id": "external-call",
+    "summary": "A call to a part we do not own, such as a hosted model.",
+    "not_for": [
+     "calls between parts we run ourselves (use call-and-reply)",
+     "messages sent without waiting (use one-way-message)"
+    ],
+    "versus": [
+     "call-and-reply: choose external-call when the receiver is a part we do not own",
+     "blocked-route: choose external-call when the call is made; whether it fails is up to the other side"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b45",
+  "kind": "connection",
+  "need": "GitHub pings our deploy service with a webhook whenever a commit lands on main.",
+  "candidates": [
+   {
+    "id": "one-way-message",
+    "summary": "A message is sent and the sender carries on without waiting.",
+    "not_for": [
+     "a call that needs the answer before continuing (use call-and-reply)",
+     "a continuous flow of data (use stream-flow)",
+     "a route only taken when a condition holds (use conditional-route)"
+    ],
+    "versus": [
+     "stream-flow: choose one-way-message when it is single messages, not a continuous flow",
+     "call-and-reply: choose one-way-message when the sender carries on at once and expects no reply"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b46",
+  "kind": "packet",
+  "need": "The user's question, travelling from the browser to the API.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it.",
+    "not_for": [
+     "the answer coming back (use response)",
+     "something announced with no reply expected (use event)"
+    ],
+    "versus": [
+     "response: choose request when it goes out to ask, it does not bring an answer back",
+     "event: choose request when the sender expects an answer"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b47",
+  "kind": "packet",
+  "need": "The answer coming back, with the sources it cited.",
+  "candidates": [
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected.",
+    "not_for": [
+     "asking for something (use request)",
+     "many items moved at once (use batch)"
+    ],
+    "versus": [
+     "request: choose event when nobody is asked to reply",
+     "batch: choose event when it is a single happening, not many items together"
+    ]
+   },
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b48",
+  "kind": "packet",
+  "need": "An order-placed event.",
+  "candidates": [
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected.",
+    "not_for": [
+     "asking for something (use request)",
+     "many items moved at once (use batch)"
+    ],
+    "versus": [
+     "request: choose event when nobody is asked to reply",
+     "batch: choose event when it is a single happening, not many items together"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b49",
+  "kind": "packet",
+  "need": "A 500 error coming back from the payment service.",
+  "candidates": [
+   {
+    "id": "failure",
+    "summary": "A refusal or error travelling back to the part that asked.",
+    "not_for": [
+     "a normal answer (use response)",
+     "a route that is closed on the map (use blocked-route)"
+    ],
+    "versus": [
+     "response: choose failure when the call did not work",
+     "blocked-route: choose failure when you mean what travels back, not the line that was closed"
+    ]
+   },
+   {
+    "id": "response",
+    "summary": "The answer travelling back to the part that asked.",
+    "not_for": [
+     "the question going out (use request)",
+     "a refusal or error (use failure)"
+    ],
+    "versus": [
+     "request: choose response when it brings an answer back, it does not ask",
+     "failure: choose response when the call worked and there is something useful in the answer"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "b50",
+  "kind": "packet",
+  "need": "The same request sent a second time because the first one timed out.",
+  "candidates": [
+   {
+    "id": "request",
+    "summary": "A question or command travelling to the part that will act on it.",
+    "not_for": [
+     "the answer coming back (use response)",
+     "something announced with no reply expected (use event)"
+    ],
+    "versus": [
+     "response: choose request when it goes out to ask, it does not bring an answer back",
+     "event: choose request when the sender expects an answer"
+    ]
+   },
+   {
+    "id": "batch",
+    "summary": "Many items moved together as one shipment.",
+    "not_for": [
+     "a single happening (use event)",
+     "a continuous flow (use stream-flow)"
+    ],
+    "versus": [
+     "event: choose batch when many items travel together",
+     "stream-flow: choose batch when the items go in one shipment with a clear start and end"
+    ]
+   },
+   {
+    "id": "event",
+    "summary": "A fact that something happened, sent with no answer expected.",
+    "not_for": [
+     "asking for something (use request)",
+     "many items moved at once (use batch)"
+    ],
+    "versus": [
+     "request: choose event when nobody is asked to reply",
+     "batch: choose event when it is a single happening, not many items together"
+    ]
+   }
+  ]
+ }
+]

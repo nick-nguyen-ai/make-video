@@ -1,0 +1,29 @@
+{
+  "03-reliable-answers": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 6,
+        "dimension": "MEANING",
+        "sentence": "How an exhausted budget is handled differs by kind of output; this course leaves that to the documentation.",
+        "problem": "No cited statement says how an exhausted budget is handled, or that this handling differs by kind of output. The source paragraph (docs-output lines 803-837, and Tool Output lines 331-363) says something else: the limit itself differs. On the text path it is the global budget, and on the tool path each output tool has its own per-tool limit. It says nothing about how running out is handled. So the sentence makes a claim the sources do not back.",
+        "fix": "What happens when the budget runs out is left to the documentation."
+      },
+      {
+        "step": 5,
+        "dimension": "OMISSIONS",
+        "sentence": "A validator can raise `ModelRetry`. Each `ModelRetry` raised in an output validator consumes a unit of the run's output retry budget.",
+        "problem": "The step never says what raising `ModelRetry` does. The source paragraph (docs-output line 92) says: \"Raise `ModelRetry` to ask the model for another output.\" A beginner sees an exception, but nothing tells them it makes the model try again. The second sentence is also repeated word for word as the opening of step 6, so the budget idea arrives in step 5 and step 6 adds only the default value. That breaks the style's 'one new idea per step'. Fixing this needs a statement from docs-output line 92 added to the step's cited list.",
+        "fix": "A validator can raise `ModelRetry` to ask the model for another output. (Drop the budget sentence here and leave it to step 6.)"
+      },
+      {
+        "step": 2,
+        "dimension": "MEANING",
+        "sentence": "The support agent uses a Pydantic model named `SupportOutput`.",
+        "problem": "The only statement cited for `SupportOutput` (output-validation-001) says it is the agent's output type. It does not say it is a Pydantic model. The fact is in docs-index note 3 ('This Pydantic model is used to constrain the structured data returned by the agent'), but that note is not cited, and note 3 does not name the model on its own.",
+        "fix": "The support agent's output type is `SupportOutput`. (Or keep the sentence and add a cited statement from docs-index note 3 that names `SupportOutput` as that Pydantic model.)"
+      }
+    ],
+    "notes": "Every other factual sentence matches its cited statement, with no qualifier dropped that would mislead. Step 1 rightly keeps 'no output type specified', step 3 keeps 'str not among output types' and sets output functions aside, and step 7 keeps the 'with no usage_limits' default of 50. Steps 2, 3 and 5 have background passages that are general, contain no numbers or API names, and contradict nothing. No step has narration (null), so there was nothing to compare against the body; narration has to be checked once it is written. Story: step 1 shows a situation, the bank support agent appears in all 8 steps, and step 8 answers the opening question and names a cost: a run that reaches its request_limit raises even when the model has already gathered what it needs. One minor point, not flagged: step 7 states the request limit before the problem it solves (infinite loops). The opening question already sets that problem up, so I left it as is. I could not check the rule 'the picture changes first' because no visuals were in the pack."
+  }
+}

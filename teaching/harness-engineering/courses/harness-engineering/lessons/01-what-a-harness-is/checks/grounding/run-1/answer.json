@@ -1,0 +1,67 @@
+{
+  "form": "grounding",
+  "version": 4,
+  "target": "01-what-a-harness-is",
+  "run": 1,
+  "units": [
+    {
+      "id": "8.1",
+      "scope": "sentence",
+      "step": 8,
+      "text": "Failing tests: the loop ends",
+      "cites": [
+        "agent-loop-006",
+        "agent-loop-010",
+        "evals-and-harness-004"
+      ],
+      "statement": "",
+      "answers": {
+        "G1": "no",
+        "G2": "n/a",
+        "G3": "n/a",
+        "G4": "n/a",
+        "G5": "n/a",
+        "G12": "n/a"
+      },
+      "problems": []
+    },
+    {
+      "id": "8.4",
+      "scope": "sentence",
+      "step": 8,
+      "text": "An agent harness orchestrates those tool calls.",
+      "cites": [
+        "agent-loop-006",
+        "agent-loop-010",
+        "evals-and-harness-004"
+      ],
+      "statement": "evals-and-harness-004",
+      "answers": {
+        "G1": "yes",
+        "G2": "yes",
+        "G3": "yes",
+        "G4": "yes",
+        "G5": "yes",
+        "G12": "yes"
+      },
+      "problems": []
+    },
+    {
+      "id": "lesson",
+      "scope": "once",
+      "answers": {
+        "G8": "yes",
+        "G9": "yes",
+        "G10": "yes",
+        "G11": "yes"
+      },
+      "quotes": {
+        "G8": "An agent harness orchestrates those tool calls.",
+        "G9": "The last step answers the opening question and names a limit or cost.",
+        "G10": "model (Claude; LLM on first use)",
+        "G11": "The last lesson shows it."
+      },
+      "problems": []
+    }
+  ]
+}

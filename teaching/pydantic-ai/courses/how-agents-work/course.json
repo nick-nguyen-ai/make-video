@@ -1,0 +1,8 @@
+{
+  "title": "How Pydantic AI agents work",
+  "summary": "Three short lessons: what a run is, how an agent uses tools, and how to get an answer your program can rely on.",
+  "level": "Beginner",
+  "version": "1.0",
+  "video": "intro-kit.mp4",
+  "lessons": ["01-running-an-agent", "02-using-tools", "03-reliable-answers"]
+}

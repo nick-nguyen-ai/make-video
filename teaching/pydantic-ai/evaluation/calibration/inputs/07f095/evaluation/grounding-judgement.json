@@ -1,0 +1,22 @@
+{
+  "01-running-an-agent": {
+    "passed": false,
+    "problems": [
+      {
+        "step": 5,
+        "dimension": "MEANING",
+        "sentence": "The LLM sends the prompts to the agent, including the user's message.",
+        "problem": "The direction is reversed. The cited statement tool-call-loop-001 and its source diagram (docs-tools, lines 35-36: 'Note over Agent: Send prompts' then 'Agent ->> LLM') show the agent sending the prompts to the LLM, not the LLM sending them to the agent. A beginner would learn the wrong flow of a run.",
+        "fix": "The agent sends the prompts to the LLM, including the user's message."
+      },
+      {
+        "step": 3,
+        "dimension": "STORY",
+        "sentence": "Instructions are a set of instructions for the LLM, written by the developer.",
+        "problem": "The walkthrough style requires that a feature is introduced by first showing what goes wrong without it. Step 3 opens directly on a definition of instructions, with no gap shown in the dice game first. Step 4 has the same shape: it opens on 'An agent can have an optional default LLM model.' without first showing the dice game lacking a model.",
+        "fix": "Open step 3 with example-only glue that asserts nothing about the subject, for example: 'So far nothing tells the model how the dice game is judged.' followed by the existing definition (about 56 words, within the 60-word cap). Give step 4 a similar opening, for example: 'The dice game still has not said which model should answer.' followed by the existing text."
+      }
+    ],
+    "notes": "Checked every sentence in steps 1-8 against the cited statements and the source paragraphs in docs-agent, docs-index, docs-output and docs-tools. Apart from the two problems above, the facts match their citations with qualifiers intact (optional default model, 'if specified' on the structured output type, the no-output-type or str condition for plain text output). Background passages in steps 1, 2, 4 and 5 are general, correct and free of numbers and API names. Not flagged: step 3 'They go in' versus the source's 'can be defined via' (the sentence is scoped to static instructions); step 6 not mentioning cancellation on usage limits (step 8 carries the limit); step 8 leaving out that a conversation can span several runs; the example-only claims 'The dice game agent specifies none' and 'The dice game names its model with such a string'. Narration is null in every step, so dimension 5 had nothing to compare. Last step: step 8's first sentence restates the pack's answer in compressed form (a conversation the agent held from message to output) and the step names a limit (the default request limit), so that rule is met. The carried dice game example appears in every step, and step 1 shows a situation rather than a definition. The rule 'The picture changes first, and the text says why' cannot be checked: the pack contains no visuals."
+  }
+}
