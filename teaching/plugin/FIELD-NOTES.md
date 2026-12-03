@@ -104,6 +104,15 @@ Format: what happened -> why -> the rule.
     check every existing lesson and example, not only the one being built. The kit now has its own
     table of kinds, chosen by `theme: 'kit'`.
 
+36. **A line ran through a part, then through name tags, and the audit passed both** (2026-12-03).
+    The engine places text clear of lines, but nothing checked a line against the parts and name
+    tags it passes, and its "path passes through" warning could never fire (a 3 px path is never
+    4 px deep in a part). Only the visual checker saw them, at about 190,000 tokens a run. -> Rule:
+    `look.py` runs `line_checks.mjs` in the audit, also with `--audit-only`: every line and packet
+    path, as the page's own engine draws it, clears every part and name tag it does not connect. A
+    packet label longer than its line is an ADVISORY only: a label sits beside its line, and pages
+    with one have passed the visual check.
+
 ## Video
 
 30. **The video renderer downloaded a font from the internet by itself**, although the task said
@@ -127,3 +136,11 @@ Format: what happened -> why -> the rule.
     file tool, then run them. Do not pass long text through the shell.
 29. **A checker agent that is given its earlier verdicts tends to repeat them.** -> Rule: a new
     round of checking is a new agent, with the same prompt and no history.
+37. **Small faults in the plugin wasted rounds and hid cost** (2026-12-03). A staging that stopped
+    partway still used one of the two rounds; the reader prompt kept the literal `{LEVEL}`; the
+    question writer and the answering agents had no place in `cost.json`; `teach.py log` printed
+    nothing, so it was run twice; the same `--run 1` in every round left it unclear which round a
+    record went to. -> Rule: a staging is all or nothing; `forms.py` fills every placeholder of a
+    prompt or refuses; every agent's tokens are recorded (`forms.py tokens <role>`); each staging has
+    its own number and a second record of the same run is refused; every script that writes a
+    record prints one line saying what it wrote.

@@ -1,15 +1,17 @@
 # Prompt: first-time reader (checker, form `reader`)
 
-Send to a NEW agent with `{RUN}` set to the run folder printed by `forms.py stage reader <lesson>`.
-Replace `{LEVEL}` with what the reader knows (from the first lesson's prerequisite line and the
-course plan, for example "simple Python: functions, classes and decorators"). Give it nothing else.
-If `forms.py check` rejects the answer, send the same agent only the repair message from RULES.md
-("Read {RUN}\fix.md and correct {RUN}\answer.json as it says.").
+`forms.py stage reader <lesson>` writes the message to send, `prompt-run-1.md`, with `{RUN}` set to
+the run folder and `{LEVEL}` to the learner level in the topic's `profile.yaml` (`learner.level`; the
+lesson's own `level` when the profile has none). Send a NEW agent exactly that file's text and nothing
+else; never fill it in by hand. What the reader already knows is the lesson's "Before you start"
+line, which its files carry. If `forms.py check` rejects the answer, send the same agent only the
+repair message from RULES.md ("Read {RUN}\fix.md and correct {RUN}\answer.json as it says.").
 
 ---
 
-Role-play. You are a first-time reader who knows {LEVEL} and has never used this subject. Stay in
-that role. Your folder is `{RUN}`. Read `{RUN}\form.md` and do exactly what it says.
+Role-play. You are a first-time reader at the {LEVEL} level: you know only what the lesson's "Before
+you start" line says you know, and you have never used this subject. Stay in that role. Your folder
+is `{RUN}`. Read `{RUN}\form.md` and do exactly what it says.
 
 - Read only the files inside `{RUN}`: `earlier.txt` first when it is there (what earlier lessons
   explained), then the lesson. Use only what they say.

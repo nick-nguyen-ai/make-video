@@ -59,7 +59,14 @@ goes back to skill `write-script`.
          harness, sent by a `send` beat on that sentence (plan 12; scene form S3 and S5). Send one where such a sentence
          exists; a lesson with lines and no packet gets an advisory. Never send a packet no sentence
          says travels.
-      4. **`unlinked` is rare.** A step where two or more parts are lit (status `active`, `ok` or
+      4. **A line runs clear.** A line, and a packet's path, must not run through a part or a name tag it
+         does not connect. The build's audit
+         (`look.py --audit-only`, `line checks`) measures this on the path the page draws, so a part
+         standing on the straight path between two linked parts fails. Keep the third part off that path,
+         or give the connection `"bend": "x"` or `"y"` to turn its corner the other way. Keep packet labels
+         short: the audit prints an ADVISORY with the label's width and the line's length when a label is
+         longer than its line. It does not fail, but read it and look at that step's picture.
+      5. **`unlinked` is rare.** A step where two or more parts are lit (status `active`, `ok` or
          `error`) needs a line among its parts; if none may be drawn (nothing cited joins them), say why
          in that step's `"unlinked"`. The plan-level `"unlinked"` (no line in the whole lesson) is only
          for a lesson that shows no two parts any cited statement joins; it cannot stand beside a line.
@@ -116,7 +123,8 @@ goes back to skill `write-script`.
       checker. On `NOT READY`, stage again. Do not edit the plan or the script until step 4 has run.
    3. Start ONE new checker and send it exactly the text of the message file `stage` and `ready` print
       (`checks/scene/prompt-run-1.md`: `prompts/check-scenes.md` with the run folder's absolute path
-      filled in). Record its tokens.
+      filled in). Record its tokens with the command `stage` printed,
+      `forms.py tokens scene L --run 1 --tokens <n>` (the same `--run 1` in every round).
    4. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" check scene L`.
    5. On `DISPUTE`, run `forms.py stage scene L --dispute`, start one NEW checker per printed folder,
       record their tokens, and check again: a flag blocks only when two of the three runs agree. If you

@@ -90,6 +90,10 @@ The plugin is written so that a weaker model reaches the same result as the stro
 `forms.py tokens` takes the total the agent tool reports, and the split when you have it (`--input`,
 `--output`, `--cache-read`, `--cache-write`). Prices are the list prices in `RULES.md`, "Prices".
 `verify_stage` prints an exact dollar figure when every run has its split, and a range otherwise.
+Each staging has its own number, so `--run 1` always means the first checker of the round staged now;
+a second record of the same run is refused (`--repair`, `--replace` and `--staging <n>` say what else
+it is). Agents that fill no form, the question writer and the two answering agents of `evaluate`, are
+recorded with `forms.py tokens <role> <topic> --tokens <n>` and counted in the evaluate `COST` line.
 Claude Code's OpenTelemetry export reports the token split of every model request, so it gives the
 exact figure; see Claude Code's monitoring documentation for how to turn it on and read it.
 

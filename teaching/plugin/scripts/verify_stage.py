@@ -403,11 +403,29 @@ def cost_line(stage: str, target: Path) -> str:
         low, high = low + t["dollars_low"], high + t["dollars_high"]
         done, of = (int(x) for x in re.findall(r"\d+", t["split_known_for"])[:2])
         exact = exact and done == of
+    # agents that fill no form (the question writer and the answering agents of evaluate), recorded with
+    # forms.py tokens <role> <topic>; they live in the cost.json of the stage's form
+    others = ""
+    roles = sorted({r for r, s in forms.AGENT_ROLES.items() if s == stage})
+    if roles:
+        path = forms.cost_path(STAGE_FORMS[stage][0], target)
+        agents = ((forms.read_json(path).get("agents") or {}).get(stage) or []) if path.exists() else []
+        if agents:
+            a = forms.agent_totals(agents)
+            totals["tokens"] += a["tokens"]
+            low, high = low + a["dollars_low"], high + a["dollars_high"]
+            done, of = (int(x) for x in re.findall(r"\d+", a["split_known_for"])[:2])
+            exact = exact and done == of
+            known.append(f"other agents {a['agents']} of {a['agents']}")
+            others = (f", {a['agents']} other agent(s) ({', '.join(f'{r} {n}' for r, n in a['roles'].items())})")
+        else:
+            others = (f" (other agents: none recorded: forms.py tokens <{'|'.join(roles)}> {target} --tokens <n> "
+                      f"after each)")
     money = (f"; {forms.dollars_text(low, high, exact)} at list prices"
              + ("" if exact else " (split unknown for some runs: record it with forms.py tokens --input ... for an exact figure)")
              if known else "")
     return (f"COST {stage}: {totals['rounds']} checker round(s), {totals['checker_runs']} checker run(s), "
-            f"{totals['repairs']} repair turn(s), {totals['units_sent']} units sent, "
+            f"{totals['repairs']} repair turn(s){others}, {totals['units_sent']} units sent, "
             f"{totals['closed_by_script_or_kept']} closed by script or kept, {totals['tokens']} tokens"
             + (f" (tokens known: {'; '.join(known)})" if known else " (no cost.json)") + money)
 

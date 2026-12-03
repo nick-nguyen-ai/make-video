@@ -38,7 +38,8 @@ from the workspace folder. `T` is the topic folder, `V` the source version.
    1. `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" stage statements T` (after a fix, add
       `--ids T/evaluation/to-verify.json`). A statement unchanged since a checker passed it keeps its
       verdict and is not sent again.
-   2. One NEW checker on the run folder; record its tokens with `forms.py tokens`.
+   2. One NEW checker on the run folder; record its tokens with the command `stage` printed,
+      `forms.py tokens statements T --run 1 --tokens <n>`.
    3. `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" check statements T`. On `INCOMPLETE`, the same
       checker repairs from `fix.md`. On `DISPUTE`, `forms.py stage statements T --dispute`, two NEW
       checkers on the flagged statements only, check again.

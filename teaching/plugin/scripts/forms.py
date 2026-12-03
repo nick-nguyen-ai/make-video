@@ -11,6 +11,9 @@ writes, with one entry per question for every unit (a sentence, a step, a statem
   python <plugin>/scripts/forms.py reset <form> <target> --run <k>        a blank answer for a new checker
   python <plugin>/scripts/forms.py tokens <form> <target> --run <k> --tokens <n> [--repair]   record cost
         [--input <n> --output <n> --cache-read <n> --cache-write <n>] [--model sonnet|opus]   the split, when known
+        [--staging <n>] [--replace]   an earlier staging (stage prints its number); correct a wrong number
+  python <plugin>/scripts/forms.py tokens <role> <topic> --tokens <n> [--model ...]   an agent that fills no form:
+        question-writer, answerer, planted-answerer (skill evaluate); each call adds one agent
   python <plugin>/scripts/forms.py budget <form> <target> [--reset --by <person>]           round budget
   python <plugin>/scripts/forms.py open <form> <target>                   write _review/<target>-open.md
   python <plugin>/scripts/forms.py forget <form> <target> --by <who>      drop kept verdicts (a run that only screened)
@@ -27,7 +30,9 @@ The flow (cheap first, one checker first, re-check only what changed, a hard bud
      questions; a pair blocks when `agree` runs say no. A pass by run 1 stands.
   5. Each target has BUDGET (2) checker rounds per form. After that `check` writes every open item to
      `_review/<target>-open.md` and the run stops for a person.
-  6. Every round and run is recorded in the stage's cost.json (`tokens` adds what a run cost).
+  6. Every round and run is recorded in the stage's cost.json (`tokens` adds what a run cost). Each
+     staging has its own number, so a run-1 of round 2 never overwrites the run-1 of round 1. A staging
+     that crashes partway changes nothing: no round is used, and the last result stays.
 
 Forms and targets:
   statements   topic folder     (skill ingest)        writes <topic>/evaluation/verdicts.json
@@ -48,6 +53,7 @@ advisory. It prints one line: `form <name> <target>: PASS` or `FAIL ...`.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -74,6 +80,10 @@ CHECKS = "checks"
 BUDGET = 2                      # checker rounds per gate and target; then the open items go to a person
 QUOTE_JOIN = re.compile(r"\s*(?:\.\.\.|…|\s/\s)\s*")   # a quote joined from pieces; each piece must be verbatim
 PEOPLE_NOT = {"script", "checker", "builder", ""}
+SET_ASIDE = ".set-aside"        # the last staging's folder while a new one is written; back in place on a crash
+# Agents that fill no form but cost tokens: role -> the stage whose cost line counts them (forms.py tokens <role>)
+AGENT_ROLES = {"question-writer": "evaluate", "answerer": "evaluate", "planted-answerer": "evaluate"}
+PLACEHOLDER = re.compile(r"\{[A-Z]+\}")
 
 
 # ---------- small helpers ----------
@@ -243,16 +253,37 @@ PROMPTS = {"statements": "ingest/prompts/verify.md", "judgments": "evaluate/prom
            "visual": "build/prompts/check-visual.md"}
 
 
-def checker_prompt(form: str, run_dir: Path, dispute: bool = False) -> Path | None:
+def reader_level(lesson: Path) -> str:
+    """The first-time reader's level: `learner.level` in the topic's profile.yaml, else the lesson's own
+    `level`, else beginner. What the reader already knows is the lesson's "Before you start" line, which
+    its files carry."""
+    try:
+        import yaml
+        profile = yaml.safe_load((topic_of(lesson) / "profile.yaml").read_text(encoding="utf-8")) or {}
+        level = str(((profile.get("learner") or {}).get("level")) or "").strip()
+    except (OSError, SystemExit, AttributeError, ImportError):
+        level = ""
+    if not level and (lesson / "script.json").exists():
+        level = str(read_json(lesson / "script.json").get("level") or "").strip()
+    return level or "beginner"
+
+
+def checker_prompt(form: str, run_dir: Path, dispute: bool = False, level: str | None = None) -> Path | None:
     """Write the checker's message for one run folder: the text after the prompt file's `---` line, with
-    {RUN} set to the folder's absolute path. It sits beside the run folder (never inside it, so the
-    checker's files stay what stage recorded). Returns its path, or None when the form has no prompt."""
+    {RUN} set to the folder's absolute path and, for the reader, {LEVEL} to the reader's level. It sits
+    beside the run folder (never inside it, so the checker's files stay what stage recorded). Returns its
+    path, or None when the form has no prompt. A placeholder left unfilled stops it: a checker never gets one."""
     src = PLUGIN / "skills" / PROMPTS.get(form, "")
     if form not in PROMPTS or not src.exists():
         return None
     text = src.read_text(encoding="utf-8")
     body = text.split("\n---\n", 1)[1] if "\n---\n" in text else text
     body = body.strip().replace("{RUN}", str(run_dir.resolve()))
+    if "{LEVEL}" in body:
+        body = body.replace("{LEVEL}", level or reader_level(run_dir.parent.parent.parent))
+    left = sorted(set(PLACEHOLDER.findall(body)))
+    if left:
+        raise SystemExit(f"the prompt {src} keeps {', '.join(left)} unfilled; forms.py fills only {{RUN}} and {{LEVEL}}")
     staged = run_dir.parent / "stage.json"
     if not dispute and staged.exists():   # ready and reset print the message again: a dispute run stays one
         runs = (read_json(staged).get("dispute") or {}).get("runs", [])
@@ -1020,12 +1051,87 @@ def import_last_verdicts(name: str, target: Path, ledger: dict, units: list[dict
     return n
 
 
+class Staging:
+    """All or nothing: a staging that crashes partway (run-log 2026-12-03: a crashed staging used one of
+    the two rounds) leaves the ledger, cost.json and the form's folder exactly as they were, so no round
+    is used and the last result stays. `set_aside` moves the last staging's folder out of the way instead
+    of deleting it; it is deleted only once the new staging is complete."""
+
+    def __init__(self, name: str, files: list[Path], folder: Path):
+        self.name, self.folder = name, folder
+        self.aside = folder.with_name(folder.name + SET_ASIDE)
+        if self.aside.exists() and not folder.exists():   # a staging killed before it could put it back
+            self.aside.rename(folder)
+        self.saved = {p: (p.read_bytes() if p.exists() else None) for p in files}
+        self.moved = False
+        self.created: list[Path] = []
+
+    def set_aside(self) -> None:
+        if self.aside.exists():
+            shutil.rmtree(self.aside)
+        if self.folder.exists():
+            self.folder.rename(self.aside)
+            self.moved = True
+
+    def undo(self) -> None:
+        if self.moved:
+            if self.folder.exists():
+                shutil.rmtree(self.folder)
+            self.aside.rename(self.folder)
+        for p in reversed(self.created):
+            if p.is_dir():
+                shutil.rmtree(p, ignore_errors=True)
+            else:
+                p.unlink(missing_ok=True)
+        for p, data in self.saved.items():
+            if data is None:
+                p.unlink(missing_ok=True)
+            else:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(data)
+
+    def new(self, path: Path) -> Path:
+        """A file or folder this staging makes; removed again on a crash when it was not there before."""
+        if not path.exists():
+            self.created.append(path)
+        return path
+
+    def done(self) -> None:
+        if self.moved and self.aside.exists():
+            shutil.rmtree(self.aside, ignore_errors=True)
+
+
+@contextlib.contextmanager
+def all_or_nothing(name: str, target: Path, folder: Path, extra: list[Path] | None = None):
+    staging = Staging(name, [ledger_path(name, target), cost_path(name, target)] + (extra or []), folder)
+    try:
+        yield staging
+    except BaseException as e:
+        staging.undo()
+        print(f"form {name}: NOT STAGED (the staging stopped: {type(e).__name__}: {e}); nothing changed and no "
+              f"round was used: fix the cause, then stage again")
+        raise
+    staging.done()
+
+
 def cmd_stage(name: str, target: Path, ids_file: Path | None, dispute: bool = False) -> int:
     """Round: one checker reads only the units no script settled. Dispute: two more checkers read only
     the units the first flagged as blocking. Exit 1, and no checker starts, when a script check fails or
-    the round budget is spent."""
+    the round budget is spent. A staging that crashes changes nothing (Staging)."""
+    folder = checks_dir(name, target)
     if dispute:
-        return stage_dispute(name, target)
+        with all_or_nothing(name, target, folder, [folder / "stage.json"]) as staging:
+            return stage_dispute(name, target, staging)
+    unrecorded = unrecorded_runs(name, target)
+    with all_or_nothing(name, target, folder, [folder / "stage.json", folder / "result.json"]) as staging:
+        code = stage_round(name, target, ids_file, staging)
+    if unrecorded:
+        print(f"note: staging {unrecorded[0]} has run(s) with no tokens recorded ({', '.join(unrecorded[1])}); "
+              f"record each: forms.py tokens {name} {target} --run <k> --tokens <n> --staging {unrecorded[0]}")
+    return code
+
+
+def stage_round(name: str, target: Path, ids_file: Path | None, staging: Staging) -> int:
     form = get_form(name)
     tid = target_id(name, target)
     failed = script_failures(name, target)
@@ -1073,10 +1179,10 @@ def cmd_stage(name: str, target: Path, ids_file: Path | None, dispute: bool = Fa
         files = {k: v for k, v in files.items() if k != "pack.json" and not k.startswith("sources/")} | sub
     files = narrow_files(name, files, open_)
     folder = checks_dir(name, target)
-    if folder.exists():
-        shutil.rmtree(folder)
+    staging.set_aside()
     folder.mkdir(parents=True)
     runs = [1] if open_ else []
+    number = next_staging(name, target) if open_ else None
     run_files = {}
     if open_:
         write_run(folder / "run-1", files, form, skeleton_of(form, tid, 1, open_, extra))
@@ -1092,26 +1198,35 @@ def cmd_stage(name: str, target: Path, ids_file: Path | None, dispute: bool = Fa
                                        "inputs": prints, "units": len(units), "extra": extra,
                                        "skeleton_sha256": sha256_json(units), "round": ledger["rounds"],
                                        "staged_runs": runs, "dispute": None, "unit_prints": uprints,
-                                       "run_files": run_files,
+                                       "run_files": run_files, "staging": number,
                                        **({"scheme": READER_SCHEME} if name == "reader" else {})})
     by = {}
     for c in closed.values():
         key = c["by"].split(":")[0] if not c["by"].startswith("script") else c["by"].split(",")[0]
         by[key] = by.get(key, 0) + 1
     record_cost(name, target, {"round": ledger["rounds"], "kind": "first", "units": len(units), "sent": len(open_),
-                               "closed": by, "runs": {f"run-{k}": {"units": len(open_), "tokens": None} for k in runs}})
+                               "closed": by, "runs": {f"run-{k}": {"units": len(open_), "tokens": None} for k in runs},
+                               **({"staging": number} if number else {})})
     print(f"form {name} {tid}: {len(units)} units{unit_breakdown(units)}; closed by script or kept: {len(closed)} "
           f"({', '.join(f'{k} {v}' for k, v in sorted(by.items())) or 'none'}); "
           f"sent to a checker: {len(open_)}" + (f"; {imported} kept from the last result" if imported else ""))
     if not open_:
         print(f"no checker needed: run `forms.py check {name} {target}`")
         return 0
-    print(f"round {ledger['rounds']} of {BUDGET}: run forms.py ready {name} {target}, then start ONE new checker on:")
+    print(f"round {ledger['rounds']} of {BUDGET} (staging {number}): run forms.py ready {name} {target}, then start "
+          f"ONE new checker on:")
     print("\n".join(start_lines(name, [folder / "run-1"])))
+    print(tokens_line(name, target, [1]))
     return 0
 
 
-def stage_dispute(name: str, target: Path) -> int:
+def tokens_line(name: str, target: Path, runs: list[int]) -> str:
+    """The exact command that records what each checker cost, printed when its run is staged."""
+    return (f"when each checker has finished, record its tokens from the agent tool's report: "
+            + "; ".join(f"forms.py tokens {name} {target} --run {k} --tokens <n>" for k in runs))
+
+
+def stage_dispute(name: str, target: Path, staging: Staging) -> int:
     """Runs 2 to R read only the units run 1 flagged as blocking, with only those questions (and the
     question each depends on). The vote then applies to those pairs; a pass by run 1 stands."""
     folder = checks_dir(name, target)
@@ -1163,6 +1278,8 @@ def stage_dispute(name: str, target: Path) -> int:
     tid = stage["target"]
     runs = list(range(2, form["runs"] + 1))
     for k in runs:
+        for p in (folder / f"run-{k}", folder / f"skeleton-run-{k}.json", folder / f"prompt-run-{k}.md"):
+            staging.new(p)
         write_run(folder / f"run-{k}", files, form, skeleton_of(form, tid, k, units, stage["extra"]))
         write_json(folder / f"skeleton-run-{k}.json", units)
         stage.setdefault("run_files", {})[f"run-{k}"] = run_folder_prints(folder / f"run-{k}")
@@ -1170,9 +1287,11 @@ def stage_dispute(name: str, target: Path) -> int:
     stage["dispute"] = {"pairs": [list(p) for p in pairs], "runs": runs}
     write_json(folder / "stage.json", stage)
     record_cost(name, target, {"round": stage["round"], "kind": "dispute", "units": len(units), "sent": len(units),
-                               "runs": {f"run-{k}": {"units": len(units), "tokens": None} for k in runs}})
+                               "runs": {f"run-{k}": {"units": len(units), "tokens": None} for k in runs},
+                               **({"staging": stage["staging"]} if stage.get("staging") else {})})
     print(f"dispute: {len(pairs)} blocking flag(s) on {len(units)} unit(s); start one NEW checker per folder:")
     print("\n".join(start_lines(name, [folder / f"run-{k}" for k in runs], dispute=True)))
+    print(tokens_line(name, target, runs))
     return 0
 
 
@@ -1227,6 +1346,12 @@ def cmd_reset(name: str, target: Path, run: int) -> None:
     answer = folder / f"run-{run}" / "answer.json"
     write_json(answer, skeleton_of(form, stage["target"], run, run_skeleton(answer.parent), stage["extra"]))
     (answer.parent / "fix.md").unlink(missing_ok=True)
+    slot = cost_slot(name, target, run, stage.get("staging"))
+    if slot is not None:   # a new checker on the same run: its tokens add to the run's, never replace them
+        data, entry = slot
+        entry["runs"][f"run-{run}"]["restarts"] = entry["runs"][f"run-{run}"].get("restarts", 0) + 1
+        data["forms"][name]["totals"] = cost_totals(data["forms"][name]["rounds"])
+        write_json(cost_path(name, target), data)
     print(f"run {run} of form {name} for {stage['target']} is blank again: start a NEW checker on")
     print("\n".join(start_lines(name, [answer.parent])))
 
@@ -1736,10 +1861,55 @@ def keep_verdicts(name: str, target: Path, stage: dict, merged: list[dict], resu
 def record_cost(name: str, target: Path, entry: dict) -> None:
     path = cost_path(name, target)
     data = read_json(path) if path.exists() else {"forms": {}}
-    rounds = data["forms"].setdefault(name, {"rounds": []})["rounds"]
+    rounds = data.setdefault("forms", {}).setdefault(name, {"rounds": []})["rounds"]
     rounds.append({"date": today(), **entry})
     data["forms"][name]["totals"] = cost_totals(rounds)
     write_json(path, data)
+
+
+def next_staging(name: str, target: Path) -> int:
+    """A number for a new staging, never used before for this form and target: round numbers start again
+    after a pass or a budget reset, so they cannot tell two run-1 folders apart (run-log 2026-12-03)."""
+    path = cost_path(name, target)
+    rounds = ((read_json(path).get("forms") or {}).get(name) or {}).get("rounds", []) if path.exists() else []
+    return 1 + max([int(x.get("staging") or 0) for x in rounds] + [len(rounds)])
+
+
+def cost_slot(name: str, target: Path, run: int, staging: int | None) -> tuple[dict, dict] | None:
+    """(cost.json data, the entry holding run-<run> of that staging); without a staging number (a round
+    staged before they existed), the newest entry holding run-<run>."""
+    path = cost_path(name, target)
+    if not path.exists():
+        return None
+    data = read_json(path)
+    rounds = ((data.get("forms") or {}).get(name) or {}).get("rounds", [])
+    found = [x for x in rounds if f"run-{run}" in (x.get("runs") or {})
+             and (staging is None or x.get("staging") == staging)]
+    return (data, found[-1]) if found else None
+
+
+def unrecorded_runs(name: str, target: Path) -> tuple[int, list[str]] | None:
+    """The newest staging's runs whose tokens nobody recorded, or None."""
+    path = cost_path(name, target)
+    if not path.exists():
+        return None
+    rounds = ((read_json(path).get("forms") or {}).get(name) or {}).get("rounds", [])
+    numbered = [x for x in rounds if x.get("staging") and x.get("runs")]
+    if not numbered:
+        return None
+    last = max(x["staging"] for x in numbered)
+    missing = [run for x in numbered if x["staging"] == last for run, slot in x["runs"].items()
+               if slot.get("tokens") is None]
+    return (last, missing) if missing else None
+
+
+def checker_turns(slot: dict) -> list[tuple[int | None, dict | None]]:
+    """Every checker turn a run slot paid for: its first checker, a checker started again on the same run
+    after `reset` (`again`), and repair turns. (tokens, split); tokens None when not recorded."""
+    out = [(slot.get("tokens"), slot.get("split"))]
+    out += [(t, None) for t in slot.get("again", [])]
+    out += list(zip(slot.get("repairs", []), slot.get("repair_splits", []) + [None] * len(slot.get("repairs", []))))
+    return out
 
 
 SPLIT = ("input", "output", "cache_read", "cache_write")
@@ -1779,26 +1949,44 @@ def run_dollars(tokens: int | None, split: dict | None, model: str | None, table
 
 
 def cost_totals(rounds: list[dict]) -> dict:
+    """Totals over every staging. A round is a staging that sent work to a checker (its dispute belongs to
+    it); round numbers start again after a pass or a reset, so they are not counted. A checker started
+    again on a run after `reset` is a checker run of its own."""
     runs = [r for x in rounds for r in x.get("runs", {}).values()]
-    known = [r["tokens"] for r in runs if r.get("tokens") is not None]
+    started = len(runs) + sum(int(r.get("restarts", 0)) for r in runs)
+    known = [r["tokens"] for r in runs if r.get("tokens") is not None] + [t for r in runs for t in r.get("again", [])]
     repairs = [t for x in rounds for r in x.get("runs", {}).values() for t in r.get("repairs", [])]
     table = prices()
     low = high = 0.0
     exact = 0
     turns = 0
     for r in runs:
-        items = ([(r.get("tokens"), r.get("split"))] if r.get("tokens") is not None else []) + \
-            list(zip(r.get("repairs", []), r.get("repair_splits", []) + [None] * len(r.get("repairs", []))))
-        for tokens, split in items:
+        for tokens, split in checker_turns(r):
+            if tokens is None:
+                continue
             a, b, ok = run_dollars(tokens, split, r.get("model"), table)
             low, high, exact, turns = low + a, high + b, exact + ok, turns + 1
-    return {"rounds": len({x["round"] for x in rounds if x.get("runs")}), "checker_runs": len(runs),
-            "units_sent": sum(r.get("units", 0) for r in runs),
+    return {"rounds": sum(1 for x in rounds if x.get("runs") and x.get("kind") != "dispute"), "checker_runs": started,
+            "units_sent": sum(r.get("units", 0) * (1 + int(r.get("restarts", 0))) for r in runs),
             "closed_by_script_or_kept": sum(sum((x.get("closed") or {}).values()) for x in rounds),
             "repairs": len(repairs), "tokens": sum(known) + sum(repairs),
-            "tokens_known_for": f"{len(known)} of {len(runs)} runs",
+            "tokens_known_for": f"{len(known)} of {started} runs",
             "dollars_low": round(low, 4), "dollars_high": round(high, 4),
             "split_known_for": f"{exact} of {turns} turns"}
+
+
+def agent_totals(agents: list[dict]) -> dict:
+    """Totals of the agents that fill no form (the question writer, the answering agents)."""
+    table = prices()
+    low = high = 0.0
+    exact = 0
+    roles: dict[str, int] = {}
+    for a in agents:
+        roles[a["role"]] = roles.get(a["role"], 0) + 1
+        x, y, ok = run_dollars(a.get("tokens"), a.get("split"), a.get("model"), table)
+        low, high, exact = low + x, high + y, exact + ok
+    return {"agents": len(agents), "roles": dict(sorted(roles.items())), "tokens": sum(a.get("tokens") or 0 for a in agents),
+            "dollars_low": round(low, 4), "dollars_high": round(high, 4), "split_known_for": f"{exact} of {len(agents)} turns"}
 
 
 def dollars_text(low: float, high: float, exact: bool) -> str:
@@ -1806,36 +1994,82 @@ def dollars_text(low: float, high: float, exact: bool) -> str:
     return f"${low:.2f} exact" if exact and abs(high - low) < 0.005 else f"${low:.2f} to ${high:.2f}"
 
 
-def cmd_tokens(name: str, target: Path, run: int, tokens: int | None, repair: bool,
-               split: dict | None = None, model: str | None = None) -> None:
+def cmd_tokens(name: str, target: Path, run: int | None, tokens: int | None, repair: bool,
+               split: dict | None = None, model: str | None = None, staging: int | None = None,
+               replace: bool = False) -> None:
     """Record what a checker run cost, from the agent tool's report: forms.py tokens <form> <target> --run k
-    --tokens N, and, when known, the split (--input, --output, --cache-read, --cache-write) and --model."""
+    --tokens N, and, when known, the split (--input, --output, --cache-read, --cache-write) and --model.
+    The run is the one staged now (stage.json names its staging), or the staging --staging names. A run
+    already recorded is refused, so a second call never silently replaces or doubles it: --repair adds a
+    repair turn, a checker started again after `reset` adds its own, --replace corrects a wrong number.
+    For an agent that fills no form (AGENT_ROLES), each call adds one agent to the stage's cost."""
     split = {k: v for k, v in (split or {}).items() if v is not None} or None
     if tokens is None:
         tokens = sum(split.values()) if split else 0
+    if name in AGENT_ROLES:
+        return agent_tokens(name, target, tokens, repair, split, model, run)
+    run = run or 1
     path = cost_path(name, target)
-    data = read_json(path)
+    stage_file = checks_dir(name, target) / "stage.json"
+    if staging is None and stage_file.exists():
+        staging = read_json(stage_file).get("staging")
+    found = cost_slot(name, target, run, staging)
+    if found is None:
+        raise SystemExit(f"tokens: no run-{run} of form {name} for {target}"
+                         + (f" in staging {staging}" if staging is not None else "") + " in " + str(path))
+    data, entry = found
     rounds = data["forms"][name]["rounds"]
-    entry = next(x for x in reversed(rounds) if f"run-{run}" in x.get("runs", {}))
     slot = entry["runs"][f"run-{run}"]
+    where = f"run-{run}" + (f" of staging {entry['staging']}" if entry.get("staging") else "")
     if repair:
         n = len(slot.setdefault("repairs", []))
         slot["repairs"].append(tokens)
         splits = slot.setdefault("repair_splits", [])
         splits += [None] * (n - len(splits))
         splits.append(split)
-    else:
+        what = "repair turn"
+    elif slot.get("tokens") is None or (replace and not slot.get("again")):
         slot["tokens"] = tokens
         if split:
             slot["split"] = split
         else:
             slot.pop("split", None)
+        what = "first checker" if not replace else "first checker (replaced)"
+    elif replace:
+        slot["again"][-1] = tokens
+        what = f"checker {1 + len(slot['again'])} (replaced)"
+    elif 1 + len(slot.get("again", [])) <= int(slot.get("restarts", 0)):
+        slot.setdefault("again", []).append(tokens)
+        what = f"checker {1 + len(slot['again'])} (started again after reset)"
+    else:
+        raise SystemExit(f"tokens: {name} {where} already recorded ({slot['tokens']} tokens"
+                         + (f", then {', '.join(map(str, slot.get('again', [])))}" if slot.get("again") else "")
+                         + "); nothing written. A repair turn: --repair. A wrong number: --replace. A round staged "
+                           "earlier: --staging <its number, printed by stage>.")
     if model:
         slot["model"] = model.lower()
     data["forms"][name]["totals"] = cost_totals(rounds)
     write_json(path, data)
-    print(f"{name} run-{run}: {'repair ' if repair else ''}{tokens} tokens"
+    print(f"{name} {where}: {what}, {tokens} tokens"
           + (f" ({', '.join(f'{k} {v}' for k, v in split.items())})" if split else "") + f" recorded in {path}")
+
+
+def agent_tokens(role: str, target: Path, tokens: int, repair: bool, split: dict | None, model: str | None,
+                 run: int | None) -> None:
+    """One agent that fills no form, added to <target's evaluation>/cost.json under agents.<stage>. The
+    question writer runs before anything is staged, so the file may not exist yet."""
+    if repair or run is not None:
+        raise SystemExit(f"tokens {role}: an agent that fills no form has no runs and no repair turns; each call "
+                         f"adds one agent (forms.py tokens {role} <topic> --tokens <n>)")
+    stage = AGENT_ROLES[role]
+    path = cost_path("judgments", target)
+    data = read_json(path) if path.exists() else {"forms": {}}
+    agents = data.setdefault("agents", {}).setdefault(stage, [])
+    agents.append({"date": today(), "role": role, "tokens": tokens,
+                   **({"split": split} if split else {}), **({"model": model.lower()} if model else {})})
+    write_json(path, data)
+    n = sum(1 for a in agents if a["role"] == role)
+    print(f"{role}: agent {n} of the {stage} stage, {tokens} tokens recorded in {path}")
 
 
 def cmd_budget(name: str, target: Path, reset: bool, by: str) -> int:
@@ -1928,6 +2162,9 @@ def main() -> int:
         ap.add_argument(f"--{flag}", type=int, help=f"tokens: the run's {flag.replace('-', ' ')} tokens, when known")
     ap.add_argument("--model", help=f"tokens: the checker's model, a row of the RULES.md price table "
                                     f"(default {DEFAULT_MODEL})")
+    ap.add_argument("--staging", type=int, help="tokens: the staging number of an earlier round (stage prints it); "
+                                                "default: the round staged now")
+    ap.add_argument("--replace", action="store_true", help="tokens: correct a number recorded wrongly")
     ap.add_argument("--reset", action="store_true", help="budget: a person resets the round count")
     ap.add_argument("--by", default="", help="budget --reset: the person's name")
     ap.add_argument("--workspace", type=Path)
@@ -1947,9 +2184,9 @@ def main() -> int:
         cmd_reset(a.form, a.target, a.run or 1)
         return 0
     if a.cmd == "tokens":
-        cmd_tokens(a.form, a.target, a.run or 1, a.tokens, a.repair,
+        cmd_tokens(a.form, a.target, a.run, a.tokens, a.repair,
                    {"input": a.input, "output": a.output, "cache_read": a.cache_read, "cache_write": a.cache_write},
-                   a.model)
+                   a.model, a.staging, a.replace)
         return 0
     if a.cmd == "budget":
         return cmd_budget(a.form, a.target, a.reset, a.by)

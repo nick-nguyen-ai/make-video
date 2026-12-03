@@ -48,7 +48,10 @@ before any scene is planned or page built (note 27).
       whose inputs changed, go to the checker.
    2. `forms.py ready grounding L` right before the checker starts. On `NOT READY`, stage again. Edit
       nothing the form reads until step 4 has run.
-   3. One NEW checker on the run folder; record its tokens.
+   3. One NEW checker on the run folder; when it finishes, record its tokens with the command `stage`
+      printed: `forms.py tokens grounding L --run 1 --tokens <n>` (`--model opus` when it was not
+      `sonnet`). Type `--run 1` in every round: the record goes to the round staged now. Dispute
+      checkers are `--run 2` and `--run 3`.
    4. `forms.py check grounding L`. On `INCOMPLETE`, the same checker repairs from `fix.md`. On
       `DISPUTE`, either run `forms.py stage grounding L --dispute`, start two NEW checkers and check
       again, or concede: fix the flagged sentence and stage again. Every sentence run 1 did not flag is
@@ -56,8 +59,9 @@ before any scene is planned or page built (note 27).
    5. Expect `form grounding <id>: PASS`. A blocking line needs two of three runs on the same sentence
       and question; fix that sentence. Advisory lines (G12 joins, single-run flags): improve the lesson
       when it is cheap.
-8. **First-time reader.** The same procedure with form `reader` and `prompts/first-time-reader.md`,
-   `{LEVEL}` set from the prerequisite line.
+8. **First-time reader.** The same procedure with form `reader` and `prompts/first-time-reader.md`.
+   `stage` fills `{LEVEL}` in `prompt-run-1.md` from `learner.level` in `T/profile.yaml`; send that
+   file's text as it is.
    1. The reader reads this lesson and `earlier.txt`: the words earlier lessons explained or assumed
       that this lesson uses, with the words that explained them. Its result goes stale only when one of
       those changes, not on any other edit to an earlier lesson.

@@ -7,6 +7,7 @@ Version 3. Done means `verify_stage.py build <lesson>` prints PASS.
 | # | Rule | Script |
 |---|---|---|
 | 1 | The engine's audit ends `lesson OK ... no overlaps` with no warning, and the page makes no outside request | `look.py` (engine `build.py --check-only`) |
+| 1a | Lines clear: every line and every packet path, as the engine draws it (with its `bend`), runs through no part and no name tag (within 4 px of the tag) other than its own two parts'. `line checks: PASS`. A packet label longer than its line is an ADVISORY and does not fail | `look.py` (`line_checks.mjs`, the page's own engine; also in `--audit-only`) |
 | 2 | The built page and the pictures come from the current `page/lesson.js` | `look.py`, `verify_stage.py` |
 | 3 | A picture of every step at 1440x900 and 1280x720, light and dark, each at its size | `look.py`, `verify_stage.py` |
 | 3a | Controls work: a real click on Next, Back, Replay and Play all gives a visible result (Play all walks on by itself and stops at the last step); the theme toggle changes the colours | `look.py` (`page_checks.mjs`, headless browser, no server) |

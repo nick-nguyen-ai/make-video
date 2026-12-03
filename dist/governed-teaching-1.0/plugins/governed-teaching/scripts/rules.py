@@ -498,7 +498,8 @@ def cast_rules(plan: dict, lesson_name: str, cast: dict | None, other_plans: dic
     lesson leaves out (draw that cast thing instead)."""
     if cast is None:
         return ["no cast.json in the course folder: write it with the course plan (skill plan-course, \"The "
-                "cast\"), or for lessons made before it run teach.py cast <course> --from-lessons"]
+                "cast\"), or for lessons made before it run teach.py cast <course> --from-lessons (it needs two or "
+                "more planned lessons: a cast part is one that recurs)"]
     problems = []
     things = {k: v for k, v in (plan.get("things") or {}).items() if isinstance(v, dict)}
     cast_things = cast.get("things") or {}

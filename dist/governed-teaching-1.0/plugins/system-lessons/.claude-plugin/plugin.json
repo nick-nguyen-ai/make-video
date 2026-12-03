@@ -1,6 +1,6 @@
 {
   "name": "system-lessons",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Turn any technical process into an animated, step-by-step isometric lesson page your team can click through. One data file per lesson, one HTML file to share.",
   "author": { "name": "system-lessons maintainers" },
   "license": "MIT",

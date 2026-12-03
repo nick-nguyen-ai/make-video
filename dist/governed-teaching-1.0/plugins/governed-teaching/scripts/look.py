@@ -4,7 +4,9 @@ can tell that the pictures show the current page.
 
 Usage: python <plugin>/scripts/look.py <lesson-dir> [--engine <engine scripts folder>] [--workspace <folder>]
 
-1. audit     python <engine>/build.py <lesson>/page --check-only   must end "lesson OK ... no overlaps", no warning
+1. audit     python <engine>/build.py <lesson>/page --check-only   must end "lesson OK ... no overlaps", no warning;
+             then node line_checks.mjs <lesson>/page: every line and packet path clears every part and
+             name tag it does not connect, and every packet label fits its line ("line checks: PASS")
 2. build     python <engine>/build.py <lesson>/page                 writes page/dist/<name>.html
 3. pictures  python <engine>/snapshot.py <lesson>/page --width W --height H [--dark] --out <lesson>/look/WxH-theme
              for every size in SIZES and both themes
@@ -215,6 +217,31 @@ def page_checks(page_html: Path | None, eng: Path) -> tuple[list[dict], str | No
     return found.get("checks", []), found.get("error")
 
 
+def line_checks(page: Path) -> tuple[bool, list[str]]:
+    """The line rules (line_checks.mjs), measured with the page's own engine on the paths it draws: a
+    line clears every part and name tag it does not connect (a failure fails the audit, in --audit-only
+    too), and a packet label longer than its line is printed as an ADVISORY, which never fails.
+    (passed, lines to print)."""
+    node = shutil.which("node")
+    if not node:
+        return False, ["line checks: FAIL (node is required)"]
+    try:
+        r = subprocess.run([node, str(SCRIPTS / "line_checks.mjs"), str(page)], capture_output=True, text=True,
+                           encoding="utf-8", timeout=120)
+        found = json.loads(r.stdout.strip().splitlines()[-1])
+    except (subprocess.TimeoutExpired, json.JSONDecodeError, IndexError) as e:
+        return False, [f"line checks: FAIL (did not finish: {type(e).__name__})"]
+    if found.get("error"):
+        return False, [f"line checks: FAIL ({found['error']})"]
+    def row(kind, p):
+        return f"{kind}: step{'s' if len(p['steps']) > 1 else ''} {', '.join(map(str, p['steps']))}: {p['message']}"
+    rows = [row("line check", p) for p in found.get("problems", [])]
+    notes = [row("ADVISORY line check", p) for p in found.get("advisories", [])]
+    ok = not rows
+    return ok, rows + notes + [f"line checks: {'PASS' if ok else 'FAIL'} ({found.get('lines', 0)} line(s) and packet path(s), "
+                       f"{found.get('labels', 0)} packet label(s); {len(rows)} problem(s), {len(notes)} advisory(ies))"]
+
+
 NOTE_BLOCKED = re.compile(r'step (\d+): the note "[^"]*" on "([^"]+)" .*no side is free')
 
 
@@ -277,6 +304,12 @@ def main() -> int:
     warnings = [line for line in audit.splitlines() if line.startswith("warning:")]
     audit_ok = code == 0 and "lesson OK" in audit and "no overlaps" in audit and not warnings
     print(audit)
+    if code == 0:   # the line rules read the lesson as the engine does; they run once lesson.js is valid
+        lines_ok, line_rows = line_checks(page)
+        for row in line_rows:
+            print(row)
+        audit_ok = audit_ok and lines_ok
+        audit = audit + "\n" + "\n".join(line_rows)
     plan_file = lesson / "scene-plan.json"
     for line in crowding(json.loads(plan_file.read_text(encoding="utf-8")) if plan_file.exists() else {}, audit):
         print(f"hint: {line}")

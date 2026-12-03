@@ -20,7 +20,8 @@ Read `../../RULES.md` and `../../FIELD-NOTES.md` first. Run every command from t
    newest registered version. Expect a counts line ending `| flagged lessons: 0`. A flagged lesson
    goes to skill `refresh`; it is published with its state shown, never as current.
 3. **Changelog.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/teach.py" log T --folder T/courses/<course> --title "Version <x> published" --line "<lessons>" --line "<gate results and isolation test scores>" --line "profile: <mode, level, look>" --who "<role or person>"`.
-   Expect a new entry at the top of the course `CHANGELOG.md`.
+   Expect one line, `logged in <course folder>/CHANGELOG.md: <date> - Version <x> published (...)`, and
+   run it once (`not logged again` means the same entry is already the newest).
 4. **Site.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/site.py" .`. Expect `site built: N topics -> ...`.
    A `left out of ...` line names a lesson with missing evidence or page: report it, never force it in.
 5. **Done gate.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/verify_stage.py" publish T`.

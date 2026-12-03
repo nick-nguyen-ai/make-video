@@ -56,7 +56,8 @@ straight to skill `write-script`.
    "Starting a checker"), then `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" check course-plan C`.
    Expect `form course-plan <course>: PASS`.
 8. **Record.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/teach.py" log T --folder C --title "Course plan gate passed" --line "form course-plan PASS" --who checker`.
-   Expect no output and a new entry at the top of `C/CHANGELOG.md`.
+   Expect one line, `logged in C/CHANGELOG.md: <date> - Course plan gate passed (1 line, by checker)`,
+   and run it once (`not logged again` means the same entry is already the newest).
 9. **Done gate.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/verify_stage.py" plan-course C`.
    Expect `verify_stage plan-course C: PASS`. You are not done until it prints PASS.
 
@@ -88,7 +89,9 @@ it shows. A lesson may add a lesson-only thing (skill `plan-scenes`); a thing a 
 needs goes into the cast first. A course whose lessons were planned before the cast existed gets one with
 `teach.py cast C --from-lessons`: it takes each thing as most lessons draw it and records, under `kept`,
 the differences of lessons whose scene form had already passed (`kept_lines` for course lines they do not
-draw). Never write `kept` or `kept_lines` by hand; a new lesson never has one.
+draw). Never write `kept` or `kept_lines` by hand; a new lesson never has one. It takes only a thing two
+or more scene plans draw (a cast part recurs), so for a course with one planned lesson it writes nothing
+and says so (`cast: wrote nothing ...`): write `cast.json` yourself as in step 4.
 
 ## When to stop for a person
 

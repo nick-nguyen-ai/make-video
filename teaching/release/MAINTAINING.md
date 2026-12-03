@@ -59,6 +59,9 @@ Run from the workspace (the folder that holds your topics), or pass `--workspace
 | see what a checker form found | `python <plugin>/scripts/forms.py show <form> <target>` |
 | see why a run stopped | read `_review/<target>-open.md` |
 | see what a stage cost | the `COST` line of `verify_stage`, or `<target>/cost.json` |
+| record a checker's cost | `python <plugin>/scripts/forms.py tokens <form> <target> --run <k> --tokens <n>` (the round staged now; `stage` prints it) |
+| record an agent that fills no form | `python <plugin>/scripts/forms.py tokens <question-writer\|answerer\|planted-answerer> <topic> --tokens <n>` |
+| check a lesson's layout in under a second | `python <plugin>/scripts/look.py <lesson> --audit-only` (engine audit and line checks) |
 | test the scripts | `python -m pytest <plugin>/scripts/tests -q` |
 | check a page by itself | `python <engine>/scripts/build.py <page-dir> --check-only` |
 | refresh a page after an engine change | `python <engine>/scripts/new_lesson.py <page-dir> --force` (keeps `lesson.js`) |
@@ -81,11 +84,18 @@ Work from the outside in, and reproduce the problem the way a user met it before
    - real: fix the work (the script, scene plan or page), then stage again;
    - noise: the checker form or its examples are unclear. Fix the form in its checklist, bump the
      form's version and add a test, so the next run does not repeat it.
+   A staging that stops partway prints `NOT STAGED (the staging stopped: ...)` and restores the ledger,
+   `cost.json` and the form's folder: no round is used. Fix the cause (write a failing test first, as
+   in step 6) and stage again.
 4. **A form keeps coming back with new flags each round.** Stop after two rounds (the budget does this
    for you). The open items go to a person; do not loop.
-5. **A page looks wrong.** Open its pictures in `<lesson>/look/` first, then the page in a browser. If
-   the cause is in the engine, fix the engine and refresh every page with `new_lesson.py --force`;
-   never patch one page's copy of the engine.
+5. **A page looks wrong.** Run `look.py <lesson> --audit-only` first: the engine audit and the line
+   checks (`line_checks.mjs`: lines and packet paths clear of other parts and name tags, and an
+   advisory for a packet label longer than its line) name the step. A fault the visual checker found and the audit missed is a
+   missing script rule: add it to the audit, with a test that fails on that layout. Then open the
+   pictures in `<lesson>/look/`, then the page in a browser. If the cause is in the engine, fix the
+   engine and refresh every page with `new_lesson.py --force`; never patch one page's copy of the
+   engine.
 6. **A script crashed.** Write a failing test that reproduces it, then fix it, then run all tests.
 7. **Write down what you learned.** If the failure could happen again, add a numbered entry to
    `FIELD-NOTES.md` (what happened, why, the rule) and make the rule a script check where possible.
@@ -102,7 +112,9 @@ is "no" or "not sure", ask the owner first.
 3. **What can reach the learner?** Any new text a learner sees or hears must either cite verified
    statements or be course talk that a script checks. Show which.
 4. **What does it cost per course?** Count the extra agents. Each fresh agent costs about 70K tokens.
-   A feature that adds agents to every lesson needs the owner's agreement.
+   A feature that adds agents to every lesson needs the owner's agreement. Every new agent's tokens
+   must be recordable: a checker through its form, any other agent as a role in `forms.py`
+   `AGENT_ROLES`, so the stage's `COST` line counts it.
 5. **Does it work offline?** No downloads at run time, no web addresses in generated pages.
 
 Then build it in this order:

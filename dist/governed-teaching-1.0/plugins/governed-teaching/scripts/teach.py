@@ -64,6 +64,23 @@ def changelog(folder: Path, title: str, lines: list[str], who: str = "script") -
     path.write_text(head + entry + body, encoding="utf-8")
 
 
+def cmd_log(folder: Path, title: str, lines: list[str], who: str) -> None:
+    """`teach.py log`: one entry, and one line saying where it went. The same entry as the newest one
+    (same day, title, lines and person) is not written again: a builder who saw no output ran it twice
+    and wrote a duplicate (run-log 2026-12-03)."""
+    if not title:
+        sys.exit("log: --title is required")
+    path = folder / "CHANGELOG.md"
+    entry = f"\n## {today()} - {title}\n\n" + "".join(f"- {line}\n" for line in lines) + f"- By: {who}\n"
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    newest = re.search(r"\n## .*?(?=\n## |\Z)", old, re.S)
+    if newest and newest.group(0).rstrip("\n") == entry.rstrip("\n"):
+        print(f"not logged again: the newest entry in {path} is already {today()} - {title} (by {who})")
+        return
+    changelog(folder, title, lines, who)
+    print(f"logged in {path}: {today()} - {title} ({len(lines)} line{'' if len(lines) == 1 else 's'}, by {who})")
+
+
 def headings_before(source: str, quote: str) -> list[str]:
     """Headings of the source that come before the quote (whitespace-normalised match)."""
     pos = norm(source).find(norm(quote))
@@ -1076,6 +1093,15 @@ def cmd_cast(course: Path, from_lessons: bool, kit_path: Path | None, lines_from
         if path.exists():
             sys.exit(f"cast: {path} exists; edit it, or delete it to make it again from the lessons")
         cast, notes = generate_cast(course)
+        if not cast["things"]:
+            # a cast part is one that recurs: drawn by two or more scene plans. With fewer plans, or none
+            # shared, there is nothing to take, and an empty cast.json would only fail the check below
+            n = len(course_plans(course))
+            sys.exit(f"cast: wrote nothing: --from-lessons takes a part only when two or more scene plans draw it, "
+                     f"and this course has {n} scene plan{'' if n == 1 else 's'}"
+                     + (" with no part in common" if n > 1 else "")
+                     + f". Write {path} yourself with the parts the course's lessons will share (skill plan-course, "
+                       f"step 4, \"The cast\"), then run teach.py cast {course}")
         write_json(path, cast)
         print(f"wrote {path}: {len(cast['things'])} things, kept entries for {len(cast.get('kept', {}))} lesson(s)")
         for line in notes:
@@ -1161,7 +1187,7 @@ def main() -> None:
     elif a.cmd == "order":
         cmd_order(a.topic)
     elif a.cmd == "log":
-        changelog(a.folder or a.topic, a.title, a.line, a.who)
+        cmd_log(a.folder or a.topic, a.title, a.line, a.who)
     elif a.cmd == "cast":
         cmd_cast(a.topic, a.from_lessons, a.kit, a.lines_from_lessons)
 

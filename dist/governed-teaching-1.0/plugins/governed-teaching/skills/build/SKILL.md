@@ -45,7 +45,13 @@ that cannot be shown well goes back to skill `write-script`.
    1. On an audit error or warning, fix it in the scene plan (move parts apart, shorten a label) and go
       back to step 3. While you try fixes, run only the audit: step 3's `scene_to_lesson.py` command,
       then `python "${CLAUDE_PLUGIN_ROOT}/scripts/look.py" L --audit-only` (under a second: no pictures,
-      no page checks, no voice; it writes no `look.json`). For a note the audit could put on no side
+      no page checks, no voice; it writes no `look.json`). The audit includes the line rules: expect
+      `line checks: PASS`. A `line check:` line names the step and the fault, measured on the path the
+      page draws: a line (or a packet's path) that runs through a part or a name tag it does not
+      connect (move a part off the line, or give the connection `"bend": "x"` or `"y"` so it turns its
+      corner the other way). An `ADVISORY line check:` line names a packet label longer than its line: it
+      does not fail; look at that step's picture, and if the label crowds a part or a name tag, shorten
+      it or stand the two parts further apart. For a note the audit could put on no side
       ("no side is free"), it prints a `hint:` line: the parts next to that note's part on screen and
       the sides with nothing next to it. Try naming a clear side in the note's `"side"` first, then a
       full grid step (6 to 7) more room, or a place on the edge of the picture. Shortening helps only
@@ -80,7 +86,8 @@ that cannot be shown well goes back to skill `write-script`.
    3. Start one NEW checker that can open images and send it exactly the text of the message file that
       `stage` and `ready` print (`checks/visual/prompt-run-1.md`: `prompts/check-visual.md` with the run
       folder's absolute path filled in). It needs no browser.
-   4. Record its tokens (`forms.py tokens`, with the split when you have it), then run `forms.py check
+   4. Record its tokens with the command `stage` printed, `forms.py tokens visual L --run 1 --tokens <n>`
+      (the same `--run 1` in every round; add the split when you have it), then run `forms.py check
       visual L`.
    5. On `DISPUTE`, run `forms.py stage visual L --dispute`, start one NEW checker per printed folder
       (each holds only the flagged pictures), record their tokens, and check again.

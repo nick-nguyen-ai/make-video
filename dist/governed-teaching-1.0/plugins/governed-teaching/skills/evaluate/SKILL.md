@@ -17,7 +17,11 @@ workspace folder. `T` is the topic folder, `V` the newest registered source vers
 ## Steps
 
 1. **Questions.** Send `prompts/write-questions.md` to a NEW checker. It must not open `T/knowledge`.
-   Expect its report: counts per kind and `quote self-check: 0 problems`.
+   Expect its report: counts per kind and `quote self-check: 0 problems`. Record its tokens from the
+   agent tool's report: `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" tokens question-writer T --tokens <n>`
+   (add `--model opus` when it was not `sonnet`). Expect `question-writer: agent 1 of the evaluate
+   stage, <n> tokens recorded in ...`. Every NEW writer you send (step 3) is recorded the same way; each
+   call adds one.
 2. **Planted checks.** Write `T/evaluation/planted.json` for the planted ids the writer listed
    (format below). Each `find` text must be in that concept file and in no other concept file (note 10).
 3. **Exact rules.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/rules.py" evaluate T`.
@@ -26,20 +30,27 @@ workspace folder. `T` is the topic folder, `V` the newest registered source vers
    must be gone. Send question failures back to a NEW question writer; fix `planted.json` yourself.
 4. **Approval (person, case 1).** Show the approver the questions. When they say yes, run
    `python "${CLAUDE_PLUGIN_ROOT}/scripts/teach.py" log T --title "Question set approved" --line "<n> questions, source version V" --who "<approver name>"`.
-   Never write `script`, `checker` or `builder` as the approver. The set is then frozen for this version.
+   Expect one line, `logged in T/CHANGELOG.md: <date> - Question set approved (...)`; run it once
+   (`not logged again` means the entry is already there). Never write `script`, `checker` or `builder`
+   as the approver. The set is then frozen for this version.
 5. **Prepare.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/teach.py" eval-prepare T`.
    Expect `prepared N questions and K planted checks`. On `question proofs do not resolve`, go to step 1.
 6. **Answer.** Send `prompts/answer.md` to a NEW agent for `run/agent/`, then to another NEW agent for
-   `run/agent-planted/`. Expect each to report how many it answered and abstained.
+   `run/agent-planted/`. Expect each to report how many it answered and abstained. Record each one's
+   tokens: `forms.py tokens answerer T --tokens <n>` for `run/agent/` and
+   `forms.py tokens planted-answerer T --tokens <n>` for `run/agent-planted/`.
 7. **Judge.** Stage: `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" stage judgments T`. Start a NEW
-   checker on the run folder with `prompts/judge.md` (RULES.md, "Starting a checker"). Then run
+   checker on the run folder with `prompts/judge.md` (RULES.md, "Starting a checker") and record its
+   tokens with the command `stage` prints (`forms.py tokens judgments T --run 1 --tokens <n>`). Then run
    `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" check judgments T`.
    Expect `form judgments <topic>: PASS`. It writes `run/judgments.json`, `run/judgments-planted.json`
    and `run/missing-facts.json`. A miss is a `no`, not a form failure.
 8. **Score.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/teach.py" eval-score T --who checker`.
    Expect the last line `Gate: passed`. It exits 0 even on `Gate: FAILED`, so read the line.
 9. **Done gate.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/verify_stage.py" evaluate T`.
-   Expect `verify_stage evaluate T: PASS`. You are not done until it prints PASS.
+   Expect `verify_stage evaluate T: PASS`. You are not done until it prints PASS. Its `COST` line
+   counts the judge runs and, as `other agent(s)`, the writers and answering agents you recorded; it
+   says `other agents: none recorded` when you recorded none. Copy it into your report.
 
 Before a new round, copy `T/evaluation/run/` and `result.json` into `T/evaluation/history/<round>/`.
 
@@ -82,5 +93,5 @@ Then run again from step 5.
 
 ## Report
 
-The `verify_stage` PASS line; each measure with raw counts; misses as id:cause; what was fixed;
+The `verify_stage` PASS line and its `COST` line; each measure with raw counts; misses as id:cause; what was fixed;
 who approved the question set.

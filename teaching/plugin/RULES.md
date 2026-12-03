@@ -53,15 +53,29 @@ not write an essay. Checkers are the expensive part, so scripts settle everythin
      checker passed them).
    - Expect `... sent to a checker: <n>` and ONE run folder (or `no checker needed`).
    - It records a fingerprint of every input and of every file in the run folder (`stage.json`).
+   - It prints `round <r> of 2 (staging <n>)`: every staging has its own number. A staging that
+     crashes partway prints `NOT STAGED (the staging stopped: ...)` and changes nothing: no round is
+     used and the last result stays. Fix the cause and stage again.
 2. Right before the checker starts: `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" ready <form> <target>`.
    - `NOT READY` means an input or a run folder changed after staging: start no checker; stage again.
    - Edit nothing the form reads until step 4 has run: an edit in between wastes the whole run.
 3. Start ONE new agent on that run folder. `stage` and `ready` print the run folder's absolute path and a
-   message file beside it (`prompt-run-<k>.md`: the skill's checker prompt with `{RUN}` filled in); send
-   exactly that text. Give it nothing else: no history, no other path, no earlier answer. Record its cost:
-   - `forms.py tokens <form> <target> --run <k> --tokens <n>` with the total the agent tool reports;
+   message file beside it (`prompt-run-<k>.md`: the skill's checker prompt with `{RUN}`, and for the
+   reader `{LEVEL}`, filled in); send exactly that text. Give it nothing else: no history, no other
+   path, no earlier answer. Record its cost as soon as it finishes, before you stage anything again:
+   - `forms.py tokens <form> <target> --run <k> --tokens <n>` with the total the agent tool reports.
+     `stage` prints this command. `<k>` is the run folder's number (`run-1` for the first checker of
+     every round, `run-2` and `run-3` for a dispute); the record goes to the round staged now, so the
+     same `--run 1` in round 2 adds round 2's run and never overwrites round 1's;
    - add `--input <n> --output <n> --cache-read <n> --cache-write <n>` when you know the split (see
-     `README.md`, "Exact cost"), and `--model opus` when the checker was not `sonnet`.
+     `README.md`, "Exact cost"), and `--model opus` when the checker was not `sonnet`;
+   - a run already recorded is refused. A repair turn is `--repair`; a NEW checker after `forms.py
+     reset` is recorded with the same command and adds to the run; a wrong number is corrected with
+     `--replace`. If you staged again before recording, `stage` prints `note: staging <n> has run(s)
+     with no tokens recorded`: record those with `--staging <n>`.
+   - An agent that fills no form (skill `evaluate`: the question writer and the two answering agents)
+     is recorded with `forms.py tokens <role> <topic> --tokens <n>`, role `question-writer`,
+     `answerer` or `planted-answerer`. Each call adds one agent to the stage's `COST` line.
 4. Check: `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" check <form> <target>`.
    - A script first fills what it can (an n/a that a condition forces, the sentence as the quote of an
      advisory flag, the only cited statement). Never fix an answer by hand.
