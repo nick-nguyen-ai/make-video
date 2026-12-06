@@ -14,7 +14,7 @@ import rules
 import settle
 import teach
 import verify_stage
-from test_quality import QUOTES, answer_runs, fill, make_topic, stage_grounding, statement  # noqa: F401
+from test_quality import HANDOVERS, QUOTES, answer_runs, fill, make_topic, stage_grounding, statement  # noqa: F401
 
 
 @pytest.fixture
@@ -110,7 +110,8 @@ def test_no_planted_error_is_settled_or_taken_as_course_meta(monkeypatch):
 def test_a_failing_script_check_stops_the_stage_before_any_checker(ws):
     _, _, lesson = ws
     edit_script(lesson, lambda s: s["steps"][1].update(body=["An agent has an optional default LLM model, and the model "
-                                                             "is also specified when running the agent. The dice game names its model."]))
+                                                             "is also specified when running the agent. The dice game names its model.",
+                                                             HANDOVERS[1]]))
     assert forms.cmd_stage("grounding", lesson, None) == 1
     assert not forms.checks_dir("grounding", lesson).exists()
     assert not forms.ledger_path("grounding", lesson).exists()   # no round was spent
@@ -123,14 +124,16 @@ def test_a_second_round_sends_only_the_changed_sentence(ws):
     stage_grounding(lesson)
     assert answer_runs("grounding", lesson, {}) == 0
     edit_script(lesson, lambda s: s["steps"][2].update(body=["The agent sends the prompts to the LLM, including the "
-                                                             "user's message. The dice game waits for the reply."]))
+                                                             "user's message. The dice game waits for the reply.", HANDOVERS[2]]))
     teach.cmd_check_script(topic, lesson, conftest.PLUGIN / "story-styles")
     assert forms.cmd_stage("grounding", lesson, None) == 0
     folder = forms.checks_dir("grounding", lesson)
     sent = [u["id"] for u in teach.read_json(folder / "run-1" / "answer.json")["units"]]
-    assert sent == ["3.3"]   # the lesson unit is kept: step order and last step did not change
+    # the lesson unit is kept: step order and last step did not change. With a storyboard, the step
+    # units of step 3 and of step 4 (whose pick-up follows step 3) are asked G13 and G14 again.
+    assert sent == ["3.3", "step 3", "step 4"]
     pack = teach.read_json(folder / "run-1" / "pack.json")
-    assert [s["step"] for s in pack["steps"]] == [3]   # the checker reads only that step
+    assert [s["step"] for s in pack["steps"]] == [2, 3, 4]   # those steps and the one each picks up from
     assert answer_runs("grounding", lesson, {}) == 0
     judged = teach.read_json(topic / "evaluation" / "grounding-judgement.json")["01-first"]
     assert gates.judgement_verdict(judged, teach.read_json(lesson / "script.json"))["passed"]
@@ -239,7 +242,8 @@ def test_cost_json_counts_rounds_runs_units_and_tokens(ws, capsys):
     forms.cmd_tokens("grounding", lesson, 1, 50, True)
     totals = teach.read_json(lesson / "cost.json")["forms"]["grounding"]["totals"]
     assert (totals["rounds"], totals["checker_runs"], totals["repairs"], totals["tokens"]) == (1, 3, 1, 1550)
-    assert totals["closed_by_script_or_kept"] == 1 and totals["units_sent"] == 12 + 2 * 1
+    # closed: 1 settled sentence and 4 hand-over questions; sent: 16 units in run 1, the flagged one twice
+    assert totals["closed_by_script_or_kept"] == 5 and totals["units_sent"] == 16 + 2 * 1
     line = verify_stage.cost_line("write-script", lesson)
     assert "3 checker run(s)" in line and "1550 tokens" in line
 

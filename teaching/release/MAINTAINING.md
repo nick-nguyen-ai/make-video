@@ -44,7 +44,7 @@ Every change has to keep these true. If a change needs to break one, stop and as
 6. **Offline.** Nothing fetches from the internet at run time: no web fonts, no CDN scripts, no npx.
    `doctor.py --offline` proves it.
 7. **Records are written by script.** Changelogs only through `teach.py log`. Never edit a
-   `CHANGELOG.md` or a generated file (`kit.js`, `kit.css`, `look.json`, `cost.json`) by hand.
+   `CHANGELOG.md` or a generated file (`kit.js`, `kit.css`, `look.json`, `cost.json`, `storyboard.md`) by hand.
 8. **Plain and simple.** Short plain English, no long dashes, no internal company names in shared
    files, and the simplest change that works.
 
@@ -153,7 +153,7 @@ The voice feature was added this way. Use it as a pattern.
 ## 7. Never
 
 - Never let a model mark its own work as passed.
-- Never edit a changelog, `kit.js`, `kit.css`, `look.json` or `cost.json` by hand.
+- Never edit a changelog, `kit.js`, `kit.css`, `look.json`, `cost.json` or `storyboard.md` by hand.
 - Never add a run-time download or a web address to generated pages.
 - Never fix a failing gate by weakening the check without the owner's agreement.
 - Never publish a lesson whose gates fail; `site.py` leaves it out on purpose.

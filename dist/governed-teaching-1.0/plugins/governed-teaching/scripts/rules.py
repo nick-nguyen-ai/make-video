@@ -215,7 +215,8 @@ def course_rules(course: dict, plan_md: str) -> list[str]:
 def own_texts(script: dict) -> list[tuple[str, str]]:
     """Our own words in a script (never quotes): where, text."""
     out = [("question", script.get("question", "")), ("answer", script.get("answer", "")),
-           ("title", script.get("title", "")), ("prerequisite", script.get("prerequisite", ""))]
+           ("title", script.get("title", "")), ("prerequisite", script.get("prerequisite", "")),
+           ("why", script.get("why", "")), ("after_this_you_can", script.get("after_this_you_can", ""))]
     for i, step in enumerate(script.get("steps", []), 1):
         out.append((f"step {i} title", step.get("title", "")))
         out += [(f"step {i} body", b) for b in step.get("body", [])]

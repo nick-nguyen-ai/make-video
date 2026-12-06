@@ -357,7 +357,7 @@ def test_the_engine_check_refuses_a_beat_on_a_missing_sentence(tmp_path):
                                       capture_output=True, text=True, encoding="utf-8")
     assert run("good").returncode == 0
     r = run("bad")
-    assert r.returncode == 1 and "sentence 7 is not one of the card's 3 body sentences" in r.stdout
+    assert r.returncode == 1 and "sentence 7 is not one of the card's 4 body sentences" in r.stdout   # with its hand-over question
 
 
 FILM_JS = r"""

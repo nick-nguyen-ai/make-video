@@ -225,6 +225,9 @@ def build_note(topic: Path, meta: dict, folder: Path, out: Path, statements: dic
              f'<span class="chip">Built from {html.escape(meta["source_name"])} {html.escape(", ".join(built.get("source_versions", [])))}</span>'
              f'<span class="chip">Sources last checked {html.escape(sources_checked(topic, folder, built))}</span></div>'
              f'<p class="lead"><strong>{html.escape(script["question"])}</strong></p>']
+    if script.get("why"):   # the reason line (plan 14, A1): why this matters, and what the reader can do after
+        parts.append(f'<p><strong>Why:</strong> {html.escape(script["why"])}</p>'
+                     f'<p><strong>After this you can:</strong> {html.escape(script.get("after_this_you_can", ""))}</p>')
     for st in script["steps"]:
         refs = " ".join(f'<span class="chip" title="{html.escape(statements[c]["text"]) if c in statements else ""}">{c}</span>'
                         for c in st.get("cites", []))

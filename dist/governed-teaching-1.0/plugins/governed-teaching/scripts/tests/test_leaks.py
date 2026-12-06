@@ -16,7 +16,7 @@ import forms
 import look
 import teach
 import verify_stage
-from test_quality import fill, make_topic
+from test_quality import HANDOVERS, fill, make_topic
 
 
 @pytest.fixture
@@ -131,10 +131,11 @@ def test_conceding_a_grounding_flag_keeps_the_runs_other_verdicts(tmp_path, monk
     answer("grounding", lesson, flags={"2.3": ("G2", "The dice game names its model.")})
     assert forms.cmd_check("grounding", lesson) == 1   # DISPUTE
     edit(lesson / "script.json", lambda s: s["steps"][1].update(
-        body=["An agent can have an optional default LLM model. The dice game names its model clearly."]))
+        body=["An agent can have an optional default LLM model. The dice game names its model clearly.", HANDOVERS[1]]))
     teach.cmd_check_script(topic, lesson, conftest.PLUGIN / "story-styles")
     assert forms.cmd_stage("grounding", lesson, None) == 0
-    assert len(first) > 3 and sent("grounding", lesson) == ["2.3"]
+    # only the changed sentence and the step units that read step 2 (its own and step 3's pick-up)
+    assert len(first) > 3 and sent("grounding", lesson) == ["2.3", "step 2", "step 3"]
 
 
 # ---------- 1. visual: fingerprints of what makes the picture, never of the PNG bytes ----------

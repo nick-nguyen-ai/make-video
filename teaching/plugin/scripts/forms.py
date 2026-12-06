@@ -73,7 +73,7 @@ from facts import sentences  # noqa: E402
 
 FORM_HEAD = re.compile(r"^## Form `([a-z-]+)`, version (\d+), (\d+) runs?, (\d+) to fail\s*$", re.M)
 Q_HEAD = re.compile(r"^### ([A-Z]+\d+) (.+?) \[(blocking|advisory|sort), (sentence|step|once|item|picture)\]\s*$")
-FIELD = re.compile(r"^- (Question|Quote|Pass|Fail|Only when): (.*)$")
+FIELD = re.compile(r"^- (Question|Quote|Pass|Fail|Only when|Relaxed since): (.*)$")
 ANSWERS = ("yes", "no", "n/a")
 SEEN_MIN_WORDS = 6
 CHECKS = "checks"
@@ -370,7 +370,8 @@ def statement_view(s: dict) -> dict:
 
 PRESENT = {"the step has background": "background", "the step has narration": "narration",
            "a course plan is present": "course_plan", "a sample is present": "sample",
-           "the step has beats": "beats"}
+           "the step has beats": "beats", "the lesson has a storyboard": "storyboard",
+           "the lesson has a storyboard and this is not its first step": "follows"}
 
 
 def applies(q: dict, unit: dict) -> bool:
@@ -466,6 +467,7 @@ def stage_inputs(form: str, target: Path, ids_file: Path | None) -> tuple[dict[s
     course = lesson.parent.parent if lesson.parent.name == "lessons" else None
     if form == "grounding":
         files.update(grounding_files(script, statements, topic, None))
+        has_board = (lesson / "storyboard.json").exists()
         style = PLUGIN / "story-styles" / f"{script['story_style']}.yaml"
         files["style.yaml"] = style
         prints["style.yaml"] = sha256_file(style)
@@ -487,9 +489,10 @@ def stage_inputs(form: str, target: Path, ids_file: Path | None) -> tuple[dict[s
                     units.append({"id": f"{i}.{n}", "scope": "sentence", "step": i, "text": sentence,
                                   "cites": step.get("cites", []), "statement": ""})
             units.append({"id": f"step {i}", "scope": "step", "step": i,
-                          "has": {"background": bool(step.get("background")), "narration": bool(step.get("narration"))}})
+                          "has": {"background": bool(step.get("background")), "narration": bool(step.get("narration")),
+                                  "follows": has_board and i > 1}})
         units.append({"id": "lesson", "scope": "once", "has": {"course_plan": bool(plan and plan.exists()),
-                                                                 "sample": sample.exists()}})
+                                                                 "sample": sample.exists(), "storyboard": has_board}})
         return files, units, prints, extra
     if form == "reader":   # what the reader reads is the reader files alone
         prints = {}
@@ -671,24 +674,31 @@ def narrow_files(name: str, files: dict[str, object], units: list[dict]) -> dict
             if not k.startswith("samples/") and (not k.startswith("pictures/") or k in sent)}
 
 
-def checker_pack(script: dict, statements: dict) -> dict:
+def checker_pack(script: dict, statements: dict, wording: str = "plain") -> dict:
     """The grounding pack a checker reads: narration without its course-meta sentences, which the
-    script checks against the course plan and no checker reads."""
+    script checks against the course plan and no checker reads. A topic that keeps the source's wording
+    (settle.wording "source") says so in `wording` (G3); the default, plain words, adds nothing."""
     import packs
     import settle
     pack = packs.grounding_pack(script, statements)
     for st in pack["steps"]:
         st["narration"] = settle.strip_meta(st.get("narration"))
+    if wording != "plain":
+        pack["wording"] = wording
     return pack
 
 
 def grounding_files(script: dict, statements: dict, topic: Path, steps: set[int] | None) -> dict[str, object]:
     """pack.json and the source sections, for every step or only the steps given (a later round or a
     dispute reads only the steps it is asked about)."""
-    pack = checker_pack(script, statements)
+    import settle
+    pack = checker_pack(script, statements, settle.wording(topic))
     if steps is not None:
-        pack["steps"] = [st for st in pack["steps"] if st["step"] in steps]
-        pack["note"] = "Only the steps with a question to answer are included."
+        follows = pack.get("why") is not None   # a storyboard lesson: G13 and G14 read the step before
+        wanted = steps | ({s - 1 for s in steps if s > 1} if follows else set())
+        pack["steps"] = [st for st in pack["steps"] if st["step"] in wanted]
+        pack["note"] = ("Only the steps with a question to answer are included"
+                        + (", and the step before each, which G13 and G14 read." if follows else "."))
     cited_ids = list(dict.fromkeys(c["id"] for st in pack["steps"] for c in st["cited"]))
     files: dict[str, object] = {"pack.json": json.dumps(pack, indent=2, ensure_ascii=False)}
     for sid, text in source_sections(topic, [statements[c] for c in cited_ids]).items():
@@ -703,7 +713,7 @@ def unit_prints(form: str, target: Path, prints: dict, units: list[dict] | None 
         import teach
         topic = topic_of(target)
         script = read_json(target / "script.json")
-        pack = checker_pack(script, teach.load_bundle(topic)["statements"])
+        pack = checker_pack(script, teach.load_bundle(topic)["statements"], settle.wording(target))
         lesson_extra = {k: v for k, v in prints.items() if k in ("style.yaml", "course-plan.md", "samples/script.json")}
         return {k: sha256_json([form, get_form(form)["version"], v])
                 for k, v in settle.fingerprints(pack, lesson_extra).items()}
@@ -871,6 +881,19 @@ def skeleton_of(form: dict, tid: str, run: int, units: list[dict], extra: dict) 
             "units": units}
 
 
+def storyboard_print(lesson: Path) -> str:
+    import storyboard
+    board = storyboard.load(lesson)
+    return storyboard.fingerprint(board) if board is not None else ""
+
+
+def storyboard_failures(lesson: Path) -> list[str]:
+    """The storyboard is approved by a person and current (storyboard.approval), as one script check."""
+    import storyboard
+    ok, why = storyboard.approval(lesson)
+    return [] if ok else [f"storyboard: {why}"]
+
+
 def script_failures(name: str, target: Path) -> list[str]:
     """The stage's exact checks, run before any checker starts (cheap first). Empty when they pass."""
     import rules
@@ -880,14 +903,25 @@ def script_failures(name: str, target: Path) -> list[str]:
         import yaml
         script, statements, plan, qualifiers = settle.load(target)
         style = yaml.safe_load((PLUGIN / "story-styles" / f"{script['story_style']}.yaml").read_text(encoding="utf-8"))
-        return teach.check_script(script, statements, style["checks"], plan, qualifiers)["problems"] + rules.run("write-script", target)
+        # A script staged from now on always needs its storyboard, approved by a person and current (plan 14,
+        # part D): no checker starts on a story no person has seen.
+        import storyboard
+        return (storyboard_failures(target)
+                + teach.check_script(script, statements, style["checks"], plan, qualifiers,
+                                     board=storyboard.load(target), board_required=True,
+                                     wording=settle.wording(target))["problems"]
+                + rules.run("write-script", target))
     if name == "scene":
         import rank
+        import storyboard
         try:
             kit = rank.load_kit(additions=None)
         except rank.KitError as e:
             return [f"cannot load the component kit: {e}"]
-        return (teach.check_scene_plan(read_json(target / "scene-plan.json"), read_json(target / "script.json"), kit)
+        # plan-scenes does not start before the storyboard is approved; a lesson whose script was staged
+        # before storyboards (storyboard.legacy) keeps its recorded script gate as it is.
+        return ((storyboard_failures(target) if storyboard.required(target) else [])
+                + teach.check_scene_plan(read_json(target / "scene-plan.json"), read_json(target / "script.json"), kit)
                 + rules.run("plan-scenes", target))
     if name == "visual":
         import gates
@@ -938,6 +972,11 @@ def closed_units(name: str, target: Path, units: list[dict], uprints: dict[str, 
         elif row and row["class"] == "course-meta":
             closed[u["id"]] = {"answers": {q: ("no" if q == "G1" else "n/a") for q in u["answers"]}, "statement": "",
                                "problems": [], "quotes": {}, "by": "script: course-meta, checked against the course plan"}
+        elif row and row["class"] == "hand-over" and not row["problems"]:
+            # a question states no fact (G1 no); the script held it to the question rules and to the approved
+            # storyboard; whether the next step answers it is the lesson unit's G13
+            closed[u["id"]] = {"answers": {q: ("no" if q == "G1" else "n/a") for q in u["answers"]}, "statement": "",
+                               "problems": [], "quotes": {}, "by": "script: hand-over question, checked by the question rules"}
         elif kept and set(kept["answers"]) == set(u["answers"]):
             closed[u["id"]] = {**kept, "by": f"kept: {kept.get('by', 'checker')}, {kept.get('date', '')}"}
     return closed
@@ -1114,6 +1153,63 @@ def all_or_nothing(name: str, target: Path, folder: Path, extra: list[Path] | No
     staging.done()
 
 
+def form_change(name: str, target: Path, ledger: dict, version: int) -> str | None:
+    """"version X to Y" when this target's last staging used an older version of the form, else None. The
+    ledger records the version of each staging; a ledger from before that record is read from stage.json."""
+    then = ledger.get("form_version")
+    if then is None:
+        stage = checks_dir(name, target) / "stage.json"
+        then = read_json(stage).get("version") if stage.exists() and ledger.get("history") else None
+    return f"version {then} to {version}" if isinstance(then, int) and then < version else None
+
+
+UNUSED = "replaced by a new staging before any checker answered or any tokens were recorded"
+
+
+def unused_staging(name: str, target: Path, ledger: dict) -> int | None:
+    """The staging number of the newest round when no checker used it: it sent units, it is the newest entry of
+    the ledger's history, no run's answer.json has an answer filled, no result was written, and cost.json holds
+    no tokens, restart or repair for any of its runs. A new staging that replaces it gives its round back
+    (plan 14, decided 2026-12-06). A dispute staging is never given back. Read before the old folder is set
+    aside."""
+    folder = checks_dir(name, target)
+    if not (folder / "stage.json").exists() or (folder / "result.json").exists():
+        return None
+    stage = read_json(folder / "stage.json")
+    number, runs = stage.get("staging"), stage.get("staged_runs") or []
+    history = ledger.get("history") or []
+    if (not number or not runs or stage.get("dispute") or ledger.get("rounds", 0) < 1
+            or stage.get("round") != ledger["rounds"] or not history or history[-1].get("round") != ledger["rounds"]):
+        return None
+    for k in runs:
+        answer = folder / f"run-{k}" / "answer.json"
+        if answer.exists() and any(a for u in read_json(answer).get("units", []) for a in (u.get("answers") or {}).values()):
+            return None
+        found = cost_slot(name, target, k, number)
+        if found is None:
+            return None
+        slot = found[1]["runs"][f"run-{k}"]
+        if slot.get("tokens") is not None or slot.get("again") or slot.get("repairs") or slot.get("restarts"):
+            return None
+    return number
+
+
+def mark_unused(name: str, target: Path, number: int, unused: bool) -> None:
+    """Mark (or unmark) a staging's cost.json entry as replaced unused: its runs are no checker runs and it is
+    no round in the totals; the entry itself stays as the record."""
+    path = cost_path(name, target)
+    data = read_json(path)
+    rounds = data["forms"][name]["rounds"]
+    for x in rounds:
+        if x.get("staging") == number and x.get("runs"):
+            if unused:
+                x["unused"] = UNUSED
+            else:
+                x.pop("unused", None)
+    data["forms"][name]["totals"] = cost_totals(rounds)
+    write_json(path, data)
+
+
 def cmd_stage(name: str, target: Path, ids_file: Path | None, dispute: bool = False) -> int:
     """Round: one checker reads only the units no script settled. Dispute: two more checkers read only
     the units the first flagged as blocking. Exit 1, and no checker starts, when a script check fails or
@@ -1143,6 +1239,28 @@ def stage_round(name: str, target: Path, ids_file: Path | None, staging: Staging
                                    "units": 0, "sent": 0, "runs": {}})
         return 1
     ledger = read_ledger(name, target)
+    changed = form_change(name, target, ledger, form["version"])
+    if changed:
+        # A newer form asks other questions: its rounds start a fresh budget. Not a reset by a person, so it
+        # goes to history and cost.json as a form change, never to ledger["resets"].
+        ledger["history"].append({"form changed": changed, "date": today(), "after_rounds": ledger["rounds"]})
+        ledger["rounds"] = 0
+        record_cost(name, target, {"round": None, "kind": f"form changed ({changed})", "units": 0, "sent": 0,
+                                   "runs": {}})
+        print(f"form {name} {tid}: form changed ({changed}); the round budget starts again")
+    ledger["form_version"] = form["version"]
+    if changed:   # recorded even when no round follows (a reader result that stands)
+        write_json(ledger_path(name, target), ledger)
+    unused = None if changed else unused_staging(name, target, ledger)
+    if unused:
+        # The newest round sent units that no checker answered and that cost nothing on record: replacing it
+        # (the builder staged on text that then changed) does not use the budget. Written with the new round.
+        given = ledger["rounds"]
+        ledger["rounds"] -= 1
+        ledger["history"].append({"unused staging": unused, "date": today(), "round given back": given})
+        print(f"form {name} {tid}: staging {unused} (round {given}) was replaced before any checker answered or any "
+              f"tokens were recorded, so it does not count as a round. If a checker did run on it, record its tokens "
+              f"now (forms.py tokens {name} {target} --run 1 --tokens <n> --staging {unused}); then it counts again")
     if ledger["rounds"] >= BUDGET:
         print(f"form {name} {tid}: NOT STAGED (the budget of {BUDGET} checker rounds is spent; the open items are in "
               f"{open_list_path(target)}; a person decides, then `forms.py budget {name} {target} --reset --by <name>`)")
@@ -1191,6 +1309,8 @@ def stage_round(name: str, target: Path, ids_file: Path | None, staging: Staging
     ledger["rounds"] += 1 if open_ else 0
     ledger["history"].append({"round": ledger["rounds"], "staged": today(), "units": len(units), "sent": len(open_)})
     write_json(ledger_path(name, target), ledger)
+    if unused:
+        mark_unused(name, target, unused, True)
     write_json(folder / "skeleton.json", units)
     write_json(folder / "closed.json", closed)
     write_json(folder / "stage.json", {"form": name, "version": form["version"], "target": tid,
@@ -1199,7 +1319,10 @@ def stage_round(name: str, target: Path, ids_file: Path | None, staging: Staging
                                        "skeleton_sha256": sha256_json(units), "round": ledger["rounds"],
                                        "staged_runs": runs, "dispute": None, "unit_prints": uprints,
                                        "run_files": run_files, "staging": number,
-                                       **({"scheme": READER_SCHEME} if name == "reader" else {})})
+                                       **({"scheme": READER_SCHEME} if name == "reader" else {}),
+                                       # the approved storyboard this script was staged against (plan 14, part
+                                       # D); a grounding stage.json without it was staged before storyboards
+                                       **({"storyboard": storyboard_print(target)} if name in ("grounding", "reader") else {})})
     by = {}
     for c in closed.values():
         key = c["by"].split(":")[0] if not c["by"].startswith("script") else c["by"].split(",")[0]
@@ -1213,8 +1336,16 @@ def stage_round(name: str, target: Path, ids_file: Path | None, staging: Staging
     if not open_:
         print(f"no checker needed: run `forms.py check {name} {target}`")
         return 0
-    print(f"round {ledger['rounds']} of {BUDGET} (staging {number}): run forms.py ready {name} {target}, then start "
-          f"ONE new checker on:")
+    again = ""
+    if ledger["rounds"] == 1 and len(ledger["history"]) > 1:
+        before = ledger["history"][-2]
+        again = (f" The count started again because the form changed ({before['form changed']}), so no earlier "
+                 "round counts." if "form changed" in before else
+                 f" Staging {before['unused staging']} was replaced unused, so it does not count." if "unused staging"
+                 in before else
+                 " The count started again after the last PASS or a budget reset, so no earlier round counts.")
+    print(f"round {ledger['rounds']} of {BUDGET} (staging {number}): this staging uses one round of the budget.{again} "
+          f"Run forms.py ready {name} {target}, then start ONE new checker on:")
     print("\n".join(start_lines(name, [folder / "run-1"])))
     print(tokens_line(name, target, [1]))
     return 0
@@ -1679,18 +1810,73 @@ def moved_inputs(name: str, target: Path, stage: dict) -> list[str]:
     keys = set(stage["inputs"]) | set(prints)
     if name == "reader":   # the reader reads only the reader files; narration and citations are not in them
         keys -= {"script.json", "cited statements"}
-    return sorted(k for k in keys if stage["inputs"].get(k) != prints.get(k))
+    kept = past_sample_prints(target) if any(k.startswith("samples/") for k in keys) else set()
+    return sorted(k for k in keys if stage["inputs"].get(k) != prints.get(k)
+                  and not (k.startswith("samples/") and stage["inputs"].get(k) in kept))
+
+
+def past_sample_prints(target: Path) -> set[str]:
+    """Fingerprints of the earlier versions of the style's sample, kept byte for byte in
+    samples/<style>/past/ when the sample was raised to new rules. A result staged against one of them was
+    compared with that sample, which still exists: it stands. The next staging compares with the sample of
+    now (its lesson unit is sent again, since the sample is in the lesson unit's print)."""
+    script = target / "script.json"
+    if not script.exists():
+        return set()
+    past = sample_dir(read_json(script)) / "past"
+    return {sha256_file(p) for p in sorted(past.rglob("*")) if p.is_file()} if past.exists() else set()
+
+
+def past_questions(name: str, version) -> list[dict] | None:
+    """The questions of an earlier version of a form, from the copy kept in checklists/past/<name>-v<N>.md
+    when the version was raised. None when no copy is kept."""
+    f = CHECKLISTS / "past" / f"{name}-v{version}.md"
+    if not f.exists():
+        return None
+    text = f.read_text(encoding="utf-8")
+    head = FORM_HEAD.search(text)
+    if not head or head.group(1) != name or int(head.group(2)) != version:
+        return None
+    return parse_questions(text)
+
+
+def relaxed_since(q: dict) -> int | None:
+    """N from a question's "Relaxed since: version N" line: since version N the question was only reworded to
+    ask less, so a result of version N or later that did not answer it no still stands."""
+    m = re.match(r"version (\d+)\b", q.get("relaxed_since", ""))
+    return int(m.group(1)) if m else None
 
 
 def asks_the_same(name: str, folder: Path, stage: dict, target: Path | None = None) -> bool:
     """The round was staged with an older version of the form, and every question the form asks now was
     asked then in the same words (questions only dropped, or the run count changed): its result stands.
     A question added since that asks nothing of this target (its "Only when" holds for none of the
-    target's units, such as S5 on a lesson without beats) does not stop it standing."""
-    if not (folder / "run-1" / "form.md").exists():
-        return False
-    then = {q["id"]: question_view(q) for q in staged_form(name, folder, stage)["questions"]}
+    target's units, such as S5 on a lesson without beats) does not stop it standing. A question that only
+    became blocking, or that the form marks "Relaxed since: version N" (reworded so that it asks no more
+    than it did in version N and later), asks the same of a result that no run answered no on it."""
+    if (folder / "run-1" / "form.md").exists():
+        then_qs = staged_form(name, folder, stage)["questions"]
+    else:   # every unit was closed by script or kept, so no run folder holds the form: read the kept copy
+        then_qs = past_questions(name, stage.get("version"))
+        if then_qs is None:
+            return False
+    then = {q["id"]: question_view(q) for q in then_qs}
     changed = [q for q in get_form(name)["questions"] if then.get(q["id"]) != question_view(q)]
+    # A question that only became blocking (same words, advisory before) asks the same: the result stands
+    # when no run answered it no, since a yes passes either way. A no on it was advisory then and blocks now,
+    # so that result is stale and the lesson is checked again (plan 14, A6: G9).
+    raised = {q["id"] for q in changed if q["id"] in then and question_view({**q, "severity": "advisory"}) == then[q["id"]]
+              and q["severity"] == "blocking"}
+    # A question reworded to ask less (plan 14, decided 2026-12-06: G9 asks for a limit only where a cited
+    # statement states one): a yes given to the older, stricter words is a yes to these.
+    raised |= {q["id"] for q in changed if q["id"] in then and relaxed_since(q) is not None
+               and isinstance(stage.get("version"), int) and stage["version"] >= relaxed_since(q)}
+    if raised:
+        result = read_json(folder / "result.json") if (folder / "result.json").exists() else {}
+        flagged = {row.get("question") for row in result.get("blocking", []) + result.get("advisory", [])}
+        if raised & flagged:
+            return False
+        changed = [q for q in changed if q["id"] not in raised]
     if not changed:
         return True
     if target is None or any(q["id"] in then or q.get("only_when", "") not in PRESENT for q in changed):
@@ -1952,6 +2138,7 @@ def cost_totals(rounds: list[dict]) -> dict:
     """Totals over every staging. A round is a staging that sent work to a checker (its dispute belongs to
     it); round numbers start again after a pass or a reset, so they are not counted. A checker started
     again on a run after `reset` is a checker run of its own."""
+    rounds = [x for x in rounds if not x.get("unused")]   # replaced before any checker ran (unused_staging)
     runs = [r for x in rounds for r in x.get("runs", {}).values()]
     started = len(runs) + sum(int(r.get("restarts", 0)) for r in runs)
     known = [r["tokens"] for r in runs if r.get("tokens") is not None] + [t for r in runs for t in r.get("again", [])]
@@ -2048,8 +2235,17 @@ def cmd_tokens(name: str, target: Path, run: int | None, tokens: int | None, rep
                            "earlier: --staging <its number, printed by stage>.")
     if model:
         slot["model"] = model.lower()
+    taken_back = entry.pop("unused", None) is not None
     data["forms"][name]["totals"] = cost_totals(rounds)
     write_json(path, data)
+    if taken_back:   # a checker did run on a staging that was given back as unused: its round counts again
+        ledger = read_ledger(name, target)
+        ledger["rounds"] += 1
+        ledger["history"].append({"unused staging counted again": entry.get("staging"), "date": today(),
+                                  "reason": "tokens recorded for it"})
+        write_json(ledger_path(name, target), ledger)
+        print(f"form {name}: staging {entry.get('staging')} had a checker after all; it counts as a round again "
+              f"({ledger['rounds']} of {BUDGET} used)")
     print(f"{name} {where}: {what}, {tokens} tokens"
           + (f" ({', '.join(f'{k} {v}' for k, v in split.items())})" if split else "") + f" recorded in {path}")
 

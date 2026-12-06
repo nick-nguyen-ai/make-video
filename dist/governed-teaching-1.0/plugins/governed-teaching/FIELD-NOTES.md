@@ -57,7 +57,8 @@ Format: what happened -> why -> the rule.
     source gives for one example presented as general; a fact cited to a statement about a
     different thing (a tool rule cited for an output validator). -> Rule: after writing a step,
     read each sentence and point to the words in the cited statement that say it. If you cannot
-    point, delete the sentence or find the statement.
+    point, delete the sentence or find the statement. (Since 2026-12-06 the sentence may say them in
+    plain words, RULES.md rule 13: point to the words that mean the same, no more and no stronger.)
 17. **A step left out a case and became misleading.** It said what happens when the retry budget
     runs out for text output, while the lesson's own example used structured output, where the
     source says something else. -> Rule: when the source splits a fact by case, find which case

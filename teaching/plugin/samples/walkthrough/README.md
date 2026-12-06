@@ -9,11 +9,46 @@ is that same source, its facts are not in your bundle and must not appear in you
 
 | File | Read it at | What it is |
 |---|---|---|
+| `storyboard.json`, `storyboard.md` | `write-script`, steps 1 to 4 | the story in one line per step (`storyboard.json`, for the scripts) and the plain message a person approves before the script is written (`storyboard.md`, made from it by script) |
 | `script.json` | `write-script` (form `grounding`, G11) | the approved words: 8 steps, question, answer, cites |
 | `scene-plan.json` | `plan-scenes` | the parts, links, packets and counts of each step |
 | `look/<size>-<theme>/step-NN[-dark].png` | `build` (form `visual`, V9) | `look.py` pictures: 8 steps, 1440x900 and 1280x720, light and dark |
 | `look/beats-1280x720-light/step-NN-beat-K.png` | `build` | each step after K of its beats (K = 0: its opening picture) |
 | `page/page.html` | `build`, when you want to click through | the built page, one file, opens offline, with its voice (turn on Voice) |
+
+## The storyboard (`storyboard.json`)
+
+1. **One line per field.** No sentence of the script, no layout.
+2. **A plain message for the person.** `storyboard.md` says who the lesson is for, what they will be
+   able to do, and one plain sentence per step (`plain`) on what the learner sees and hears, then asks
+   for "Approve" or a step number and a change. No part id, statement id, hand-over question or code
+   reaches it; a person reads it in two minutes. The sample's "Who it is for" line was given to
+   `storyboard.py md --who`, since the sample has no topic; a real lesson takes it from `learner.who`.
+3. **A reason before step 1.** `why` says why the learner needs the lesson; `after_this_you_can` says
+   what they can do at the end. Neither states a fact, a number or a name.
+4. **Most steps hand over.** Six of the seven steps before the last end on a short question the next
+   step answers ("When does the conversation stop?" after step 5; step 6 is the run ending). Step 6
+   has none (`"handover": ""`): step 7 picks up the reply that ended the run. The questions name
+   nothing their step does not cite.
+5. **The example moves.** Each `example` line says what has happened to the dice game since the step
+   before.
+6. **The picture grows.** Parts arrive one or two at a time, are listed in `new` when they arrive, and
+   stay to the end; the cast's parts keep their ids, and `instructions` is the lesson's own part.
+7. **What the person is asked to check.** No step has an invented example (`"illustration": false`).
+   Steps 5 and 6 cite statements from more than one topic of the knowledge base (step 5: agent run and
+   tool call loop; step 6: agent, agent run and structured output), so the message asks the person to
+   look at each, one `To check:` line per step; the person kept both as one step. The last step is
+   never asked about. The storyboard decides the steps; the checkers decide the sentences.
+   (`storyboard.md` was written with `storyboard.py md --topic` on the pilot topic, as `check-storyboard`
+   writes it for a real lesson.)
+
+The sample's `script.json` tells this storyboard: it carries `why` and `after_this_you_can`, and steps
+1 to 5 and 7 end on their hand-over questions (step 6, already at the 60-word limit, has none). Those
+were added on 2026-12-06 and nothing else changed: every other sentence, fact and citation is as it
+was. The sample as it was before is kept byte for byte in `past/`: a lesson whose grounding result was
+compared with that copy keeps its result, and every lesson staged from now on is compared with this one.
+The built page (`page/page.html`), its voice and the `look/` pictures were made from the sample before
+the questions were added and were not built again: their cards end without the hand-over questions.
 
 ## The script (`script.json`)
 

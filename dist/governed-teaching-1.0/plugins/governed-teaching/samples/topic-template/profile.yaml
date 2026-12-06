@@ -21,12 +21,17 @@ sampling:
 
 grounding:
   illustrations: marked
+  wording: plain           # plain: say a cited fact in plain words for the learner (RULES.md rule 13);
+                           # source: keep the source's wording (policy or regulation text)
   retries: 3
   qualifiers: []           # scope phrases a sentence must keep (settle.py); generic ones are built in
 
 learner:
   level: beginner
   language: en
+  who: ""                  # plain words: who the learner is, e.g. "branch staff and team leaders, not engineers"
+  goal: ""                 # one line: what this learner needs the topic for; each lesson's `why` comes from it
+                           # both are asked of the person, never guessed: the storyboard checks fail while empty
 
 story_style: walkthrough
 

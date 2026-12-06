@@ -140,3 +140,17 @@ def test_a_clean_layout_passes_and_the_audit_stays_under_a_second(tmp_path):
     took = time.perf_counter() - start
     assert r.returncode == 0 and "line checks: PASS (1 line(s) and packet path(s), 1 packet label(s); 0 problem(s), 0 advisory(ies))" in r.stdout
     assert took < 3.0   # about half a second on the laptop that made it; a slow test machine gets room
+
+
+def test_the_note_hint_names_no_field_a_scene_plan_refuses(tmp_path, monkeypatch, capsys):
+    """The engine's note hint says "dx / dy", which a scene plan's note cannot carry: look.py says what
+    a builder can do instead."""
+    lesson = make_lesson(tmp_path / "hint", {"agent": ("agent", 0, 0, "Agent"), "model": ("language-model", 6, 0, "Model")},
+                         [{"from": "agent", "to": "model", "style": "external-call"}])
+    engine_says = 'error: step 1: the note "x" on "Agent" overlaps the highlight; try another side, or dx / dy\n'
+    monkeypatch.setattr(look, "run", lambda *a, **k: (1, engine_says))
+    monkeypatch.setattr(sys, "argv", ["look.py", str(lesson), "--audit-only"])
+    assert look.main() == 1
+    out = capsys.readouterr().out
+    assert "try another side, or dx / dy" not in out
+    assert "shorten the note to one line" in out and "has no dx / dy" in out

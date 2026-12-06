@@ -5,6 +5,8 @@
   "answer": "The agent sends your message to a model, holds a conversation with it until a final response arrives, and hands you a result whose output is the answer.",
   "level": "beginner",
   "story_style": "walkthrough",
+  "why": "Your program will ask a language model for answers, and this lesson shows the path a question takes there and back.",
+  "after_this_you_can": "Trace an agent run from the question your program sends to the answer it reads.",
   "prerequisite": "You can read simple Python: functions, classes, constructors, parameters, attributes and decorators.",
   "assumed_terms": [
     "Python",
@@ -32,7 +34,7 @@
       "title": "A question for a model",
       "body": [
         "Your Python program is running a dice game. A player has made a guess, and you want a language model to tell them how it went.",
-        "Something has to carry that question to the model and bring an answer back."
+        "Something has to carry that question to the model and bring an answer back. What could carry the question?"
       ],
       "background": "A language model, often shortened to LLM, is a program that reads text and writes text in reply.",
       "cites": []
@@ -41,7 +43,7 @@
       "title": "Meet the agent",
       "body": [
         "Pydantic AI is the Python AI SDK this course is about. In it, agents are the primary interface for interacting with LLMs.",
-        "You can think of an agent, the `Agent` class, as a container for a set of components. The dice game will fill that container in the next steps."
+        "You can think of an agent, the `Agent` class, as a container for a set of components. The dice game will fill that container in the next steps. What goes in the agent first?"
       ],
       "background": "An SDK is a library: code written by others that your program can use.",
       "cites": [
@@ -54,7 +56,7 @@
       "title": "Instructions set the rules",
       "body": [
         "Instructions are a set of instructions for the LLM, written by the developer. For the dice game they explain how to judge a guess.",
-        "Instructions you already know when writing the code are static. They can be defined via the `instructions` parameter of the `Agent` constructor."
+        "Instructions you already know when writing the code are static. They can be defined via the `instructions` parameter of the `Agent` constructor. Which model will read these instructions?"
       ],
       "cites": [
         "instructions-001",
@@ -65,7 +67,7 @@
       "title": "Choose a model",
       "body": [
         "An agent can have an optional default LLM model. The model can also be specified when running the agent.",
-        "Virtually every model and provider can be used, and they are swappable with a string. The dice game names its model with such a string."
+        "Virtually every model and provider can be used, and they are swappable with a string. The dice game names its model with such a string. What happens when the dice game runs the agent?"
       ],
       "background": "A provider is a company or service that runs language models.",
       "cites": [
@@ -77,7 +79,7 @@
       "title": "Run the agent",
       "body": [
         "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message.",
-        "The agent sends the prompts to the LLM, including the user's message. Running the agent means conducting a conversation with the LLM until a final response is reached."
+        "The agent sends the prompts to the LLM, including the user's message. Running the agent means conducting a conversation with the LLM until a final response is reached. When does the conversation stop?"
       ],
       "note": {
         "title": "Key idea",
@@ -108,7 +110,7 @@
       "title": "Read the answer",
       "body": [
         "The run hands back a result. The dice game reads the final answer from the result's `output` attribute and shows it to the player.",
-        "The output is wrapped in a result so that you can access other data about the run as well."
+        "The output is wrapped in a result so that you can access other data about the run as well. How long can a run go on?"
       ],
       "cites": [
         "agent-run-004",

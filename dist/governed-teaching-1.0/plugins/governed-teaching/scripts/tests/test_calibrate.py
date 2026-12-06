@@ -85,11 +85,14 @@ def test_clean_copies_change_no_fact():
 
 
 def test_planting_never_trips_a_story_rule():
-    """So that any exact-check catch is a grounding catch, not a word count."""
+    """So that any exact-check catch is a grounding catch, not a word count. A story problem the lesson has
+    before any planting (pydantic 02: its background line explains `docstring`, listed in `terms`, which
+    RULES.md rule 12 made a failure on 2026-12-06) is not one the planting tripped."""
     for entry in CAT["plants"]:
         copy, _ = calibrate.plant(SCRIPTS[entry["lesson"]], entry)
+        before = set(teach.check_script(SCRIPTS[entry["lesson"]], STATEMENTS, STYLE)["problems"])
         problems = teach.check_script(copy, STATEMENTS, STYLE)["problems"]
-        assert not [p for p in problems if p.startswith("story:")], (entry["key"], problems)
+        assert not [p for p in problems if p.startswith("story:") and p not in before], (entry["key"], problems)
 
 
 def test_plant_evidence_is_real():

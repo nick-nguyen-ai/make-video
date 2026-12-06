@@ -1,7 +1,8 @@
 ﻿# Sample: note style (a course introduction)
 
 The Pydantic AI course introduction, 5 steps, narrated for a short video. Compare a new note with it on:
-- each step says one thing, in short plain sentences that use the cited statements' own words;
+- each step says one thing, in short plain sentences that say what the cited statements say (in
+  plain words or theirs, RULES.md rule 13);
 - the narration says the same facts as the body, no more and no fewer;
 - sentences about the course itself ("The first lesson shows ...") match the course plan;
 - the last step tells the learner what the course will give them.

@@ -37,7 +37,11 @@ The card on screen does not change. The voice says before, then the card word fo
 the manifest keeps the bridges apart from the card ("before", "card", "after"). Every bridge line must
 pass bridge_problems(): one sentence of at most 25 words; no digits or number words; nothing
 code-shaped; every capitalised or technical word in the title or card of the step it refers to; no
-em dash. make stops before speaking when a line fails, and check reports it.
+em dash. make stops before speaking when a line fails, and check reports it. In a lesson with a
+storyboard, a card that ends on a hand-over question takes no bridge on either side of that link: no
+"after" on that step and no "before" on the next. The question is the link; only the last step's closing
+"after" line stays. A step without a hand-over question (at most half of them) keeps its bridges: the
+next step's pick-up and its bridge link it. A lesson from before storyboards keeps every bridge.
 
 Needs node, ffmpeg and ffprobe, and the Kokoro model already in ~/.cache/hyperframes/tts.
 """
@@ -184,8 +188,9 @@ def bridge_problems(line: str, refers: str | None) -> list[str]:
     return found
 
 
-def bridges_problems(bridges: dict[int, dict], cards: list[str]) -> list[str]:
-    """Every failing bridge line of a lesson, one line each. cards[i-1] is step i's title and card."""
+def bridges_problems(bridges: dict[int, dict], cards: list[str], story: bool = True) -> list[str]:
+    """Every failing bridge line of a lesson, one line each. cards[i-1] is step i's title and card.
+    story: the lesson has a storyboard, so a card ending in a question mark ends on its hand-over question."""
     found = []
     n = len(cards)
     for step in sorted(bridges):
@@ -200,9 +205,21 @@ def bridges_problems(bridges: dict[int, dict], cards: list[str]) -> list[str]:
                 found.append("bridge step 1 before: the first step has nothing to recall")
                 continue
             ref = step - 1 if side == "before" else step + 1
+            # A card that ends on a hand-over question (plan 14, A3) already leads into the next step, and the
+            # next card opens by picking it up: a spoken bridge there would make the learner hear two links.
+            # Only the last step's closing "after" line stays.
+            ends = step if side == "after" else step - 1
+            if story and 1 <= ends < n and cards[ends - 1].rstrip().endswith("?"):
+                found.append(f"bridge step {step} {side}: step {ends} ends on its hand-over question, which "
+                             f"replaces this bridge; remove the line")
+                continue
             for p in bridge_problems(line, cards[ref - 1] if 1 <= ref <= n else None):
                 found.append(f"bridge step {step} {side}: \"{line}\" {p}")
     return found
+
+
+def has_storyboard(lesson: Path) -> bool:
+    return (lesson / "storyboard.json").exists()
 
 
 LOAD_JS = r"""
@@ -247,7 +264,7 @@ def mismatches(lesson: Path) -> list[str]:
     entries = {e.get("step"): e for e in data.get("steps", [])}
     cards = card_texts(page)
     bridges = load_bridges(lesson)
-    found = bridges_problems(bridges, cards)
+    found = bridges_problems(bridges, cards, has_storyboard(lesson))
     if len(entries) != len(cards) or set(entries) != set(range(1, len(cards) + 1)):
         found.append(f"voice.json has steps {sorted(k for k in entries if k is not None)}, the page has {len(cards)}")
     for i, card in enumerate(cards, 1):
@@ -409,7 +426,7 @@ def make(lesson: Path, voice: str, speed: float, bitrate: str) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     bridges = load_bridges(lesson)
     if bridges:
-        bad = bridges_problems(bridges, card_texts(lesson / "page"))
+        bad = bridges_problems(bridges, card_texts(lesson / "page"), has_storyboard(lesson))
         if bad:
             for b in bad:
                 print(b)

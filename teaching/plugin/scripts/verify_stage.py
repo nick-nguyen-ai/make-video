@@ -221,6 +221,20 @@ def check_gates_json(r: Report, topic: Path, lesson: Path, names: list[str]) -> 
         r.add(was is True and now is True, f"gate {name}", "passed, and the evidence still says so" if was and now else hint)
 
 
+def storyboard_check(r: Report, lesson: Path) -> None:
+    """The storyboard is approved by a person and current (plan 14, part D). A lesson whose script was staged
+    before storyboards (no storyboard record in checks/grounding/stage.json, and no storyboard.json) keeps
+    its recorded gate as it is: it is not asked for one until its script is staged again."""
+    import storyboard
+    name = "storyboard approved by a person and current"
+    if not storyboard.required(lesson):
+        r.add(True, name, "not required: the script was staged before storyboards (checks/grounding/stage.json "
+                          "has no storyboard record); staging it again needs one")
+        return
+    ok, why = storyboard.approval(lesson)
+    r.add(ok, name, why)
+
+
 def check_write_script(r: Report, lesson: Path) -> None:
     import gates
     import teach
@@ -233,6 +247,7 @@ def check_write_script(r: Report, lesson: Path) -> None:
     style_file = forms.PLUGIN / "story-styles" / f"{script.get('story_style')}.yaml"
     if not exists(r, style_file, "story style"):
         return
+    storyboard_check(r, lesson)
     report = teach.read_json(lesson / "grounding-report.json") if (lesson / "grounding-report.json").exists() else {}
     if report.get("inputs") and report["inputs"] == teach.exact_inputs(lesson, script, bundle):
         # Same script, statements, style, plan and check code: the checks are deterministic, so the recorded
@@ -245,7 +260,7 @@ def check_write_script(r: Report, lesson: Path) -> None:
         import settle
         _, _, plan, qualifiers = settle.load(lesson)
         result = teach.check_script(script, bundle, yaml.safe_load(style_file.read_text(encoding="utf-8"))["checks"],
-                                    plan, qualifiers)
+                                    plan, qualifiers, **teach.storyboard_args(lesson))
         r.add(not result["problems"], "exact checks (run again now; run teach.py check-script to record them)",
               problems_line(result["problems"]) or f"{len(result['facts'])} numbers and names matched")
     current = script.get("built_from", {}).get("statements") == result.get("built_from", {}).get("statements")

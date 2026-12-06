@@ -55,7 +55,10 @@ that cannot be shown well goes back to skill `write-script`.
       ("no side is free"), it prints a `hint:` line: the parts next to that note's part on screen and
       the sides with nothing next to it. Try naming a clear side in the note's `"side"` first, then a
       full grid step (6 to 7) more room, or a place on the edge of the picture. Shortening helps only
-      when a shorter note fits the gap. Run the full `look.py L` once the audit passes.
+      when a shorter note fits the gap. A note on a lit part that overlaps the part's own highlight or
+      name tag on every side is the exception: make it one line, and keep one note on that part. A
+      note has no `dx` or `dy`. When you change a note's words, change the beat that shows it too:
+      the two must match word for word. Run the full `look.py L` once the audit passes.
    2. On a failed page check (Next, Back, Replay, Play all, theme toggle, every part reachable at
       1280x720, labels readable at 1280x720), fix the scene plan or report the engine fault, and go back
       to step 3. No checker answers these. `labels readable` fails when a step's smallest text is under
@@ -136,6 +139,12 @@ show the page as it ships.
    recalls the previous step and an `after` line that says what the next step covers; step 1 has no
    `before`, and the last step's `after` closes the lesson ("That's the end of this lesson."):
    `{"steps": [{"step": 1, "after": "..."}, {"step": 2, "before": "...", "after": "..."}]}`.
+   A lesson with a storyboard already links most of its steps on the card: a step that ends on its
+   hand-over question leads into the next, which opens by picking it up. Give that link no bridge: no
+   `after` on the step that ends on a question and no `before` on the step after it;
+   `page_voice.py` refuses them (`... ends on its hand-over question, which replaces this bridge;
+   remove the line`). A step that ends without a question keeps its bridges, and the last step keeps
+   its closing `after`. A lesson from before storyboards keeps every bridge.
    Write them with ONE fresh writer agent for the whole course (give it each step's title and card
    text; record its tokens). Rules, checked by `page_voice.py` before it speaks and again by
    `verify_stage`: one sentence of at most 25 words (aim for 15); no digits and no number words, not

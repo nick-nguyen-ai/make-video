@@ -583,10 +583,24 @@ def grounding_checks(i: int, step: dict, cited: dict[str, dict], common: set[str
 
 
 def check_script(script: dict, statements: dict, style: dict, plan: dict | None = None,
-                 qualifiers: list[str] | None = None) -> dict:
+                 qualifiers: list[str] | None = None, board: dict | None = None,
+                 board_required: bool = False, wording: str = "plain") -> dict:
     """Return {'problems': [...], 'warnings': [...], 'facts': [...], 'built_from': {...}}.
-    plan (settle.course_plan) checks course-meta sentences; qualifiers are the topic's scope phrases."""
+    plan (settle.course_plan) checks course-meta sentences; qualifiers are the topic's scope phrases.
+    board: the lesson's storyboard.json (plan 14, part D). board_required: the lesson needs one
+    (storyboard.required); then the script must match it, carry its reason line and end at least half of
+    the steps before the last on a hand-over question (storyboard.script_handover_problems)."""
     problems, warnings, facts = [], [], []
+    import storyboard
+    if board_required and board is None:
+        problems.append("storyboard: no storyboard.json; write it before the script (skill write-script, step 2)")
+    if board is not None:
+        problems += [f"storyboard: {p}" for p in storyboard.script_mismatches(board, script)
+                     + storyboard.script_handover_problems(script)]
+        problems += [f"storyboard: {p}" for p in
+                     storyboard.reason_problems("why", script.get("why"), storyboard.WORDS["why"])
+                     + storyboard.reason_problems("after_this_you_can", script.get("after_this_you_can"),
+                                                  storyboard.WORDS["after_this_you_can"])]
     common = common_words(statements)
     steps = script["steps"]
     lo, hi = style["steps"]
@@ -622,6 +636,16 @@ def check_script(script: dict, statements: dict, style: dict, plan: dict | None 
             if extra and (numbers_in(extra) or names_in(extra)):
                 problems.append(f"grounding: the {field} in step {i} carries a number or an exact name")
     lowered = [" ".join([step_text(s), s.get("illustration", ""), s.get("background", "")]).lower() for s in steps]
+    for i, step in enumerate(steps, 1):
+        # RULES.md rule 12: a term of the subject (listed in `terms`) is explained in a body sentence of its step,
+        # which cites the statement that defines it; a background line is general knowledge only (G6).
+        background = (step.get("background") or "").lower()
+        for term in script.get("terms", []):
+            if background and re.search(r"(?<![\w-])" + re.escape(term["term"].lower()) + r"(?![\w-])", background):
+                problems.append(f"story: the background in step {i} uses '{term['term']}', a term of the subject "
+                                f"(`terms`, step {term['step']}): explain it in a body sentence of step {term['step']} "
+                                f"that cites the statement defining it; a background line is general knowledge only. "
+                                f"If '{term['term']}' is general knowledge, take it out of `terms`")
     for term in script.get("terms", []):
         # A use starts at a word start: "turn" is not used inside "returns" (it is in "turns").
         term_use = re.compile(r"(?<![\w-])" + re.escape(term["term"].lower()))
@@ -635,9 +659,14 @@ def check_script(script: dict, statements: dict, style: dict, plan: dict | None 
             if cid in statements:
                 used[cid] = statements[cid]["revision"]
     import settle   # qualifiers kept, course-meta sentences backed by the course plan
-    classes = settle.classify(script, statements, plan, qualifiers)
+    classes = settle.classify(script, statements, plan, qualifiers, story=board is not None)
     for row in classes:
         problems += [f"grounding: step {row['step']} {p} in \"{row['text'][:70]}\"" for p in row["problems"]]
+    warnings += settle.title_qualifiers(script, statements, qualifiers)
+    # RULES.md rule 13: plain words are fine, the meaning is not changed; or the source's wording, when the
+    # topic's profile asks for it
+    problems += [f"grounding: {p}" for p in settle.wording_problems(classes, wording)]
+    warnings += settle.added_certainty(classes, statements)
     versions = sorted({statements[c]["source_version"] for c in used})
     built_from = {"statements": used, "source_versions": versions, "checked": today()}
     return {"problems": problems, "warnings": warnings, "facts": facts, "built_from": built_from,
@@ -656,6 +685,7 @@ def exact_inputs(lesson: Path, script: dict, statements: dict) -> dict:
     text = {k: v for k, v in script.items() if k != "built_from"}
     cited = sorted({c for st in script["steps"] for c in st.get("cites", [])}
                    | {c for q in script.get("check_questions", []) for c in q.get("cites", [])})
+    import storyboard
     _, _, plan, qualifiers = settle.load(lesson)
     style = PLUGIN / "story-styles" / f"{script.get('story_style')}.yaml"
     return {"script": sha_json(text),
@@ -663,7 +693,19 @@ def exact_inputs(lesson: Path, script: dict, statements: dict) -> dict:
             "common words": sha_json(sorted(common_words(statements))),
             "style": sha_json(style.read_text(encoding="utf-8") if style.exists() else ""),
             "course plan": sha_json(plan), "qualifiers": sha_json(qualifiers),
-            "check code": sha_json([(here / f).read_text(encoding="utf-8") for f in ("teach.py", "facts.py", "settle.py")])}
+            "storyboard": sha_json([storyboard.required(lesson), storyboard.load(lesson)]),
+            **({"wording": settle.wording(lesson)} if settle.wording(lesson) != "plain" else {}),
+            "check code": sha_json([(here / f).read_text(encoding="utf-8")
+                                    for f in ("teach.py", "facts.py", "settle.py", "storyboard.py")])}
+
+
+def storyboard_args(lesson: Path) -> dict:
+    """The lesson arguments of check_script as it stands: its storyboard (storyboard.required) and the topic's
+    `grounding.wording` (settle.wording)."""
+    import settle
+    import storyboard
+    return {"board": storyboard.load(lesson), "board_required": storyboard.required(lesson),
+            "wording": settle.wording(lesson)}
 
 
 def cmd_check_script(topic: Path, lesson: Path, styles_dir: Path) -> None:
@@ -672,14 +714,15 @@ def cmd_check_script(topic: Path, lesson: Path, styles_dir: Path) -> None:
     import settle
     _, _, plan, qualifiers = settle.load(lesson)
     statements = load_bundle(topic)["statements"]
-    result = check_script(script, statements, style["checks"], plan, qualifiers)
+    result = check_script(script, statements, style["checks"], plan, qualifiers, **storyboard_args(lesson))
     classes = result.pop("classes")
     report = lesson / "grounding-report.json"
     write_json(report, {"lesson": script["id"], "exact_checks": result,
                         "passed_exact": not result["problems"],
                         # what the result was computed from: verify_stage reads it while these are unchanged
                         "inputs": exact_inputs(lesson, script, statements),
-                        "sentences": {c: sum(r["class"] == c for r in classes) for c in ("settled", "course-meta", "judge")}})
+                        "sentences": {c: n for c in ("settled", "course-meta", "hand-over", "judge")
+                                      if (n := sum(r["class"] == c for r in classes)) or c != "hand-over"}})
     if result["problems"]:
         print("\n".join(result["problems"]))
         sys.exit(f"script gate (exact checks) failed: {len(result['problems'])} problems")
@@ -689,6 +732,32 @@ def cmd_check_script(topic: Path, lesson: Path, styles_dir: Path) -> None:
           f"{len(result['built_from']['statements'])} statements cited; warnings: {len(result['warnings'])}")
     for w in result["warnings"]:
         print("  warning:", w)
+
+def cmd_check_storyboard(topic: Path, lesson: Path, styles_dir: Path) -> None:
+    """The storyboard's script checks (storyboard.board_problems); on a pass, writes storyboard.md and prints
+    the exact `teach.py log` line that records a person's approval, and where the approval stands now."""
+    import storyboard
+    board = storyboard.load(lesson)
+    if board is None:
+        sys.exit(f"no {storyboard.path(lesson)}: write it first (skill write-script, step 2)")
+    problems = storyboard.check(lesson)
+    if problems:
+        print("\n".join(problems))
+        sys.exit(f"storyboard checks failed: {len(problems)} problems; storyboard.md not written")
+    statements = storyboard.topic_statements(lesson)
+    md = storyboard.write_md(lesson, board, str(storyboard.learner(lesson).get("who")), statements)
+    cites = {c for st in board["steps"] for c in st.get("cites") or []}
+    print(f"storyboard checks passed: {len(board['steps'])} steps, {len(cites)} statements cited; wrote {md}")
+    for w in storyboard.warnings(board, statements):
+        print("  warning:", w)
+    ok, why = storyboard.approval(lesson)
+    if ok:
+        print(f"storyboard approval: current ({why})")
+    else:
+        print(f"storyboard approval: not yet. STOP: send the person the text of {md} as your message, word "
+              "for word, and wait for their reply. Only when they reply \"Approve\", run, with their reply word "
+              f"for word and their name:\n  {storyboard.log_command(lesson, board)}")
+
 
 API_TOKEN = re.compile(r"@?[A-Za-z_][\w.]*\(\)|@[A-Za-z_][\w.]*|\b[A-Za-z]+_[A-Za-z_]+\b|\b[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)+\b")
 
@@ -1143,7 +1212,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("register", "bundle", "verify-apply", "freshness", "eval-prepare", "eval-score",
-                 "check-script", "check-scene", "check-scene-plan", "order", "log", "cast"):
+                 "check-storyboard", "check-script", "check-scene", "check-scene-plan", "order", "log", "cast"):
         s = sub.add_parser(name)
         s.add_argument("topic", type=Path)
         s.add_argument("--version")
@@ -1178,6 +1247,8 @@ def main() -> None:
         cmd_eval_prepare(a.topic)
     elif a.cmd == "eval-score":
         cmd_eval_score(a.topic, a.who)
+    elif a.cmd == "check-storyboard":
+        cmd_check_storyboard(a.topic, a.lesson, a.styles)
     elif a.cmd == "check-script":
         cmd_check_script(a.topic, a.lesson, a.styles)
     elif a.cmd == "check-scene":

@@ -149,3 +149,19 @@ Each part is done only when:
 
 - A searchable gallery of past frames. Set aside for the reason under "what is reused".
 - Patterns for subjects other than software systems. Wait for lessons in a second subject.
+
+## Decisions taken 2026-12-06
+
+Taken by an Opus delegate standing in for the owner, at the owner's request. The owner may overrule
+any of them.
+
+- **Carried-over visual answers (Part B):** yes, for answers about a single picture, recorded with
+  the run they came from. Everything is sent again when the cast, the look, the engine, the form or
+  the checker prompt changes.
+- **Diagonal lines (Part A):** a line between parts that share no row or column fails, unless the
+  scene plan marks it as deliberate with a reason.
+- **Cut:** the lesson arc template of Part D; the story styles of note 14 decide how a lesson opens
+  and closes.
+- **Postponed until Parts A and B are measured:** Part C (relationship units and their design
+  brief) and the cast layout helper.
+- **Still the owner's:** whether the kit was drawn in Claude Design.

@@ -20,6 +20,8 @@ def reader_view(d: dict) -> str:
     """The lesson as a first-time reader sees it: no citations, no answers."""
     view = [f"LESSON: {d['title']}", "", f"Before you start: {d.get('prerequisite', 'nothing')}", "",
             f"Opening question: {d['question']}", ""]
+    if d.get("why"):   # the reason line (plan 14, A1), when the lesson has one
+        view[-1:-1] = [f"Why: {d['why']}", f"After this you can: {d.get('after_this_you_can', '')}"]
     for i, step in enumerate(d["steps"], 1):
         view.append(f"Step {i}. {step['title']}")
         view += step["body"]
@@ -38,6 +40,9 @@ def grounding_pack(d: dict, statements: dict) -> dict:
     """Per step: the text, background, narration and the cited statements with their quotes."""
     pack = {"lesson": d["id"], "story_style": d["story_style"], "question": d["question"],
             "answer": d["answer"], "steps": []}
+    for k in ("why", "after_this_you_can"):   # the reason line (plan 14, A1), when the lesson has one
+        if d.get(k) is not None:
+            pack[k] = d[k]
     for i, step in enumerate(d["steps"], 1):
         cited = [{"id": c, "text": statements[c]["text"], "source_id": statements[c]["source_id"],
                   "heading": statements[c]["locator"]["heading"], "quote": statements[c]["locator"]["quote"]}

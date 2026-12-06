@@ -220,7 +220,9 @@ def classify_sentence(sentence: str, cited: list[dict], plan: dict | None, extra
     out = {"class": "judge", "problems": [], "statement": s["id"] if s else "", "cover": round(m["cover"], 2)}
     if s is None:
         return out
-    if m["cover"] >= DRAWN_COVER and m["matched"] >= DRAWN_MIN:
+    out["drawn"] = m["cover"] >= DRAWN_COVER and m["matched"] >= DRAWN_MIN
+    out["kept"] = round(m["clause_cover"], 2)   # share of the clause's words the sentence keeps, in order
+    if out["drawn"]:
         dropped = dropped_qualifiers(sentence, clause, m, extra_qualifiers)
         if dropped:
             out["problems"].append(f"qualifier: drops \"{', '.join(dropped)}\" from {s['id']} (\"{clause[:90]}\")")
@@ -233,27 +235,79 @@ def classify_sentence(sentence: str, cited: list[dict], plan: dict | None, extra
     return out
 
 
+TITLE_MIN = 2   # a step title is "drawn from" a clause when it keeps at least this many of its words in order,
+# not counting these small words
+TITLE_SMALL = FILLER | set("is are be was for of to in on at by with or as".split())
+
+
+def title_qualifiers(script: dict, statements: dict, extra_qualifiers: list[str] | None = None) -> list[str]:
+    """A step title is a short label, so the sentence rule (DRAWN_MIN matched words) rarely reaches it. A title
+    that keeps TITLE_MIN or more words of a cited statement's clause, near a qualifier of that clause it does
+    not keep, may claim more than the statement (form question G4). Advisory: a label may leave a condition to
+    the step's body."""
+    out = []
+    for i, step in enumerate(script.get("steps", []), 1):
+        title = step.get("title", "")
+        seen = set()
+        for s in (statement_view(statements[c]) for c in step.get("cites", []) if c in statements):
+            for clause in clauses(s):
+                m = match(title, clause)
+                kept = [w for k, w in enumerate(m["a"]) if w not in m["extra_words"] and w not in TITLE_SMALL]
+                if len(kept) < TITLE_MIN:
+                    continue
+                for q in dropped_qualifiers(title, clause, m, extra_qualifiers or []):
+                    if (s["id"], q) not in seen:
+                        seen.add((s["id"], q))
+                        out.append(f"step {i} title \"{title}\" may drop \"{q}\" from {s['id']} (\"{clause[:80]}\"); "
+                                   "keep it in the title, or word the title so it claims no more (G4)")
+    return out
+
+
 def statement_view(s: dict) -> dict:
     return {"id": s["id"], "text": s["text"], "quote": s.get("locator", {}).get("quote", s.get("quote", ""))}
 
 
 def lesson_units(script: dict) -> list[dict]:
-    """The sentence units, in the order and with the ids forms.py gives them (step.n)."""
+    """The sentence units, in the order and with the ids forms.py gives them (step.n). The last sentence
+    of a step's body is marked `last_body` (where a hand-over question stands)."""
     out = []
     for i, step in enumerate(script["steps"], 1):
         texts = [step["title"]] + step["body"] + ([step["note"]["text"]] if step.get("note") else [])
+        body_count = sum(len(sentences(p)) for p in step["body"])
+        last = len(sentences(step["title"])) + body_count
         n = 0
         for t in texts:
             for sentence in sentences(t):
                 n += 1
-                out.append({"id": f"{i}.{n}", "step": i, "text": sentence, "cites": step.get("cites", [])})
+                out.append({"id": f"{i}.{n}", "step": i, "text": sentence, "cites": step.get("cites", []),
+                            **({"last_body": True} if body_count and n == last else {})})
     return out
 
 
-def classify(script: dict, statements: dict, plan: dict | None, extra_qualifiers: list[str] | None = None) -> list[dict]:
+def handover_row(u: dict, step: dict, cited: list[dict]) -> dict:
+    """A hand-over question (plan 14, A3): in a lesson with a storyboard, the last body sentence of a step
+    before the last, when it is a question. It states no fact, so no checker reads it as one; the script
+    holds it to the question rules (storyboard.question_problems) against the rest of the step and its cited
+    statements, and the step after it is asked whether it picks the question up (G13)."""
+    import storyboard
+    said = [s for p in step["body"] for s in sentences(p)][:-1]
+    own = " ".join([step.get("title", "")] + said)
+    return {"class": "hand-over", "statement": "",
+            "problems": [f"hand-over question {p}" for p in storyboard.question_problems(u["text"], cited, own)]}
+
+
+def classify(script: dict, statements: dict, plan: dict | None, extra_qualifiers: list[str] | None = None,
+             story: bool = False) -> list[dict]:
+    """story: the lesson has a storyboard. Then the last body sentence of a step before the last is class
+    `hand-over` when it ends in a question mark; any other sentence, a question or not, is classed as
+    before."""
     rows = []
+    last_step = len(script["steps"])
     for u in lesson_units(script):
         cited = [statement_view(statements[c]) for c in u["cites"] if c in statements]
+        if story and u.get("last_body") and u["step"] < last_step and u["text"].rstrip().endswith("?"):
+            rows.append({**u, **handover_row(u, script["steps"][u["step"] - 1], cited)})
+            continue
         rows.append({**u, **classify_sentence(u["text"], cited, plan, extra_qualifiers or [])})
     for i, step in enumerate(script["steps"], 1):   # narration: only its course-meta sentences are classed
         for sentence in sentences(step.get("narration") or ""):
@@ -282,6 +336,10 @@ def fingerprints(pack: dict, extra_prints: dict | None = None) -> dict[str, str]
     cited statements with their text and quote, so a changed statement changes the print too."""
     out = {}
     steps = pack["steps"]
+    # A storyboard lesson (its pack has the reason line) asks of every step but the first how it follows the
+    # step before (G13 hand-over and pick-up, G14 the example moves): that step's words are in its print too.
+    story = pack.get("why") is not None
+    by_step = {st["step"]: st for st in steps}
     for st in steps:
         i, cp = st["step"], cited_print(st.get("cited", []))
         texts = [st["title"]] + st["body"] + ([st["note"]["text"]] if st.get("note") else [])
@@ -290,16 +348,77 @@ def fingerprints(pack: dict, extra_prints: dict | None = None) -> dict[str, str]
             for sentence in sentences(t):
                 n += 1
                 out[f"{i}.{n}"] = sha(["sentence", norm_sentence(sentence), cp])
-        out[f"step {i}"] = sha(["step", [norm_sentence(t) for t in texts], norm_sentence(st.get("background") or ""),
-                                norm_sentence(strip_meta(st.get("narration")) or ""), cp])
+        step = ["step", [norm_sentence(t) for t in texts], norm_sentence(st.get("background") or ""),
+                norm_sentence(strip_meta(st.get("narration")) or ""), cp]
+        if story and i > 1:
+            prev = by_step.get(i - 1)
+            step.append([norm_sentence(t) for t in [prev["title"]] + prev["body"]] if prev else None)
+        out[f"step {i}"] = sha(step)
     last = steps[-1] if steps else {}
-    out["lesson"] = sha(["lesson", norm_sentence(pack.get("question", "")), [norm_sentence(s["title"]) for s in steps],
-                         [norm_sentence(t) for t in ([last.get("title", "")] + last.get("body", []))],
-                         extra_prints or {}])
+    lesson = ["lesson", norm_sentence(pack.get("question", "")), [norm_sentence(s["title"]) for s in steps],
+              [norm_sentence(t) for t in ([last.get("title", "")] + last.get("body", []))], extra_prints or {}]
+    if story:   # the reason line (G15)
+        lesson += [norm_sentence(pack.get("why", "")), norm_sentence(pack.get("after_this_you_can", ""))]
+    out["lesson"] = sha(lesson)
     return out
 
 
 # ---------- command line ----------
+
+WORDINGS = ("plain", "source")
+# Words that make a claim more certain or wider. A sentence that adds one that no statement its step cites
+# says may state more than the statement (form G3, RULES.md rule 13): an advisory line before any checker.
+CERTAINTY = re.compile(r"\b(always|never|must|cannot|can't|impossible|only|every|nothing|guarantees?|guaranteed|"
+                       r"certainly|definitely)\b", re.I)
+
+
+def profile_of(lesson: Path) -> dict:
+    topic = next(p for p in [lesson.resolve(), *lesson.resolve().parents] if (p / "topic.yaml").exists())
+    profile = topic / "profile.yaml"
+    if not profile.exists():
+        return {}
+    import yaml
+    return yaml.safe_load(profile.read_text(encoding="utf-8")) or {}
+
+
+def wording(lesson: Path) -> str:
+    """`grounding.wording` in the topic's profile (RULES.md rule 13): "plain" (the default) lets a sentence say
+    its cited statement in plain words for the learner; "source" keeps the source's wording (policy or
+    regulation text)."""
+    value = str((profile_of(lesson).get("grounding") or {}).get("wording") or "plain").strip().lower()
+    if value not in WORDINGS:
+        raise SystemExit(f"profile.yaml: grounding.wording is \"{value}\"; it is one of {', '.join(WORDINGS)}")
+    return value
+
+
+def wording_problems(rows: list[dict], how: str) -> list[str]:
+    """With `grounding.wording: source`, a sentence drawn from a clause of a cited statement (the qualifier
+    rule's reach) must keep that clause's own words: at least SETTLED_CLAUSE of them, in order. Words it adds
+    around them (the example) are judged as always (G2, G3). A sentence drawn from no clause (the example, a
+    link) goes to the checker, which is told the topic keeps the source's wording (G3)."""
+    if how != "source":
+        return []
+    return [f"step {r['step']} says {r['statement']} in other words in \"{r['text'][:70]}\"; this topic keeps the "
+            f"source's wording (profile.yaml grounding.wording: source): use the statement's own words"
+            for r in rows if r.get("class") == "judge" and r.get("drawn") and not r["problems"]
+            and r.get("kept", 0) < SETTLED_CLAUSE]
+
+
+def added_certainty(rows: list[dict], statements: dict) -> list[str]:
+    """Advisory: a judged sentence that uses a word of CERTAINTY that no statement its step cites uses."""
+    out = []
+    for r in rows:
+        if r.get("class") != "judge" or not r.get("cites"):
+            continue
+        support = " ".join(statements[c]["text"] + " " + statements[c]["locator"]["quote"]
+                           for c in r["cites"] if c in statements).lower()
+        added = sorted({w.lower() for w in CERTAINTY.findall(r["text"])
+                        if not re.search(r"\b" + re.escape(w.lower()) + r"\b", support)})
+        if added:
+            out.append(f"step {r['step']} \"{r['text'][:70]}\" says {', '.join(repr(w) for w in added)}, which no "
+                       "statement the step cites says: a plain restatement says the same, no stronger (G3)")
+    return out
+
 
 def load(lesson: Path) -> tuple[dict, dict, dict, list[str]]:
     import teach
@@ -315,8 +434,9 @@ def load(lesson: Path) -> tuple[dict, dict, dict, list[str]]:
 
 
 def run(lesson: Path) -> list[dict]:
+    import storyboard
     script, statements, plan, extra = load(lesson)
-    return classify(script, statements, plan, extra)
+    return classify(script, statements, plan, extra, story=storyboard.load(lesson) is not None)
 
 
 def main() -> int:
@@ -332,10 +452,11 @@ def main() -> int:
             print(f"{r['id']:>18} {r['class']:<11} {r['text'][:80]}")
             for p in r["problems"]:
                 print(f"{'':>18} FAIL {p}")
-    count = {c: sum(r["class"] == c for r in rows) for c in ("settled", "course-meta", "judge")}
+    count = {c: sum(r["class"] == c for r in rows) for c in ("settled", "course-meta", "hand-over", "judge")}
     bad = [p for r in rows for p in r["problems"]]
     print(f"settle {a.lesson}: {count['settled']} settled, {count['course-meta']} course-meta, "
-          f"{count['judge']} need judgement; {'PASS' if not bad else f'FAIL ({len(bad)} script failures)'}")
+          + (f"{count['hand-over']} hand-over, " if count["hand-over"] else "")
+          + f"{count['judge']} need judgement; {'PASS' if not bad else f'FAIL ({len(bad)} script failures)'}")
     return 0 if not bad else 1
 
 

@@ -1,0 +1,95 @@
+{
+  "id": "01-running-an-agent",
+  "title": "What happens when you run an agent",
+  "question": "What happens between asking an agent a question and reading its answer?",
+  "story_style": "walkthrough",
+  "style_reason": "The lesson follows one run of an agent, from the question to the answer, through a finished system.",
+  "why": "Your program will ask a language model for answers, and this lesson shows the path a question takes there and back.",
+  "after_this_you_can": "Trace an agent run from the question your program sends to the answer it reads.",
+  "carried_example": "dice game",
+  "own_parts": ["instructions"],
+  "steps": [
+    {
+      "title": "A question for a model",
+      "idea": "A program has a question for a language model and nothing to carry it.",
+      "plain": "A player in a dice game waits while the program needs a language model to judge the guess, but nothing carries the question yet.",
+      "picture": {"on_screen": ["program", "model"], "new": ["program", "model"], "moves": ""},
+      "example": "A player has made a guess in the dice game and waits for a verdict.",
+      "handover": "What could carry the question?",
+      "illustration": false,
+      "cites": []
+    },
+    {
+      "title": "Meet the agent",
+      "idea": "An agent is the interface to the model: a container of components.",
+      "plain": "An agent appears between the program and the model, and the voice explains it is the way in to the model.",
+      "picture": {"on_screen": ["program", "agent", "model"], "new": ["agent"], "moves": ""},
+      "example": "The dice game gets an empty agent to fill.",
+      "handover": "What goes in the agent first?",
+      "illustration": false,
+      "cites": ["agent-008", "agent-001", "agent-002"]
+    },
+    {
+      "title": "Instructions set the rules",
+      "idea": "Instructions, written by the developer, tell the model how to behave.",
+      "plain": "Instructions written by the developer go into the agent, telling the model how to judge a guess.",
+      "picture": {"on_screen": ["program", "agent", "model", "instructions"], "new": ["instructions"], "moves": ""},
+      "example": "The dice game puts in instructions on how to judge a guess.",
+      "handover": "Which model will read these instructions?",
+      "illustration": false,
+      "cites": ["instructions-001", "instructions-002"]
+    },
+    {
+      "title": "Choose a model",
+      "idea": "The model is optional on the agent and swappable with a string.",
+      "plain": "The program picks which model the agent talks to, using a short name it can swap later.",
+      "picture": {"on_screen": ["program", "agent", "model", "instructions"], "new": [], "moves": ""},
+      "example": "The dice game names its model with a string.",
+      "handover": "What happens when the dice game runs the agent?",
+      "illustration": false,
+      "cites": ["agent-005", "agent-006"]
+    },
+    {
+      "title": "Run the agent",
+      "idea": "Running an agent is a conversation with the model until a final response.",
+      "plain": "The program runs the agent with the player's message, and the agent and the model start a conversation.",
+      "picture": {"on_screen": ["program", "agent", "model", "instructions", "messages"], "new": ["messages"],
+                  "moves": "run_sync() from the dice game to the agent, then prompts and message to the model"},
+      "example": "The dice game calls run_sync() with the player's message.",
+      "handover": "When does the conversation stop?",
+      "illustration": false,
+      "cites": ["agent-run-003", "agent-run-005", "tool-call-loop-001"]
+    },
+    {
+      "title": "The run ends",
+      "idea": "With no output type, a plain text response is the output and ends the run.",
+      "plain": "The model replies in plain text, and that reply ends the run.",
+      "picture": {"on_screen": ["program", "agent", "model", "instructions", "messages"], "new": [],
+                  "moves": "plain text from the model to the agent"},
+      "example": "The dice game's run ends when the model's plain text reply arrives.",
+      "handover": "",
+      "illustration": false,
+      "cites": ["agent-run-009", "agent-004", "structured-output-003", "agent-run-010"]
+    },
+    {
+      "title": "Read the answer",
+      "idea": "The run hands back a result whose output is the answer.",
+      "plain": "The answer travels back to the program, which reads it and shows it to the player.",
+      "picture": {"on_screen": ["program", "agent", "model", "instructions", "messages"], "new": [],
+                  "moves": "the result from the agent to the dice game"},
+      "example": "The dice game reads the result's output and shows it to the player.",
+      "handover": "How long can a run go on?",
+      "illustration": false,
+      "cites": ["agent-run-004", "agent-run-011"]
+    },
+    {
+      "title": "How long can a run be?",
+      "idea": "A run has no message limit but a default limit on requests.",
+      "plain": "Requests and replies loop between the agent and the model while the voice explains that a request limit guards every run.",
+      "picture": {"on_screen": ["program", "agent", "model", "instructions", "messages"], "new": [],
+                  "moves": "requests and responses loop between the agent and the model"},
+      "example": "The dice game's run turns out to be a whole conversation, from message to output.",
+      "cites": ["agent-run-006", "usage-limits-004", "usage-limits-006"]
+    }
+  ]
+}

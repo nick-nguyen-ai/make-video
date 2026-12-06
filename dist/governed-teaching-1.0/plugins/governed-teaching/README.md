@@ -113,7 +113,7 @@ on the checklist. Samples live in `samples/<story-style>/`, one finished lesson 
 
 ## In this folder
 
-- `RULES.md` - the rules every stage follows, how to start a checker, and the four cases that need a person.
+- `RULES.md` - the rules every stage follows, how to start a checker, and the five cases that need a person.
 - `FIELD-NOTES.md` - what went wrong during the pilot and the rule that prevents it. Read it first.
 - `checklists/` - one checklist per gate: its script checks and its checker form.
 - `story-styles/` - the story styles, one file each.

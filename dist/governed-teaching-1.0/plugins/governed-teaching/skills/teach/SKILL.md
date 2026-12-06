@@ -37,7 +37,7 @@ gate's last line ends `: PASS`.
 | 1 | `ingest` | every size | `ingest T` | no new source version was given |
 | 2 | `evaluate` | every size | `evaluate T` | always skip then |
 | 3 | `plan-course` | lesson, course | `plan-course T/courses/<course>` | always skip then |
-| 4 | `write-script` | every lesson or note, in course order | `write-script <lesson>` | never skip; run the gate |
+| 4 | `write-script` | every lesson or note, in course order: first its storyboard (approved by a person), then its script | `write-script <lesson>` | never skip; run the gate |
 | 5 | `plan-scenes` | form page or video | `plan-scenes <lesson>` | form is written |
 | 6 | `build` | form page or video | `build <lesson>` | form is written |
 | 7 | `publish` | every size | `publish T` | never |
@@ -50,8 +50,9 @@ when a source changes.
 - **Note**: story style `note`, folder `T/notes/<slug>/`, no course plan, stages 1, 2, 4, 7
   (`gates.py --kind note`). The site publishes notes in written form only.
 - **Lesson**: a course folder with one lesson.
-- **Course**: the course plan first, then every script through stage 4, and only then scenes and pages
-  (note 27). Run `packs.py` once over all lessons in order.
+- **Course**: the course plan first; then the storyboard of every lesson (skill `write-script`, steps
+  1 to 3), sent to the person in one message and approved (step 4); then every script through stage
+  4; and only then scenes and pages (note 27). Run `packs.py` once over all lessons in order.
 - **Video**: the page path, then narration and video as in skill `build`.
 
 ## Where the run stops
@@ -59,18 +60,26 @@ when a source changes.
 The run keeps going between stages and stops only when:
 
 1. a question set needs approval (case 1);
-2. the source has a gap or conflict to decide (case 2);
-3. a stage's done gate still fails after its two checker rounds (case 3, rule 6; the open items are in `_review/<target>-open.md`);
-4. a published lesson is to be withdrawn (case 4);
-5. in review mode, after every stage's done gate prints PASS, until a person passes it;
-6. a step cannot run as written: a missing script, a missing sample, a render that needs the network,
+2. a storyboard needs approval (case 5), in both modes: when `teach.py check-storyboard` prints
+   `storyboard checks passed` and `storyboard approval: not yet. STOP: send the person the text of ...`,
+   stop and paste the whole text of `L/storyboard.md` into the conversation as your message to the
+   person (for a course, every lesson's text in one message). Write no script and start no checker
+   until they reply "Approve" and the approval is logged with their reply word for word and their name
+   (skill `write-script`, step 4). Again whenever a storyboard changes after their approval. Also stop
+   and ask the person when `T/profile.yaml` does not say who the learner is or what they need the
+   topic for (`learner.who`, `learner.goal`): never guess them;
+3. the source has a gap or conflict to decide (case 2);
+4. a stage's done gate still fails after its two checker rounds (case 3, rule 6; the open items are in `_review/<target>-open.md`); a newer form version starts a fresh budget by itself (`form changed (version X to Y)`), and a checker line that asks to split, merge or move a step of an approved storyboard is the person's to decide (rule 11);
+5. a published lesson is to be withdrawn (case 4);
+6. in review mode, after every stage's done gate prints PASS, until a person passes it;
+7. a step cannot run as written: a missing script, a missing sample, a render that needs the network,
    a look with no components, a checker that cannot open images. Report it; do not work around it.
 
 At each stop, say which stage, the exact `verify_stage` lines that failed, and what decision is needed.
 
 ## What to tell the person at the end
 
-The last line of every done gate that ran; the isolation test numbers with raw counts; verified and
+The last line of every done gate that ran; who approved each storyboard; the isolation test numbers with raw counts; verified and
 rejected statements; every advisory problem left; what was not checked (`could_not_do`, missing
 samples); every decision you took that belongs to the approver; what is held (for example a video
 nobody has listened to); the files written.

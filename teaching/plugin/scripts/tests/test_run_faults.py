@@ -88,7 +88,9 @@ def test_a_dispute_staging_that_crashes_leaves_run_one_as_it_was(ws, monkeypatch
 
 def test_the_reader_prompt_names_the_level_from_the_profile(ws):
     _, topic, lesson = ws
-    (topic / "profile.yaml").write_text("learner:\n  level: intermediate\n", encoding="utf-8")
+    from test_quality import LEARNER   # the storyboard is checked against who the learner is and why
+    (topic / "profile.yaml").write_text(f"learner:\n  level: intermediate\n  who: {LEARNER['who']}\n"
+                                        f"  goal: {LEARNER['goal']}\n", encoding="utf-8")
     import packs
     packs.build(topic, [lesson])
     assert forms.cmd_stage("reader", lesson, None) == 0
@@ -235,3 +237,17 @@ def test_a_cost_json_written_before_staging_numbers_still_records(ws):
     teach.write_json(stage_file, stage)
     forms.cmd_tokens("grounding", lesson, 1, 500, False)
     assert teach.read_json(path)["forms"]["grounding"]["rounds"][-1]["runs"]["run-1"]["tokens"] == 500
+
+
+# ---------- 7. the round line says when the count started again ----------
+
+def test_the_round_line_says_when_the_count_started_again_after_a_pass(ws, capsys):
+    _, _, lesson = ws
+    assert forms.cmd_stage("grounding", lesson, None) == 0
+    out = capsys.readouterr().out
+    assert "round 1 of 2" in out and "uses one round of the budget" in out and "started again" not in out
+    assert answer_runs("grounding", lesson, {}) == 0                         # round 1 passes
+    change_a_sentence(lesson)
+    assert forms.cmd_stage("grounding", lesson, None) == 0
+    out = capsys.readouterr().out
+    assert "round 1 of 2" in out and "The count started again after the last PASS or a budget reset" in out

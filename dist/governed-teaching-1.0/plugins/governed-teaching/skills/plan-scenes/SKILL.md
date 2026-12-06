@@ -11,7 +11,11 @@ workspace folder. `L` is the lesson folder.
 The scene plan serves the script and never changes its wording. A step that cannot be shown well
 goes back to skill `write-script`.
 
-- Inputs: `L/script.json` with `verify_stage.py write-script L` printing PASS; the course plan (look);
+- Inputs: `L/script.json` with `verify_stage.py write-script L` printing PASS, which includes
+  `PASS storyboard approved by a person and current` (do not start this skill before a person has
+  approved the storyboard; `forms.py stage scene` refuses with `script: storyboard: ...` until then);
+  `L/storyboard.json` (`picture` of each step: the parts, what is new and what moves, in the story the
+  person approved: plan from it); the course plan (look);
   the course cast `C/cast.json` (id, label, component and place of every recurring thing; skill
   `plan-course`); the sample `../../samples/<style>/scene-plan.json`.
 - Outputs: `L/scene-plan.json` (builder); `scene_plan_checks` in `L/grounding-report.json` (script);
@@ -66,12 +70,23 @@ goes back to skill `write-script`.
          or give the connection `"bend": "x"` or `"y"` to turn its corner the other way. Keep packet labels
          short: the audit prints an ADVISORY with the label's width and the line's length when a label is
          longer than its line. It does not fail, but read it and look at that step's picture.
-      5. **`unlinked` is rare.** A step where two or more parts are lit (status `active`, `ok` or
+      5. **Two parts a cited statement joins, and no clear path.** If the straight path and both bends
+         (`"bend": "x"`, `"bend": "y"`) all run through a third part, the places are wrong for this
+         lesson. Do not leave the two unlinked for that reason, and do not drop a part. Move one of
+         the two in `C/cast.json` (skill `plan-course`, step 4) so they share a row or a column with
+         nothing between them, run `teach.py cast C`, match every scene plan, and run again the checks
+         the gates call stale. If no free place gives a clear path, stop and tell the user which two
+         parts and why. Two parts that no cited statement joins need no line.
+      6. **`unlinked` is rare.** A step where two or more parts are lit (status `active`, `ok` or
          `error`) needs a line among its parts; if none may be drawn (nothing cited joins them), say why
          in that step's `"unlinked"`. The plan-level `"unlinked"` (no line in the whole lesson) is only
          for a lesson that shows no two parts any cited statement joins; it cannot stand beside a line.
    6. **Notes are labels.** At most 2 notes a step, each at most 2 lines and 10 words (`\n` breaks the
       line). Most steps need one. The card and the voice say the sentence; the note points at a part.
+      A lit part (status `active`, `ok` or `error`) has less room around it, because its highlight
+      and its name tag take space: give a lit part at most one note, on one line. A note takes only
+      `on`, `text`, `tone` and `side`; there is no `dx` or `dy` in a scene plan. A step with nothing
+      short to point at may have no note and a `focus` beat instead.
    7. **Summary table and learn list.** A course lesson shows both: `page.table` (one row per idea, each
       step lights its `row` with short `values`) and `page.learn` (one entry per check question). A
       note or intro needs neither. A `code_panel` is optional: only when the cited statements show code.

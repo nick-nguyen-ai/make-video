@@ -303,6 +303,10 @@ def main() -> int:
     code, audit = run([sys.executable, str(eng / "build.py"), str(page), "--check-only"])
     warnings = [line for line in audit.splitlines() if line.startswith("warning:")]
     audit_ok = code == 0 and "lesson OK" in audit and "no overlaps" in audit and not warnings
+    # The engine's hint is written for a hand-made lesson.js; a scene plan's note takes only a side.
+    audit = audit.replace("try another side, or dx / dy",
+                          "try another side, or shorten the note to one line, or give its part more room "
+                          "(a scene plan's note has no dx / dy)")
     print(audit)
     if code == 0:   # the line rules read the lesson as the engine does; they run once lesson.js is valid
         lines_ok, line_rows = line_checks(page)

@@ -42,6 +42,8 @@ def make_topic(root: Path) -> Path:
     topic = root / "t"
     (topic / "sources" / "snapshots" / "docs-x").mkdir(parents=True)
     (topic / "topic.yaml").write_text("title: t\n", encoding="utf-8")
+    (topic / "profile.yaml").write_text(f"learner:\n  who: {LEARNER['who']}\n  goal: {LEARNER['goal']}\n",
+                                        encoding="utf-8")
     (topic / "sources" / "snapshots" / "docs-x" / "v1.md").write_text(
         "# Agents\n\n" + "\n\n".join(QUOTES.values()) + "\n", encoding="utf-8")
     (topic / "knowledge").mkdir()
@@ -53,20 +55,69 @@ def make_topic(root: Path) -> Path:
     lesson.mkdir(parents=True)
     teach.write_json(course / "course.json", {"title": "C", "summary": "S", "level": "Beginner", "version": "1.0",
                                               "lessons": ["01-first"]})
-    steps = [{"title": "A dice game", "body": ["A player has made a guess in the dice game."], "cites": []},
+    steps = [{"title": "A dice game", "body": ["A player has made a guess in the dice game.", HANDOVERS[0]], "cites": []},
              {"title": "Choose a model", "body": ["An agent can have an optional default LLM model. "
-                                                  "The dice game names its model."], "cites": ["agent-005"]},
+                                                  "The dice game names its model.", HANDOVERS[1]], "cites": ["agent-005"]},
              {"title": "Send the prompts", "body": ["The agent sends the prompts to the LLM, including the "
-                                                    "user's message. The dice game waits."], "cites": ["loop-001"]},
-             {"title": "Retries", "body": ["The default retry count is 1 in the dice game."], "cites": ["retry-003"]},
+                                                    "user's message. The dice game waits.", HANDOVERS[2]], "cites": ["loop-001"]},
+             {"title": "Retries", "body": ["The default retry count is 1 in the dice game.", HANDOVERS[3]], "cites": ["retry-003"]},
              {"title": "The answer", "body": ["The dice game shows the answer."], "cites": []}]
     teach.write_json(lesson / "script.json", {
         "id": "01-first", "title": "First", "question": "How does the dice game get an answer?",
         "answer": "The agent asks the model.", "level": "beginner", "story_style": "walkthrough",
+        "why": REASON["why"], "after_this_you_can": REASON["after_this_you_can"],
         "prerequisite": "You can read Python.", "assumed_terms": ["Python"], "carried_example": ["dice game"],
         "terms": [], "steps": steps,
         "check_questions": [{"q": "What is the default retry count?", "a": "1", "cites": ["retry-003"]}]})
+    write_storyboard(lesson)
+    approve_storyboard(lesson)
     return topic
+
+
+# The storyboard of make_topic's lesson (plan 14, part D): the same steps, titles and citations as its script,
+# and the hand-over question each step but the last ends on (A3), with the reason line (A1).
+HANDOVERS = ["How does the dice game reach a model?", "What travels to the model?",
+             "What if the dice game asks again?", "What does the player see?"]
+LEARNER = {"who": "Branch staff and team leaders, not engineers",
+           "goal": "Know what happens when the bank's assistant answers a customer"}
+REASON = {"why": "Your program will ask a model for answers.",
+          "after_this_you_can": "Follow the dice game from a guess to its answer."}
+
+
+def storyboard_of(script: dict) -> dict:
+    on, steps = [], []
+    parts = [["program"], ["agent", "model"], ["messages"], [], []]
+    for i, st in enumerate(script["steps"]):
+        on = on + parts[i]
+        steps.append({"title": st["title"], "idea": f"the idea of step {i + 1}",
+                      "plain": f"The learner sees step {i + 1} of the dice game.",
+                      "picture": {"on_screen": list(on), "new": parts[i], "moves": ""},
+                      "example": "The dice game moves on.", "illustration": False, "cites": list(st.get("cites", [])),
+                      **({"handover": HANDOVERS[i]} if i < len(script["steps"]) - 1 else {})})
+    return {"id": script["id"], "title": script["title"], "question": script["question"],
+            "story_style": script["story_style"],
+            "style_reason": "One run, followed from the question to the answer.", **REASON,
+            "carried_example": "dice game", "steps": steps}
+
+
+def write_storyboard(lesson: Path, board: dict | None = None) -> dict:
+    """storyboard.json and its storyboard.md, as teach.py check-storyboard writes them."""
+    import storyboard
+    board = board or storyboard_of(teach.read_json(lesson / "script.json"))
+    teach.write_json(lesson / "storyboard.json", board)
+    storyboard.write_md(lesson, board, LEARNER["who"])
+    return board
+
+
+def approve_storyboard(lesson: Path, who: str = "Test Approver", reply: str = "Approve") -> None:
+    """The person's approval, recorded as the skill says: teach.py log with their reply word for word and
+    the fingerprint line."""
+    import storyboard
+    board = storyboard.load(lesson)
+    teach.changelog(storyboard.approval_folder(lesson), storyboard.APPROVED + lesson.name,
+                    [storyboard.REPLY_LINE + reply, storyboard.FINGERPRINT_LINE + storyboard.fingerprint(board),
+                     storyboard.MESSAGE_LINE + storyboard.message_fingerprint(
+                         storyboard.md_path(lesson).read_text(encoding="utf-8"))], who)
 
 
 @pytest.fixture
@@ -210,7 +261,7 @@ def test_clean_runs_pass_and_feed_gates(ws):
 def test_grounding_form_v4_makes_a_plain_join_advisory():
     form = forms.get_form("grounding")
     q = {x["id"]: x for x in form["questions"]}
-    assert form["version"] == 4
+    assert form["version"] == 7   # versions 5 to 7 (plan 14) kept G2 and G12 as version 4 made them
     assert (q["G2"]["severity"], q["G12"]["severity"], q["G12"]["scope"]) == ("blocking", "advisory", "sentence")
     assert forms.condition(q["G12"]) == ("G2", "yes")
     approved = "The default retry count is 1, but it can be changed for the whole agent or for a specific tool."
