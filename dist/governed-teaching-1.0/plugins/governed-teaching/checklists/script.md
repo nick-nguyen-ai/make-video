@@ -1,6 +1,6 @@
 # Checklist: script gate (skill `write-script`)
 
-Version 7. Done means `verify_stage.py write-script <lesson>` prints PASS.
+Version 8. Done means `verify_stage.py write-script <lesson>` prints PASS.
 
 ## Script checks (exact; all run before any checker starts)
 
@@ -15,7 +15,7 @@ its recorded gate; staging it again needs a storyboard (`storyboard.py`, `requir
 
 | # | Rule | Script |
 |---|---|---|
-| 0a | The storyboard (`storyboard.json`, written before the script) passes its checks: the topic profile says who the learner is and what they need the topic for (`learner.who`, `learner.goal`; when either is empty the builder asks the person, never guesses), every field, one line each, the style's step count and title length, a `plain` line per step for the person (one sentence, at most 25 words, no backticks, no statement or part id), `illustration` true or false, the carried example in every step's example line, cited statements Verified and Current, a hand-over question on at least half of the steps before the last, rounded up, and none on the last (one sentence ending in a question mark, at most 15 words, no number, no exact name its step does not cite, no capitalised word that is not in its step or the step's cited statements), no `pattern` (not built yet), and in a course every part on screen is in the cast or in `own_parts`, arrives in `new` and stays to the end | `teach.py check-storyboard` |
+| 0a | The storyboard (`storyboard.json`, written before the script) passes its checks: the topic profile says who the learner is and what they need the topic for (`learner.who`, `learner.goal`; when either is empty the builder asks the person, never guesses), every field, one line each, the style's step count and title length, a `plain` line per step for the person (one sentence, at most 25 words, no backticks, no statement or part id), `illustration` true or false, an example line per step naming the carried example (after step 1 it may be empty: nothing happens to the example there), cited statements Verified and Current, a hand-over question on at least half of the steps before the last, rounded up, and none on the last (one sentence ending in a question mark, at most 15 words, no number, no exact name its step does not cite, no capitalised word that is not in its step or the step's cited statements), no `pattern` (not built yet), and in a course every part on screen is in the cast or in `own_parts`, arrives in `new` and stays to the end | `teach.py check-storyboard` |
 | 0b | A person approved the storyboard: the newest `Storyboard approved: <id>` entry in the course changelog (the topic changelog for a note) is by a person, carries their reply word for word (`reply: ...`, saying Approve) and the fingerprint of the current `storyboard.json`, and `storyboard.md` is what the script writes now from it and the profile. A change to the storyboard after the approval makes it stale | `forms.py stage`, `verify_stage.py` |
 | 0c | The script tells the approved story: the same steps in the same order with the same cited statements, an `illustration` on exactly the steps the storyboard marks, and the same style, reason line and carried example. A reworded title or hand-over question needs no new approval. At least half of the steps before the last, rounded up, end on a hand-over question, and the last does not | `teach.py check-script` |
 | 0d | Reason line: `why` and `after_this_you_can`, one sentence each, no number, no exact name | `teach.py check-script` |
@@ -26,7 +26,7 @@ its recorded gate; staging it again needs a storyboard (`storyboard.py`, `requir
 | 5 | Narration has the same numbers as its step and no extra names | `teach.py check-script` |
 | 6 | No term is used before the step that explains it; every `terms` step exists | `teach.py check-script`, `rules.py` |
 | 7 | Background and illustration lines carry no number and no exact name | `teach.py check-script` |
-| 8 | The carried example is named in every step (note 20) | `rules.py` |
+| 8 | The carried example is named in full in step 1; after that it is named where something happens to it, which G14 judges (note 20) | `rules.py` |
 | 9 | Every assumed term is in the prerequisite line or in an earlier lesson of the course (note 18) | `rules.py` |
 | 10 | Check questions exist (lessons in a course), cite Verified and Current statements, and their numbers and names are in those statements | `rules.py` |
 | 11 | House style: no long dash in our own text; the key idea is one sentence; the script id is the folder name | `rules.py` |
@@ -42,7 +42,7 @@ its recorded gate; staging it again needs a storyboard (`storyboard.py`, `requir
 | 15 | `gates.json` says `script: passed`, and the evidence still says so | `gates.py`, `verify_stage.py` |
 | 16 | A sample script for the style is in `plugin/samples/<style>/script.json`, so G11 can compare | `verify_stage.py` |
 
-## Form `grounding`, version 7, 3 runs, 2 to fail
+## Form `grounding`, version 8, 3 runs, 2 to fail
 
 You are a CHECKER. You did not write this lesson. Check that every sentence says only what the
 source statements say. `answer.json` holds only the units a script could not settle: numbers, exact
@@ -59,7 +59,8 @@ How to answer:
    "Only when" and that is false.
 3. For every `no` except G1 and G12, add to that unit's `problems`:
    `{"q": "G3", "quote": "<words copied exactly from a file here>", "fix": "<the corrected sentence>"}`.
-   For G12 the script adds it (quoting the sentence) when you leave it out.
+   For G12 the script adds it (quoting the sentence) when you leave it out. When G2 is `no`, G12 is
+   `n/a` (it asks only when G2 is yes), and no problem names G12.
 4. For a sentence where G2 is `yes`, write one statement id in `statement`: the statement that says it,
    or, for a join or a linking sentence, the first cited statement it draws on.
 5. For the lesson unit, write in `quotes` the words each question asks you to quote, copied exactly.
@@ -156,10 +157,10 @@ How to answer:
 - Only when: a course plan is present
 
 ### G11 As good as the sample [blocking, once]
-- Question: Beside `samples/script.json` (a finished lesson in the same style, on another subject), is this lesson at least as good on each of: opens on a situation, one new idea per step, the carried example in every step, short plain sentences, background lines kept to one general line, and a last step that answers the question? When `pack.json` has `why` (the lesson has a storyboard), skip "one new idea per step": a person approved the number of steps, their order and which idea sits in which step, so do not judge those, and never answer no to ask for a step to be split, merged or moved. Judge how well each step's sentences carry what the step was given, and the rest of the list.
+- Question: Beside `samples/script.json` (a finished lesson in the same style, on another subject), is this lesson at least as good on each of: opens on a situation, one new idea per step, the carried example followed wherever something happens to it (a step whose cited statements do not touch it may leave it out), short plain sentences, background lines kept to one general line, and a last step that answers the question? When `pack.json` has `why` (the lesson has a storyboard), skip "one new idea per step": a person approved the number of steps, their order and which idea sits in which step, so do not judge those, and never answer no to ask for a step to be split, merged or moved. Judge how well each step's sentences carry what the step was given, and the rest of the list.
 - Quote: the sample sentence you compared with last (on no: the sample sentence this lesson falls short of).
 - Pass: both open on a small concrete case and carry it to the end; each step adds one idea (in a lesson without a storyboard). Also, in a lesson with a storyboard: a step that holds two ideas the person approved together, told in short plain sentences that carry the example.
-- Fail: in a lesson without a storyboard, the sample's steps each add one idea, while this lesson's step 6 adds the output type and the retry budget together. In any lesson: step 3 opens on a definition and drops the carried example, where the sample opens each step on the example.
+- Fail: in a lesson without a storyboard, the sample's steps each add one idea, while this lesson's step 6 adds the output type and the retry budget together. In any lesson: step 3 opens on a definition, where the sample opens each step on what happens to its example or on a situation.
 - Only when: a sample is present
 - Relaxed since: version 4
 
@@ -171,11 +172,12 @@ How to answer:
 - Only when: the lesson has a storyboard and this is not its first step
 
 ### G14 The example moves [blocking, step]
-- Question: Read this step with the step before it in `pack.json`. Is the carried example in a different state in this step: has something happened to it since the step before?
+- Question: Read this step with the steps before it in `pack.json`. When this step names the carried example, is the example in a different state: has something happened to it since it last appeared? A step whose cited statements do not touch the example may leave it out: answer yes for a step that does not name it, and never answer no to ask for the example to be added.
 - Quote: on no, a sentence of this step where the example only stands by.
-- Pass: step 5 "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message." after step 4, where the dice game named its model: the dice game has moved on from naming its model to running the agent.
+- Pass: step 5 "Now the dice game calls `agent.run_sync()`, a plain, synchronous function, and passes the player's message." after step 4, where the dice game named its model: the dice game has moved on from naming its model to running the agent. Also: a step on how the checks run that does not name the reader's documents, because its cited statements speak only of the checks: yes.
 - Fail: "The dice game uses this too." in a step where nothing happens to the dice game: it only stands by, so the step is a list item, not a story step.
 - Only when: the lesson has a storyboard and this is not its first step
+- Relaxed since: version 5
 
 ### G15 Reason line [blocking, once]
 - Question: Do `why` and `after_this_you_can` in `pack.json` say nothing about the subject that the lesson's cited statements do not say, and is `after_this_you_can` something the lesson's steps teach?

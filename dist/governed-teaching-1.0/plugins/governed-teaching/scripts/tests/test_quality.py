@@ -219,25 +219,27 @@ def test_stage_writes_one_restricted_run_with_only_the_open_sentence_units(ws):
     assert sorted(p.name for p in run.iterdir()) == sorted(
         ["answer.json", "form.md", "pack.json", "sources", "style.yaml"] + (["samples"] if has_sample else []))
     units = json.loads((run / "answer.json").read_text(encoding="utf-8"))["units"]
-    assert [u["id"] for u in units if u["scope"] == "sentence"][:3] == ["1.1", "1.2", "2.1"]
+    assert [u["id"] for u in units if u["scope"] == "sentence"][:3] == ["1.2", "2.2", "2.3"]
     assert units[-1]["id"] == "lesson" and "G10" not in units[-1]["answers"]   # no course plan here
     assert QUOTES["loop-001"] in (run / "sources" / "docs-x.md").read_text(encoding="utf-8")
     closed = teach.read_json(folder / "closed.json")   # the statement's own words: settled by script
     assert closed["3.2"]["by"] == "script: settled" and closed["3.2"]["statement"] == "loop-001"
     assert "3.2" not in [u["id"] for u in units]
+    for uid in ("1.1", "2.1", "3.1", "4.1", "5.1"):   # each title is the storyboard's: the person's label
+        assert closed[uid]["by"] == "script: approved title, the person's label" and closed[uid]["answers"]["G1"] == "no"
 
 
 def test_two_of_three_runs_must_agree_for_a_blocking_flag(ws):
     _, topic, lesson = ws
     folder = stage_grounding(lesson)
-    reversed_ = ("3.1", ("G3", "The agent sends the prompts to the LLM"))
-    lonely = ("2.1", ("G4", "Optional default LLM model"))
+    reversed_ = ("3.3", ("G3", "The agent sends the prompts to the LLM"))
+    lonely = ("2.2", ("G4", "Optional default LLM model"))
     assert answer_runs("grounding", lesson, {1: dict([reversed_, lonely]), 2: dict([reversed_]), 3: {}}) == 1
     dispute = [u["id"] for u in teach.read_json(folder / "run-2" / "answer.json")["units"]]
-    assert dispute == ["2.1", "3.1"]   # only what run 1 flagged goes to the two more checkers
+    assert dispute == ["2.2", "3.3"]   # only what run 1 flagged goes to the two more checkers
     result = teach.read_json(folder / "result.json")
-    assert [(b["unit"], b["question"], b["flagged_by"]) for b in result["blocking"]] == [("3.1", "G3", "2 of 3")]
-    assert [(a["unit"], a["question"]) for a in result["advisory"]] == [("2.1", "G4")]
+    assert [(b["unit"], b["question"], b["flagged_by"]) for b in result["blocking"]] == [("3.3", "G3", "2 of 3")]
+    assert [(a["unit"], a["question"]) for a in result["advisory"]] == [("2.2", "G4")]
     judged = teach.read_json(topic / "evaluation" / "grounding-judgement.json")["01-first"]
     import gates
     verdict = gates.judgement_verdict(judged, teach.read_json(lesson / "script.json"))
@@ -261,7 +263,7 @@ def test_clean_runs_pass_and_feed_gates(ws):
 def test_grounding_form_v4_makes_a_plain_join_advisory():
     form = forms.get_form("grounding")
     q = {x["id"]: x for x in form["questions"]}
-    assert form["version"] == 7   # versions 5 to 7 (plan 14) kept G2 and G12 as version 4 made them
+    assert form["version"] == 8   # versions 5 to 8 (plan 14) kept G2 and G12 as version 4 made them
     assert (q["G2"]["severity"], q["G12"]["severity"], q["G12"]["scope"]) == ("blocking", "advisory", "sentence")
     assert forms.condition(q["G12"]) == ("G2", "yes")
     approved = "The default retry count is 1, but it can be changed for the whole agent or for a specific tool."
@@ -275,11 +277,11 @@ def test_grounding_form_v4_makes_a_plain_join_advisory():
 def test_a_plain_join_flagged_by_every_run_is_advisory_and_the_lesson_passes(ws):
     _, topic, lesson = ws
     folder = stage_grounding(lesson)
-    join = {"2.1": ("G12", "An agent can have an optional default LLM model")}
+    join = {"2.2": ("G12", "An agent can have an optional default LLM model")}
     assert answer_runs("grounding", lesson, {1: join}) == 0
     result = teach.read_json(folder / "result.json")
     assert not result["blocking"]
-    assert [(a["unit"], a["question"], a["flagged_by"]) for a in result["advisory"]] == [("2.1", "G12", "1 of 1")]
+    assert [(a["unit"], a["question"], a["flagged_by"]) for a in result["advisory"]] == [("2.2", "G12", "1 of 1")]
     import gates
     judged = teach.read_json(topic / "evaluation" / "grounding-judgement.json")["01-first"]
     verdict = gates.judgement_verdict(judged, teach.read_json(lesson / "script.json"))
@@ -289,12 +291,12 @@ def test_a_plain_join_flagged_by_every_run_is_advisory_and_the_lesson_passes(ws)
 def test_an_uncited_fact_or_an_added_cause_still_blocks_on_two_runs(ws):
     _, topic, lesson = ws
     folder = stage_grounding(lesson)
-    added = ("3.1", ("G2", "including the user's message"))
-    flags = {1: dict([added]), 2: dict([added]), 3: {"3.1": ("G12", "including the user's message")}}
+    added = ("3.3", ("G2", "including the user's message"))
+    flags = {1: dict([added]), 2: dict([added]), 3: {"3.3": ("G12", "including the user's message")}}
     assert answer_runs("grounding", lesson, flags) == 1
     result = teach.read_json(folder / "result.json")
-    assert [(b["unit"], b["question"], b["flagged_by"]) for b in result["blocking"]] == [("3.1", "G2", "2 of 3")]
-    assert [(a["unit"], a["question"]) for a in result["advisory"]] == [("3.1", "G12")]
+    assert [(b["unit"], b["question"], b["flagged_by"]) for b in result["blocking"]] == [("3.3", "G2", "2 of 3")]
+    assert [(a["unit"], a["question"]) for a in result["advisory"]] == [("3.3", "G12")]
     import gates
     judged = teach.read_json(topic / "evaluation" / "grounding-judgement.json")["01-first"]
     verdict = gates.judgement_verdict(judged, teach.read_json(lesson / "script.json"))
@@ -333,7 +335,7 @@ def test_an_incomplete_or_invented_answer_is_rejected(ws, spoil, expected):
     folder = stage_grounding(lesson)
     path = folder / "run-1" / "answer.json"
     data = fill(teach.read_json(path), {})
-    assert data["units"][2]["id"] == "2.1"
+    assert data["units"][2]["id"] == "2.3"
     spoil(data)
     teach.write_json(path, data)
     found = forms.validate_run(forms.get_form("grounding"), teach.read_json(folder / "stage.json"), folder / "run-1")
@@ -455,7 +457,7 @@ def test_script_rules(ws):
     script["check_questions"][0]["a"] = "2"
     script["assumed_terms"].append("decorator")
     found = rules.script_rules(script, "01-first", statements)
-    assert any("missing from step(s) [3]" in p for p in found)
+    assert not any("carried example" in p for p in found)   # a step may leave the example out (note 20)
     assert any("long dash" in p for p in found)
     assert any("number 2" in p for p in found)
     assert any("decorator" in p for p in found)

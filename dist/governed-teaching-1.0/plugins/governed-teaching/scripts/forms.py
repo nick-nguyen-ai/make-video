@@ -61,6 +61,7 @@ import os
 import re
 import shutil
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -922,7 +923,8 @@ def script_failures(name: str, target: Path) -> list[str]:
         # before storyboards (storyboard.legacy) keeps its recorded script gate as it is.
         return ((storyboard_failures(target) if storyboard.required(target) else [])
                 + teach.check_scene_plan(read_json(target / "scene-plan.json"), read_json(target / "script.json"), kit)
-                + rules.run("plan-scenes", target))
+                + rules.run("plan-scenes", target)
+                + layout_failures(target))
     if name == "visual":
         import gates
         script = read_json(target / "script.json")
@@ -934,6 +936,39 @@ def script_failures(name: str, target: Path) -> list[str]:
     if name == "course-plan":
         return rules.run("plan-course", target)
     return []
+
+
+def layout_failures(lesson: Path) -> list[str]:
+    """The layout is settled before the scene form is staged (decided 2026-12-07): L/page/lesson.js is what
+    scene_to_lesson.py writes from the scene plan as it stands, and `look.py L --audit-only` passes (the
+    engine audit and the line checks). A layout fix after the scene form passed would change the plan and
+    send its steps to a checker again. Read-only: the page data is written to a temporary file to compare."""
+    import tempfile
+    here = Path(__file__).resolve().parent
+    page_js = lesson / "page" / "lesson.js"
+    make = (f"python \"${{CLAUDE_PLUGIN_ROOT}}/scripts/scene_to_lesson.py\" {lesson} -o {page_js} --replace-page "
+            "--look kit")
+    if not page_js.exists():
+        return [f"layout: no {page_js}: scaffold the page (python <engine>/scripts/new_lesson.py {lesson / 'page'}), "
+                f"run {make}, then look.py {lesson} --audit-only until it passes (skill plan-scenes, step 7)"]
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = Path(tmp) / "lesson.js"
+        made = subprocess.run([sys.executable, str(here / "scene_to_lesson.py"), str(lesson), "-o", str(fresh),
+                               "--look", "kit"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if made.returncode != 0 or not fresh.exists():
+            tail = (made.stderr or made.stdout).strip().splitlines()[-1:] or ["no output"]
+            return [f"layout: scene_to_lesson.py could not write the page data from the scene plan: {tail[0]}"]
+        if fresh.read_bytes() != page_js.read_bytes():
+            return [f"layout: {page_js} is not the page data of the scene plan as it stands: run {make}, then "
+                    f"look.py {lesson} --audit-only until it passes (skill plan-scenes, step 7)"]
+    audit = subprocess.run([sys.executable, str(here / "look.py"), str(lesson), "--audit-only"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if audit.returncode == 0:
+        return []
+    rows = [ln.strip() for ln in audit.stdout.splitlines()
+            if ln.strip() and (ln.startswith(("line check:", "warning:", "error:", "hint:")) or "FAIL" in ln)]
+    return [f"layout: look.py {lesson} --audit-only fails; fix the scene plan, run {make} and the audit again "
+            f"(skill plan-scenes, step 7): " + "; ".join(rows[:6] or ["see its output"])]
 
 
 def page_check_failures(lesson: Path) -> list[str]:
@@ -977,6 +1012,11 @@ def closed_units(name: str, target: Path, units: list[dict], uprints: dict[str, 
             # storyboard; whether the next step answers it is the lesson unit's G13
             closed[u["id"]] = {"answers": {q: ("no" if q == "G1" else "n/a") for q in u["answers"]}, "statement": "",
                                "problems": [], "quotes": {}, "by": "script: hand-over question, checked by the question rules"}
+        elif row and row["class"] == "title":
+            # RULES.md rule 11a: the step title the person approved with the storyboard is their label for the
+            # step, kept as written and not fact-checked; scripts still hold it to no number and no exact name
+            closed[u["id"]] = {"answers": {q: ("no" if q == "G1" else "n/a") for q in u["answers"]}, "statement": "",
+                               "problems": [], "quotes": {}, "by": "script: approved title, the person's label"}
         elif kept and set(kept["answers"]) == set(u["answers"]):
             closed[u["id"]] = {**kept, "by": f"kept: {kept.get('by', 'checker')}, {kept.get('date', '')}"}
     return closed
@@ -1811,8 +1851,20 @@ def moved_inputs(name: str, target: Path, stage: dict) -> list[str]:
     if name == "reader":   # the reader reads only the reader files; narration and citations are not in them
         keys -= {"script.json", "cited statements"}
     kept = past_sample_prints(target) if any(k.startswith("samples/") for k in keys) else set()
+    kept_styles = past_style_prints() if "style.yaml" in keys else set()
     return sorted(k for k in keys if stage["inputs"].get(k) != prints.get(k)
-                  and not (k.startswith("samples/") and stage["inputs"].get(k) in kept))
+                  and not (k.startswith("samples/") and stage["inputs"].get(k) in kept)
+                  and not (k == "style.yaml" and stage["inputs"].get(k) in kept_styles))
+
+
+def past_style_prints() -> set[str]:
+    """Fingerprints of the earlier versions of a story style, kept byte for byte in story-styles/past/ when a
+    style was changed only to ask less of a lesson (decided 2026-12-07: the walkthrough no longer asks for the
+    example in every step). A result whose checkers read one of them was held to as much or more: it stands
+    (a result that failed still fails). The next staging sends the style of now. A change that
+    asks more keeps no copy, so every result staged before it goes stale."""
+    past = PLUGIN / "story-styles" / "past"
+    return {sha256_file(p) for p in sorted(past.glob("*.yaml"))} if past.exists() else set()
 
 
 def past_sample_prints(target: Path) -> set[str]:

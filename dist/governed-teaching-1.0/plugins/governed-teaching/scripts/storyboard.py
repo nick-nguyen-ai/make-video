@@ -22,7 +22,8 @@ the steps with an invented example):
      "steps": [{"title": "...", "idea": "the one new idea",
                 "plain": "one plain sentence for the person: what the learner sees and hears",
                 "picture": {"on_screen": ["program", "model"], "new": ["model"], "moves": "..."},
-                "example": "what has happened to the carried example", "handover": "a question?" or "",
+                "example": "what has happened to the carried example" or "" (nothing, after step 1),
+                "handover": "a question?" or "",
                 "illustration": false, "cites": ["statement-id"]}]}
 
 Hand-over questions: at least half of the steps before the last (rounded up) end on one; the last step has
@@ -217,6 +218,13 @@ def plain_problems(text: str, ids: set[str]) -> list[str]:
         found.append(f"is {len(sentences(t))} sentences, the rule is one")
     if words(t) > WORDS["plain"]:
         found.append(f"has {words(t)} words (at most {WORDS['plain']})")
+    return found + code_problems(t, ids)
+
+
+def code_problems(text: str, ids: set[str]) -> list[str]:
+    """Text the person reads (a plain line, a move): no backticks, no statement or part id, no code."""
+    t = str(text or "")
+    found = []
     if "`" in t:
         found.append("has backticks; write it in plain words")
     named = sorted({w for w in re.findall(r"[\w.()-]+", t) if w.strip(".()") in ids and not w.strip(".()").isalpha()}
@@ -283,14 +291,17 @@ def board_problems(board: dict, folder_name: str, statements: dict, style_checks
             p.append(f"step {i}: title has {words(title)} words (at most {style_checks['max_title_words']})")
         for k in ("idea", "example"):
             if not str(st.get(k) or "").strip():
-                p.append(f"step {i}: no {k}")
+                # a step where nothing happens to the carried example has `"example": ""` (note 20), but step 1
+                # introduces it
+                if k == "idea" or i == 1 or st.get(k) != "":
+                    p.append(f"step {i}: no {k}")
             elif words(st.get(k)) > WORDS[k]:
                 p.append(f"step {i}: {k} has {words(st.get(k))} words (at most {WORDS[k]})")
         for problem in plain_problems(st.get("plain"), ids):
             p.append(f"step {i}: plain {problem}")
         if not isinstance(st.get("illustration", False), bool):
             p.append(f"step {i}: illustration is true (the step uses an invented example) or false")
-        if example and example not in str(st.get("example") or "").lower():
+        if example and str(st.get("example") or "").strip() and example not in str(st.get("example")).lower():
             p.append(f"step {i}: the example line does not name the carried example \"{board.get('carried_example')}\"")
         cites = st.get("cites") if isinstance(st.get("cites"), list) else None
         if cites is None:
@@ -334,6 +345,8 @@ def board_problems(board: dict, folder_name: str, statements: dict, style_checks
             new = []
         if words(pic.get("moves")) > WORDS["moves"]:
             p.append(f"step {i}: picture.moves has {words(pic.get('moves'))} words (at most {WORDS['moves']})")
+        for problem in code_problems(pic.get("moves"), ids):   # the person reads it: "On screen:" in storyboard.md
+            p.append(f"step {i}: picture.moves {problem}")
         if cast is not None:
             for part in on:
                 if part not in cast_ids and part not in own:
@@ -576,8 +589,8 @@ def topic_statements(lesson: Path) -> dict:
 
 def render(board: dict, who: str, statements: dict | None = None) -> str:
     """The message a person reads and answers: who the lesson is for, what they will be able to do, one plain
-    line per step, at most one "To check" line per step (a step with an invented example, a step that may hold
-    more than one idea: review_points; a step with both gets one line that asks both), and how to answer. Part
+    line per step (ending "On screen: <moves>." when the step has a move), at most one "To check" line per
+    step (a step with an invented example, a step that may hold more than one idea: review_points; a step with both gets one line that asks both), and how to answer. Part
     names, statement ids and hand-over questions stay in storyboard.json. One small line at the bottom ties it
     to the storyboard."""
     def one(text) -> str:
@@ -593,21 +606,26 @@ def render(board: dict, who: str, statements: dict | None = None) -> str:
              f"Who it is for: {sentence(who)}",
              f"They will be able to: {sentence(board.get('after_this_you_can'))}", "",
              "The story:"]
-    lines += [f"{i}. {one(st.get('title'))} - {sentence(st.get('plain'))}" for i, st in enumerate(steps, 1)]
+    # what moves is shown too, so the person approves the movements the page must draw (delegate, 2026-12-07)
+    lines += [f"{i}. {one(st.get('title'))} - {sentence(st.get('plain'))}"
+              + (f" On screen: {sentence(moves)}" if (moves := one((st.get('picture') or {}).get('moves'))) else "")
+              for i, st in enumerate(steps, 1)]
+    lines += ["", TITLES_LINE]
     points = dict(review_points(board, statements))
     checks = []
     for i, st in enumerate(steps, 1):
-        invented = st.get("illustration") is True
-        if not invented and i not in points:
-            continue
-        head = f"To check: step {i} ({one(st.get('title'))})"
-        if invented:
-            text = f"{head} uses an invented example, marked on screen as invented. Is it fair to the real thing?"
-            if i in points:
-                text += f" It also {points[i]}. Keep it as one step, or say how to split it."
-        else:
-            text = f"{head} {points[i]}. Keep it as one step, or say how to split it."
-        checks.append(text)
+        asks = []   # at most one "To check" line per step: what to look at, in this order
+        if st.get("illustration") is True:
+            asks.append(("uses an invented example, marked on screen as invented. Is it fair to the real thing?"))
+        if i in points:
+            asks.append(f"{points[i]}. Keep it as one step, or say how to split it.")
+        absolute = absolute_words(st.get("title"))
+        if absolute:
+            asks.append(f"has an absolute word in its title ({', '.join(repr(w) for w in absolute)}). The title is "
+                        "kept as written and is not fact-checked later. Keep it, or change it.")
+        if asks:
+            checks.append(f"To check: step {i} ({one(st.get('title'))}) " + asks[0]
+                          + "".join(f" It also {a}" for a in asks[1:]))
     if checks:
         lines.append("")
         lines += checks
@@ -615,6 +633,66 @@ def render(board: dict, who: str, statements: dict | None = None) -> str:
               f"(storyboard.md, written by script from storyboard.json; do not edit by hand. Fingerprint "
               f"{fingerprint(board)}.)"]
     return "\n".join(lines) + "\n"
+
+
+# Step titles are the person's: kept as approved and not fact-checked later (decided 2026-12-07, RULES.md
+# rule 11a). The message says so, and names a title with an absolute word, which only the person can let stand.
+TITLES_LINE = ("The step titles are kept as you approve them and are not fact-checked later, so their wording is "
+               "yours; the sentences under them are checked against the sources.")
+ABSOLUTE = re.compile(r"\b(nothing|never|every|always|all|only)\b", re.I)
+
+
+# Words that only say how or where something moves; a move is judged by what travels and between which parts.
+MOTION = {"between", "through", "until", "wait", "back", "into", "onto", "toward", "across", "along", "around",
+          "loop", "travel", "move", "goes", "come", "pass", "carry", "send", "sent", "return"}
+
+
+def absolute_words(title) -> list[str]:
+    return list(dict.fromkeys(w.lower() for w in ABSOLUTE.findall(str(title or ""))))
+
+
+def approved_titles(board: dict | None) -> dict[int, str]:
+    """step -> its title as the storyboard has it (the person approves the storyboard with these titles)."""
+    return {i: re.sub(r"\s+", " ", str(st.get("title") or "")).strip()
+            for i, st in enumerate((board or {}).get("steps") or [], 1) if isinstance(st, dict)}
+
+
+def moves_advisories(board: dict, statements: dict, labels: list[str]) -> list[str]:
+    """Advisory: a word of a step's `picture.moves` that neither the step's cited statements nor a part's label
+    say. A packet the page draws must be something the cited statements say travels (scene form S3), so a move
+    no statement backs is one the scene checker will block after the person approved it."""
+    from facts import content_words
+    names = content_words(" ".join(labels) + " " + str(board.get("carried_example") or ""))
+    out = []
+    for i, st in enumerate(board.get("steps") or [], 1):
+        moves = str(((st or {}).get("picture") or {}).get("moves") or "") if isinstance(st, dict) else ""
+        if not moves.strip():
+            continue
+        parts = content_words(" ".join(str(p).replace("-", " ") for p in (st.get("picture") or {}).get("on_screen") or []))
+        said = content_words(" ".join(statements[c].get("text", "") + " " + statements[c].get("locator", {}).get("quote", "")
+                                      for c in st.get("cites") or [] if c in statements))
+        known = said | names | parts | MOTION
+        # the stemmer leaves "respons" from "responses" and "response" from "response": a shared start counts
+        missing = sorted(w for w in content_words(moves) - known
+                         if not any(len(k) >= 4 and (k.startswith(w) or w.startswith(k)) for k in known))
+        # name the words as the move writes them, not their stems
+        missing = list(dict.fromkeys(w for w in re.findall(r"[A-Za-z][A-Za-z_'-]*", moves)
+                                     if content_words(w) & set(missing))) or missing
+        if missing:
+            out.append(f"step {i}: picture.moves \"{moves}\" uses {', '.join(missing)}, which neither the step's "
+                       "cited statements nor a part's label say; the scene checker passes a packet only when the "
+                       "cited statements say it travels (S3): reword the move, or cite the statement that says it")
+    return out
+
+
+def cast_labels(lesson: Path) -> list[str]:
+    """The labels (and general labels) of the lesson's course cast, empty for a lesson outside a course."""
+    import rules
+    import teach
+    course = rules.course_folder(lesson)
+    cast = teach.read_json(course / "cast.json") if course and (course / "cast.json").exists() else {}
+    return [str(t.get(k)) for t in (cast.get("things") or {}).values() if isinstance(t, dict)
+            for k in ("label", "general_label") if t.get(k)]
 
 
 def write_md(lesson: Path, board: dict, who: str, statements: dict | None = None) -> Path:

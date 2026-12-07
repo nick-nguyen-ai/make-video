@@ -14,6 +14,8 @@ Version 4. Done means `verify_stage.py plan-scenes <lesson>` prints PASS.
 | 5a | The course cast (`cast.json`): a cast thing has the cast's id, component and place, and its label or `general_label`; a thing two lessons use is in the cast; no copy of a cast part (a lesson-only thing with the component of a cast thing the lesson leaves out); a lesson that shows both ends of a course line draws it in the cast's style | `rules.py`, `teach.py cast` |
 | 5b | A course lesson has `page.table` and `page.learn` | `rules.py` |
 | 5c | Lines: the lesson draws at least one line (or says why not in `unlinked`); a step with two or more lit parts has a line among its parts (or a step `unlinked` reason). A lesson with lines and no packet gets an advisory line | `rules.py` |
+| 5f | Every move the person approved (a storyboard step's `picture.moves`, not empty) is drawn in that step: a packet, a `state` beat, or a part turning `ok` or `error` (RULES.md rule 11a) | `rules.py` |
+| 5g | The layout is settled before the scene form is staged: `L/page/lesson.js` is what `scene_to_lesson.py` writes from the plan as it stands, and `look.py L --audit-only` passes (engine audit and line checks) | `forms.py stage scene` |
 | 5d | A part stays on screen from the step it arrives in to the last step | `rules.py` |
 | 5e | Notes: at most 2 a step, each at most 2 lines and 10 words | `rules.py` |
 | 6 | Form `scene`: one checker reads only the steps whose plan, words or cited statements changed since a checker passed them (a kept verdict); a blocking flag goes to two more checkers on that step only and blocks when two of three agree; complete, current, no blocking no | `forms.py stage`, `ready`, `check` |

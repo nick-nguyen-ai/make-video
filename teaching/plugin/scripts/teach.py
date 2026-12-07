@@ -659,10 +659,11 @@ def check_script(script: dict, statements: dict, style: dict, plan: dict | None 
             if cid in statements:
                 used[cid] = statements[cid]["revision"]
     import settle   # qualifiers kept, course-meta sentences backed by the course plan
-    classes = settle.classify(script, statements, plan, qualifiers, story=board is not None)
+    titles = storyboard.approved_titles(board)
+    classes = settle.classify(script, statements, plan, qualifiers, story=board is not None, titles=titles)
     for row in classes:
         problems += [f"grounding: step {row['step']} {p} in \"{row['text'][:70]}\"" for p in row["problems"]]
-    warnings += settle.title_qualifiers(script, statements, qualifiers)
+    warnings += settle.title_qualifiers(script, statements, qualifiers, titles)
     # RULES.md rule 13: plain words are fine, the meaning is not changed; or the source's wording, when the
     # topic's profile asks for it
     problems += [f"grounding: {p}" for p in settle.wording_problems(classes, wording)]
@@ -721,8 +722,8 @@ def cmd_check_script(topic: Path, lesson: Path, styles_dir: Path) -> None:
                         "passed_exact": not result["problems"],
                         # what the result was computed from: verify_stage reads it while these are unchanged
                         "inputs": exact_inputs(lesson, script, statements),
-                        "sentences": {c: n for c in ("settled", "course-meta", "hand-over", "judge")
-                                      if (n := sum(r["class"] == c for r in classes)) or c != "hand-over"}})
+                        "sentences": {c: n for c in ("settled", "course-meta", "hand-over", "title", "judge")
+                                      if (n := sum(r["class"] == c for r in classes)) or c not in ("hand-over", "title")}})
     if result["problems"]:
         print("\n".join(result["problems"]))
         sys.exit(f"script gate (exact checks) failed: {len(result['problems'])} problems")
@@ -750,6 +751,8 @@ def cmd_check_storyboard(topic: Path, lesson: Path, styles_dir: Path) -> None:
     print(f"storyboard checks passed: {len(board['steps'])} steps, {len(cites)} statements cited; wrote {md}")
     for w in storyboard.warnings(board, statements):
         print("  warning:", w)
+    for w in storyboard.moves_advisories(board, statements, storyboard.cast_labels(lesson)):
+        print("  advisory:", w)
     ok, why = storyboard.approval(lesson)
     if ok:
         print(f"storyboard approval: current ({why})")

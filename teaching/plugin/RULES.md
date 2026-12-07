@@ -36,6 +36,12 @@ The APPROVER is the person who decides the five cases below.
     order and which idea sits in which step are settled when a person approves the storyboard. Never
     split, merge or move a step because a checker asked; change the storyboard and get it approved
     again, or report the checker line to the person.
+    11a. The step titles are the person's too. A title kept word for word as the approved storyboard has
+    it is their label for the step: kept as written and not fact-checked (no checker reads it; scripts
+    still allow no number and no exact name). The storyboard message says so, and names any title with
+    an absolute word ("nothing", "never", "every", "always", "all", "only") as a "To check" line, so the
+    approver owns its wording. Every approved `picture.moves` is drawn on the page. Decided by the
+    owner's delegate, 2026-12-07.
 12. A word of the subject is explained in a body sentence of a step that cites the statement defining
     it, and listed in `terms` with that step. A background line is general knowledge only (form G6), and
     the `prerequisite` line names only general words. `teach.py check-script` fails a background line

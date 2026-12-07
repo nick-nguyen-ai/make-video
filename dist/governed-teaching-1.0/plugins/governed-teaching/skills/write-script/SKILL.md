@@ -41,7 +41,7 @@ introduction, the topic folder `T` for a note.
    is empty, STOP and ask the person; write their answer into `T/profile.yaml`. Never guess them: the
    reason line is written from them, and step 3 fails without them. Your script is not
    done until it is as good as the sample on: opening on a situation, one new idea per step, the
-   carried example in every step, short plain sentences, one-line background, a last step that answers
+   carried example followed where something happens to it, short plain sentences, one-line background, a last step that answers
    the question (form question G11 compares them). If a sample is missing, `verify_stage` fails:
    report it.
 2. **Write `L/storyboard.json`** (format below). Every field is one line: no sentence of the script,
@@ -63,12 +63,19 @@ introduction, the topic folder `T` for a note.
       alone. A question states no fact: no number, no number word ("one", "once"), no exact name its
       own step does not cite, and no capitalised word that is not in its step's title, idea or example
       or in its cited statements. The last step has none; it answers the opening question.
-   4. **The example moves.** In every step's `example` line, write what has happened to the carried
-      example since the step before. If nothing happened to it, the step is a list item, not a story
-      step: change the step or cut it.
+   4. **The example moves.** In step 1's `example` line, name the carried example in full. In a later
+      step's `example` line, write what has happened to it since it last appeared. When the step's
+      cited statements do not touch it, write `""`: nothing happens to it in that step. Name the example where something happens to it, and only where the step's sources let you. Never add it to a sentence only to carry it.
    5. **Picture.** For a course lesson or introduction, `picture` lists the parts on screen (ids from
       `C/cast.json` `things`, or from `own_parts` for a part only this lesson shows), the parts new in
-      this step, and what moves. A part stays on screen to the end once it arrives.
+      this step, and what moves. A part stays on screen to the end once it arrives. Write in `moves` only
+      what the step's cited statements say travels, between which parts, or `""`: the page must draw
+      every move the person approves (a packet or a state change; `rules.py plan-scenes` fails a step
+      that does not), and the scene checker passes a packet only when a cited statement says it travels.
+      `check-storyboard` prints an `advisory:` line for a word of `moves` that neither the cited
+      statements nor a part's label say: reword the move, or cite the statement that says it.
+      `L/storyboard.md` shows the person each move after the step's plain line, as `On screen: <moves>.`
+      (nothing for `""`), so write `moves` in plain words: no backticks, no ids, no code.
    6. **Plain line.** Every step gets `plain`: one sentence (at most 25 words) for the person, on
       what the learner sees and hears in that step, in words a non-technical reader knows. No
       backticks, no statement id, no part id with a hyphen or an underscore, no code (`run_sync()`).
@@ -115,7 +122,9 @@ introduction, the topic folder `T` for a note.
 5. **Write `L/script.json`** from the approved storyboard (format and writing rules below). Copy from
    `L/storyboard.json` exactly: `story_style`, `why`, `after_this_you_can`, the carried example (in
    `carried_example`), and for every step its `cites`, in the same order; use its `question` and
-   titles (you may reword them). A step marked `"illustration": true` carries an `illustration`; no
+   titles. Keep each step title exactly as the storyboard has it: the person approved it as their label
+   for the step, so it is not fact-checked (RULES.md rule 11a); a reworded title is checked as a
+   sentence. A step marked `"illustration": true` carries an `illustration`; no
    other step does. End the last paragraph of a step that has a `handover` with that question as its
    last sentence (you may reword it; the question rules still apply), and end no other step on a
    question. Open every step but the first by naming, in words the lesson has already used, what the
@@ -152,8 +161,9 @@ introduction, the topic folder `T` for a note.
    sentence is `settled` (a cited statement's own words, no checker reads it), `course-meta` (checked
    against the course plan, no checker reads it), `hand-over` (the question a step before the last ends on,
    checked by script, no checker reads it as a fact) or `judge`. Expect the last line to end in `PASS`.
-9. **Packs.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/packs.py" T <lesson> [<lesson> ...]` with every
-   lesson of the course in reading order, in one call. Expect `packs written for N lessons`.
+9. **Packs.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/packs.py" T <lesson folder> [<lesson folder> ...]`
+   with every lesson of the course in reading order, in one call. Each argument after `T` is the path of a
+   lesson folder (such as `T/courses/C/lessons/01-first`), not a lesson id. Expect `packs written for N lessons`.
 10. **Read it once yourself, before any checker.** Read `L/script.json` once against the blocking
    questions of form `grounding` and form `reader` in `checklists/script.md`, fix what you find, and run
    steps 6 to 9 again. Start no checker for this. These faults each cost a whole checker round in the
@@ -164,7 +174,7 @@ introduction, the topic folder `T` for a note.
       `terms`);
    4. a title that drops a qualifier its cited statement has, such as "can" or "only" (G4;
       `check-script` warns);
-   5. a step where the carried example only stands by and nothing happens to it (G14);
+   5. a step that names the carried example where it only stands by and nothing happens to it (G14);
    6. a word the reader was never told: in no `assumed_terms`, `terms` step, background line or earlier
       lesson (R2);
    7. a sentence a manager outside the field would not understand on first reading: say it in plain
@@ -298,8 +308,8 @@ line: a written note shows them under its question (`site.py`); the page does no
   60 words. A step without one is linked by the next step's pick-up.
 - Every step but the first opens by naming, in words the lesson has already used, what the step
   before ended on (the pick-up, form G13).
-- The carried example is in a different state in every step: something has happened to it since the
-  step before (form G14).
+- Where a step names the carried example, it is in a different state: something has happened to it
+  since it last appeared (form G14). A step whose cited statements do not touch it leaves it out.
 
 - * The style's step range (a note: 3 to 5); at most 60 words and two paragraphs per step body; a title of at most six words.
 - One new idea per step.
@@ -326,7 +336,10 @@ line: a written note shows them under its question (`site.py`); the page does no
 - * A term is explained in the step listed for it, never used earlier. One word, one meaning per course (note 19).
 - * A word of the subject is explained in a body sentence that cites the statement defining it, never
   in a `background` line (RULES.md rule 12).
-- * The carried example is named in every step. The last step answers the opening question.
+- * The carried example is named in full in step 1 (the first entry of `carried_example`, the
+  storyboard's name). After that, any entry of the list may name it; add the short forms a reader would
+  use ("your documents" after "your source documents"). Name the example where something happens to it, and only where the step's sources let you. Never add it to a sentence only to carry it. (G14 asks what happens to it where
+  it appears; no script asks for it in every step.) The last step answers the opening question.
 - The last step names a limit or cost only when a statement the lesson cites states one (form G9).
   Never invent one to satisfy a style's "names a limit or cost": with no cited limit, close on the
   result.

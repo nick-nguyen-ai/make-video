@@ -20,7 +20,8 @@ is that same source, its facts are not in your bundle and must not appear in you
 
 1. **One line per field.** No sentence of the script, no layout.
 2. **A plain message for the person.** `storyboard.md` says who the lesson is for, what they will be
-   able to do, and one plain sentence per step (`plain`) on what the learner sees and hears, then asks
+   able to do, and one plain sentence per step (`plain`) on what the learner sees and hears, ending
+   "On screen: ..." with the step's move (`picture.moves`) when it has one (steps 5 to 8), then asks
    for "Approve" or a step number and a change. No part id, statement id, hand-over question or code
    reaches it; a person reads it in two minutes. The sample's "Who it is for" line was given to
    `storyboard.py md --who`, since the sample has no topic; a real lesson takes it from `learner.who`.
@@ -59,7 +60,8 @@ Check your script against each point. Each point names the place in the sample t
    the model"); the tool that solves it comes in step 2.
 2. **One new idea per step.** Agent (2), instructions (3), model (4), run (5), output (6), result (7),
    run length (8). Each step title names that one idea in at most six words.
-3. **The carried example in every step.** "dice game" is named in all 8 steps, and it does
+3. **The carried example where something happens to it.** Here every step's sources let "dice game"
+   be named, so it is named in all 8 steps (a step whose sources do not touch it may leave it out), and it does
    something in each one: it fills the agent, is judged by the instructions, calls `run_sync`, reads
    `output`.
 4. **Plain short sentences.** All but a few sentences are under 20 words, and none passes 24. No

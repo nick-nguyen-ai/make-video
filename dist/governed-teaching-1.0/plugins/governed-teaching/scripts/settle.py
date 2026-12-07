@@ -240,14 +240,17 @@ TITLE_MIN = 2   # a step title is "drawn from" a clause when it keeps at least t
 TITLE_SMALL = FILLER | set("is are be was for of to in on at by with or as".split())
 
 
-def title_qualifiers(script: dict, statements: dict, extra_qualifiers: list[str] | None = None) -> list[str]:
+def title_qualifiers(script: dict, statements: dict, extra_qualifiers: list[str] | None = None,
+                     titles: dict[int, str] | None = None) -> list[str]:
     """A step title is a short label, so the sentence rule (DRAWN_MIN matched words) rarely reaches it. A title
     that keeps TITLE_MIN or more words of a cited statement's clause, near a qualifier of that clause it does
     not keep, may claim more than the statement (form question G4). Advisory: a label may leave a condition to
-    the step's body."""
+    the step's body. A title the person approved with the storyboard (titles) is theirs and is skipped."""
     out = []
     for i, step in enumerate(script.get("steps", []), 1):
         title = step.get("title", "")
+        if titles and re.sub(r"\s+", " ", title).strip() == titles.get(i):
+            continue
         seen = set()
         for s in (statement_view(statements[c]) for c in step.get("cites", []) if c in statements):
             for clause in clauses(s):
@@ -296,8 +299,16 @@ def handover_row(u: dict, step: dict, cited: list[dict]) -> dict:
             "problems": [f"hand-over question {p}" for p in storyboard.question_problems(u["text"], cited, own)]}
 
 
+def is_approved_title(unit: dict, script: dict, titles: dict[int, str] | None) -> bool:
+    """The unit is its step's title, word for word the title of that step in the storyboard (decided 2026-12-07)."""
+    if not titles or unit["id"] != f"{unit['step']}.1":
+        return False
+    own = re.sub(r"\s+", " ", str(script["steps"][unit["step"] - 1].get("title") or "")).strip()
+    return bool(own) and own == titles.get(unit["step"]) and unit["text"].strip() == own
+
+
 def classify(script: dict, statements: dict, plan: dict | None, extra_qualifiers: list[str] | None = None,
-             story: bool = False) -> list[dict]:
+             story: bool = False, titles: dict[int, str] | None = None) -> list[dict]:
     """story: the lesson has a storyboard. Then the last body sentence of a step before the last is class
     `hand-over` when it ends in a question mark; any other sentence, a question or not, is classed as
     before."""
@@ -307,6 +318,11 @@ def classify(script: dict, statements: dict, plan: dict | None, extra_qualifiers
         cited = [statement_view(statements[c]) for c in u["cites"] if c in statements]
         if story and u.get("last_body") and u["step"] < last_step and u["text"].rstrip().endswith("?"):
             rows.append({**u, **handover_row(u, script["steps"][u["step"] - 1], cited)})
+            continue
+        if is_approved_title(u, script, titles):
+            # RULES.md rule 11a: the person approved this title with the storyboard; it is their label for the
+            # step, kept as written and not fact-checked (no number or exact name, as for any title: teach.py)
+            rows.append({**u, "class": "title", "statement": "", "problems": []})
             continue
         rows.append({**u, **classify_sentence(u["text"], cited, plan, extra_qualifiers or [])})
     for i, step in enumerate(script["steps"], 1):   # narration: only its course-meta sentences are classed
@@ -436,7 +452,8 @@ def load(lesson: Path) -> tuple[dict, dict, dict, list[str]]:
 def run(lesson: Path) -> list[dict]:
     import storyboard
     script, statements, plan, extra = load(lesson)
-    return classify(script, statements, plan, extra, story=storyboard.load(lesson) is not None)
+    board = storyboard.load(lesson)
+    return classify(script, statements, plan, extra, story=board is not None, titles=storyboard.approved_titles(board))
 
 
 def main() -> int:
@@ -452,10 +469,11 @@ def main() -> int:
             print(f"{r['id']:>18} {r['class']:<11} {r['text'][:80]}")
             for p in r["problems"]:
                 print(f"{'':>18} FAIL {p}")
-    count = {c: sum(r["class"] == c for r in rows) for c in ("settled", "course-meta", "hand-over", "judge")}
+    count = {c: sum(r["class"] == c for r in rows) for c in ("settled", "course-meta", "hand-over", "title", "judge")}
     bad = [p for r in rows for p in r["problems"]]
     print(f"settle {a.lesson}: {count['settled']} settled, {count['course-meta']} course-meta, "
           + (f"{count['hand-over']} hand-over, " if count["hand-over"] else "")
+          + (f"{count['title']} approved title(s), " if count["title"] else "")
           + f"{count['judge']} need judgement; {'PASS' if not bad else f'FAIL ({len(bad)} script failures)'}")
     return 0 if not bad else 1
 

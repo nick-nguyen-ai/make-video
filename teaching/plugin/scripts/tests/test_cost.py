@@ -153,12 +153,12 @@ def test_the_lesson_questions_go_back_when_the_last_step_changes(ws):
 
 def test_two_rounds_then_an_owner_list_and_no_third_round(ws):
     tmp, _, lesson = ws
-    flag = {"3.1": ("G3", "The agent sends the prompts to the LLM")}
+    flag = {"3.3": ("G3", "The agent sends the prompts to the LLM")}
     for _ in range(2):
         assert forms.cmd_stage("grounding", lesson, None) == 0
         assert answer_runs("grounding", lesson, {1: flag, 2: flag, 3: flag}) == 1
     open_list = tmp / "_review" / "01-first-open.md"
-    assert open_list.exists() and "3.1" in open_list.read_text(encoding="utf-8")
+    assert open_list.exists() and "3.3" in open_list.read_text(encoding="utf-8")
     assert forms.cmd_stage("grounding", lesson, None) == 1   # no third round
     assert forms.cmd_budget("grounding", lesson, True, "builder") == 1   # only a person resets it
     assert forms.cmd_budget("grounding", lesson, True, "Owner Name") == 0
@@ -167,7 +167,7 @@ def test_two_rounds_then_an_owner_list_and_no_third_round(ws):
 
 def test_a_pass_gives_a_later_change_a_fresh_budget(ws):
     _, _, lesson = ws
-    flag = {"3.1": ("G3", "The agent sends the prompts to the LLM")}
+    flag = {"3.3": ("G3", "The agent sends the prompts to the LLM")}
     forms.cmd_stage("grounding", lesson, None)
     answer_runs("grounding", lesson, {1: flag, 2: flag, 3: {}})   # round 1 fails
     forms.cmd_stage("grounding", lesson, None)
@@ -207,7 +207,7 @@ def test_a_script_fills_what_it_can_and_accepts_quote_pieces(ws):
     unit = next(u for u in data["units"] if u["id"] == "2.2")
     unit["answers"]["G12"] = "no"   # advisory, no problem entry: the script adds one quoting the sentence
     unit["statement"] = ""          # the step cites one statement: the script names it
-    title = next(u for u in data["units"] if u["id"] == "2.1")
+    title = next(u for u in data["units"] if u["id"] == "2.3")
     title["answers"]["G3"] = "no"   # a quote of two pieces joined with "..." is accepted piece by piece
     title["problems"].append({"q": "G3", "quote": "An agent can have ... The dice game names its model.", "fix": "x"})
     teach.write_json(path, data)
@@ -235,15 +235,16 @@ def test_a_rejected_run_gets_an_exact_fix_list(ws):
 def test_cost_json_counts_rounds_runs_units_and_tokens(ws, capsys):
     _, _, lesson = ws
     stage_grounding(lesson)
-    flag = {"3.1": ("G3", "The agent sends the prompts to the LLM")}
+    flag = {"3.3": ("G3", "The agent sends the prompts to the LLM")}
     answer_runs("grounding", lesson, {1: flag, 2: {}, 3: {}})
     for k, n in ((1, 1000), (2, 300), (3, 200)):
         forms.cmd_tokens("grounding", lesson, k, n, False)
     forms.cmd_tokens("grounding", lesson, 1, 50, True)
     totals = teach.read_json(lesson / "cost.json")["forms"]["grounding"]["totals"]
     assert (totals["rounds"], totals["checker_runs"], totals["repairs"], totals["tokens"]) == (1, 3, 1, 1550)
-    # closed: 1 settled sentence and 4 hand-over questions; sent: 16 units in run 1, the flagged one twice
-    assert totals["closed_by_script_or_kept"] == 5 and totals["units_sent"] == 16 + 2 * 1
+    # closed: 1 settled sentence, 4 hand-over questions and 5 approved titles; sent: 11 units in run 1, the
+    # flagged one twice
+    assert totals["closed_by_script_or_kept"] == 10 and totals["units_sent"] == 11 + 2 * 1
     line = verify_stage.cost_line("write-script", lesson)
     assert "3 checker run(s)" in line and "1550 tokens" in line
 
@@ -275,7 +276,7 @@ def test_checks_moved_out_of_check_script_are_still_made_by_script_rules(ws):
     statements = teach.load_bundle(topic)["statements"]
     bad = json.loads(json.dumps(script))
     bad["question"] = ""
-    bad["steps"][2]["body"] = ["The agent sends the prompts to the LLM, including the user's message."]
+    bad["steps"][0].update(title="A game", body=["A player has made a guess."])   # the example is not introduced
     bad["check_questions"][0]["cites"] = ["nope-001"]
     found = rules.script_rules(bad, "01-first", statements)
     assert "script has no question" in found

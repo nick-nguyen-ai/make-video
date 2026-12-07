@@ -71,7 +71,8 @@ Format: what happened -> why -> the rule.
 19. **A word changed meaning without warning** ("model" for a language model, then for a Pydantic
     data model). -> Rule: one word, one meaning per course. When the source reuses a word, say so
     in a background line.
-20. **The carried example vanished from two steps.** -> Rule: name the example in every step.
+20. **The carried example vanished from two steps.** -> Rule (changed 2026-12-07, after a sentence
+    added only to carry the example failed grounding twice): name it in full in step 1. Name the example where something happens to it, and only where the step's sources let you. Never add it to a sentence only to carry it.
 
 ## Scenes and pages
 

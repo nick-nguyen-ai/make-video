@@ -105,7 +105,7 @@ on the checklist. Samples live in `samples/<story-style>/`, one finished lesson 
 
 | Stage | Read first | Compared on | By |
 |---|---|---|---|
-| `write-script` | `samples/<style>/script.json` | opens on a situation, one idea per step, carried example in every step, short plain sentences, one-line background, last step answers the question | form `grounding`, G11 |
+| `write-script` | `samples/<style>/script.json` | opens on a situation, one idea per step, carried example followed where something happens to it, short plain sentences, one-line background, last step answers the question | form `grounding`, G11 |
 | `plan-scenes` | `samples/<style>/scene-plan.json` | parts per step, labelled packets, counts that cite a statement | the builder, before writing |
 | `build` | `samples/<style>/look/` | text clear, nothing hidden, drawn right, counts match, paths and badges, card on the first screen | form `visual`, V9 |
 

@@ -77,6 +77,7 @@ def test_the_fixture_storyboard_passes_its_checks_and_is_approved(ws):
     (lambda b: b.update(why="Agents retry 3 times."), "why: carries a number or an exact name"),
     (lambda b: b.update(after_this_you_can=""), "after_this_you_can: missing"),
     (lambda b: b["steps"][2].update(example="The player waits."), "does not name the carried example"),
+    (lambda b: b["steps"][0].update(example=""), "step 1: no example"),
     (lambda b: b["steps"][2]["picture"].update(on_screen=["program", "agent", "model"]), "part \"messages\" arrives here"),
     (lambda b: b["steps"][3]["picture"].update(on_screen=["program", "agent", "messages"]), "part \"model\" (from step 2) is gone"),
     (lambda b: b["steps"][1]["picture"].update(new=["agent", "model", "program"]), "part \"program\" is new again"),
@@ -457,6 +458,7 @@ def test_the_scene_form_waits_for_the_storyboard(ws, monkeypatch):
     monkeypatch.setattr(rank, "load_kit", lambda additions=None: [])
     monkeypatch.setattr(teach, "check_scene_plan", lambda plan, script, kit: [])
     monkeypatch.setattr(rules, "run", lambda stage, target: [])
+    monkeypatch.setattr(forms, "layout_failures", lambda lesson: [])   # tested in test_titles_and_moves.py
     teach.write_json(lesson / "scene-plan.json", {"steps": []})
     assert forms.script_failures("scene", lesson) == []
     (storyboard.approval_folder(lesson) / "CHANGELOG.md").unlink()
@@ -504,7 +506,7 @@ def test_a_lesson_never_staged_needs_a_storyboard(tmp_path, monkeypatch):
 def test_g9_is_blocking_and_the_new_story_questions_ask_only_storyboard_lessons():
     form = forms.get_form("grounding")
     q = {x["id"]: x for x in form["questions"]}
-    assert form["version"] == 7
+    assert form["version"] == 8
     assert q["G9"]["severity"] == "blocking"
     assert (q["G13"]["scope"], q["G14"]["scope"], q["G15"]["scope"]) == ("step", "step", "once")
     assert q["G13"]["only_when"] in forms.PRESENT and q["G15"]["only_when"] in forms.PRESENT
@@ -573,7 +575,7 @@ def test_a_result_with_a_g9_flag_goes_stale_when_g9_becomes_blocking(ws):
     result["advisory"].append({"unit": "lesson", "question": "G9", "title": "Story style"})
     teach.write_json(folder / "result.json", result)
     ok, why, _ = forms.result_status("grounding", lesson)
-    assert not ok and why == "checked with form version 4, the form is now version 7"
+    assert not ok and why == "checked with form version 4, the form is now version 8"
 
 
 def test_a_version_4_result_with_no_run_folder_is_read_against_the_kept_copy(ws):
@@ -692,7 +694,7 @@ def test_a_reworded_question_not_marked_relaxed_sends_the_result_back(ws, monkey
         return form
     monkeypatch.setattr(forms, "get_form", reworded)
     ok, why, _ = forms.result_status("grounding", lesson)
-    assert not ok and why == "checked with form version 4, the form is now version 7"
+    assert not ok and why == "checked with form version 4, the form is now version 8"
 
 
 # ---------- the storyboard decides the steps, the checkers the sentences (decided 2026-12-06) ----------
@@ -811,7 +813,7 @@ def test_a_g11_no_from_version_5_is_asked_again_and_a_yes_stands(ws):
     result["blocking"].append({"unit": "lesson", "question": "G11", "title": "As good as the sample"})
     teach.write_json(folder / "result.json", result)
     ok, why, _ = forms.result_status("grounding", lesson)
-    assert not ok and why == "checked with form version 5, the form is now version 7"
+    assert not ok and why == "checked with form version 5, the form is now version 8"
 
 
 # ---------- a form change starts a fresh budget ----------
@@ -838,14 +840,14 @@ def test_a_newer_form_starts_a_fresh_budget_recorded_as_a_form_change(ws, capsys
     capsys.readouterr()
     assert forms.cmd_stage("grounding", lesson, None) == 0
     out = capsys.readouterr().out
-    assert "form grounding 01-first: form changed (version 5 to 7); the round budget starts again" in out
-    assert "The count started again because the form changed (version 5 to 7)" in out
+    assert "form grounding 01-first: form changed (version 5 to 8); the round budget starts again" in out
+    assert "The count started again because the form changed (version 5 to 8)" in out
     ledger = forms.read_ledger("grounding", lesson)
-    assert ledger["rounds"] == 1 and ledger["form_version"] == 7 and "resets" not in ledger
+    assert ledger["rounds"] == 1 and ledger["form_version"] == 8 and "resets" not in ledger
     change = [h for h in ledger["history"] if "form changed" in h]
-    assert change == [{"form changed": "version 5 to 7", "date": change[0]["date"], "after_rounds": forms.BUDGET}]
+    assert change == [{"form changed": "version 5 to 8", "date": change[0]["date"], "after_rounds": forms.BUDGET}]
     kinds = [x["kind"] for x in teach.read_json(lesson / "cost.json")["forms"]["grounding"]["rounds"]]
-    assert "form changed (version 5 to 7)" in kinds and not any("reset" in k for k in kinds)
+    assert "form changed (version 5 to 8)" in kinds and not any("reset" in k for k in kinds)
     capsys.readouterr()
     forms.cmd_budget("grounding", lesson, False, "")
     assert "1 of 2 checker rounds used" in capsys.readouterr().out
@@ -926,7 +928,7 @@ def test_a_lesson_spent_under_version_5_is_staged_again_as_the_builder_is_told(w
     capsys.readouterr()
     assert forms.cmd_stage("grounding", lesson, None) == 0
     out = capsys.readouterr().out
-    assert "form changed (version 5 to 7); the round budget starts again" in out and "round 1 of 2" in out
+    assert "form changed (version 5 to 8); the round budget starts again" in out and "round 1 of 2" in out
     sent = [u["id"] for u in teach.read_json(folder / "run-1" / "answer.json")["units"]]
     units = teach.read_json(folder / "skeleton.json")
     closed = teach.read_json(folder / "closed.json")
@@ -1089,7 +1091,7 @@ def test_a_version_6_result_stands_unless_it_flagged_g3(ws, flag):
     ok, why, _ = forms.result_status("grounding", lesson)
     assert ok is not flag, why
     if flag:
-        assert why == "checked with form version 6, the form is now version 7"
+        assert why == "checked with form version 6, the form is now version 8"
 
 
 def set_wording(topic: Path, value: str) -> None:

@@ -72,7 +72,7 @@ def test_a_dispute_staging_that_crashes_leaves_run_one_as_it_was(ws, monkeypatch
     folder = stage_grounding(lesson)
     from test_quality import fill
     path = folder / "run-1" / "answer.json"
-    teach.write_json(path, fill(teach.read_json(path), {"3.1": ("G3", "The agent sends the prompts to the LLM")}))
+    teach.write_json(path, fill(teach.read_json(path), {"3.3": ("G3", "The agent sends the prompts to the LLM")}))
     assert forms.cmd_check("grounding", lesson) == 1
     stage = (folder / "stage.json").read_bytes()
     cost = forms.cost_path("grounding", lesson).read_bytes()
@@ -177,7 +177,7 @@ def test_a_cast_from_one_lesson_writes_no_file_and_says_why(tmp_path):
 
 def test_tokens_go_to_the_round_now_staged_not_to_an_earlier_one(ws, capsys):
     _, _, lesson = ws
-    flag = {"3.1": ("G3", "The agent sends the prompts to the LLM")}
+    flag = {"3.3": ("G3", "The agent sends the prompts to the LLM")}
     forms.cmd_stage("grounding", lesson, None)
     out = capsys.readouterr().out
     assert f"forms.py tokens grounding {lesson} --run 1 --tokens <n>" in out   # the exact command

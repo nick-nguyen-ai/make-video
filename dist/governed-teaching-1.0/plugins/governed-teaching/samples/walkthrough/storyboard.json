@@ -54,7 +54,7 @@
       "idea": "Running an agent is a conversation with the model until a final response.",
       "plain": "The program runs the agent with the player's message, and the agent and the model start a conversation.",
       "picture": {"on_screen": ["program", "agent", "model", "instructions", "messages"], "new": ["messages"],
-                  "moves": "run_sync() from the dice game to the agent, then prompts and message to the model"},
+                  "moves": "the run from the dice game to the agent, then prompts and message to the model"},
       "example": "The dice game calls run_sync() with the player's message.",
       "handover": "When does the conversation stop?",
       "illustration": false,

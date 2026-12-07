@@ -29,7 +29,8 @@ goes back to skill `write-script`.
    course's lesson before this one: your lesson is the same picture, in the same places.
 2. **Write `L/scene-plan.json`** (format and rules below): one scene per script step, same order.
    1. **Things from the cast.** Every thing the cast has keeps the cast's id, `label`, `component` and
-      `at` exactly; copy them. Use the cast's `layout` sentence. (A `kept` or `kept_lines` entry in the
+      `at` exactly; copy them. To change a place, change it in `C/cast.json` (skill `plan-course`, step
+      4), never in the plan; places are not fixed for good (5.5 below). Use the cast's `layout` sentence. (A `kept` or `kept_lines` entry in the
       cast is only for a lesson planned before the cast; a new lesson never uses one.) Show only the cast
       parts this lesson's story uses: a part no sentence of the lesson is about stays out (the harness
       course's lesson 5 leaves out you, your project and Bash).
@@ -70,17 +71,22 @@ goes back to skill `write-script`.
          or give the connection `"bend": "x"` or `"y"` to turn its corner the other way. Keep packet labels
          short: the audit prints an ADVISORY with the label's width and the line's length when a label is
          longer than its line. It does not fail, but read it and look at that step's picture.
-      5. **Two parts a cited statement joins, and no clear path.** If the straight path and both bends
-         (`"bend": "x"`, `"bend": "y"`) all run through a third part, the places are wrong for this
-         lesson. Do not leave the two unlinked for that reason, and do not drop a part. Move one of
-         the two in `C/cast.json` (skill `plan-course`, step 4) so they share a row or a column with
-         nothing between them, run `teach.py cast C`, match every scene plan, and run again the checks
-         the gates call stale. If no free place gives a clear path, stop and tell the user which two
+      5. **Two parts a cited statement joins, or the storyboard moves something between, and no clear
+         path.** If the straight path and both bends (`"bend": "x"`, `"bend": "y"`) all run through a
+         third part, the places are wrong for this lesson. Do not leave the two unlinked for that
+         reason, do not drop a part, and never drop an approved move. Move one of the two in
+         `C/cast.json` (skill `plan-course`, step 4) so they share a row or a column with nothing
+         between them, run `teach.py cast C`, match every scene plan, and run again the checks the
+         gates call stale. If no free place gives a clear path, stop and tell the person which two
          parts and why. Two parts that no cited statement joins need no line.
       6. **`unlinked` is rare.** A step where two or more parts are lit (status `active`, `ok` or
          `error`) needs a line among its parts; if none may be drawn (nothing cited joins them), say why
          in that step's `"unlinked"`. The plan-level `"unlinked"` (no line in the whole lesson) is only
          for a lesson that shows no two parts any cited statement joins; it cannot stand beside a line.
+      7. **Every approved move is drawn.** A step whose storyboard `picture.moves` is not empty shows it:
+         a packet along the line it names, or a state change (a `state` beat, or a part turning `ok` or
+         `error` in this step; a status kept from the step before shows no change). `rules.py plan-scenes` fails a step that draws neither; the way out is to draw it, or
+         to change the storyboard and get it approved again (skill `write-script`, steps 3 and 4).
    6. **Notes are labels.** At most 2 notes a step, each at most 2 lines and 10 words (`\n` breaks the
       line). Most steps need one. The card and the voice say the sentence; the note points at a part.
       A lit part (status `active`, `ok` or `error`) has less room around it, because its highlight
@@ -130,7 +136,15 @@ goes back to skill `write-script`.
    after its first second but one still. Spacing uses the voice's sentence times (`page/voice/voice.json`)
    once the voice is made, and reading pace before: the build stage runs these rules again on the
    real times. If they fail there, move or drop a beat and convert again.
-7. **Checker.** Follow RULES.md, "Starting a checker", with form `scene` and `prompts/check-scenes.md`.
+7. **Settle the layout before any checker.** Scaffold the page once (`python <engine>/scripts/new_lesson.py
+   L/page`, skipped when `L/page` exists), then run
+   `python "${CLAUDE_PLUGIN_ROOT}/scripts/scene_to_lesson.py" L -o L/page/lesson.js --replace-page --look kit`
+   and `python "${CLAUDE_PLUGIN_ROOT}/scripts/look.py" L --audit-only` (under a second). Expect
+   `audit L: PASS`, with `line checks: PASS`. Fix what it names in the scene plan (skill `build`, step 4.1,
+   says how to read each line), then run both commands again, and steps 5 and 6. `forms.py stage scene`
+   refuses while the page data is not the plan's or the audit fails, so a layout fix never sends a step
+   back to a checker after it passed.
+8. **Checker.** Follow RULES.md, "Starting a checker", with form `scene` and `prompts/check-scenes.md`.
    1. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/forms.py" stage scene L`. It sends only the steps whose
       plan, words or cited statements changed since a checker passed them, and the lesson unit only
       when the plan's lesson-wide parts changed. `no checker needed` means stop here and run check.
@@ -145,7 +159,7 @@ goes back to skill `write-script`.
       record their tokens, and check again: a flag blocks only when two of the three runs agree. If you
       would rather concede the flag, fix that step and stage again: the other steps are kept.
    6. Expect `form scene <id>: PASS`.
-8. **Done gate.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/verify_stage.py" plan-scenes L`.
+9. **Done gate.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/verify_stage.py" plan-scenes L`.
    Expect `verify_stage plan-scenes L: PASS`. You are not done until it prints PASS.
 
 The scene gate in `gates.py` also needs `teach.py check-scene` on the built page (skill `build`).
@@ -211,4 +225,4 @@ with `--look kit` until the course look and the engine's `kit` look are reconcil
 
 ## When to stop for a person
 
-The two checker rounds of step 7 are spent (open items in `_review/<lesson>-open.md`). In review mode: after step 8 prints PASS.
+The two checker rounds of step 8 are spent (open items in `_review/<lesson>-open.md`). In review mode: after step 9 prints PASS.

@@ -28,7 +28,8 @@ that cannot be shown well goes back to skill `write-script`.
 1. **Read the sample.** Open every picture in `../../samples/<style>/look/`. Your page is not done until
    it is as good as the sample on the visual form's items V1 to V6 (text clear, nothing hidden, drawn
    right, counts match, paths and badges, card on the first screen). Form question V9 compares them.
-2. **Scaffold.** Run `python <engine>/scripts/new_lesson.py L/page`.
+2. **Scaffold.** Skip this step when `L/page` exists (skill `plan-scenes`, step 7, made it). Otherwise
+   run `python <engine>/scripts/new_lesson.py L/page`.
    Expect `L/page/` to hold `index.html`, `engine/` and a starter `lesson.js`.
 3. **Page data.**
    1. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/scene_to_lesson.py" L -o L/page/lesson.js --replace-page --look kit`.
@@ -67,11 +68,13 @@ that cannot be shown well goes back to skill `write-script`.
       plan, top to bottom is x + y), how far the parts spread on it, and the spread that fits. Bring it in
       by moving a lesson-only part to a free place inside the spread the cast parts already use, by
       shortening the notes on the outermost parts, or by leaving out a cast part the lesson's story does
-      not use. The cast's places stay; if the cast alone fills the room (`teach.py cast C` says so), stop
-      and report: the cast needs a closer grid (skill `plan-course`, "The cast").
-      Settle the layout here before the scene form is staged again: a move changes no scene verdict
-      (places are the visual form's to judge), but a word changed in the plan, such as a `change` or
-      the `layout` sentence's step text, sends that step to a checker again.
+      not use. A cast place changes only in `C/cast.json` (skill `plan-course`, step 4, then
+      `teach.py cast C` and the stale checks); if the cast alone fills the room (`teach.py cast C` says
+      so), stop and report: the cast needs a closer grid (skill `plan-course`, "The cast").
+      The layout should already be settled (skill `plan-scenes`, step 7). A changed place changes no
+      scene verdict (places are the visual form's to judge), but an added or removed connection,
+      packet or beat, or a changed word in the plan (a `change`, the `layout` sentence's step text),
+      sends that step to a checker again.
    3. A phone-width line marked `ADVISORY` does not block. Fix it when you can; otherwise list it in
       `could_not_do`.
    4. A lesson with beats also gets a picture at each beat (`L/look/beats-1280x720-light/step-NN-beat-K.png`:

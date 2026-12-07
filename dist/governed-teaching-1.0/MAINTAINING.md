@@ -89,7 +89,8 @@ Work from the outside in, and reproduce the problem the way a user met it before
    in step 6) and stage again.
 4. **A form keeps coming back with new flags each round.** Stop after two rounds (the budget does this
    for you). The open items go to a person; do not loop.
-5. **A page looks wrong.** Run `look.py <lesson> --audit-only` first: the engine audit and the line
+5. **A page looks wrong.** The audit already ran before the scene form was staged (skill `plan-scenes`,
+   step 7; `forms.py stage scene` refuses while it fails). Run `look.py <lesson> --audit-only` first: the engine audit and the line
    checks (`line_checks.mjs`: lines and packet paths clear of other parts and name tags, and an
    advisory for a packet label longer than its line) name the step. A fault the visual checker found and the audit missed is a
    missing script rule: add it to the audit, with a test that fails on that layout. Then open the

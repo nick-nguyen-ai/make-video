@@ -254,10 +254,12 @@ def script_rules(script: dict, folder_name: str, statements: dict, earlier_text:
                                                                     s.get("illustration", "") or "",
                                                                     s.get("background", "") or ""]).lower()
                for s in steps]
-    for kw in script.get("carried_example", []):
-        missing = [i for i, t in enumerate(lowered, 1) if kw.lower() not in t]
-        if missing:
-            problems.append(f"carried example \"{kw}\" is missing from step(s) {missing} (note 20)")
+    # The carried example (note 20): its first name in full in step 1. After that it is named where something
+    # happens to it and the step's sources allow it, which form question G14 judges; no rule asks for it in every
+    # step (decided by the owner's delegate 2026-12-07: a sentence added only to carry it was flagged G2/G3).
+    names = [str(n) for n in script.get("carried_example", []) if str(n).strip()]
+    if names and steps and names[0].lower() not in lowered[0]:
+        problems.append(f"carried example \"{names[0]}\" is not named in full in step 1 (note 20)")
     if script.get("story_style") == "walkthrough" and not script.get("carried_example"):
         problems.append("a walkthrough names no carried_example")
     for term in script.get("terms", []):
@@ -428,6 +430,29 @@ def picture_rules(plan: dict, course_lesson: bool) -> list[str]:
             if len(rows) > NOTE_LINES or words > NOTE_WORDS:
                 problems.append(f"step {i}: the note \"{norm(text)[:40]}\" has {len(rows)} lines and {words} words; "
                                 f"a note is a label of at most {NOTE_LINES} lines and {NOTE_WORDS} words")
+    return problems
+
+
+def moves_rules(plan: dict, board: dict | None) -> list[str]:
+    """A move the person approved in the storyboard (`picture.moves`, not empty) is drawn in that step of the
+    scene plan: a packet, a `state` beat, or a part whose status turns `ok` or `error` in this step (the step
+    before did not give it that status) (decided 2026-12-07)."""
+    if not board:
+        return []
+    problems = []
+    steps = plan.get("steps") or []
+    for i, (st, sp) in enumerate(zip(board.get("steps") or [], steps), 1):
+        if not isinstance(st, dict) or not isinstance(sp, dict):
+            continue
+        moves = str((st.get("picture") or {}).get("moves") or "").strip()
+        if not moves:
+            continue
+        before = (steps[i - 2].get("status") or {}) if i > 1 and isinstance(steps[i - 2], dict) else {}
+        drawn = (bool(sp.get("packets")) or any(isinstance(b, dict) and b.get("action") == "state" for b in sp.get("beats") or [])
+                 or any(v in ("ok", "error") and before.get(k) != v for k, v in (sp.get("status") or {}).items()))
+        if not drawn:
+            problems.append(f"step {i}: the approved storyboard moves \"{moves}\", and this step draws no packet "
+                            "and no state change: draw it, or change the storyboard and get it approved again")
     return problems
 
 
@@ -723,9 +748,11 @@ def run(stage: str, target: Path) -> list[str]:
         others = other_plans(target)
         plan, script = read_json(target / "scene-plan.json"), read_json(target / "script.json")
         manifest = target / "page" / "voice" / "voice.json"
+        import storyboard
         out = (scene_rules(plan, script, statements, others)
                + picture_rules(plan, course_lesson=course_of(target) is not None)
-               + beat_rules(plan, script, read_json(manifest) if manifest.exists() else None))
+               + beat_rules(plan, script, read_json(manifest) if manifest.exists() else None)
+               + moves_rules(plan, storyboard.load(target)))
         if course:
             cast = course / "cast.json"
             out += cast_rules(plan, target.name, read_json(cast) if cast.exists() else None, others)

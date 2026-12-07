@@ -2,13 +2,13 @@ name: walkthrough
 suits: How something works - a mechanism, a request path, a run.
 shape:
   - Open on a small concrete case the learner can picture. No definition, no history.
-  - Carry one example through every step.
+  - Carry one example through the lesson. Name it where something happens to it, and only where the step's sources let you. Never add it to a sentence only to carry it.
   - Show the problem before the solution.
   - One new idea per step.
   - Close on the result and what it costs or where its limit is.
 rules_for_the_checker:
   - The first step shows a situation, not a definition.
-  - The same example appears in every step.
+  - One example is carried through the lesson and is named where something happens to it. A step whose cited statements do not touch it may leave it out; never ask for it to be added.
   - The lesson's main feature (the one its opening question is about) is introduced by first showing what goes wrong without it. This holds once per lesson; a component that a later step brings in does not need its own "what goes wrong" step.
   - The last step answers the opening question and names a limit or cost.
   - The picture changes first, and the text says why.

@@ -55,9 +55,10 @@ even when it is true and cited. Also borrowed from that skill.
   and no exact name that the step does not cite.
 - **Pick-up.** Every step but the first opens by naming, in words already used, the thing the last
   step ended on. Checker-judged.
-- **The example moves.** The carried example must be in a different state in each step: something
-  has happened to it since the last one. A step where it only stands by is a list item, not a
-  story step. Checker-judged.
+- **The example moves.** Where a step names the carried example, it is in a different state:
+  something has happened to it since it last appeared. A step where it only stands by is a list
+  item, not a story step. A step whose cited statements do not touch it leaves it out (decided
+  2026-12-07, below). Checker-judged.
 
 The hand-over question replaces the optional spoken bridge line.
 
@@ -284,3 +285,31 @@ confirming the meaning is unchanged?" The owner answered: "Yes, allow it".
   needs stays and is explained in a body sentence that cites it (rule 12).
 - **Per topic:** `grounding.wording` in `profile.yaml`, `plain` by default; `source` keeps the
   source's wording, for policy or regulation text.
+
+## Decisions taken by the owner's delegate 2026-12-07
+
+After the Sonnet re-run of the pilot lesson. The owner: "Yes, fix them." Taken by an Opus delegate on
+the owner's principles; the owner may overrule any of them.
+
+- **Approved moves are drawn.** Every non-empty `picture.moves` of an approved storyboard is drawn in
+  that step of the page (a packet or a state change), or the storyboard is changed and approved
+  again. `moves` names only what the cited statements say travels; a word they do not back is an
+  advisory before the person sees the message. A cast place may change, in `cast.json` only.
+- **The layout is settled before the scene check.** `forms.py stage scene` refuses while the page
+  data is not the plan's or `look.py --audit-only` fails.
+- **The carried example may be named short.** In full in step 1, then by a short form; never bolted
+  onto a sentence to pass a check. *Superseded the same day (below): no rule asks for it in every step.*
+- **The example is named only where something happens to it (later the same day, option C).** The
+  pilot stopped at grounding: the script rule asked for a name of the example in every step, step 5's
+  cited statements never mention the reader's documents, and the sentence written to carry it ("That
+  holds for the work on your documents too.") was flagged G2/G3 in both rounds. Decision: drop the
+  every-step rule and let form question G14 alone judge whether the example moves. The script keeps the
+  full name in step 1 and a carried example for a walkthrough; a storyboard step after the first may
+  have an empty `example` line. G14 and G11 (grounding form version 8, both marked relaxed) ask, where
+  the example appears, that something happened to it since it last appeared, and let a step whose
+  cited statements do not touch it leave it out. The walkthrough style says the same; its former text
+  is kept in `story-styles/past/` so a result checked against it, which asked more, still stands. The
+  one rule everywhere: "Name the example where something happens to it, and only where the step's sources let you. Never add it to a sentence only to carry it."
+- **Titles belong to the approver.** A title kept as approved is the person's label for the step: kept
+  as written, not fact-checked. The storyboard message says so, and names any title with an absolute
+  word ("nothing", "never", "every", "always", "all", "only") as a "To check" line (RULES.md rule 11a).
