@@ -160,9 +160,26 @@ def test_two_rounds_then_an_owner_list_and_no_third_round(ws):
     open_list = tmp / "_review" / "01-first-open.md"
     assert open_list.exists() and "3.3" in open_list.read_text(encoding="utf-8")
     assert forms.cmd_stage("grounding", lesson, None) == 1   # no third round
-    assert forms.cmd_budget("grounding", lesson, True, "builder") == 1   # only a person resets it
-    assert forms.cmd_budget("grounding", lesson, True, "Owner Name") == 0
+    assert forms.cmd_budget("grounding", lesson, True, "builder", "why") == 1   # only a person resets it
+    assert forms.cmd_budget("grounding", lesson, True, "Owner Name") == 1      # and only with a reason
+    assert forms.cmd_budget("grounding", lesson, True, "Owner Name", "the checker misread G3") == 0
     assert forms.cmd_stage("grounding", lesson, None) == 0
+    reset = forms.read_ledger("grounding", lesson)["resets"][-1]
+    assert reset["reason"] == "the checker misread G3" and reset["after"] == 2 and reset["by"] == "Owner Name"
+    log = (forms.reset_log_folder(lesson) / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert f"Round budget reset: grounding {lesson.resolve().name}" in log
+    assert "- reason: the checker misread G3" in log and "- By: Owner Name" in log
+    lines = forms.reset_lines(["grounding", "reader"], lesson)
+    assert len(lines) == 1 and lines[0].endswith("the checker misread G3")
+
+
+def test_a_reset_from_before_reasons_shows_as_such(ws):
+    _, _, lesson = ws
+    ledger = forms.read_ledger("grounding", lesson)
+    ledger["resets"] = [{"by": "Owner", "date": "2026-12-06", "after": 2}]
+    forms.write_json(forms.ledger_path("grounding", lesson), ledger)
+    assert forms.reset_lines(["grounding"], lesson) == [
+        "2026-12-06 grounding by Owner after 2 round(s): no reason recorded (before 1.0.6)"]
 
 
 def test_a_pass_gives_a_later_change_a_fresh_budget(ws):

@@ -141,7 +141,9 @@ goes back to skill `write-script`.
    `python "${CLAUDE_PLUGIN_ROOT}/scripts/scene_to_lesson.py" L -o L/page/lesson.js --replace-page --look kit`
    and `python "${CLAUDE_PLUGIN_ROOT}/scripts/look.py" L --audit-only` (under a second). Expect
    `audit L: PASS`, with `line checks: PASS`. Fix what it names in the scene plan (skill `build`, step 4.1,
-   says how to read each line), then run both commands again, and steps 5 and 6. `forms.py stage scene`
+   says how to read each line), then run both commands again, and steps 5 and 6. A line
+   `the parts "A" and "B" stand on each other` comes most often after a cast part moved: move one of the
+   two a grid step away (a cast part in `cast.json`, then `teach.py cast` and the stale checks). `forms.py stage scene`
    refuses while the page data is not the plan's or the audit fails, so a layout fix never sends a step
    back to a checker after it passed.
 8. **Checker.** Follow RULES.md, "Starting a checker", with form `scene` and `prompts/check-scenes.md`.

@@ -219,8 +219,9 @@ def page_checks(page_html: Path | None, eng: Path) -> tuple[list[dict], str | No
 
 def line_checks(page: Path) -> tuple[bool, list[str]]:
     """The line rules (line_checks.mjs), measured with the page's own engine on the paths it draws: a
-    line clears every part and name tag it does not connect (a failure fails the audit, in --audit-only
-    too), and a packet label longer than its line is printed as an ADVISORY, which never fails.
+    line clears every part and name tag it does not connect, and no two parts on screen stand on each
+    other or on each other's name tags (a failure fails the audit, in --audit-only too); a packet label
+    longer than its line is printed as an ADVISORY, which never fails.
     (passed, lines to print)."""
     node = shutil.which("node")
     if not node:
@@ -239,7 +240,8 @@ def line_checks(page: Path) -> tuple[bool, list[str]]:
     notes = [row("ADVISORY line check", p) for p in found.get("advisories", [])]
     ok = not rows
     return ok, rows + notes + [f"line checks: {'PASS' if ok else 'FAIL'} ({found.get('lines', 0)} line(s) and packet path(s), "
-                       f"{found.get('labels', 0)} packet label(s); {len(rows)} problem(s), {len(notes)} advisory(ies))"]
+                       f"{found.get('labels', 0)} packet label(s), {found.get('parts', 0)} part(s) kept apart; "
+                       f"{len(rows)} problem(s), {len(notes)} advisory(ies))"]
 
 
 NOTE_BLOCKED = re.compile(r'step (\d+): the note "[^"]*" on "([^"]+)" .*no side is free')

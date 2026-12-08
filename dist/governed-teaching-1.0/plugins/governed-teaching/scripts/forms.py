@@ -14,7 +14,7 @@ writes, with one entry per question for every unit (a sentence, a step, a statem
         [--staging <n>] [--replace]   an earlier staging (stage prints its number); correct a wrong number
   python <plugin>/scripts/forms.py tokens <role> <topic> --tokens <n> [--model ...]   an agent that fills no form:
         question-writer, answerer, planted-answerer (skill evaluate); each call adds one agent
-  python <plugin>/scripts/forms.py budget <form> <target> [--reset --by <person>]           round budget
+  python <plugin>/scripts/forms.py budget <form> <target> [--reset --by <person> --reason <why>] round budget
   python <plugin>/scripts/forms.py open <form> <target>                   write _review/<target>-open.md
   python <plugin>/scripts/forms.py forget <form> <target> --by <who>      drop kept verdicts (a run that only screened)
   python <plugin>/scripts/forms.py show <form>                            print the form
@@ -1303,7 +1303,7 @@ def stage_round(name: str, target: Path, ids_file: Path | None, staging: Staging
               f"now (forms.py tokens {name} {target} --run 1 --tokens <n> --staging {unused}); then it counts again")
     if ledger["rounds"] >= BUDGET:
         print(f"form {name} {tid}: NOT STAGED (the budget of {BUDGET} checker rounds is spent; the open items are in "
-              f"{open_list_path(target)}; a person decides, then `forms.py budget {name} {target} --reset --by <name>`)")
+              f"{open_list_path(target)}; a person decides, then `forms.py budget {name} {target} --reset --by <name> --reason <why>`)")
         return 1
     if name == "reader" and result_status(name, target)[0]:
         # The reader has one verdict for the whole lesson: while it is current, a new round would only read
@@ -1961,6 +1961,13 @@ def result_status(name: str, target: Path) -> tuple[bool, str, dict]:
     return True, f"{result['runs']} run(s), {len(result['blocking'])} blocking, {len(result['advisory'])} advisory", result
 
 
+def result_id(name: str, target: Path) -> str:
+    """A form result's id: the first 12 hex digits of its result.json's hash. A report written about a
+    result names it (build-report.json: visual_result), so a report left from an earlier round is caught."""
+    path = checks_dir(name, target) / "result.json"
+    return sha256_file(path)[:12] if path.exists() else ""
+
+
 def cmd_check(name: str, target: Path) -> int:
     folder = checks_dir(name, target)
     if not (folder / "stage.json").exists():
@@ -2056,7 +2063,7 @@ def cmd_check(name: str, target: Path) -> int:
         print(f"  blocking {b['unit']} {b['question']} {b['title']} ({b['flagged_by']}): {'; '.join(b['quotes'])[:120]}")
     print(f"  advisory: {len(result['advisory'])}")
     print(f"form {name} {stage['target']}: {'PASS' if record['passed'] else 'FAIL'} "
-          f"({len(result['blocking'])} blocking, {len(result['advisory'])} advisory; {record['sent']} of "
+          f"(result {result_id(name, target)}; {len(result['blocking'])} blocking, {len(result['advisory'])} advisory; {record['sent']} of "
           f"{record['units']} units read by checkers, {len(staged)} checker run(s))")
     if not record["passed"]:
         if read_ledger(name, target)["rounds"] >= BUDGET:
@@ -2320,7 +2327,9 @@ def agent_tokens(role: str, target: Path, tokens: int, repair: bool, split: dict
     print(f"{role}: agent {n} of the {stage} stage, {tokens} tokens recorded in {path}")
 
 
-def cmd_budget(name: str, target: Path, reset: bool, by: str) -> int:
+def cmd_budget(name: str, target: Path, reset: bool, by: str, reason: str = "") -> int:
+    """A reset is an exception: it needs a person and a reason. The reason goes to the ledger and, by
+    script, to the course changelog (or the topic's, for a target outside a course), where people look."""
     ledger = read_ledger(name, target)
     if not reset:
         print(f"form {name} {target}: {ledger['rounds']} of {BUDGET} checker rounds used")
@@ -2328,11 +2337,37 @@ def cmd_budget(name: str, target: Path, reset: bool, by: str) -> int:
     if by.strip().lower() in PEOPLE_NOT:
         print("only a person resets the budget: pass --by <their name>")
         return 1
-    ledger.setdefault("resets", []).append({"by": by, "date": today(), "after": ledger["rounds"]})
+    if not reason.strip():
+        print("a reset needs its reason: pass --reason \"<why the person allows more rounds>\"")
+        return 1
+    used = ledger["rounds"]
+    ledger.setdefault("resets", []).append({"by": by, "date": today(), "after": used, "reason": reason.strip()})
     ledger["rounds"] = 0
     write_json(ledger_path(name, target), ledger)
+    import teach
+    folder = reset_log_folder(target)
+    teach.cmd_log(folder, f"Round budget reset: {name} {target.resolve().name}",
+                  [f"reason: {reason.strip()}", f"rounds used before the reset: {used} of {BUDGET}"], by)
     print(f"form {name} {target}: budget reset by {by}")
     return 0
+
+
+def reset_log_folder(target: Path) -> Path:
+    """Where a reset is logged: the lesson's course, else the target itself (a topic or a course)."""
+    t = target.resolve()
+    return t.parent.parent if t.parent.name == "lessons" else t
+
+
+def reset_lines(names: list[str], target: Path) -> list[str]:
+    """Every budget reset of these forms on a target, oldest first: date, form, who, reason."""
+    out = []
+    for name in names:
+        if not ledger_path(name, target).exists():
+            continue
+        for r in read_ledger(name, target).get("resets", []):
+            out.append(f"{r.get('date', '?')} {name} by {r.get('by', '?')} after {r.get('after', '?')} round(s): "
+                       + (r.get("reason") or "no reason recorded (before 1.0.6)"))
+    return sorted(out)
 
 
 def cmd_forget(name: str, target: Path, by: str) -> int:
@@ -2415,6 +2450,8 @@ def main() -> int:
     ap.add_argument("--replace", action="store_true", help="tokens: correct a number recorded wrongly")
     ap.add_argument("--reset", action="store_true", help="budget: a person resets the round count")
     ap.add_argument("--by", default="", help="budget --reset: the person's name")
+    ap.add_argument("--reason", default="", help="budget --reset: why the person allows more rounds (required; "
+                                                 "logged in the course changelog)")
     ap.add_argument("--workspace", type=Path)
     a = ap.parse_args()
     if a.workspace:
@@ -2437,7 +2474,7 @@ def main() -> int:
                    a.model, a.staging, a.replace)
         return 0
     if a.cmd == "budget":
-        return cmd_budget(a.form, a.target, a.reset, a.by)
+        return cmd_budget(a.form, a.target, a.reset, a.by, a.reason)
     if a.cmd == "open":
         print(f"written: {write_open_list(a.target)}")
         return 0

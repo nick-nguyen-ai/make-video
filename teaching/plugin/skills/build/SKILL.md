@@ -99,7 +99,11 @@ that cannot be shown well goes back to skill `write-script`.
       (each holds only the flagged pictures), record their tokens, and check again.
    6. Expect `form visual <id>: PASS`. For each blocking line, fix the scene plan, then go back to step
       3. The next round sends only the pictures that changed.
-6. **Build report.** Write `L/build-report.json` (fields below). List in `could_not_do` everything not
+6. **Build report.** Write `L/build-report.json` (fields below) after the visual form passes, for this
+   build. Read the file first if it exists and write it whole again: a report left from an earlier round
+   fails the gate. `visual_result` is the id the visual form printed in its PASS line
+   (`form visual L: PASS (result <id>; ...)`), `steps` is the script's number of steps and
+   `snapshots_reviewed` the number of pictures `look.py` took. List in `could_not_do` everything not
    checked, and every advisory phone-width line that is still open.
 7. **Evidence.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/gates.py" T L`. It finds the lesson's reader
    file in `T/evaluation/reader/` (the one named `<n>-<lesson id>.txt`; give `--reader-file <n>-<id>.txt`,
@@ -113,14 +117,15 @@ After any engine change, run steps 4 to 8 for every existing lesson, not only th
 ### `build-report.json`
 
 ```json
-{ "steps": 8, "scene_check": "<the check-scene line>",
+{ "visual_result": "3f9a1c0b7d2e", "steps": 8, "scene_check": "<the check-scene line>",
   "snapshots_reviewed": 32, "visual_issues_fixed": ["step 3: the Instructions tag touched the agent block; moved it up"],
   "could_not_do": ["..."] }
 ```
 
 `gates.py` reads `snapshots_reviewed` and `could_not_do` from here; the engine audit it reads from
 `look.json`, which `look.py` writes (copy no audit line by hand). Never claim a check that did not run.
-`verify_stage` trusts `look.json` and the visual form, not this file.
+`verify_stage` trusts `look.json` and the visual form, not this file; it checks only that this file is
+of this build (`visual_result`, `steps`, `snapshots_reviewed`).
 
 ## Page voice (a Voice button that reads each step card aloud)
 

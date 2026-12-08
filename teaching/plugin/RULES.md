@@ -124,7 +124,7 @@ not write an essay. Checkers are the expensive part, so scripts settle everythin
    - The last line is `form <form> <target>: PASS` or `FAIL (<n> blocking ...)`. Fix the work for each
      blocking line, then stage the second round; it re-checks only what changed.
 5. After the second round, a FAIL prints `STOP` and names `_review/<target>-open.md`. Stop for the
-   person. Only a person resets the budget: `forms.py budget <form> <target> --reset --by <name>`.
+   person. Only a person resets the budget: `forms.py budget <form> <target> --reset --by <name> --reason "<why>"`. The reason is required; the command logs it in the course changelog.
 
 ## Prices
 

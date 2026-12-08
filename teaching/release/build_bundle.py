@@ -29,7 +29,7 @@ ROOT = RELEASE.parent.parent                     # the folder holding teaching/,
 TEACHING = ROOT / "teaching" / "plugin"
 ENGINE = ROOT / "system-lessons"
 KIT = ROOT / "lesson-kit"
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 NAME = "governed-teaching-1.0"
 
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".hyperframes", "node_modules", "renders", ".git", "backups",

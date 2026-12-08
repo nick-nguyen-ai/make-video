@@ -114,6 +114,12 @@ Format: what happened -> why -> the rule.
     path, as the page's own engine draws it, clears every part and name tag it does not connect. A
     packet label longer than its line is an ADVISORY only: a label sits beside its line, and pages
     with one have passed the visual check.
+38. **A moved cast part stood on another and the audit passed it** (2026-12-07). The checker moved a
+    grid step in `cast.json` and the gate, not moved, stood on it (6.7 px). The engine audit checks
+    names, notes and lines, not one part's outline against another's; the visual checker saw it a
+    round later. -> Rule: `line_checks.mjs` also keeps parts apart: in every step no two parts on screen
+    overlap by more than 1.5 px, and no part in front covers another's name tag. Every finished lesson
+    measured 0 px.
 
 ## Video
 
@@ -146,3 +152,10 @@ Format: what happened -> why -> the rule.
     prompt or refuses; every agent's tokens are recorded (`forms.py tokens <role>`); each staging has
     its own number and a second record of the same run is refused; every script that writes a
     record prints one line saying what it wrote.
+39. **Three budget resets, one reason on record, and a stale report passed** (2026-12-07). The ledger
+    kept who and when, not why; only one reset had a hand-written changelog entry. A build report left
+    from an earlier round passed the build gate. -> Rule: `forms.py budget --reset` needs `--reason`,
+    stores it and logs it in the course changelog by script; `verify_stage` prints every reset of the
+    stage's forms (older ones as "no reason recorded (before 1.0.6)"). `build-report.json` names the
+    visual result it describes (`visual_result`, printed in the visual PASS line) and its `steps` and
+    `snapshots_reviewed` must be this build's, or the build gate fails.

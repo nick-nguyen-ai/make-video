@@ -302,6 +302,27 @@ def check_plan_scenes(r: Report, lesson: Path) -> None:
     form_check(r, "scene", lesson)
 
 
+def build_report_stale(data: dict, lesson: Path, steps: int) -> list[str]:
+    """build-report.json is the builder's account of one build: it must name the visual result it
+    describes (`result <id>` in the visual form's PASS line), and its counts must be this build's. A report left
+    from an earlier round passed the gate in the pilot of 2026-12-07."""
+    out = []
+    current = forms.result_id("visual", lesson)
+    if not current:
+        out.append("no visual result to compare with")
+    elif str(data.get("visual_result", "")) != current:
+        out.append(f"visual_result is {data.get('visual_result') or 'missing'}, the current visual result is "
+                   f"{current} (`result <id>` in the visual form's PASS line): write the report again for this build")
+    if data.get("steps") != steps:
+        out.append(f"steps is {data.get('steps')}, the script has {steps}")
+    look_file = lesson / "look.json"
+    if look_file.exists():
+        shots = len(forms.read_json(look_file).get("shots", []))
+        if data.get("snapshots_reviewed") != shots:
+            out.append(f"snapshots_reviewed is {data.get('snapshots_reviewed')}, look.py took {shots} pictures")
+    return out
+
+
 def check_build(r: Report, lesson: Path) -> None:
     import gates
     import look
@@ -369,6 +390,9 @@ def check_build(r: Report, lesson: Path) -> None:
         data = teach.read_json(rep)
         r.add(isinstance(data.get("could_not_do"), list), "build report lists what could not be done",
               f"{len(data.get('could_not_do') or [])} item(s)")
+        stale = build_report_stale(data, lesson, len(script["steps"]))
+        r.add(not stale, "build report is of this build", problems_line(stale) or
+              "names the current visual result, the steps and the pictures look.py took")
     check_gates_json(r, topic, lesson, ["script", "scene", "build"])
 
 
@@ -481,6 +505,8 @@ def main() -> int:
     for ok, name, detail in r.rows:
         print(f"{'PASS' if ok else 'FAIL'} {name}: {detail}")
     print(cost_line(a.stage, a.target))
+    for line in forms.reset_lines(STAGE_FORMS.get(a.stage, []), a.target):   # information, not a check
+        print(f"budget reset: {line}")
     bad = r.failed()
     print(f"verify_stage {a.stage} {a.target}: " + ("PASS" if not bad else f"FAIL ({len(bad)} of {len(r.rows)} checks failed)"))
     return 0 if not bad else 1

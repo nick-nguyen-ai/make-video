@@ -17,8 +17,13 @@
 // 2. A packet label fits its line: the label's tag (as wide as the engine draws it) is not longer than
 //    the path it labels. ADVISORY only: the engine places a label beside its line, so a longer label can
 //    still read, and pages with one have passed the visual check. It is printed, and never fails.
+// 3. Parts stand clear of each other (plan note 13, 1.0.6). In every step, no two parts on screen have
+//    outlines that overlap more than TOL px (the engine's separating-axis depth), and no part drawn in
+//    front covers another part's name tag. The engine's own audit checks only names on a part, notes and
+//    lines; when a cast part moved in the pilot (2026-12-07) the gate stood on the checker (6.7 px) and
+//    only the visual checker saw it, a round later. Every finished lesson measured 0 px.
 //
-// Prints one JSON object: {"lines": n, "labels": n, "problems": [{"steps": [..], "message": ".."}],
+// Prints one JSON object: {"lines": n, "labels": n, "parts": n, "problems": [{"steps": [..], "message": ".."}],
 // "advisories": [same shape],
 // "error": null}. The same problem in several steps is one entry with every step.
 import { existsSync, readFileSync } from 'node:fs';
@@ -29,7 +34,7 @@ const TOL = 1.5;        // layout.js TOL: shallower than this is touching, not o
 const CLEAR = 4;        // layout.js CLEAR: the room text keeps from a line
 const STEP_PX = 0.5;    // the path is measured every half pixel
 
-const out = { lines: 0, labels: 0, problems: [], advisories: [], error: null };
+const out = { lines: 0, labels: 0, parts: 0, problems: [], advisories: [], error: null };
 try {
   const page = process.argv[2];
   global.window = { matchMedia: () => ({ matches: false }) };
@@ -77,9 +82,37 @@ try {
   const noted = new Map();   // message -> steps, advisory only
   const add = (to, step, message) => { if (!to.has(message)) to.set(message, []); to.get(message).push(step); };
   const say = (step, message) => add(found, step, message);
-  const lineKeys = new Set(), labelKeys = new Set();
+  const lineKeys = new Set(), labelKeys = new Set(), partKeys = new Set();
+  const deepest = (as, bs) => {
+    let d = 0;
+    for (const a of as) for (const b of bs) d = Math.max(d, NS.Layout.depth(a, b));
+    return d;
+  };
   NS.foldStates(L.steps || []).forEach((state, i) => {
     const step = i + 1;
+    // 3. parts stand clear of each other and of each other's name tags
+    const vis = [...state.visible].map((id) => nodes[id]).filter(Boolean);
+    vis.forEach((n) => partKeys.add(n.id));
+    for (let a = 0; a < vis.length; a++) {
+      for (let b = a + 1; b < vis.length; b++) {
+        const d = deepest(vis[a].sil, vis[b].sil);
+        if (d > TOL) {
+          say(step, `the parts "${vis[a].label}" and "${vis[b].label}" stand on each other (${d.toFixed(1)} px); ` +
+            'move one of them a grid step away (in cast.json for a cast part, then teach.py cast and the stale checks)');
+        }
+      }
+    }
+    const order = NS.paintOrder(vis);
+    for (const n of vis) {
+      if (!n.name || n.name.mode !== 'chip') continue;
+      const tag = NS.Layout.rectPoly(layout.nameTag ? layout.nameTag(n, state).rect : n.name.rect);
+      for (const o of order.slice(order.indexOf(n) + 1)) {
+        const d = deepest([tag], o.sil);
+        if (d > TOL) {
+          say(step, `the part "${o.label}" covers the name tag of "${n.label}" (${d.toFixed(1)} px); move one of them`);
+        }
+      }
+    }
     const paths = new Map();   // pair -> {from, to, what}
     for (const l of L.links || []) {
       if (state.visible.has(l.from) && state.visible.has(l.to) && nodes[l.from] && nodes[l.to]) {
@@ -131,6 +164,7 @@ try {
   });
   out.lines = lineKeys.size;
   out.labels = labelKeys.size;
+  out.parts = partKeys.size;
   out.problems = [...found].map(([message, steps]) => ({ steps, message }));
   out.advisories = [...noted].map(([message, steps]) => ({ steps, message }));
 } catch (e) {

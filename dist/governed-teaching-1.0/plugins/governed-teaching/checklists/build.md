@@ -20,7 +20,7 @@ Version 3. Done means `verify_stage.py build <lesson>` prints PASS.
 | 5 | The page text matches the script word for word | `gates.py`, worked out once per `verify_stage.py` run |
 | 6 | Form `visual`: one checker looks only at the pictures whose inputs changed (step page data, engine, size, theme; a new capture of the same page sends none); a blocking flag goes to two more checkers on those pictures only and blocks when two of three agree; complete, current, no blocking no; every picture described, its `seen` line naming a part of that picture's step by its label | `forms.py stage`, `ready`, `check` |
 | 7 | A sample lesson is in `plugin/samples/` and the lesson was compared with it (V9) | `verify_stage.py` |
-| 8 | `build-report.json` lists what could not be done | `verify_stage.py` |
+| 8 | `build-report.json` lists what could not be done, and is of this build (names the current visual result, the script's steps and the pictures `look.py` took) | `verify_stage.py` |
 | 9 | `gates.json` says script, scene and build passed, and the evidence still says so | `gates.py`, `verify_stage.py` |
 
 ## Form `visual`, version 3, 3 runs, 2 to fail
