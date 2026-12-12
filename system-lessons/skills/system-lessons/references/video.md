@@ -16,7 +16,7 @@ Do this only for a lesson that already passes `verification.md`. A video cannot 
 |---|---|---|
 | Node.js 22.21+ (24 tested), Python 3.9+ | scripts | 22.21+ so the offline guard can route the CLI's own requests |
 | FFmpeg + ffprobe on PATH | joining voice clips, measuring sound, encoding | on Windows a winget install may not be on PATH in the current shell; add its `bin` folder |
-| HyperFrames CLI, installed | check, snapshots, render, `tts` | install once from your package mirror: `npm install -g hyperframes@<version>` (0.9.80 or newer; 0.9.106 tested). A copy in the npx cache is found too. Always run it as `node scripts/hf.mjs <command>`, never through npx or the plugin launcher: both ask the npm registry. |
+| HyperFrames CLI, pinned or installed | check, snapshots, render, `tts` | 0.9.80 or newer (0.9.106 tested). One copy per machine, outside every video folder: the **pinned copy** in `%LOCALAPPDATA%\system-lessons\hyperframes-<version>` (`~/.local/share/system-lessons` elsewhere), named in the pin file `hf-cli.txt` beside it, which every shell and video folder reads; or a global install from your package mirror, `npm install -g hyperframes@<version>`. A copy that is only in the npx cache is not used on its own (the cache can be cleared under you): pin it once with `node scripts/hf.mjs pin` (a local copy, nothing downloaded; `doctor.py` prints the same command). Never copy the CLI into a video folder. `HYPERFRAMES_CLI` (a copy's `bin/hyperframes.mjs`), when set, wins over the pin file. Always run it as `node scripts/hf.mjs <command>`, never through npx or the plugin launcher: both ask the npm registry. |
 | chrome-headless-shell | frame capture | the CLI's own browser in `~/.cache/hyperframes/chrome`, put there when the machine is set up, or any Chrome named by `HYPERFRAMES_BROWSER_PATH`. With neither, `hf.mjs` stops instead of letting the CLI download one. |
 | A local voice | narration | default: Kokoro (`pip install kokoro-onnx soundfile`; the model and voices live in `~/.cache/hyperframes/tts`, put there once when the machine is set up). Or `command` (any local TTS), `recorded`, or `silent`. Nothing is sent to a cloud service. |
 | Sound effects (optional) | pop, error, ping, whoosh | `new_video.py` copies them from the HyperFrames `media-use` skill when it is installed. Without them the film has voice only, and the build says so. |
@@ -30,7 +30,7 @@ reach the network; each is now shut:
 |---|---|---|
 | GSAP (the animation library) | a `<script>` from a CDN | `assets/vendor/gsap.min.js`, copied from the copy bundled in the HyperFrames CLI (GSAP's own licence, in its header) |
 | Fonts | the renderer downloaded JetBrains Mono from Google Fonts because `Consolas` was in a font stack: it swaps system names (Consolas, Arial, Segoe UI, system-ui, ...) for look-alikes it fetches | every font ships in `assets/fonts` with its licence (IBM Plex Mono for the paper look; Instrument Sans and JetBrains Mono, OFL, for the kit look), and every stack is one shipped family plus a generic: `"Instrument Sans", sans-serif` |
-| The CLI itself | `npx hyperframes@>=0.9.80` asks the npm registry on every run | `scripts/hf.mjs` runs the installed CLI with node |
+| The CLI itself | `npx hyperframes@>=0.9.80` asks the npm registry on every run | `scripts/hf.mjs` runs the pinned or installed CLI with node |
 | The CLI's side traffic | update check, skills sync, auto install, telemetry | turned off by `hf.mjs` (`HYPERFRAMES_NO_UPDATE_CHECK`, `HYPERFRAMES_SKIP_SKILLS`, `HYPERFRAMES_NO_AUTO_INSTALL`, `HYPERFRAMES_NO_OPTIONAL_INSTALL`, `HYPERFRAMES_NO_TELEMETRY`, `DO_NOT_TRACK`) |
 
 Three checks keep it that way:
@@ -122,6 +122,11 @@ project that points at any http(s) address.
 - **Each phrase is a cue point**: the picture can change when a phrase starts or ends. Split a
   sentence where something should happen on screen ("Check out the code." / "Set up Node." / ...).
 - About **19 words a scene**, 26 at most. A beginner needs the pace: do not pack more in.
+- **How long that is.** Measured on four code films (voice `am_puck`): code scenes speak about **3.0
+  words a second at `speed` 0.92** and **3.3 at 1.0** (identifiers and symbols are slow), diagram scenes
+  2.8 to 3.6; each pause between phrases adds `gap` (0.3 s). So a code scene of 14 to 25 words is 5 to
+  8 s of voice, and the code lines and console rows land inside that: give a code step two phrases, the
+  program on the first, its output on the second.
 - Say what the picture does not: never read the step title or the notes aloud word for word.
 - Write numbers the way they are spoken ("forty-two hundred dollars"). Put words the voice
   mispronounces in `say` (audio only; the cue text stays as written).
@@ -138,7 +143,7 @@ python scripts/make_voice.py s06      # after editing only scene 6
 ```
 
 Phrases are cached, so changing one sentence re-generates one clip. Each scene is levelled to the
-same loudness with a peak limit.
+same loudness with a peak limit; the render then sets the whole film's loudness (step 6).
 
 ### 4. Choreograph (`assets/beats.js`)
 
@@ -184,9 +189,60 @@ Guidelines that make it read well:
 - **Keep the camera close.** By default it frames only the nodes the step is about. When a step
   spans the diagram, add `shots` that follow the action (the failure, then the red X travelling
   back) instead of one wide frame with small text.
-- **Give text time.** A line needs about 0.5 s + 0.3 s a word on screen. Shorten the key line with
-  `keyText`, show it earlier, or add `tail`.
-- Nothing should sit still for more than 3 seconds unless the stillness is the point.
+- **Give text time.** A line needs about 0.5 s + 0.3 s a word on screen. In the flat view the key
+  line shows by default as soon as the scene leaves it that long; when the scene is too short,
+  `build.mjs` prints an `advisory` with the seconds to add (`tail`), or shorten it with `keyText`.
+- Nothing should sit still for more than 3 seconds unless the stillness is the point. `build.mjs`
+  prints an `advisory` for a still stretch of a step, and for a status (a tick or a cross) that shows
+  before the packet that causes it arrives, with the `beats.js` line that fixes it.
+
+**A code step** (lesson `scene: { kind: 'code', ... }`, "Code steps" in `lesson-format.md`) shows
+the editor and console in place of the diagram, at their drawn size (34 px code), on a layer the
+camera does not move. Its `beats.js` entry takes `code`, `title`, `keyText`, `key`, `lead`, `tail`
+and `sfx` only:
+
+| Field | Meaning |
+|---|---|
+| `code.lines: [time]` | when each line lands: **one time per line of the code, blank lines too** (`null` keeps a line's default); another count fails the build. Default: lines the previous code step already showed (same file, same place) are there at the start; the new lines are spread over the narration, the first at the scene's start, the last as the console starts; a blank line comes with the line after it. `build.mjs --times` lists every line with its number, its time and its text |
+| `code.mark: [{ at: time, line }]` | the marked line moves to `line` at `at` (`line: null` hides it; a blank line fails the build); a move at `{ cue: -1 }` replaces the step's own `mark`. Default: the step's mark shows once its line is on screen |
+| `code.console: [time]` | when each console row appears (the prompt, then the output rows of `code-runs.js`). Default: spread over the last phrase; one time given, the rest follow 0.35 s apart |
+
+A time you give always wins over the default.
+
+The lesson step's `transition` (`'fade'`, the default: 0.5 s; or `'cut'`) is how the film goes
+between the diagram and code, or from one code step to the next. A fade between two scenes in
+different places (two files, or code and a screen) is out then in: the first goes in 0.2 s, then
+the second comes in 0.3 s, so two editors never show through each other; the diagram and a scene,
+or code steps of one file, cross-fade. A diagram step after a code step
+comes back already framed. Run `code_runs.py` on the lesson before `new_video.py --refresh`: the
+video reads the lesson's `code-runs.js`, and `build.mjs` fails while it is missing or stale.
+`build.mjs` also runs the **scene check** on every code step: every line fits its box, no text is
+under 28 px, and the editor and console stay clear of the title and its key line (shorten them with
+`keyText`).
+
+**A timeline step and a screen step** ("Timeline steps", "Screen steps" in `lesson-format.md`) work
+the same way: drawn on the same layer at their own size, their `beats.js` entry takes `title`,
+`keyText`, `key`, `lead`, `tail`, `sfx` and one timing field named as the kind. A part without a time
+is there when the scene starts.
+
+| Field | Meaning |
+|---|---|
+| `timeline.bars: [time]`, `timeline.dots: [time]`, `timeline.rows: [time]` | when each bar, event dot and history row lands, in the lesson's order; the history's mark moves to the newest row |
+| `timeline.stop: time` | when the stop lands |
+| `screen.rows: [time]` | when each placeholder row lands (a screen that fills in as the voice speaks) |
+| `screen.tap: time`, `screen.state: time` | when the tap lands and the `done` or `error` state appears (`loading` is there from the start) |
+
+Default: the rows, then the tap or the state, are spread from the first phrase (or the end of a zoom
+in) to the start of the last phrase, which the last of them lands on. A time you give wins.
+
+**The zoom** (`transition: { zoom: '<part>' }`, "Zoom into a part" in `lesson-format.md`) takes
+1.4 s from the step's start. Into a screen: the camera closes in on the part, the part fades out while
+it is still small, then the screen fades in where it was (never both in one frame), rides on the camera
+and lands at its own size; the rest of the world fades out, and the screen's words show only once
+they are full size. Out of a screen: the same move backwards, with the diagram step's
+parts already there (they do not land one by one). The camera and the screen are one function of the
+time, so any frame renders on its own. Look at a contact sheet with two or three frames inside the
+zoom.
 
 ### 5. Build, check, look
 
@@ -202,6 +258,22 @@ path. Fix overlaps in the lesson (more space, shorter text) or in `beats.js`, ne
 `node scripts/build.mjs --times` also prints every cue, packet, note and shot in film seconds: use
 it to see what a `cue` or `flow` time resolves to, and to pick the seconds for snapshots.
 
+Before its last line `build.mjs` prints any `advisory` lines (a key line with too little time, a status
+before its packet, a still stretch), each with the field that fixes it, and the film's length:
+
+```
+length: 47.2 s = voice 36.4 s + leads 3.6 s + tails 3.8 s + last tail 3.2 s (6 scenes)
+```
+
+To reach a target length, change these:
+
+| To | Change |
+|---|---|
+| shorten or lengthen the talk | the narration (`narration.json`), or its `speed` (0.92 by default) |
+| change the pauses between phrases | `gap` in `narration.json` (0.3 s) |
+| change the picture before / after a scene's voice | `lead` (0.55 s; the first scene 0.9 s) and `tail` (0.75 s) in that step's `beats.js` entry |
+| change the end | `tail` of the last step (3.2 s: the end card holds the last 3 s) |
+
 It also refuses to write `index.html` while the project points at any http(s) address.
 
 Then, from the video folder, through the offline launcher (the installed CLI, never npx):
@@ -211,6 +283,11 @@ node scripts/hf.mjs where                                   # the CLI and the br
 node scripts/hf.mjs check --json > check.json 2> check.err  # lint, runtime, layout, motion, contrast, craft, audio (long: read the file)
 node scripts/hf.mjs snapshot --no-end --at 0,9.5,18         # full frames + contact sheets in .hyperframes/artifacts/snapshots/<id>/
 ```
+
+A check must give the same `contrast.checked` count on every run. `index.html` gives the root
+timeline (`main`) the film's length: a root with no length makes the HyperFrames runtime rebuild
+the root around the film while the check runs, and some samples then show the film at 0 s. Do not
+take that line out.
 
 Contact sheets are for a first pass only (9 frames a sheet, about 600 px each): judge text on the
 full-size frames.
@@ -234,8 +311,17 @@ fades out under the title band and at the left and right edges. So:
 - **Text of the step must never be cut.** `build.mjs` warns `... is cut by the frame edge` when a
   note or label is on screen during a shot but only partly inside it. Add its node to that shot's
   `focus`, or time it (or the shot) so it shows in a shot that holds it.
-- **Nodes outside the focus may be cut or faded by the frame**: they are context. If a cut node
-  distracts (a name sliced in half next to the action), add it to the focus or dim it.
+- **Flat view: a part on screen is whole in the frame, or wholly out of it.** `build.mjs` fails (ERROR) when a
+  part that is not dim is cut by the frame edge, or is out of the frame while its link runs into the
+  frame from nowhere. Fix it in this order: let the camera hold it (add it to the step's `focus`, or
+  to a shot); spread the parts less (move it closer in `lesson.js`) so the frame holds them with
+  text at 28 px; dim it (`status: 'dim'`) only if the step does not need it.
+- **A region is framed whole with the shot's parts** while its text stays at 28 px or more. When it
+  cannot be, `build.mjs` warns that the region is cut and lists the fixes in order: move the parts
+  closer; make the region smaller; show the parts over two shots. Taking a part out of the focus
+  does not fix it: that part leaves the frame, which is the error above.
+- **Iso view: nodes outside the focus may be cut or faded by the frame**: they are context. If a cut
+  node distracts (a name sliced in half next to the action), add it to the focus or dim it.
 - A change anchored to a packet can land just as a shot leaves. After moving a shot, check
   `--times`: text needs about 0.5 s + 0.3 s a word on screen before the camera moves on.
 
@@ -243,17 +329,52 @@ fades out under the title band and at the left and right edges. So:
 
 ```bash
 node scripts/hf.mjs render -o renders/<name>.mp4 --quality delivery > render.log 2>&1
-ffmpeg -hide_banner -i renders/<name>.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):"
 ffmpeg -v error -y -ss 37.5 -i renders/<name>.mp4 -frames:v 1 frame-37.png      # a frame from the file itself
 ```
 
 `offline.log` must end the run with `0 network request(s)`, and `render.log` must not say
 `Fetched ... from Google Fonts`; otherwise the render was not offline (see "Offline").
 
-Aim for about -16 to -14 LUFS integrated and a true peak under -1 dB (change `loudness` in
-`narration.json` and re-run `make_voice.py` to move it). Pull a few frames from the MP4 itself and
-compare them with the snapshots. Nobody has checked that the voice says the script: say in the
+After the render `hf.mjs` sets the film's loudness: the voice is levelled scene by scene, but the
+render mixes in the sound effects, so the mix can land off target (more effects, a changed
+`loudness` in `narration.json`). Two ffmpeg passes (`loudnorm`:
+measure, then one gain for the whole film; the picture is copied untouched) bring it to -15 LUFS
+integrated with a true peak under -1 dB, the same result for the same file. The last line of
+`render.log` is the measurement, for example
+`loudness: -14.8 LUFS integrated, true peak -1.5 dB (target -15 LUFS, peak under -1 dB; the mix was -22.84 LUFS)`;
+it says `OUT OF TARGET` when the film missed it. To measure any file yourself:
+`ffmpeg -hide_banner -i <file> -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|Peak):"`.
+Pull a few frames from the MP4 itself and compare them with the snapshots. Nobody has checked that the voice says the script: say in the
 hand-off that the sound was measured, not heard, and ask the person to listen once before sharing.
+
+## Grounding the spoken words
+
+A film says things as fact, so each spoken line rests on something you can open: a page of the
+documentation saved on the machine, the code on screen or what it printed, or nothing because it
+claims nothing. Keep that in `grounding.md` in the lesson folder, one table:
+
+```
+| Says | Claim | Source | Quote |
+|---|---|---|---|
+| 1.1 | A decorator is a function that returns another function. | doc glossary.html#term-decorator | A function returning another function |
+| 1.2 | It returns a greeting. | run step 1 | 'Hello, Ana!' |
+| 3.1 | log returns wrapper. | code step 3 | return wrapper |
+| 4.1 | Now call greet again. | talk | |
+```
+
+- **Says**: the narration lines the row covers, as scene.phrase counted from 1 (`1.2` is the second
+  phrase of scene 1), several with commas; `-` for a claim made only in writing (a title, a card).
+- **Source**: `doc <page>#<anchor>` (a page under the documentation folder), `code step <n>`,
+  `run step <n>` (the output in `code-runs.js`), or `talk`. One source a row.
+- **Quote**: words copied from the source, as it has them (optional; never for `talk`).
+
+```bash
+python <skill>/scripts/grounding_check.py <lesson> --docs <documentation folder> [--video <video folder>]
+```
+
+It checks that every page, anchor and quote is there, that the code step and its output are, and that
+every line of `narration.json` is in a row; its last line is `grounding check PASS: ...`. It reads
+only and runs offline. `examples/decorator-flat/grounding.md` is a complete one.
 
 ## Common mistakes
 

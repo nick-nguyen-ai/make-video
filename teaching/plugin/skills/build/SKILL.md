@@ -38,6 +38,10 @@ that cannot be shown well goes back to skill `write-script`.
    2. Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/teach.py" check-scene T --lesson L`. Expect `scene check
       passed: ...`. It records the result with fingerprints of the page and the cited statements;
       `forms.py stage visual` and `verify_stage` read that record while both are unchanged.
+   3. Only when a step shows code (`kind: 'code'` in `L/page/lesson.js`): run
+      `python "<engine>/scripts/code_runs.py" L/page` (`<engine>` as `doctor.py` prints it). Expect
+      `code runs OK: ...`. It runs each program offline and writes its real output to `code-runs.js`;
+      the done gate runs it again with `--check` and fails while the console is not that output.
 4. **Look.** Run `python "${CLAUDE_PLUGIN_ROOT}/scripts/look.py" L`. It runs the engine audit, builds the
    page, takes a picture of every step at 1440x900 and 1280x720, light and dark, into `L/look/`, and
    drives the built page in a headless browser (`page_checks.mjs`, a temporary profile, no server,

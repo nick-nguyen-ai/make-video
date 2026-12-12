@@ -78,7 +78,19 @@ SHAPE_KEYS = {"hx", "hy", "h", "cols", "rows", "count", "labelAt"}
 # unlinked (plan or step): why no line joins the parts on screen (rules.py plan-scenes); never shown
 STEP_KEYS = {"point", "on_screen", "connections", "change", "focus", "notes", "code_lines", "pictured_facts",
              "short", "tag", "tone", "status", "packets", "row", "values", "table_note", "queues", "counts", "of",
-             "beats", "still", "unlinked"}
+             "beats", "still", "unlinked", "code_scene", "timeline_scene", "screen_scene", "transition"}
+# a code step (code_scene): an editor, and a console whose output scripts/code_runs.py captures
+CODE_SCENE_KEYS = {"file", "lines", "mark", "console"}
+# a timeline step (timeline_scene) and a screen step (screen_scene): the engine's scene parts
+# (lesson-format.md, "Timeline steps", "Screen steps"); the engine's build check checks their insides
+SCENE_KEYS = {"code_scene": ("code", CODE_SCENE_KEYS),
+              "timeline_scene": ("timeline", {"lanes", "until", "unit", "bars", "dots", "stop", "history"}),
+              "screen_scene": ("screen", {"device", "title", "rows", "active", "button", "tap", "state", "address"})}
+# what a scene step cannot have: it shows its scene in place of the diagram, which it leaves as it was
+CODE_STEP_DIAGRAM = ("connections", "focus", "notes", "status", "packets", "queues", "counts", "of", "beats")
+TRANSITIONS = ("fade", "cut")
+# a zoom ({"zoom": thing}) goes into the screen of one of these, a screen step of its device
+ZOOM_PARTS = {"mobile-app": "phone", "browser": "browser"}
 BEAT_KEYS = {"sentence", "action", "target", "label"}
 BEAT_ACTIONS = ("focus", "reveal", "send", "note", "state")
 NOTE_KEYS = {"on", "text", "tone", "side"}
@@ -178,6 +190,20 @@ def on_screen_text(lesson: dict) -> list[tuple[str, str]]:
     for i, s in enumerate(lesson["steps"], 1):
         at = f"step {i}"
         out += [(f"{at} title", s["title"]), (f"{at} short", s.get("short", "")), (f"{at} tag", s.get("tag", ""))]
+        sc = s.get("scene") or {}
+        if sc.get("kind") == "code":
+            out += [(f"{at} code file", sc.get("file", ""))] + [(f"{at} code", ln) for ln in sc.get("lines", [])]
+            out += [(f"{at} console", ln) for ln in (sc.get("console") or {}).get("run", [])]
+        elif sc.get("kind") == "timeline":
+            out += [(f"{at} lane", ln.get("label", "")) for ln in sc.get("lanes", [])]
+            out += [(f"{at} bar", b.get("label", "")) for b in sc.get("bars", [])] + [(f"{at} bar note", b["note"]) for b in sc.get("bars", []) if b.get("note")]
+            if (sc.get("stop") or {}).get("label"):
+                out.append((f"{at} stop", sc["stop"]["label"]))
+            hist = sc.get("history") or {}
+            out += [(f"{at} history", hist["title"])] if hist.get("title") else []
+            out += [(f"{at} history row", r.get(k, "")) for r in hist.get("rows", []) for k in ("text", "of") if r.get(k)]
+        elif sc.get("kind") == "screen":
+            out += [(f"{at} screen {k}", sc[k]) for k in ("title", "button", "address") if sc.get(k)]
         out += [(f"{at} body", p) for p in re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", s["body"])]
         if s.get("key"):
             out += [(f"{at} key", s["key"]["label"]), (f"{at} key", s["key"]["text"])]
@@ -435,7 +461,42 @@ def build(script: dict, plan: dict, look: str | None = None, engine: Path | None
     for i, (sp, ss) in enumerate(zip(plan["steps"], script["steps"]), 1):
         at = f"step {i}"
         check_keys(sp, STEP_KEYS, at)
-        on = sp.get("on_screen", [])
+        scene_fields = [k for k in SCENE_KEYS if sp.get(k) is not None]
+        if len(scene_fields) > 1:
+            raise PlanError(f"{at}: a step shows one scene; it has {' and '.join(scene_fields)}")
+        scene_field = scene_fields[0] if scene_fields else None
+        scene_plan = sp.get(scene_field) if scene_field else None
+        if scene_plan is not None:
+            kind, keys = SCENE_KEYS[scene_field]
+            if not isinstance(scene_plan, dict):
+                raise PlanError(f"{at}: {scene_field} is {{{', '.join(sorted(keys))}}}")
+            check_keys(scene_plan, keys, f"{at} {scene_field}")
+            for k in CODE_STEP_DIAGRAM:
+                if sp.get(k):
+                    raise PlanError(f"{at}: a {kind} step shows its {kind} in place of the diagram; it has no {k}")
+            if "on_screen" in sp and sorted(sp["on_screen"]) != sorted(shown):
+                raise PlanError(f"{at}: a {kind} step leaves the diagram as it was; drop on_screen (or repeat the step before's)")
+        zoom = sp.get("transition") if isinstance(sp.get("transition"), dict) else None
+        if zoom is not None:
+            if set(zoom) != {"zoom"} or not isinstance(zoom["zoom"], str):
+                raise PlanError(f"{at}: transition is \"fade\", \"cut\" or {{\"zoom\": \"<thing>\"}}")
+            before = plan["steps"][i - 2] if i > 1 else None
+            mine, theirs = scene_field == "screen_scene", bool(before) and before.get("screen_scene") is not None
+            plain = lambda x: not any(x.get(k) is not None for k in SCENE_KEYS)
+            if not before or mine == theirs or not plain(sp if theirs else before):
+                raise PlanError(f"{at}: a zoom joins a diagram step and a screen step, one after the other (this step and the one before)")
+            if zoom["zoom"] not in things:
+                raise PlanError(f"{at}: zoom names \"{zoom['zoom']}\", which is not a thing")
+            device = ZOOM_PARTS.get(things[zoom["zoom"]]["component"])
+            screen = sp.get("screen_scene") or before.get("screen_scene")
+            if device is None or device != screen.get("device"):
+                raise PlanError(f"{at}: a zoom goes into a device's screen: the thing is a {things[zoom['zoom']]['component']}, "
+                                f"the screen a {screen.get('device')} ({', '.join(f'{c}: {d}' for c, d in ZOOM_PARTS.items())})")
+            if zoom["zoom"] not in (shown if mine else sp.get("on_screen", [])):
+                raise PlanError(f"{at}: zoom names \"{zoom['zoom']}\", which is not on screen in the diagram step")
+        elif sp.get("transition") is not None and sp["transition"] not in TRANSITIONS:
+            raise PlanError(f"{at}: transition \"{sp['transition']}\" is not one of {', '.join(TRANSITIONS)}, or {{\"zoom\": \"<thing>\"}}")
+        on = sp.get("on_screen", list(shown) if scene_plan is not None else [])
         for tid in on:
             if tid not in things:
                 raise PlanError(f"{at}: on_screen names \"{tid}\", which is not a thing")
@@ -471,6 +532,11 @@ def build(script: dict, plan: dict, look: str | None = None, engine: Path | None
             if sp["tone"] not in TONES:
                 raise PlanError(f"{at}: tone \"{sp['tone']}\" is not one of {', '.join(TONES)}")
             step["tone"] = sp["tone"]
+        if sp.get("transition"):
+            step["transition"] = json.loads(json.dumps(sp["transition"]))
+        if scene_plan is not None:
+            kind, keys = SCENE_KEYS[scene_field]
+            step["scene"] = {"kind": kind, **{k: json.loads(json.dumps(v)) for k, v in scene_plan.items() if k in keys}}
         if add:
             step["add"] = add
         if remove:

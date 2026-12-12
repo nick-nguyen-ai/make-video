@@ -8,8 +8,8 @@ One folder with two Claude Code plugins and the design kit:
 
 - **governed-teaching** turns source documents (docs, code, a textbook) into grounded notes, lessons,
   courses and short videos. Every fact is traced to a source passage, and every stage passes a gate.
-- **system-lessons** is the page engine. It draws the animated, step-by-step lesson pages, and the
-  narrated videos.
+- **system-lessons** is the page engine. It draws the animated, step-by-step lesson pages, the
+  narrated videos, and short films in a flat 2D view (code, an agent flow, a user journey).
 - **The kit** (`plugins/governed-teaching/kit/`) holds the drawing components, the colours and the
   fonts. The plugins use it by default.
 
@@ -63,6 +63,9 @@ Ask for each one from your internal package mirror or software catalogue. These 
   folder on PATH.
 - **HyperFrames CLI**: npm package `hyperframes`, from the internal npm mirror:
   `npm install -g hyperframes@0.9.106`. Never run it with `npx`; the scripts run the installed copy.
+  If the CLI is only in the npx cache, keep it once per machine with no download:
+  `node <video-folder>/scripts/hf.mjs pin` (the doctor prints the full command). It copies the CLI to
+  `%LOCALAPPDATA%\system-lessons\` (`~/.local/share/system-lessons/` elsewhere) and every video uses it.
 - **chrome-headless-shell**: the "Chrome for Testing" headless shell archive for your platform. Unpack
   it to `~/.cache/hyperframes/chrome/chrome-headless-shell/<platform>-<version>/`, or set
   `HYPERFRAMES_BROWSER_PATH` to an installed Chrome.
@@ -90,6 +93,21 @@ Ask for each one from your internal package mirror or software catalogue. These 
    engine next to it.
 3. Restart Claude Code. Run `/plugin` and check that both are listed and enabled, and that the
    `lesson-components` MCP server is connected.
+
+## Update from an earlier version
+
+Unzip the new bundle over the same folder, then run:
+
+```
+claude plugin marketplace update governed-teaching
+claude plugin update governed-teaching@governed-teaching
+claude plugin update system-lessons@governed-teaching
+```
+
+Restart Claude Code and run the setup check again. Every video made with 1.0.6 was checked for
+contrast on the wrong frames. Refresh its renderer and build it again:
+`python <engine>/scripts/new_video.py <lesson> <video-folder> --refresh` (narration and beats are
+kept), then `node <video-folder>/scripts/build.mjs`, the checks and the render.
 
 ## Check the setup
 
@@ -170,7 +188,7 @@ its dollar figure. Prices are in `RULES.md`, "Prices"; update them when list pri
 | doctor: `MCP server` FAIL, or `/plugin` shows the server as failed | `python` must start Python 3.10+; on Linux or macOS link `python` to `python3`. Run `python <plugin>/mcp/rank_server.py` by hand and read the error |
 | `Node.js not found` | install Node.js and open a new terminal so PATH is read again |
 | `No Chrome or Edge found` | install one, or set `LESSON_CHROME` to the browser's `.exe` |
-| `HyperFrames CLI (installed copy, not npx)` FAIL | `npm install -g hyperframes@0.9.106` from the mirror, or set `HYPERFRAMES_CLI` |
+| `HyperFrames CLI (pinned or installed copy, not npx)` FAIL | run the `hf.mjs pin` command the doctor prints, or `npm install -g hyperframes@0.9.106` from the mirror |
 | `no Kokoro model ...: it would be downloaded` | copy the two model files into `~/.cache/hyperframes/tts/` as above |
 | video: `offline: N request(s) tried to reach the network` | something in the video folder names a web address; `offline.log` lists it |
 | a gate keeps failing | read `<workspace>/_review/<target>-open.md`; a person decides there |
@@ -178,6 +196,6 @@ its dollar figure. Prices are in `RULES.md`, "Prices"; update them when list pri
 
 ## Status
 
-Version 1.0.6. Pilot: built and checked by AI agents in review mode, not yet reviewed by a person, and not
+Version 1.1.0. Pilot: built and checked by AI agents in review mode, not yet reviewed by a person, and not
 approved for production or internal use. Use review mode (a person passes every stage) until your own
 reviewers have approved it.

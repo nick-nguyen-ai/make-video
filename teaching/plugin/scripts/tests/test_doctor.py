@@ -31,10 +31,23 @@ def test_scan_flags_a_fetched_address_and_allows_names(tmp_path):
     assert any("get.py:2  network call urlopen(" in b for b in bad)
 
 
+def test_a_socket_call_is_flagged_and_a_socket_block_is_not(tmp_path):
+    """code_runs.py blocks the network inside a run by assigning a refusing function to
+    socket.create_connection; that reaches nothing. Calling it does."""
+    code = tmp_path / "plugin"
+    code.mkdir()
+    (code / "guard.py").write_text("import socket\nsocket.create_connection = socket.getaddrinfo = _blocked\n",
+                                   encoding="utf-8")
+    assert doctor.scan_code([code]) == ([], 1)
+    (code / "call.py").write_text("import socket\nsocket.create_connection (('example.org', 80))\n", encoding="utf-8")
+    assert doctor.scan_code([code])[0] == [f"{code / 'call.py'}:2  network call socket.create_connection ("]
+
+
 def test_the_plugins_own_code_passes_the_scan():
-    """The shipped scripts pass their own offline scan (beat_sync.mjs, like page_checks.mjs, drives the
-    browser over its DevTools port on 127.0.0.1)."""
-    bad, files = doctor.scan_code([conftest.PLUGIN])
+    """The shipped scripts of both plugins pass their own offline scan (beat_sync.mjs, like
+    page_checks.mjs, drives the browser over its DevTools port on 127.0.0.1)."""
+    roots = [conftest.PLUGIN] + ([doctor.engine_skill()] if doctor.engine_skill().exists() else [])
+    bad, files = doctor.scan_code(roots)
     assert files > 0 and bad == []
 
 

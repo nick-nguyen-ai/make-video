@@ -111,6 +111,27 @@ html[data-art="kit"] .is-gone { display:none }
 .pl-counting .pl-s-lane { transform:translate(21px,60px) scale(.667) }   /* engine: clear of the slots (import_kit.py COUNT_GLYPH) */
 .pl-counting .pl-s-tray { transform:translate(16px,74px) scale(.667) }   /* engine: clear of the slots (import_kit.py COUNT_GLYPH) */
 .pl-number { --pl-deco-on:0 }   /* engine: the count is the number in the tag */
+.pf-s-block{transform:translate(-23px,-23px) scale(1.9167)}
+.pf-s-tall{transform:translate(-22px,-60px) scale(1.8333)}
+.pf-s-cyl{transform:translate(-22px,-8px) scale(1.8333)}
+.pf-s-lane{transform:translate(-101px,-17px) scale(1.4167)}
+.pf-s-gate{transform:translate(-18px,-8px) scale(1.5000)}
+.pf-s-device{transform:translate(-23px,-33px) scale(1.9167)}
+.pf-s-person{transform:translate(43px,-65px) scale(1.2500)}
+.pf-s-cloud{transform:translate(-23px,-19px) scale(1.9167)}
+.pf-s-doc{transform:translate(-22px,-14px) scale(1.8333)}
+.pf-s-box{transform:translate(-22px,-10px) scale(1.8333)}
+.pf-s-pipe{transform:translate(-82px,-15px) scale(1.0000)}
+.pf-s-tray{transform:translate(53px,5px) scale(1.0833)}
+.pf-s-cube{transform:translate(-25px,-25px) scale(2.0833)}
+.pf-s-area{transform:translate(-92px,-84px) scale(1.0000)}
+/* the flat view (import_kit.py FLAT): outlines 3 px at film size; the cross where the glyph was */
+.pf{--ow:3}
+.pl-e.pl-rib{opacity:.45}
+.pf-x{opacity:var(--pl-x-on,0)}
+.pf-x circle{fill:var(--fail)}
+.pf-x path{fill:none;stroke:var(--on-signal);stroke-width:1.9;stroke-linecap:round}
+.pf-region{fill:var(--pl-ol);fill-opacity:.03;stroke:var(--pl-ol);stroke-width:2.5;stroke-dasharray:10 7;stroke-linejoin:round}
 
 /* ---------- the engine's parts in the kit look (from import_kit.py ENGINE_CSS) ---------- */
 html:root[data-art="kit"] .kit-art { overflow: visible; }
@@ -170,6 +191,74 @@ html:root[data-art="kit"] .cube-right { fill: var(--blk-white-side); }
 html:root[data-art="kit"] .cube-line { stroke: var(--blk-line); stroke-width: 1.4px; }
 html:root[data-art="kit"] .is-active .cube-top { fill: var(--yellow); }
 html:root[data-art="kit"] .is-active .cube-left { fill: var(--yellow-edge); }
+
+/* ---------- the engine's parts in the flat view (from import_kit.py FLAT_ENGINE_CSS) ---------- */
+html:root[data-art="kit"][data-view="flat"] .label:not(.tab) .tag-box { fill: none; stroke: none; }
+html:root[data-art="kit"][data-view="flat"] .is-active .label:not(.tab) > text { fill: var(--ink); }
+html:root[data-art="kit"][data-view="flat"] .node.is-dim { opacity: 1; }   /* a dim part is its ghost greys, not faded on top (sheet section C) */
+html:root[data-art="kit"][data-view="flat"] .is-dim .label > text { fill: var(--ghost-ink); }
+html:root[data-art="kit"][data-view="flat"] .tab .tag-box { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+html:root[data-art="kit"][data-view="flat"] .note.tone-plain { --n: var(--panel); --nl: var(--ink); --lead: var(--ink); --nt: var(--ink); }
+html:root[data-art="kit"][data-view="flat"] .note.tone-plain .tag-box { stroke-width: 1; }
+html:root[data-art="kit"][data-view="flat"] .note.tone-plain text ~ text { font-weight: 400; fill: var(--body); }
+html:root[data-art="kit"][data-view="flat"] .note text { word-spacing: 0.12em; }   /* layout.js NOTE_SPACE: "0 1 2" and "x % 2" keep their spaces */
+
+/* ---------- a code scene (from import_kit.py CODE_CSS) ---------- */
+html:root[data-art="kit"] { --code-str:#9fd38a; }
+html:root[data-art="kit"] .code-scene text { font-family: "JetBrains Mono", monospace; font-weight: 400; white-space: pre; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+html:root[data-art="kit"] .cs-side { fill: var(--blk-light-side); }
+html:root[data-art="kit"] .cs-box { fill: var(--code-bg); }
+html:root[data-art="kit"] .cs-bar { fill: color-mix(in srgb, var(--code-ink) 6%, var(--code-bg)); }
+html:root[data-art="kit"] .cs-dot { fill: color-mix(in srgb, var(--code-ink) 24%, var(--code-bg)); }
+html:root[data-art="kit"] .cs-file, html:root[data-art="kit"] .cs-num, html:root[data-art="kit"] .cs-label, html:root[data-art="kit"] .cs-out, html:root[data-art="kit"] .cs-com { fill: var(--code-dim); }
+html:root[data-art="kit"] .cs-code, html:root[data-art="kit"] .cs-in, html:root[data-art="kit"] .cs-val { fill: var(--code-ink); }
+html:root[data-art="kit"] .cs-kw, html:root[data-art="kit"] .cs-deco, html:root[data-art="kit"] .code-scene .cs-in { font-weight: 700; }
+html:root[data-art="kit"] .cs-str { fill: var(--code-str); }
+html:root[data-art="kit"] .cs-band { fill: var(--code-on); }
+html:root[data-art="kit"] .cs-markbar { fill: var(--yellow); }
+
+/* ---------- timeline and screen scenes (from import_kit.py SCENE_CSS) ---------- */
+html:root[data-art="kit"] .timeline-scene text, html:root[data-art="kit"] .screen-scene text { font-family: "Instrument Sans", sans-serif; font-weight: 700; fill: var(--ink); }
+html:root[data-art="kit"] .tl-time, html:root[data-art="kit"] .tl-row-num, html:root[data-art="kit"] .tl-row-text, html:root[data-art="kit"] .sc-address-text { font-family: "JetBrains Mono", monospace !important; font-weight: 400 !important; white-space: pre; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+html:root[data-art="kit"] .tl-time, html:root[data-art="kit"] .tl-row-num, html:root[data-art="kit"] .tl-row-of, html:root[data-art="kit"] .sc-address-text { fill: var(--muted) !important; }
+html:root[data-art="kit"] .tl-row-of { font-weight: 400 !important; }
+html:root[data-art="kit"] .tl-row.is-new .tl-row-text { font-weight: 700 !important; }
+html:root[data-art="kit"] .tl-axis-line { stroke: var(--ink); stroke-width: 2; fill: none; }
+html:root[data-art="kit"] .tl-lane-box { fill: var(--panel); stroke: var(--line-2); stroke-width: 2; }
+html:root[data-art="kit"] .sc-side, html:root[data-art="kit"] .tl-log-side { fill: var(--blk-white-side); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+html:root[data-art="kit"] .tl-bar-face { fill: var(--panel); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+html:root[data-art="kit"] .tl-pad { fill: var(--pad); stroke: var(--pad-line); stroke-width: 2; }
+html:root[data-art="kit"] .tl-ghost { fill: var(--ghost-top); stroke: var(--ghost-line); stroke-width: 2.5; stroke-dasharray: 8 6; }
+html:root[data-art="kit"] .timeline-scene .tl-ghost-label { fill: var(--muted); }   /* the ghost ink is too faint to read at 28 px (3:1); a replay is still read */
+html:root[data-art="kit"] .sc-ok circle { fill: var(--ok); }
+html:root[data-art="kit"] .sc-ok path, html:root[data-art="kit"] .sc-fail path { fill: none; stroke: var(--on-signal); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+html:root[data-art="kit"] .sc-fail circle { fill: var(--fail); }
+html:root[data-art="kit"] .screen-scene .sc-ok path, html:root[data-art="kit"] .screen-scene .sc-fail path { stroke-width: 6; }
+html:root[data-art="kit"] .tl-stopped { fill: var(--ghost-top); opacity: .7; }
+html:root[data-art="kit"] .tl-cut { fill: none; stroke: var(--fail); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+html:root[data-art="kit"] .timeline-scene .tl-stop-label { fill: var(--fail); }
+html:root[data-art="kit"] .tl-history-line { stroke: var(--ink); stroke-width: 3; fill: none; }
+html:root[data-art="kit"] .tl-dot, html:root[data-art="kit"] .tl-note-head { fill: var(--ink); }
+html:root[data-art="kit"] .tl-note-line { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 6; fill: none; }
+html:root[data-art="kit"] .tl-log-box { fill: var(--panel); stroke: var(--ink); stroke-width: 3; }
+html:root[data-art="kit"] .tl-log-glyph { --pl-glyph: var(--ink); --gw: 2.1; --pl-gl-on: 1; }
+html:root[data-art="kit"] .tl-mark-band { fill: var(--yellow-tint); }
+html:root[data-art="kit"] .tl-mark-bar { fill: var(--yellow); }
+html:root[data-art="kit"] .sc-frame { fill: var(--panel); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+html:root[data-art="kit"] .screen-scene .sc-side { stroke-width: 3; }
+html:root[data-art="kit"] .sc-notch { fill: var(--ink); }
+html:root[data-art="kit"] .sc-bar { fill: var(--blk-light-top); stroke: var(--ink); stroke-width: 3; }
+html:root[data-art="kit"] .sc-dot { fill: var(--line-2); }
+html:root[data-art="kit"] .sc-address { fill: var(--panel); stroke: var(--line-2); stroke-width: 2; }
+html:root[data-art="kit"] .sc-row { fill: var(--line); }
+html:root[data-art="kit"] .sc-row.is-active { fill: var(--yellow-edge); }
+html:root[data-art="kit"] .sc-row-box { fill: var(--canvas); stroke: var(--line-2); stroke-width: 2; }
+html:root[data-art="kit"] .sc-row-box.is-active { fill: var(--yellow-tint); stroke: var(--ink); }
+html:root[data-art="kit"] .sc-button { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.5; }
+html:root[data-art="kit"] .sc-tap-ring { fill: none; stroke: var(--ink); stroke-width: 3; }
+html:root[data-art="kit"] .sc-tap-outer { opacity: .45; }
+html:root[data-art="kit"] .sc-tap-dot { fill: var(--ink); }
+html:root[data-art="kit"] .sc-spinner { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
 /* each kit connection: its line pattern and width, a little wider while traffic runs on it */
 html:root[data-art="kit"] .link-call-and-reply .link-line { stroke-width: 2px; }
 html:root[data-art="kit"] .link-call-and-reply.hot .link-line, html:root[data-art="kit"] .link-call-and-reply.fail .link-line { stroke-width: 2.5px; }
@@ -190,3 +279,22 @@ html:root[data-art="kit"] .link-depends-on.hot .link-line, html:root[data-art="k
 html:root[data-art="kit"] .link-depends-on .link-tick { fill: none; stroke: var(--lc); stroke-width: 9px; stroke-dasharray: 1.6 7.4; stroke-linecap: butt; }
 html:root[data-art="kit"] .link-copy .link-line { stroke-width: 2px; }
 html:root[data-art="kit"] .link-copy.hot .link-line, html:root[data-art="kit"] .link-copy.fail .link-line { stroke-width: 2.5px; }
+html:root[data-art="kit"][data-view="flat"] .link-call-and-reply .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-call-and-reply.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-call-and-reply.fail .link-line { stroke-width: 1.75px; }
+html:root[data-art="kit"][data-view="flat"] .link-one-way-message .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-one-way-message.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-one-way-message.fail .link-line { stroke-width: 1.75px; }
+html:root[data-art="kit"][data-view="flat"] .link-stream-flow .link-line { stroke-width: 4.2px; }
+html:root[data-art="kit"][data-view="flat"] .link-stream-flow.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-stream-flow.fail .link-line { stroke-width: 4.55px; }
+html:root[data-art="kit"][data-view="flat"] .link-external-call .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-external-call.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-external-call.fail .link-line { stroke-width: 1.75px; }
+html:root[data-art="kit"][data-view="flat"] .link-blocked-route .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-blocked-route.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-blocked-route.fail .link-line { stroke-width: 1.75px; }
+html:root[data-art="kit"][data-view="flat"] .link-conditional-route .link-line { stroke-width: 2.1px; }
+html:root[data-art="kit"][data-view="flat"] .link-conditional-route.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-conditional-route.fail .link-line { stroke-width: 2.45px; }
+html:root[data-art="kit"][data-view="flat"] .link-ghost-link .link-line { stroke-width: 1.05px; }
+html:root[data-art="kit"][data-view="flat"] .link-ghost-link.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-ghost-link.fail .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-depends-on .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-depends-on.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-depends-on.fail .link-line { stroke-width: 1.75px; }
+html:root[data-art="kit"][data-view="flat"] .link-copy .link-line { stroke-width: 1.4px; }
+html:root[data-art="kit"][data-view="flat"] .link-copy.hot .link-line, html:root[data-art="kit"][data-view="flat"] .link-copy.fail .link-line { stroke-width: 1.75px; }
+html:root[data-art="kit"][data-view="flat"] .link .link-channel { stroke-width: 1.82px; }

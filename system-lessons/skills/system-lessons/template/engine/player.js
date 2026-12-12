@@ -27,6 +27,7 @@
   if (skinned) root.dataset.skin = 'player';
   if (lesson.theme === 'player') root.dataset.theme = 'light';   // the player look has one theme: light
   if (kitArt) root.dataset.art = 'kit';
+  if (kitArt && lesson.view === 'flat') root.dataset.view = 'flat';   // the kit drawn face-on (kit.css, shapes.js)
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   document.title = lesson.title;
@@ -193,7 +194,8 @@
     // link) shows it after K beats and holds it there. Reduced motion shows the whole step at once.
     const beats = s.beats || [];
     const landed = opts.beat != null ? opts.beat : reduced() ? beats.length : 0;
-    scene.show(st, first ? null : from, { beats, landed, before: i > 0 ? states[i - 1] : null });
+    // a scene step (s.scene: code, a timeline, a screen) shows it in place of the diagram
+    scene.show(st, first ? null : from, { beats, landed, before: i > 0 ? states[i - 1] : null, scene: s.scene, transition: s.transition, run: NS.codeRun(lesson.steps, i) });
     startBeats(i, landed, opts.beat != null);
     speak(i);
     setPlaying(true);
@@ -316,7 +318,7 @@
     const beats = lesson.steps[current].beats || [];
     const landed = reduced() ? beats.length : 0;
     scene.show(states[current], current > 0 ? states[current - 1] : { visible: new Set() },
-      { beats, landed, before: current > 0 ? states[current - 1] : null });
+      { beats, landed, before: current > 0 ? states[current - 1] : null, scene: lesson.steps[current].scene, transition: lesson.steps[current].transition, run: NS.codeRun(lesson.steps, current) });
     startBeats(current, landed, false);
     setPlaying(true);
     if (beats.length && voiceOn) speak(current);

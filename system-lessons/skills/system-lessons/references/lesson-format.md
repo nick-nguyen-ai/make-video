@@ -12,6 +12,7 @@
     summary: 'One sentence: what the reader will understand by the end.',
     minutes: 8, level: 'Onboarding',           // shown as chips; both optional
     theme: 'paper',                            // optional: 'paper' (default), 'coral', 'player' or 'kit', see Looks
+    view: 'flat',                              // optional, kit look only: draw the parts face-on, see The flat view
 
     nodes: { /* id: { kind, x, y, label, ...shape overrides } */ },
     links: [ /* { from, to, style } */ ],
@@ -45,7 +46,9 @@ reference site, pick the look that matches it, and say so if neither does.
 
 A kit lesson names nodes by **kit component id** (`agent`, `language-model`, `tool`, `vector-store`,
 `your-program`, `model-server` and so on: `id` in the kit's `components.json`), not by the classic
-kinds below. Each draws with the kit's own base shape, glyph and fill, at a fixed size (a 2 x 2 cell
+kinds below. `python <skill>/scripts/kit_parts.py [words]` lists them, with what each is for
+(`kit_parts.py phone`, `kit_parts.py retry`). The node's `label` is the name on the page and may
+differ from the part's name: `{ kind: 'tool', label: 'search rooms' }`. Each draws with the kit's own base shape, glyph and fill, at a fixed size (a 2 x 2 cell
 footprint), so `hx`, `hy`, `h`, `cols`, `rows` and `queues` do not apply. Every link names its
 **kit connection** in `style` (`call-and-reply`, `one-way-message`, `external-call`, `stream-flow`,
 `conditional-route`, `blocked-route`, `ghost-link`, `depends-on`, `copy`); the line pattern and
@@ -85,10 +88,42 @@ Lessons written before the kit could count borrowed the classic `tray` (with `co
 kit's own lanes and trays. No other classic kind is allowed.
 
 The kit is imported, never hand-copied: `python scripts/import_kit.py <kit-dir>` writes
-`template/engine/kit.js` and `template/kit.css` (both generated: the kit's drawings, tokens, fonts,
+`template/engine/kit.js`, `template/kit.css` and `scripts/kit_parts.json` (all generated: the kit's drawings, tokens, fonts,
 and the rules that dress the engine's names, notes, lines and packets, which the narrated video
 shares), then `new_lesson.py <lesson> --force` refreshes a lesson. Pick components with the ranking
 in the teaching repo, not from memory.
+
+### The flat view (`view: 'flat'`, kit look only)
+
+The same kit parts drawn front-on, for films and pictures where 3D is too much. The check fails on
+`view: 'flat'` with any other look. What changes:
+
+- **The grid.** `x` runs to the right and `y` down the screen; one cell is 48 px. A block is about
+  2 cells wide and 1 high, so parts 5 to 6 cells apart leave room for a line, its packet label
+  and the names. Every part keeps its kit size; only the drawing is front-on, with an 8 px side band
+  under each solid part as the only depth.
+- **States** are drawn as the kit draws them: `active` a yellow pad under the part, `ok` a green
+  tick on its upper right corner, `error` the part grey with a red cross where its glyph was, `dim`
+  ghost greys. A fully yellow part still means "outside our control".
+- **Names** are plain bold text under the part (no tag), on a side no link leaves from. A plain note
+  is a white box with an ink line.
+- **Lines** turn two corners, half way between their ends, and leave along the axis where the ends
+  are further apart (`bend: 'x'` or `'y'` chooses; `'none'` is straight). Links that leave the same
+  side of a part are spread along that side.
+- **Regions.** A part on the kit's area base (`boundary-area`, `region`, `subnet`, `cluster`, `pod`
+  and the rest) is a region drawn round the parts it holds, with their names and notes, its name
+  in a tab on its upper left corner. It takes `holds` instead of `x` and `y`, and has no links,
+  packets, notes or status:
+
+  ```js
+  ours: { kind: 'boundary-area', label: 'our system', holds: ['agent', 'model', 'search', 'book'] },
+  ```
+
+  The camera frames the parts, not the region's empty room.
+- There is no floor grid, and the classic `tray` cannot be borrowed (count with kit lanes and trays).
+
+The overlap audit, `line_checks.mjs` and the video all use the same flat geometry. Lessons without
+`view` are drawn isometric, as before.
 
 ## Nodes
 
@@ -251,6 +286,135 @@ dark code panel under the step card. Lines are numbered from 1; leading spaces i
 A step lights the lines it is about with `code: [8, 9, 10]`. The other lines fade and the panel
 scrolls the lit lines into view. A step without `code` shows every line the same.
 
+## Code steps (kit look): real code in place of the diagram
+
+A step may show code instead of the diagram: an editor and, optionally, a console with the program's
+real output, drawn as the plan/15 reference sheet draws them (keywords and decorators bold, strings
+green, line numbers dim, the marked line a yellow tint with a yellow bar; JetBrains Mono 34 px in a
+1920 x 1080 film, scaled to fit on the page). It is a **scene part** of the engine, not a kit
+component.
+
+```js
+{
+  title: 'Every call is logged',
+  body: '<p>Call <code>greet</code> again. It prints the line first.</p>',
+  transition: 'cut',                       // optional: 'fade' (default) or 'cut', between code and diagram
+  scene: {
+    kind: 'code',
+    file: 'greet.py',                      // the name in the editor's title bar
+    lines: ['@log', 'def greet(name):', '    return f"Hello, {name}!"'],
+    mark: 1,                               // optional: the line being explained (1-based)
+    console: { run: ['greet("Ana")'] },    // optional: typed at >>>; the output comes from running it
+  },
+}
+```
+
+- **For** engineers: a film or page that shows the real code. **Not for** pseudocode beside a
+  diagram (use the code panel) or a film for leaders (show the picture without the code).
+- **It changes nothing of the diagram.** No `add`, `remove`, `status`, `notes`, `flows`, counts or
+  `beats`; the next diagram step comes back as the one before left it.
+- **The console is never typed by hand.** `python <skill>/scripts/code_runs.py <lesson-dir>` writes
+  the program (`lines`) to a file named `file` in a fresh temporary folder, runs it with the local
+  Python (isolated, network blocked, 10 s timeout), evaluates each `run` line as the `>>>` prompt
+  does (a value shows as its repr, so a string comes back in quotes), and writes what it printed to
+  `code-runs.js` beside `lesson.js`. Each program runs twice: output that differs (a time, a random
+  number, set order) fails, as does a program that raises. Python only (`file` ends in `.py`).
+  A `run` line may be one line of a compound statement, as typed at the prompt
+  (`with Tag(): print("block")`, `for x in xs: print(x)`).
+- **Showing an error.** A program or `run` line that raises is rejected: the film shows one real run,
+  and a traceback is not one. Catch it and print what happened (`except ZeroDivisionError as e:` then
+  `print("error:", e)`), or show the outcome in a `run` line (`f.closed` after the failing block).
+- **Size and place.** The editor grows to its longest line, up to the frame's width less its margins:
+  **76 characters** at 34 px; 9 lines. The console sits beside the editor while both fit, else below
+  it; the two are centred in the frame as one group. Code steps of the same file in a row share one
+  place: the editor as wide and tall as the widest and longest of them, with the console's room kept
+  where any of them has one, so a cut or fade between them moves nothing. Code is drawn without ligatures (`==` is two
+  characters, as typed).
+- **Timing in a film**: by default the new lines arrive one by one over the narration and the console
+  rows on the last phrase (`references/video.md`, "A code step").
+- **The checks.** `build.py --check-only` fails when `code-runs.js` is missing or stale (the code or
+  the input changed since it ran: run `code_runs.py` again), and runs the **scene check**: every
+  line fits the editor (`line 3 is 81 characters; the editor holds 76 ...: split the line`), every
+  console row fits the console, the two do not overlap, and the `mark` is on a line with code
+  (never a blank one). `code_runs.py <lesson-dir> --check` runs every program again and fails
+  if the file no longer holds its output.
+
+## Timeline steps (kit look): one story on a time axis
+
+A step may show a timeline instead of the diagram, drawn as the reference sheet's section F: named
+lanes on a time axis, bars for work, event dots, a stop, and a history log. All text is 28 px in a
+1920 x 1080 film. **One story per picture**: "a worker stops and another replays the history" is one
+picture; a retry with backoff is another. Event names are the source's own, shortened, never made up.
+
+```js
+scene: {
+  kind: 'timeline',
+  until: 10, unit: 's',                    // optional: the axis runs 0..until (default: the last time)
+  lanes: [{ id: 'wf', label: 'Workflow' }, { id: 'a', label: 'Worker A' }, { id: 'b', label: 'Worker B' }],
+  dots: [{ lane: 'wf', at: 0.1 }, { lane: 'wf', at: 2.6 }],          // optional: events, on a lane of their own
+  bars: [
+    { lane: 'a', from: 0.6, to: 2.6, label: 'charge', state: 'done' },     // a green tick
+    { lane: 'a', from: 2.9, to: 4.6, label: 'email', state: 'stopped' },   // ends where its lane stops
+    { lane: 'b', from: 6.2, to: 7.9, label: 'replay', state: 'replay',     // a ghost
+      note: 'Worker B reads the history' },                                 // a dashed arrow from the event lane
+    { lane: 'b', from: 8.1, to: 9.9, label: 'email', state: 'running' },   // the yellow pad of "now"
+  ],
+  stop: { lane: 'a', at: 4.6, label: 'stops' },     // optional: a red cut, the lane grey after it
+  history: { title: 'history', rows: [{ text: 'ActivityTaskScheduled', of: 'charge' }] },  // optional; the newest row is marked
+}
+```
+
+- **For** durable work over time: workers, retries, schedules, a sequence of events. **Not for** a
+  request path (use the diagram) or two stories at once.
+- **The scene check** (`build.py --check-only` and the film's `build.mjs`): every bar holds its label
+  with room on both sides, bars on a lane never touch, nothing overlaps (names, times, labels, the
+  stop, the note, dots), the lanes leave room for the axis, everything fits under the title. A
+  failure names the fix: `the bar "replay" on Worker B is 102 px wide; its label needs 110 px at
+  28 px: make it longer (from, to) or the label shorter`.
+- A timer ring and backoff dots are not drawn yet (each is its own picture; see plan/15).
+
+## Screen steps (kit look): a phone or browser up close
+
+A step may show a device's screen instead of the diagram, drawn as the reference sheet's section G:
+a plain phone or browser frame, no real product drawn. Text is 34 to 46 px in a film, so keep the
+words short:
+
+| Text | Fits about |
+|---|---|
+| phone `title` (42 px) | 13 characters: `Book a room` fits, `Check your email` does not |
+| browser `title` (46 px) | 48 characters |
+| `button` (34 px) | 10 characters beside a tap, 12 without |
+| browser `address` (30 px) | 48 characters |
+
+```js
+scene: {
+  kind: 'screen',
+  device: 'phone',                         // or 'browser'
+  title: 'Book a room',                    // the words at the top of the screen
+  rows: 3,                                 // optional: grey placeholder rows
+  active: 2,                               // optional: the one row in yellow ("now")
+  button: 'Ask', tap: true,                // optional: a yellow button, and a tap on it
+  state: 'done',                           // optional: 'loading' (a spinner), 'done' (a tick), 'error' (a cross)
+  address: 'rooms / booking',              // browser only: the address bar
+}
+```
+
+- **For** user journeys, and the start and end of a flow that begins on a device. **Not for** a real
+  product's screen (draw no logos or brand colours).
+- **The scene check**: the title fits the screen, the button's words fit beside the tap (the message
+  says how many characters fit), rows, the button and the state never overlap (`row 3 and the done
+  mark overlap: show fewer rows`).
+
+**Zoom into a part.** `transition: { zoom: '<part id>' }` on a screen step that follows a diagram step
+zooms the camera into that part and the screen takes over the frame; on a diagram step that follows
+a screen step it zooms back out. The part is a `mobile-app` (for `device: 'phone'`) or a `browser`
+(for `device: 'browser'`): the only kit devices with a screen to zoom into (`python
+<skill>/scripts/kit_parts.py device` lists every device part; the others, such as `command-line` or
+`dashboard`, are drawn but not zoomed into). It must be on screen in the diagram step: in that step's
+`add`, or added by an earlier step and not removed; `build.py --check-only` names the step when it is
+not. Only a film draws the zoom. The page shows no zoom: it fades from the diagram to the screen (or
+back) as between any two steps.
+
 ## "You'll learn"
 
 `learn: [{ text: 'Why the customer only waits for the fast part', step: 4 }]`. The item is ticked
@@ -281,6 +445,9 @@ like `body`, so `<code>` works.
   notes: [{ node: 'browser', text: 'line one\nline two', tone: 'ok' }],  // this step only
   flows: seq( ... ),                         // packets for this step; loop until the next step
   beats: [{ sentence: 2, action: 'reveal', node: 'bus' }],  // optional: changes timed to the card's sentences
+  scene: { kind: 'code', file, lines, mark, console },  // optional, kit look: code, a timeline or a screen in place
+                                             // of the diagram ("Code steps", "Timeline steps", "Screen steps")
+  transition: 'cut',                         // optional: 'fade' (default), 'cut', or { zoom: 'phone' } into or out of a screen
 }
 ```
 

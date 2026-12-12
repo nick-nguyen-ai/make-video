@@ -119,7 +119,7 @@ def make_scene(cfg: dict, sid: str, phrases: list[str]) -> dict:
 def main() -> int:
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         sys.exit("ffmpeg and ffprobe must be on PATH")
-    cfg = json.loads((ROOT / "narration.json").read_text(encoding="utf-8"))
+    cfg = json.loads((ROOT / "narration.json").read_text(encoding="utf-8-sig"))
     scenes = {f"s{i:02d}": phrases for i, phrases in enumerate(cfg["scenes"], 1)}
     for sid, phrases in scenes.items():
         if not phrases or not all(isinstance(p, str) and p.strip() for p in phrases):
@@ -130,7 +130,7 @@ def main() -> int:
     CACHE.mkdir(parents=True, exist_ok=True)
     wanted = sys.argv[1:] or list(scenes)
     timing_path = OUT / "timing.json"
-    timing = json.loads(timing_path.read_text()) if timing_path.exists() else {}
+    timing = json.loads(timing_path.read_text(encoding="utf-8-sig")) if timing_path.exists() else {}
     for sid in wanted:
         if sid not in scenes:
             sys.exit(f"no scene {sid} (there are {len(scenes)})")

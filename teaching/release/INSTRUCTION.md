@@ -11,7 +11,7 @@ short video from source documents. Read it fully before you act.
 | Folder or file | What it is |
 |---|---|
 | `plugins/governed-teaching/` | The teaching plugin: skills, forms (`checklists/`), scripts, the MCP server, samples, the design kit (`kit/`). |
-| `plugins/system-lessons/` | The page engine: draws the animated lesson pages and the narrated videos. |
+| `plugins/system-lessons/` | The page engine: draws the animated lesson pages, the narrated videos, and short films in a flat 2D view. |
 | `INSTALL.md` | Requirements, install, setup check, troubleshooting. |
 | `MAINTAINING.md` | Debugging, and how to change the plugin. |
 | `SHA256SUMS.txt` | A checksum for every file. |
@@ -60,6 +60,12 @@ look for another way in, and do not install or download anything the user has no
    | 7 | `publish` | the site | `verify_stage.py publish <topic>` |
 
    Make one lesson before a whole course.
+5. **A short film on its own** (code, an agent flow, a user journey), not part of a course, is made
+   with the `system-lessons` skill: open `plugins/system-lessons/skills/system-lessons/SKILL.md` and
+   its `references/video.md`, and start from the `journey-flat` or `decorator-flat` example. Its
+   gates replace the stage gates: `build.py --check-only`, `code_runs.py` when a step shows code,
+   `grounding_check.py` (every spoken line rests on a saved documentation page, the code, its output,
+   or is talk) and `hf.mjs check`. The grounding source is documentation saved on the laptop.
 
 ## 4. Rules you must follow
 

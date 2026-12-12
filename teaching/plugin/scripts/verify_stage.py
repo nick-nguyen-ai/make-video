@@ -323,6 +323,27 @@ def build_report_stale(data: dict, lesson: Path, steps: int) -> list[str]:
     return out
 
 
+CODE_STEP = re.compile(r"""['"]?kind['"]?\s*:\s*['"]code['"]""")
+
+
+def code_runs_row(r: Report, page: Path, js: str) -> None:
+    """A page with a code step: its console must be what the program printed (code_runs.py --check)."""
+    if not CODE_STEP.search(js):
+        return
+    import subprocess
+    import look
+    script = look.engine_scripts(None) / "code_runs.py"
+    if not script.exists():
+        r.add(False, "code steps ran (code_runs.py --check)", f"no {script}: set LESSON_ENGINE_DIR to the engine")
+        return
+    done = subprocess.run([sys.executable, str(script), str(page), "--check"], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+    lines = [ln for ln in (done.stdout + done.stderr).strip().splitlines() if ln.strip()]
+    last = lines[-1] if lines else "no output"
+    r.add(done.returncode == 0, "code steps ran (code_runs.py --check)", last if done.returncode == 0 else
+          f"{problems_line(lines[:-1] or [last], 3)}; run python {script} {page} to write code-runs.js again")
+
+
 def check_build(r: Report, lesson: Path) -> None:
     import gates
     import look
@@ -340,6 +361,7 @@ def check_build(r: Report, lesson: Path) -> None:
     r.add(not found, name, problems_line(found) or "every number and name on screen is supported")
     missing = gates.page_text_mismatches(script, js)
     r.add(not missing, "page text matches the script", problems_line(missing) or "word for word")
+    code_runs_row(r, page, js)
     if (page / "voice" / "voice.json").exists():   # the optional voice (page_voice.py)
         import page_voice
         spoken = page_voice.mismatches(lesson)
