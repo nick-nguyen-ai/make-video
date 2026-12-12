@@ -7,7 +7,9 @@
  *   - a node's name is written ON the node when it fits (on the front of a block, along a queue's
  *     lane, slanted along the left face of a tray or cube); otherwise it becomes a tag in the
  *     first free spot beside the node;
- *   - a link follows the grid: straight when both ends share a grid line, one corner otherwise;
+ *   - a link follows the grid: straight when both ends share a grid line, one corner otherwise (in
+ *     the flat view two corners, the turn half way, and links that leave one side of a part spread
+ *     along that side);
  *   - a note sits beside its node, on the side the lesson names, or the first free side;
  *   - a packet travels along its link from the edge of one node to the edge of the next, never
  *     across a node, so it cannot run over a name; its label is a fixed tag beside that path;
@@ -24,6 +26,9 @@
   const TOL = 1.5;          // overlaps shallower than this (px) are treated as touching
   const CLEAR = 4;          // breathing room every note and label keeps from what is around it
   const SIDES = ['right', 'left', 'above', 'below'];
+  const PILL_CLEAR = 12;    // flat view: px a label keeps from its own path (a film's failure packet is 9.75 across its radius)
+  const REGION_PAD = 0.5;   // flat view: grid cells of room a region keeps round the parts it holds
+  const PORT_STEP = 0.5;    // flat view: grid cells between links that leave one side of a part
   const CHIP_SIDES = ['above', 'below', 'right', 'left'];
 
   // Every size derives from the font size, so a renderer only chooses that. Text is measured by
@@ -35,8 +40,12 @@
     // their widest likely letters. The kit's bold Instrument Sans is measured letter by letter.
     const em = theme === 'coral' || theme === 'player' || theme === 'kit' ? 0.58 : 0.61;
     const text = theme === 'kit' ? (s) => kitWidth(s) * font * KIT_SLACK : (s) => String(s).length * font * em;
+    // flat view: a note's spaces are widened by NOTE_SPACE em (kit.css, import_kit.py FLAT_ENGINE_CSS),
+    // since the face's own 0.21 em space next to 0.6 em digits and signs reads as none ("0 1 2", "x % 2")
+    const spaced = theme === 'kit' && lesson.view === 'flat';
+    const noteText = spaced ? (s) => text(s) + (String(s).split(' ').length - 1) * NOTE_SPACE * font * KIT_SLACK : text;
     return {
-      font, em, ch: font * em, text, line: font * 1.22, nameFont: font * 1.15,
+      font, em, ch: font * em, text, noteText, line: font * 1.22, nameFont: font * 1.15,
       chipH: font + 10, chipPad: font * 0.85, pillDot: font * 1.15,
       noteLine: font * 1.4, notePadX: font, notePadY: font * 0.62,
       gap: font * 0.9,
@@ -53,6 +62,7 @@
    */
   const KIT_ADVANCE = [21,28,45,73,65,79,77,24,35,35,42,52,25,45,25,32,69,39,57,59,63,58,63,58,61,63,28,28,51,53,51,59,87,74,64,75,76,63,59,76,72,25,41,72,59,89,72,80,67,81,67,65,68,70,74,108,72,71,63,46,44,46,55,52,35,55,63,56,63,58,38,63,62,26,27,57,27,95,62,60,63,63,40,51,42,59,54,82,60,54,51,46,23,40,55];
   const KIT_SLACK = 1.04;
+  const NOTE_SPACE = 0.12;   // em added to each space of a note in the flat view (word-spacing in kit.css)
   function kitWidth(s) {
     let w = 0;
     for (const ch of String(s)) { const c = ch.charCodeAt(0); w += c >= 32 && c < 127 ? KIT_ADVANCE[c - 32] : 90; }
@@ -236,6 +246,17 @@
     }
     const meet = (a, b) => !(lesson.steps || []).length || together.has(a.id + '|' + b.id);
     const hitsNode = (poly, skip) => all.filter((o) => o !== skip && o.sil.some((s) => depth(poly, s) > TOL));
+    // flat view: a link leaves a part along x (right or left) when its far end is further away
+    // along x, else along y (below or above), unless its `bend` says which (flatRoute, below)
+    const flatAlong = (a, b, link) => {
+      const f = link ? nodes[link.from] : a, t = link ? nodes[link.to] : b;
+      if (link && (link.bend === 'x' || link.bend === 'y') && Math.abs(f.x - t.x) > 0.05 && Math.abs(f.y - t.y) > 0.05) return link.bend;
+      return Math.abs(t.x - f.x) >= Math.abs(t.y - f.y) ? 'x' : 'y';
+    };
+    const linkSides = (n) => new Set((lesson.links || []).filter((l) => l.bend !== 'none' && (l.from === n.id || l.to === n.id) && nodes[l.from] && nodes[l.to]).map((l) => {
+      const o = nodes[l.from === n.id ? l.to : l.from];
+      return flatAlong(n, o, l) === 'x' ? (o.x > n.x ? 'right' : 'left') : (o.y > n.y ? 'below' : 'above');
+    }));
 
     // names: on the node where they fit, otherwise a tag in the first free spot
     for (const n of all) {
@@ -244,8 +265,10 @@
       if (want === 'face' && !n.name) issues.push({ level: 'error', message: `the name "${n.label}" does not fit on the ${n.kind} "${n.id}"; shorten it or drop labelAt` });
     }
     for (const n of all) {
-      if (n.name) continue;
-      const sides = n.labelAt && n.labelAt !== 'face' ? [n.labelAt] : NS.KINDS[n.kind].chipSides || CHIP_SIDES;
+      if (n.name || n.region) continue;
+      let sides = n.labelAt && n.labelAt !== 'face' ? [n.labelAt] : NS.KINDS[n.kind].chipSides || CHIP_SIDES;
+      // flat view: a name goes on a side no link leaves from, where it can
+      if (NS.flat && sides.length > 1) { const used = linkSides(n); sides = sides.filter((x) => !used.has(x)).concat(sides.filter((x) => used.has(x))); }
       let pick = null;
       for (const side of sides) {
         const rect = chipRect(n, side, M), poly = rectPoly(rect);
@@ -257,6 +280,35 @@
       n.name = { mode: 'chip', side: pick.side, rect: pick.rect, text: n.label };
       if (pick.hit.length) issues.push({ level: 'error', message: `the name of "${n.label}" overlaps ${pick.hit.join(' and ')}; move the nodes apart` });
     }
+    // flat view: a region (an area part with `holds`) is drawn round the parts it holds, their
+    // names, pads and notes, with REGION_PAD to spare; its name is a tab on its upper left corner.
+    // `extra` is what else it must hold: the notes on its parts, once they are placed (below).
+    const regions = all.filter((n) => n.region);
+    function placeRegion(n, extra) {
+      const polys = extra.slice();
+      for (const id of n.holds || []) {
+        const o = nodes[id];
+        if (!o || o.region) continue;
+        polys.push(...o.sil, o.pad);
+        if (o.kitPad) polys.push(o.kitPad);
+        if (o.name && o.name.mode === 'chip') polys.push(rectPoly(o.name.rect));
+      }
+      const b = polys.length ? bboxOf(polys) : { x0: n.x * NS.KX - 60, y0: n.y * NS.KY - 40, x1: n.x * NS.KX + 60, y1: n.y * NS.KY + 40 };
+      const m = REGION_PAD * NS.KX, r = (n.region = { x: b.x0 - m, y: b.y0 - m, w: b.x1 - b.x0 + 2 * m, h: b.y1 - b.y0 + 2 * m });
+      n.x = (r.x + r.w / 2) / NS.KX;
+      n.y = (r.y + r.h / 2) / NS.KY;
+      n.pad = rectPoly(r);
+      n.sbox = n.pbox = bboxOf([n.pad]);
+      const w = tagWidth(n.label, null, M), h = M.chipH;
+      n.name = { mode: 'chip', side: 'tab', rect: { x: r.x, y: r.y - 0.75 * h, w, h }, text: n.label };
+      // its dashed edge: text keeps off it as off a line (the top edge starts after the tab)
+      const t = n.name.rect, c = [[t.x + t.w, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h], [r.x, t.y + t.h]];
+      n.edge = c.slice(1).map((q, i) => pathPoly(c[i], q));
+      n.box = bboxOf([n.pad, rectPoly(t)]);
+      n.cx = iso(n.x, n.y, 0)[0];
+      n.my = r.y + r.h / 2;
+    }
+    for (const n of regions) placeRegion(n, []);
     for (const n of all) {
       const polys = n.sil.concat([n.pad], n.name.mode === 'chip' ? [rectPoly(n.name.rect)] : []);
       n.box = bboxOf(polys);
@@ -272,6 +324,7 @@
     // two nodes standing on the same ground
     for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
       const a = all[i], b = all[j];
+      if (a.region || b.region) continue;
       if (meet(a, b) && Math.abs(a.x - b.x) < a.hx + b.hx && Math.abs(a.y - b.y) < a.hy + b.hy) issues.push({ level: 'error', message: `"${a.label}" and "${b.label}" stand on the same ground; move one` });
     }
 
@@ -289,7 +342,7 @@
 
     function noteRect(n, note, side) {
       const lines = String(note.text).split('\n');
-      const w = Math.max(...lines.map((s) => M.text(s))) + 2 * M.notePadX;
+      const w = Math.max(...lines.map((s) => (M.noteText || M.text)(s))) + 2 * M.notePadX;
       const h = lines.length * M.noteLine + 2 * M.notePadY;
       const b = n.box, s = n.sbox;
       // the leader starts just inside the node's own edge, on the side facing the note, where no name is written
@@ -351,6 +404,43 @@
      * choose with `bend`: 'x' leaves its `from` along x first, 'y' along y first, 'none' cuts
      * straight across. Both directions of a pair use the same path.
      */
+    /*
+     * The flat view's routes: a link turns two corners, half way between its ends (it leaves along
+     * flatAlong), so it runs beside parts, not along them. Links that leave the same side of one
+     * part are spread along that side, PORT_STEP apart, in the order of their far ends.
+     */
+    let ports = null;
+    function portOffsets() {
+      const sides = {}, out = {};
+      for (const l of lesson.links || []) {
+        const a = nodes[l.from], b = nodes[l.to];
+        if (!a || !b || l.bend === 'none' || lesson.routing === 'straight') continue;
+        const along = flatAlong(a, b, l);
+        for (const [p, q] of [[a, b], [b, a]]) {
+          const side = p.id + (along === 'x' ? (q.x > p.x ? ' right' : ' left') : (q.y > p.y ? ' below' : ' above'));
+          (sides[side] = sides[side] || { n: p, along, list: [] }).list.push({ key: p.id + '>' + q.id, q });
+        }
+      }
+      for (const s of Object.values(sides)) {
+        const k = s.along === 'x' ? 'y' : 'x', count = s.list.length;
+        s.list.sort((u, v) => u.q[k] - v.q[k]);
+        const room = 1.8 * (s.along === 'x' ? s.n.hy : s.n.hx);
+        const gap = Math.min(PORT_STEP, room / count);
+        s.list.forEach((e, i) => { out[e.key] = (i - (count - 1) / 2) * gap; });
+      }
+      return out;
+    }
+    function flatRoute(a, b, link, bend) {
+      if (bend === 'none') return [[a.x, a.y], [b.x, b.y]];
+      ports = ports || portOffsets();
+      const along = flatAlong(a, b, link), oa = ports[a.id + '>' + b.id] || 0, ob = ports[b.id + '>' + a.id] || 0;
+      if (along === 'x') {
+        const p = [a.x, a.y + oa], q = [b.x, b.y + ob], m = (a.x + b.x) / 2;
+        return Math.abs(p[1] - q[1]) < 0.05 ? [p, q] : [p, [m, p[1]], [m, q[1]], q];
+      }
+      const p = [a.x + oa, a.y], q = [b.x + ob, b.y], m = (a.y + b.y) / 2;
+      return Math.abs(p[0] - q[0]) < 0.05 ? [p, q] : [p, [p[0], m], [q[0], m], q];
+    }
     const over = (o, p, q) => Math.max(p[0], q[0]) > o.x - o.hx - 0.1 && Math.min(p[0], q[0]) < o.x + o.hx + 0.1 && Math.max(p[1], q[1]) > o.y - o.hy - 0.1 && Math.min(p[1], q[1]) < o.y + o.hy + 0.1;
     const routes = {};
     function route(fromId, toId) {
@@ -360,6 +450,10 @@
         const a = nodes[first], b = nodes[second];
         const link = (lesson.links || []).find((l) => (l.from === first && l.to === second) || (l.from === second && l.to === first));
         const bend = (link && link.bend) || (lesson.routing === 'straight' ? 'none' : 'auto');
+        if (NS.flat) {
+          routes[key] = flatRoute(a, b, link, bend);
+          return first === fromId ? routes[key] : routes[key].slice().reverse();
+        }
         let mid = null;
         if (bend !== 'none' && Math.abs(a.x - b.x) > 0.05 && Math.abs(a.y - b.y) > 0.05) {
           if (bend === 'x' || bend === 'y') {
@@ -401,6 +495,7 @@
       const fixed = [];
       for (const n of vis) {
         for (const s of n.sil) fixed.push({ poly: s, what: `"${n.label}"` });
+        for (const e of n.edge || []) fixed.push({ poly: e, what: `the edge of "${n.label}"`, line: true });
         if (n.name.mode === 'chip') fixed.push({ poly: rectPoly(n.name.rect), what: `the name of "${n.label}"`, tag: true });
         if (state.status && state.status[n.id] === 'active') fixed.push({ poly: n.kitPad || n.pad, what: `the highlight under "${n.label}"`, floor: true });
         // a kit part's ok badge stands beside the part, outside its outline: text keeps off it too
@@ -473,6 +568,18 @@
         if (pick.r.hit.length) out.issues.push({ level: 'error', message: `the note "${box.lines[0]}" on "${n.label}" ${pick.r.hit.join(' and ')}; ${note.side ? 'try another side, or dx / dy' : 'no side is free: move the nodes apart or shorten the note'}` });
       }
 
+      // how close a box comes to a path (px)
+      const nearPath = (r, pts) => {
+        let d = Infinity;
+        for (let i = 1; i < pts.length; i++) {
+          const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2));
+          for (let k = 0; k <= n; k++) {
+            const x = x0 + ((x1 - x0) * k) / n, y = y0 + ((y1 - y0) * k) / n;
+            d = Math.min(d, Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h)));
+          }
+        }
+        return d;
+      };
       const seen = {};
       (state.flows || []).forEach((f, index) => {
         if (!f.from || !f.to) return;
@@ -495,10 +602,13 @@
           const { p: m, u } = line.at(path.pts, path.len * t);
           let nx = u[1], ny = -u[0];
           if (ny > 0) { nx = -nx; ny = -ny; }   // the upper side first
-          const off = (Math.abs(nx) * w) / 2 + (Math.abs(ny) * h) / 2 + 9;
+          const off = (Math.abs(nx) * w) / 2 + (Math.abs(ny) * h) / 2 + (NS.flat ? PILL_CLEAR : 9);
           for (const s of [1, -1]) {
             const cx = m[0] + nx * (off + extra) * s, cy = m[1] + ny * (off + extra) * s;
-            candidates.push({ x: cx - w / 2, y: cy - h / 2, w, h, ax: m[0], ay: m[1], cx, cy, far: extra >= 54 });
+            const c = { x: cx - w / 2, y: cy - h / 2, w, h, ax: m[0], ay: m[1], cx, cy, far: extra >= 54 };
+            // flat view: a route turns corners, so the label keeps clear of every leg, not only its own
+            if (NS.flat && nearPath(c, path.pts) < PILL_CLEAR) continue;
+            candidates.push(c);
           }
         }
         const pick = choose(candidates);
@@ -528,6 +638,15 @@
       if (!polys.length) return null;
       const b = bboxOf(polys), m = pad == null ? 26 : pad;
       return { x: b.x0 - m, y: b.y0 - m, w: b.x1 - b.x0 + 2 * m, h: b.y1 - b.y0 + 2 * m };
+    }
+
+    // the notes on a region's parts, in every step, are inside it too: placed once without the
+    // region's edge, then the region is drawn round them (so the edge never runs through a note)
+    if (regions.length) {
+      const extra = new Map(regions.map((n) => [n, []]));
+      for (const n of regions) n.edge = null;
+      for (const st of states) for (const b of step(st).notes) for (const n of regions) if ((n.holds || []).includes(b.note.node)) extra.get(n).push(rectPoly(b));
+      for (const n of regions) placeRegion(n, extra.get(n));
     }
 
     return { M, nodes, issues, step, bounds, hop, nameTag };

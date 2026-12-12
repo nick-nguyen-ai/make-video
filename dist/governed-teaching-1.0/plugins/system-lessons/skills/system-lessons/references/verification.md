@@ -119,7 +119,12 @@ the video's text size. In addition:
 - [ ] Every line of text stays on screen long enough to read (about 0.5 s + 0.3 s per word).
 - [ ] Nothing changes for more than 3 seconds only where that is deliberate.
 - [ ] The narration says what the script says (listen once, or transcribe it back and compare).
-- [ ] Loudness about -16 to -14 LUFS, true peak under -1 dB, measured on the rendered file.
+- [ ] Loudness about -16 to -14 LUFS, true peak under -1 dB, measured on the rendered file (the
+      `loudness:` line `hf.mjs render` prints, with no `OUT OF TARGET`).
+- [ ] Every spoken line rests on something: `scripts/grounding_check.py <lesson> --docs <folder>`
+      ends `grounding check PASS` (`grounding.md`, `video.md` "Grounding the spoken words").
+- [ ] A lesson with code steps: `scripts/code_runs.py <lesson> --check` passes (the console is the
+      program's real output).
 - [ ] Frames pulled from the rendered MP4 (not the preview) match the snapshots: fonts, mask, sizes.
 
 ## What to write in the hand-off

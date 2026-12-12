@@ -135,6 +135,30 @@ lanes and trays that count (those with a `count` in the kit, such as `message-hi
 forward, and a count past its total is refused. A count is a fact like any other: cite it in
 `pictured_facts`. Packet kinds use kit names (`request`, `response`, `event`, `failure`, `batch`).
 
+## Code steps (kit look)
+
+A step may show code in place of the diagram: `steps[].code_scene: {file, lines, mark, console: {run: [...]}}`
+becomes the page's `scene: {kind: 'code', ...}` (lesson-format.md, "Code steps"), and `steps[].transition`
+(`fade`, the default, or `cut`) its `transition`. A code step leaves the diagram as the step before left it:
+leave out `on_screen` (or repeat the step before's), and it has no connections, focus, notes, status, packets,
+counts or beats. The file name, the lines and what is typed at the prompt are on-screen words like any
+other, checked verbatim against the plan. The console's output is never in the plan: the engine's
+`code_runs.py` runs the code and writes it to `code-runs.js` beside the page.
+
+## Timeline and screen steps (kit look)
+
+The same way, `steps[].timeline_scene: {lanes, until, unit, bars, dots, stop, history}` becomes
+`scene: {kind: 'timeline', ...}` and `steps[].screen_scene: {device, title, rows, active, button, tap,
+state, address}` becomes `scene: {kind: 'screen', ...}` (lesson-format.md, "Timeline steps" and "Screen
+steps"). A step shows one scene, and like a code step it leaves the diagram as it was. Lane names,
+bar labels and notes, the stop label, history rows, and the screen's title, button and address are
+on-screen words, checked verbatim against the plan. The engine's build check checks what is inside.
+
+`steps[].transition` may also be `{"zoom": "<thing>"}` between a diagram step and a screen step next to
+it: on the screen step it zooms into the thing, on the diagram step after a screen step it zooms back
+out. The thing is a `mobile-app` (a `phone` screen) or a `browser` (a `browser` screen), on screen in the
+diagram step.
+
 ## Example
 
 ```json

@@ -11,12 +11,12 @@ points to; do not guess what they say, open them.
 
 | Path | What it is |
 |---|---|
-| `dist/governed-teaching-1.0/` | The bundle to install (version 1.0.6 inside). Two plugins and the design kit. |
+| `dist/governed-teaching-1.0/` | The bundle to install (version 1.1.0 inside). Two plugins and the design kit. |
 | `dist/governed-teaching-1.0/INSTRUCTION.md` | **How to use the bundle, step by step. Read this next.** |
 | `dist/governed-teaching-1.0/INSTALL.md` | Requirements, install, setup check, first run, troubleshooting. |
 | `dist/governed-teaching-1.0/MAINTAINING.md` | How to debug it and how to add a feature. |
 | `teaching/plugin/` | Source of the governed-teaching plugin (skills, scripts, forms, MCP server, samples). |
-| `system-lessons/` | Source of the page engine plugin. |
+| `system-lessons/` | Source of the page engine plugin: pages, videos, and flat 2D films (examples `journey-flat`, `decorator-flat`). |
 | `lesson-kit/` | The design kit. Read only. |
 | `teaching/harness-engineering/`, `teaching/pydantic-ai/` | Two finished example topics. Examples only, not a workspace. |
 | `plan/` | Design notes on why the plugin works the way it does. |
@@ -53,6 +53,10 @@ If an install or a download is refused, stop and tell the user. Do not look for 
 3. Start from the `teach` skill. It calls the stage skills in order:
    ingest, evaluate, plan-course, write-script, plan-scenes, build, publish.
 4. Make one lesson before a whole course.
+
+A short film on its own (code, an agent flow, a user journey) uses the `system-lessons` skill and its
+`references/video.md`, from the `journey-flat` or `decorator-flat` example. Its gates include
+`code_runs.py` and `grounding_check.py`.
 
 ## How to work (these rules matter more than speed)
 
@@ -94,10 +98,12 @@ If an install or a download is refused, stop and tell the user. Do not look for 
 - `doctor.py` prints the kit folder and the engine folder (`<engine> = ...`) it uses.
 - Then read `MAINTAINING.md`, "Debugging".
 - Before you change the plugin itself, read `MAINTAINING.md`, "Adding a feature", and run the tests:
-  `python -m pytest teaching/plugin/scripts/tests -q` (458 pass).
+  `python -m pytest teaching/plugin/scripts/tests -q` (488 pass).
 
 ## Status
 
 Pilot. Built and checked by AI agents, not yet reviewed by a person end to end. A Sonnet model has
 rebuilt one lesson (plan-scenes and build) from the skill text alone and passed its gates; the other
-stages have not been re-proven on Sonnet since their last changes.
+stages have not been re-proven on Sonnet since their last changes. Films (1.1.0): two rounds of Sonnet
+runs made four films and passed every gate; the second round's fixes are not yet re-run by a fresh
+Sonnet, and nobody has listened to a film's voice. See `FIELD-NOTES.md`, entry 40.

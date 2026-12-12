@@ -131,6 +131,42 @@ Format: what happened -> why -> the rule.
     Say so in the report; do not present the video as matching.
 32. **Nobody can hear the result.** An agent can measure loudness and compare text, not judge
     pronunciation. -> Rule: a person listens once before a video is published.
+40. **Films in a flat 2D view, for any topic (1.1.0, 2026-12-12; plan note 15).** The owner wanted
+    short films on code, agent flows, user journeys and durable workflows. The lesson video drew
+    only the isometric diagram of one lesson, and a borrowed film skill drew its own parts in every
+    film (about 500 lines for one code editor) with no grounding check. -> What changed: the kit
+    look has a flat view (`view: 'flat'`); a step can be a code, timeline or screen scene; a film
+    can zoom into a device and cut or fade between steps. New gates: `code_runs.py` runs the code on
+    screen offline and writes its real output (the build gate runs `code_runs.py --check`), the
+    scene check, `grounding_check.py` (every spoken line rests on a saved documentation page, the
+    code, its output, or is talk) and the part-cut check. `kit_parts.py` lists the kit parts. Two
+    flat examples: `journey-flat` and `decorator-flat`. `hf.mjs` sets the film's loudness after the
+    render, and `hf.mjs pin` keeps one HyperFrames CLI per machine outside the npx cache. Rule: a
+    film draws only kit parts and scene parts; a part it lacks goes into the engine, never into one
+    film.
+    Two faults found on the way, both in films built with 1.0.6:
+    - `build.mjs` registered an empty root timeline, so the HyperFrames runtime moved the film
+      between timelines and `hf check` sampled contrast on the wrong frames. -> Rule: the root
+      timeline is padded to the film's length. Build 1.0.6 films again.
+    - Two scenes in different places cross-faded into a doubled picture. -> Rule: they fade out,
+      then in; a cross-fade only between steps in the same place.
+
+    Proven, and how: the tests; `build.py --check-only` on every example and on the ten existing
+    lesson pages (isometric pages still pass); `code_runs.py --check` and `grounding_check.py` on
+    `decorator-flat`, against the Python documentation saved on the laptop. Two rounds of Sonnet
+    runs made four films from the skill text, and every gate passed; every friction they reported
+    was fixed.
+
+    Not proven:
+    - Nobody has listened to the voice in any film.
+    - The timeline scene has stills only, no film, because there is no local documentation of a durable
+      workflow engine to ground it in.
+    - The page shows a zoom as a fade; only a film draws the zoom.
+    - The timer ring and backoff dots are left out.
+    - Decided by the owner (2026-12-13), not an open question: in the flat view a part "outside
+      our control" keeps its yellow fill, while "now" is the yellow pad under a part.
+    - The fixes from the second Sonnet round have not been re-run by a fresh Sonnet model.
+    - The `journey-flat` example has no `grounding.md`, so `grounding_check.py` fails on it.
 
 ## Working method
 

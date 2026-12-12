@@ -4,8 +4,14 @@
     python new_lesson.py <target-dir> [--example order-flow] [--force]
 
 The folder gets index.html, styles.css and engine/ from the template, plus a
-lesson.js: a copy of the named example, or a small starter lesson.
+lesson.js: a copy of the named example (with its code-runs.js and grounding.md,
+when it has them), or a small starter lesson in the classic look.
 Open index.html directly in a browser; no server or build is needed.
+
+Examples: order-flow, github-actions, big-o (lessons, isometric);
+journey-flat (a film for leaders: kit look, flat view, phone screens and a zoom)
+and decorator-flat (a film for engineers: real code and its console).
+A film starts from a flat example: the starter is not in the kit look.
 """
 import argparse
 import shutil
@@ -18,6 +24,9 @@ EXAMPLES = SKILL / "examples"
 
 STARTER = """/*
  * Lesson format: see references/lesson-format.md in the system-lessons skill.
+ * This starter is the classic look. For the kit look add theme: 'kit' and name nodes by kit
+ * component id (scripts/kit_parts.py lists them); for a film add view: 'flat' too, or start from
+ * an example: new_lesson.py <dir> --example journey-flat (screens, a zoom) or decorator-flat (code).
  */
 (function () {
   const seq = window.Lessons.seq;
@@ -75,7 +84,7 @@ STARTER = """/*
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("target", type=Path)
-    ap.add_argument("--example", help="start from an example in examples/ (e.g. order-flow)")
+    ap.add_argument("--example", help="start from an example in examples/ (order-flow, journey-flat, decorator-flat, ...)")
     ap.add_argument("--force", action="store_true", help="overwrite engine files in an existing folder (lesson.js is kept)")
     args = ap.parse_args()
 
@@ -100,6 +109,10 @@ def main() -> int:
                 print(f"No example named {args.example!r}. Available: {names}", file=sys.stderr)
                 return 1
             shutil.copy2(src, lesson)
+            # what the example's checks need beside it: the console's real output, the grounding table
+            for extra in ("code-runs.js", "grounding.md"):
+                if (src.parent / extra).exists() and not (target / extra).exists():
+                    shutil.copy2(src.parent / extra, target / extra)
         else:
             lesson.write_text(STARTER, encoding="utf-8")
 

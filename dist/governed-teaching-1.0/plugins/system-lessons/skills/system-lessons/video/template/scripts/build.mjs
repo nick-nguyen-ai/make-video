@@ -22,6 +22,8 @@ const SCRIPTS = [
   ...(existsSync(join(root, 'assets/lesson/kit.js')) ? ['assets/lesson/kit.js'] : []),
   'assets/lesson/layout.js',
   'assets/lesson/lesson.js',
+  // the console output of the lesson's code steps (scripts/code_runs.py), when it has any
+  ...(existsSync(join(root, 'assets/lesson/code-runs.js')) ? ['assets/lesson/code-runs.js'] : []),
   'assets/voice/timing.js',
   'assets/beats.js',
   'assets/schedule.js',
@@ -36,7 +38,9 @@ if (!existsSync(join(root, 'assets/voice/timing.js'))) {
 // Load the page's scripts against a minimal window; none of them touches the DOM until the page builds.
 const window = { matchMedia: () => ({ matches: false }) };
 for (const f of SCRIPTS) {
-  new Function('window', 'globalThis', 'document', readFileSync(join(root, f), 'utf8'))(window, window, {});
+  // a mistake in the lesson, the narration or beats.js stops here with its one-line message
+  try { new Function('window', 'globalThis', 'document', readFileSync(join(root, f), 'utf8'))(window, window, {}); }
+  catch (e) { console.error(`ERROR (${f}): ${e.message}`); process.exit(1); }
 }
 const PLAN = window.PLAN;
 if (!PLAN) throw new Error('schedule.js did not produce a plan');
@@ -45,8 +49,9 @@ if (!PLAN) throw new Error('schedule.js did not produce a plan');
 const issues = window.Film.audit(PLAN, window.LESSON);
 for (const i of issues) console.log(`${i.level === 'error' ? 'ERROR' : 'warning'} ${i.step ? 'step ' + i.step : 'layout'}: ${i.message}`);
 const warned = issues.filter((i) => i.level !== 'error').length;
+const overlapped = issues.filter((i) => i.level === 'error').length;   // only with --allow-overlaps
 if (issues.some((i) => i.level === 'error') && !process.argv.includes('--allow-overlaps')) {
-  console.error('Text overlaps found: fix them in assets/beats.js or the lesson (or pass --allow-overlaps to build anyway).');
+  console.error('Errors found (text that overlaps, or a part the frame cuts): fix each as its line says, in assets/beats.js or the lesson (--allow-overlaps builds anyway, for a draft).');
   process.exit(1);
 }
 
@@ -110,7 +115,9 @@ ${sfx.join('\n')}
     </div>
     <script>
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = gsap.timeline({ paused: true });
+      // the root timeline runs the whole film: with no length of its own the HyperFrames runtime
+      // keeps rebuilding a root around the film, and a check can then sample the film at time 0
+      window.__timelines["main"] = gsap.timeline({ paused: true }).to({}, { duration: ${total} }, 0);
     </script>
   </body>
 </html>
@@ -129,5 +136,37 @@ PLAN.steps.forEach((step, i) => {
   step.notes.forEach((n) => console.log(`      note    ${f3(n.at)}-${f3(n.until)}  on ${n.node}: ${String(n.text).split('\n')[0]}`));
   if (step.key) console.log(`      key     ${f3(step.key.at)}  ${step.key.text}`);
   step.shots.forEach((x, k) => console.log(`      shot ${k + 1}  ${f3(x.at)}  ${x.focus.join(', ')}`));
+  if (step.code) {
+    // a code step: when each line lands, where the marked line goes, when each console row appears
+    step.code.lineAt.forEach((t, k) => console.log(`      line ${k + 1}  ${f3(t)}  ${step.code.scene.lines[k].trim() ? step.code.scene.lines[k].trim() : '(blank: no mark here; still one code.lines time)'}`));
+    step.code.marks.forEach((m) => console.log(`      mark    ${f3(m.at)}  ${m.line == null ? 'none' : 'line ' + m.line}`));
+    step.code.conAt.forEach((t, k) => console.log(`      row ${k + 1}   ${f3(t)}`));
+  }
+  if (step.timeline) {
+    // a timeline step: when each bar, event dot and history row lands, and the stop
+    const c = step.timeline;
+    c.barAt.forEach((t, k) => { if (t > s.start) console.log(`      bar ${k + 1}   ${f3(t)}  ${c.scene.bars[k].label}`); });
+    c.dotAt.forEach((t, k) => { if (t > s.start) console.log(`      dot ${k + 1}   ${f3(t)}`); });
+    c.rowAt.forEach((t, k) => { if (t > s.start) console.log(`      row ${k + 1}   ${f3(t)}  ${c.scene.history.rows[k].text}`); });
+    if (c.stopAt != null && c.stopAt > s.start) console.log(`      stop    ${f3(c.stopAt)}`);
+  }
+  if (step.screen) {
+    step.screen.rowAt.forEach((t, k) => { if (t > s.start) console.log(`      row ${k + 1}   ${f3(t)}`); });
+    if (step.screen.tapAt != null) console.log(`      tap     ${f3(step.screen.tapAt)}`);
+    if (step.screen.stateAt != null) console.log(`      state   ${f3(step.screen.stateAt)}  ${step.screen.scene.state}`);
+  }
+  if (step.transition && step.transition.zoom) console.log(`      zoom    ${f3(s.start)}  ${step.screen ? 'into' : 'out of'} ${step.transition.zoom}`);
 });
-console.log(`index.html: ${total} s, ${voice.length} voice clips, ${sfx.length} effects, no overlaps${warned ? `, ${warned} warning(s)` : ''}, no external addresses${voice.length ? '' : ' (silent: no voice)'}`);
+// Advisories: a timing the film check (hf check) would flag, or a change before its cause, each with its fix
+for (const a of PLAN.advice || []) console.log(`advisory ${a}`);
+// Where the length comes from: the voice, and the picture before and after it in each scene (lead,
+// tail and the last scene's tail; references/video.md, "Hitting a target length")
+{
+  const sc = PLAN.scenes, last = sc[sc.length - 1];
+  const sum = (f) => sc.reduce((n, s, i) => n + f(s, i), 0);
+  const voice = sum((s) => s.voiceDur), leads = sum((s) => s.voiceStart - s.start);
+  const tails = sum((s, i) => (i < sc.length - 1 ? s.end - s.voiceStart - s.voiceDur : 0));
+  const lastTail = last.end - last.voiceStart - last.voiceDur;
+  console.log(`length: ${PLAN.total.toFixed(1)} s = voice ${voice.toFixed(1)} s + leads ${leads.toFixed(1)} s + tails ${tails.toFixed(1)} s + last tail ${lastTail.toFixed(1)} s (${sc.length} scenes)`);
+}
+console.log(`index.html: ${total} s, ${voice.length} voice clips, ${sfx.length} effects, ${overlapped ? `${overlapped} OVERLAP(S) ALLOWED` : 'no overlaps'}${warned ? `, ${warned} warning(s)` : ''}, no external addresses${voice.length ? '' : ' (silent: no voice)'}`);

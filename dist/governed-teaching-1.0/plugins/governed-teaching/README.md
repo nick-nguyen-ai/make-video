@@ -31,6 +31,12 @@ MCP server (`.mcp.json`, run with `python`) ranks components when it is present;
 skills fall back to `scripts/rank.py`. `scripts/doctor.py` checks every requirement and says how to
 fix what is missing.
 
+Short films on any topic (code, an agent flow, a user journey) are made with the `system-lessons`
+skill on its own: the kit look in a flat 2D view, with code, timeline and screen scenes. A film's
+spoken lines are checked by its `grounding_check.py`. Start from its `journey-flat` or
+`decorator-flat` example (its `references/video.md`). In a course, a scene plan can also hold code,
+timeline and screen steps (`scripts/scene_to_lesson.md`).
+
 ## Stages
 
 | Skill | Does |
@@ -41,7 +47,7 @@ fix what is missing.
 | `plan-course` | Writes the course plan |
 | `write-script` | Writes a script in a story style and runs the script gate |
 | `plan-scenes` | Writes the scene plan and picks components |
-| `build` | Builds the page, and narration and video when asked |
+| `build` | Builds the page, and narration and video when asked. A step that shows code is run offline by the engine's `code_runs.py`, and the done gate checks the console is the real output |
 | `publish` | Checks freshness and builds the site |
 | `refresh` | Finds what a source change affected and sends it back through the gates |
 

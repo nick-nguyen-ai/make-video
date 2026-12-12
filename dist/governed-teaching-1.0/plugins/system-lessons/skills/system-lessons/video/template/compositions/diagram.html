@@ -49,6 +49,9 @@
       mask-composite: intersect;
     }
 
+    /* a scene step (code, timeline, screen): frame pixels, no camera, no mask (film.js; colours in kit.css) */
+    #diagram-stage svg.scene-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
     .grid-line { fill: none; stroke: var(--grid); stroke-width: 0.8; }
     .pad { fill: var(--pad); stroke: var(--green-strong); stroke-width: 2.4; stroke-linejoin: round; }
     .kind-req { --k: var(--k-req); }

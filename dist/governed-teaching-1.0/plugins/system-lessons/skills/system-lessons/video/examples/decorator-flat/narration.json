@@ -1,0 +1,29 @@
+{
+  "engine": "kokoro",
+  "voice": "am_puck",
+  "speed": 0.92,
+  "gap": 0.3,
+  "loudness": -17.5,
+  "say": {
+    "@log": "at log"
+  },
+  "scenes": [
+    [
+      "Here is a plain Python function called greet.",
+      "Call it with a name, and it returns a greeting."
+    ],
+    [
+      "To log every call without editing greet, we wrap it.",
+      "A decorator is a function that returns another function."
+    ],
+    [
+      "Our decorator, log, returns wrapper.",
+      "Wrapper prints a line, then calls the original.",
+      "@log above greet means greet equals log of greet."
+    ],
+    [
+      "Now call greet again.",
+      "It prints the line first, then returns the same greeting."
+    ]
+  ]
+}

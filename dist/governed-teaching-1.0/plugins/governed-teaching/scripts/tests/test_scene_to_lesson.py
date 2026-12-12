@@ -246,3 +246,167 @@ def test_the_pilot_plan_without_build_fields_fails_the_scene_plan_check():
     plan = json.loads(PILOT_PLAN.read_text(encoding="utf-8"))
     found = teach.check_scene_plan(plan, script, rank.load_kit(KIT_DIR, additions=None))
     assert any("not in the component kit" in f for f in found) and any("no position" in f for f in found)
+
+
+def code_plan():
+    """The kit plan with step 3 shown as code (plan/15): an editor and a console, cut in."""
+    script, plan = kit_plan()
+    sp = plan["steps"][2]
+    for k in s2l.CODE_STEP_DIAGRAM + ("on_screen",):
+        sp.pop(k, None)
+    sp["code_scene"] = {"file": "dice.py", "lines": ["def roll():", "    return 4"], "mark": 2, "console": {"run": ["roll()"]}}
+    sp["transition"] = "cut"
+    return script, plan
+
+
+def test_a_code_step_passes_through_from_the_scene_plan():
+    script, plan = code_plan()
+    lesson = s2l.build(script, plan, look="kit")
+    step = lesson["steps"][2]
+    assert step["scene"] == {"kind": "code", "file": "dice.py", "lines": ["def roll():", "    return 4"], "mark": 2,
+                             "console": {"run": ["roll()"]}}
+    assert step["transition"] == "cut"
+    # the diagram stays as the step before left it
+    assert not any(k in step for k in ("add", "remove", "status", "notes", "flows"))
+    assert s2l.foreign_text(lesson, script, plan) == []
+    # the code is on-screen text: it must come from the plan like every other word
+    lesson["steps"][2]["scene"]["lines"][1] = "    return 6"
+    assert any("return 6" in p for p in s2l.foreign_text(lesson, script, plan))
+
+
+@pytest.mark.skipif(not (KIT_DIR / "components.json").exists(), reason="needs the lesson kit")
+def test_a_code_step_passes_the_scene_plan_check():
+    import rank
+    import teach
+    script, plan = code_plan()
+    assert teach.check_scene_plan(plan, script, rank.load_kit(KIT_DIR, additions=None)) == []
+
+
+def test_a_code_step_cannot_draw_the_diagram():
+    for field, value in (("status", {"agent": "active"}), ("notes", [{"on": "agent", "text": "x"}]),
+                         ("on_screen", ["program"])):
+        script, plan = code_plan()
+        plan["steps"][2][field] = value
+        with pytest.raises(s2l.PlanError, match="code step"):
+            s2l.build(script, plan, look="kit")
+    script, plan = code_plan()
+    plan["steps"][2]["code_scene"]["colour"] = "red"
+    with pytest.raises(s2l.PlanError, match="unknown field"):
+        s2l.build(script, plan, look="kit")
+    script, plan = code_plan()
+    plan["steps"][2]["transition"] = "zoom"
+    with pytest.raises(s2l.PlanError, match="transition"):
+        s2l.build(script, plan, look="kit")
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js to load lesson.js")
+def test_a_code_step_reaches_the_page(tmp_path):
+    script, plan = code_plan()
+    plan_file = tmp_path / "scene-plan.json"
+    plan_file.write_text(json.dumps(plan), encoding="utf-8")
+    out = tmp_path / "lesson.js"
+    assert s2l.main([str(LESSON), "--plan", str(plan_file), "--look", "kit", "-o", str(out)]) == 0
+    page = s2l.evaluate(out)
+    assert page["steps"][2]["scene"]["kind"] == "code" and page["steps"][2]["scene"]["console"] == {"run": ["roll()"]}
+    assert page["steps"][2]["transition"] == "cut"
+
+
+TIMELINE = {"until": 10, "lanes": [{"id": "wf", "label": "Workflow"}, {"id": "a", "label": "Worker A"}],
+            "dots": [{"lane": "wf", "at": 0.5}],
+            "bars": [{"lane": "a", "from": 0.6, "to": 2.6, "label": "charge", "state": "done"}],
+            "history": {"title": "history", "rows": [{"text": "ActivityTaskCompleted", "of": "charge"}]}}
+
+
+def scene_plan(field, scene, at=2):
+    """The kit plan with one step shown as a scene of another kind (plan/15): a timeline or a screen."""
+    script, plan = kit_plan()
+    sp = plan["steps"][at]
+    for k in s2l.CODE_STEP_DIAGRAM + ("on_screen",):
+        sp.pop(k, None)
+    sp[field] = json.loads(json.dumps(scene))
+    return script, plan
+
+
+def test_a_timeline_step_passes_through_from_the_scene_plan():
+    script, plan = scene_plan("timeline_scene", TIMELINE)
+    lesson = s2l.build(script, plan, look="kit")
+    step = lesson["steps"][2]
+    assert step["scene"] == dict(kind="timeline", **TIMELINE)
+    assert not any(k in step for k in ("add", "remove", "status", "notes", "flows"))
+    assert s2l.foreign_text(lesson, script, plan) == []
+    # lane names, bar labels and history rows are on-screen words, checked against the plan
+    lesson["steps"][2]["scene"]["history"]["rows"][0]["text"] = "WorkflowTaskFailed"
+    assert any("WorkflowTaskFailed" in p for p in s2l.foreign_text(lesson, script, plan))
+    script, plan = scene_plan("timeline_scene", dict(TIMELINE, colour="red"))
+    with pytest.raises(s2l.PlanError, match="unknown field"):
+        s2l.build(script, plan, look="kit")
+    script, plan = scene_plan("timeline_scene", TIMELINE)
+    plan["steps"][2]["status"] = {"agent": "active"}
+    with pytest.raises(s2l.PlanError, match="timeline step"):
+        s2l.build(script, plan, look="kit")
+
+
+def zoom_plan():
+    """The kit plan whose program is a phone: step 3 zooms into its screen, step 4 back out."""
+    script, plan = scene_plan("screen_scene", {"device": "phone", "title": "Book a room", "rows": 3, "button": "Ask", "tap": True})
+    plan["things"]["program"]["component"] = "mobile-app"
+    plan["steps"][2]["transition"] = {"zoom": "program"}
+    plan["steps"][3]["transition"] = {"zoom": "program"}
+    return script, plan
+
+
+def test_a_screen_step_and_its_zooms_pass_through_from_the_scene_plan():
+    script, plan = zoom_plan()
+    lesson = s2l.build(script, plan, look="kit")
+    assert lesson["steps"][2]["scene"] == {"kind": "screen", "device": "phone", "title": "Book a room", "rows": 3, "button": "Ask", "tap": True}
+    assert lesson["steps"][2]["transition"] == {"zoom": "program"} and lesson["steps"][3]["transition"] == {"zoom": "program"}
+    assert s2l.foreign_text(lesson, script, plan) == []
+    lesson["steps"][2]["scene"]["button"] = "Pay"
+    assert any("Pay" in p for p in s2l.foreign_text(lesson, script, plan))
+
+
+def test_a_zoom_goes_between_a_diagram_and_the_screen_of_a_device_on_it():
+    script, plan = zoom_plan()
+    plan["things"]["program"]["component"] = "service"
+    with pytest.raises(s2l.PlanError, match="device's screen"):
+        s2l.build(script, plan, look="kit")
+    script, plan = zoom_plan()
+    plan["steps"][2]["screen_scene"]["device"] = "browser"
+    with pytest.raises(s2l.PlanError, match="device's screen"):
+        s2l.build(script, plan, look="kit")
+    script, plan = zoom_plan()
+    plan["steps"][5]["transition"] = {"zoom": "program"}
+    with pytest.raises(s2l.PlanError, match="joins a diagram step and a screen step"):
+        s2l.build(script, plan, look="kit")
+    script, plan = zoom_plan()
+    plan["steps"][3]["on_screen"].remove("program")
+    with pytest.raises(s2l.PlanError, match="not on screen"):
+        s2l.build(script, plan, look="kit")
+    script, plan = zoom_plan()
+    plan["steps"][2]["transition"] = {"zoom": "program", "speed": 2}
+    with pytest.raises(s2l.PlanError, match="transition"):
+        s2l.build(script, plan, look="kit")
+    script, plan = zoom_plan()
+    plan["steps"][2]["timeline_scene"] = TIMELINE
+    with pytest.raises(s2l.PlanError, match="one scene"):
+        s2l.build(script, plan, look="kit")
+
+
+@pytest.mark.skipif(not (KIT_DIR / "components.json").exists(), reason="needs the lesson kit")
+def test_timeline_and_screen_steps_pass_the_scene_plan_check():
+    import rank
+    import teach
+    for script, plan in (scene_plan("timeline_scene", TIMELINE), zoom_plan()):
+        assert teach.check_scene_plan(plan, script, rank.load_kit(KIT_DIR, additions=None)) == []
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js to load lesson.js")
+def test_a_screen_step_and_a_zoom_reach_the_page(tmp_path):
+    script, plan = zoom_plan()
+    plan_file = tmp_path / "scene-plan.json"
+    plan_file.write_text(json.dumps(plan), encoding="utf-8")
+    out = tmp_path / "lesson.js"
+    assert s2l.main([str(LESSON), "--plan", str(plan_file), "--look", "kit", "-o", str(out)]) == 0
+    page = s2l.evaluate(out)
+    assert page["steps"][2]["scene"]["kind"] == "screen" and page["steps"][2]["scene"]["tap"] is True
+    assert page["steps"][3]["transition"] == {"zoom": "program"}

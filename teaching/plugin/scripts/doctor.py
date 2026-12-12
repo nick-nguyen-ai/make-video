@@ -257,10 +257,27 @@ def npx_cache_copies() -> list[tuple[Path, str]]:
     return found
 
 
+def pin_file() -> Path:
+    """The machine's pinned HyperFrames CLI, as the video's scripts/hf.mjs reads it (hf.mjs pin writes it):
+    one copy per user, outside every video folder."""
+    if os.name == "nt":
+        home = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+    else:
+        home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+    return home / "system-lessons" / "hf-cli.txt"
+
+
 def check_hyperframes_cli(r: Report) -> None:
     places = []
     if os.environ.get("HYPERFRAMES_CLI"):
         p = Path(os.environ["HYPERFRAMES_CLI"]).resolve()
+        places.append(p.parent.parent if p.suffix == ".mjs" else p)
+    try:
+        pin = pin_file().read_text(encoding="utf-8-sig").strip()
+    except OSError:
+        pin = ""
+    if pin:
+        p = Path(pin).resolve()
         places.append(p.parent.parent if p.suffix == ".mjs" else p)
     g = global_npm_folder()
     if g:
@@ -268,20 +285,26 @@ def check_hyperframes_cli(r: Report) -> None:
     for folder in places:
         hit = _cli_at(folder)
         if hit and _version(hit[1]) >= MIN_HF_CLI:
-            r.add("optional", True, f"HyperFrames CLI {hit[1]} (installed copy)", detail=str(hit[0]))
+            r.add("optional", True, f"HyperFrames CLI {hit[1]} (pinned or installed copy)", detail=str(hit[0]))
             return
     floor = ".".join(map(str, MIN_HF_CLI))
     fix = (f"install it once from the internal npm mirror: npm install -g hyperframes@<version> ({floor} or newer), "
-           "or set HYPERFRAMES_CLI to an installed copy's bin/hyperframes.mjs")
+           f"or write a kept copy's bin/hyperframes.mjs into {pin_file()}")
     npx = npx_cache_copies()
     detail = ""
-    if npx:
+    if npx and _version(max(npx, key=lambda h: _version(h[1]))[1]) >= MIN_HF_CLI:
         newest = max(npx, key=lambda h: _version(h[1]))
         detail = (f"found only in the npx cache ({newest[1]}): {newest[0]}\n"
                   "an npx copy is a temporary download that npm may clean at any time, so it does not count")
-        fix = fix.replace("<version>", newest[1])
-    r.add("optional", False, "HyperFrames CLI (installed copy, not npx)", fix,
-          detail=detail or f"looked at HYPERFRAMES_CLI and {places[-1] if places else 'the global npm folder'}")
+        # the copy is already on disk: pin it, once per machine, no install (scripts/hf.mjs pin does it)
+        try:
+            hf = engine_skill() / "video" / "template" / "scripts" / "hf.mjs"
+        except Exception:
+            hf = Path("<engine>", "video", "template", "scripts", "hf.mjs")
+        fix = (f"keep the copy already on disk, once per machine, no download: node \"{hf}\" pin  (copies it to "
+               f"{pin_file().parent / ('hyperframes-' + newest[1])} and names it in {pin_file()})")
+    r.add("optional", False, "HyperFrames CLI (pinned or installed copy, not npx)", fix,
+          detail=detail or f"looked at HYPERFRAMES_CLI, {pin_file()} and {g / 'hyperframes' if g else 'the global npm folder'}")
 
 
 def check_headless_browser(r: Report) -> None:
@@ -425,9 +448,11 @@ W3C = "http://www.w3.org/"              # W3C namespace names (rules.py matches 
 LOOPBACK = re.compile(r"^https?://(localhost|127\.0\.0\.1|\[::1\])([:/]|$)", re.I)
 SCHEMA = re.compile(r'"\$schema"\s*:\s*"https?://json-schema\.org/')
 TEXT_ONLY = {("gsap.min.js", "https://gsap.com"): "a link in the text of a GSAP console warning"}
-# Calls that reach a network, in code. Allowed only where the target is this machine.
+# Calls that reach a network, in code. Allowed only where the target is this machine. A socket counts
+# when it is called (`socket.create_connection(...)`): code_runs.py assigns a refusing function to that
+# name to block the network inside a run, which reaches nothing.
 CLIENT_RE = re.compile(r"\bfetch\(|\bnew WebSocket\(|XMLHttpRequest|\burlopen\(|\burllib\.request\b|"
-                       r"\bhttp\.client\b|\bimport requests\b|\bhttpx\b|\bsocket\.create_connection\b")
+                       r"\bhttp\.client\b|\bimport requests\b|\bhttpx\b|\bsocket\.create_connection\s*\(")
 CLIENT_OK = {"page_checks.mjs": "drives the browser over its DevTools port on 127.0.0.1",
              "beat_sync.mjs": "drives the browser over its DevTools port on 127.0.0.1"}
 # These two files hold the allowances themselves, so they name the allowed addresses.

@@ -1,0 +1,31 @@
+{
+  "engine": "kokoro",
+  "voice": "am_puck",
+  "speed": 0.92,
+  "gap": 0.3,
+  "loudness": -17.5,
+  "say": {},
+  "scenes": [
+    [
+      "Someone needs a meeting room at three, so they tap Ask on their phone."
+    ],
+    [
+      "The phone sends the question to our agent."
+    ],
+    [
+      "First, the agent looks for free rooms.",
+      "The search tool sends back the list."
+    ],
+    [
+      "Then it books one, but booking takes too long.",
+      "The agent waits a second and tries again."
+    ],
+    [
+      "The second try works.",
+      "The agent sends the booking back to the phone."
+    ],
+    [
+      "And on the phone, the room is booked for three."
+    ]
+  ]
+}

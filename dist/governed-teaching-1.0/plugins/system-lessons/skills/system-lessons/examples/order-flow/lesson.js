@@ -137,8 +137,8 @@
         status: { payment: 'active', inventory: 'active', email: 'active' },
         queues: { bus: 0 },
         notes: [
-          { node: 'inventory', text: 'reserve 2 items ✓', side: 'above', tone: 'ok' },
-          { node: 'email', text: 'confirmation sent ✓', side: 'above', dx: 24, tone: 'ok' },
+          { node: 'inventory', text: 'reserve 2 items ✓', side: 'right', tone: 'ok' },
+          { node: 'email', text: 'confirmation sent ✓', side: 'below', tone: 'ok' },
         ],
         flows: seq(
           { from: 'bus', to: 'payment', kind: 'event', label: 'OrderPlaced' },
@@ -201,8 +201,8 @@
         queues: { bus: 0, dlq: 1 },
         metrics: { dead: 1 },
         notes: [
-          { node: 'inventory', text: 'unknown SKU "X-0\'9"\nattempt 5 of 5', side: 'above', tone: 'bad' },
-          { node: 'dlq', text: '1 message parked\non-call alerted', side: 'above' },
+          { node: 'inventory', text: 'unknown SKU "X-0\'9"\nattempt 5 of 5', side: 'right', tone: 'bad' },
+          { node: 'dlq', text: '1 message parked\non-call alerted', side: 'right' },
         ],
         flows: seq(
           { from: 'bus', to: 'inventory', kind: 'event', label: '#4833' },

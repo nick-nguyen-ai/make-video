@@ -65,6 +65,7 @@
       // as tall as the tallest step needs at the zoom it gets at this width, within most of the screen
       let need = 0;
       for (const st of NS.foldStates(this.lesson.steps)) {
+        if (!st.visible.size) continue;   // a scene step (or an empty one) has no parts to size for
         const f = this.narrowFrame(st, this.layout.step(st), cw);
         need = Math.max(need, f.whole.h * f.z);
       }
@@ -74,7 +75,16 @@
 
     refit() {
       this.size();
-      if (this.state) this.moveCamera(this.fitCamera(this.state, this.placed), true);
+      if (this.sceneBox) this.moveCamera(this.fitBox(this.sceneBox), true);
+      else if (this.state) this.moveCamera(this.fitCamera(this.state, this.placed), true);
+    }
+
+    // A box of the drawing fitted whole into the frame, centred (a scene step).
+    fitBox(box) {
+      const cw = this.svg.clientWidth, ch = this.svg.clientHeight;
+      const aspect = this.mode() && cw > 0 && ch > 0 ? cw / ch : this.full.w / this.full.h;
+      const w = Math.max(box.w, box.h * aspect), h = w / aspect;
+      return { x: box.x + box.w / 2 - w / 2, y: box.y + box.h / 2 - h / 2, w, h };
     }
 
     /*
@@ -141,24 +151,30 @@
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const state of NS.foldStates(this.lesson.steps)) {
         const b = this.layout.bounds(ids, this.layout.step(state));
+        if (!b) continue;
         x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
       }
+      // a lesson of scene steps only (no parts): its frame is the film frame the scenes are drawn in
+      if (x0 === Infinity) { x0 = 0; y0 = 0; x1 = 1920; y1 = 1080; }
       const b = (this.full = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
       this.cam = Object.assign({}, b);
       this.camFrom = this.camTo = null;
       this.applyCamera(b);
       const defs = el('defs', null, svg);
       NS.defs(defs);
-      // a fine grid: four cells to a world unit
-      const pat = el('pattern', { id: 'iso-grid', width: r1(NS.KX), height: r1(NS.KY), patternUnits: 'userSpaceOnUse' }, defs);
-      el('path', { class: 'grid-line', d: `M0 ${r1(NS.KY / 2)} L${r1(NS.KX / 2)} 0 L${r1(NS.KX)} ${r1(NS.KY / 2)} L${r1(NS.KX / 2)} ${r1(NS.KY)} Z` }, pat);
-      el('rect', { class: 'grid', x: r1(b.x - b.w), y: r1(b.y - b.h), width: r1(b.w * 3), height: r1(b.h * 3), fill: 'url(#iso-grid)' }, svg);
+      // a fine grid: four cells to a world unit (the flat view has no floor: the canvas is plain)
+      if (!NS.flat) {
+        const pat = el('pattern', { id: 'iso-grid', width: r1(NS.KX), height: r1(NS.KY), patternUnits: 'userSpaceOnUse' }, defs);
+        el('path', { class: 'grid-line', d: `M0 ${r1(NS.KY / 2)} L${r1(NS.KX / 2)} 0 L${r1(NS.KX)} ${r1(NS.KY / 2)} L${r1(NS.KX / 2)} ${r1(NS.KY)} Z` }, pat);
+        el('rect', { class: 'grid', x: r1(b.x - b.w), y: r1(b.y - b.h), width: r1(b.w * 3), height: r1(b.h * 3), fill: 'url(#iso-grid)' }, svg);
+      }
       this.gFloor = el('g', { class: 'floor' }, svg);
       this.gLinks = el('g', { class: 'links' }, svg);
       this.gNodes = el('g', { class: 'nodes' }, svg);
       this.gPills = el('g', { class: 'pills' }, svg);
       this.gPackets = el('g', { class: 'packets' }, svg);
       this.gNotes = el('g', { class: 'notes' }, svg);
+      this.gCode = el('g', { class: 'code' }, svg);
     }
 
     applyCamera(c) {
@@ -191,6 +207,14 @@
      * opts.before: the picture of the step before, for a count a `state` beat holds back.
      */
     show(state, prev, opts = {}) {
+      this.gCode.innerHTML = '';
+      if (opts.scene) return this.showScene(state, prev, opts);
+      // after a scene step (code, timeline, screen) the diagram comes back whole: every part enters
+      // again (a fade; on the page a zoom is a fade too), or is there at once (transition 'cut'); the
+      // camera does not travel from the scene to it
+      const back = !!this.sceneBox;
+      this.sceneBox = null;
+      if (back) prev = opts.transition === 'cut' ? null : { visible: new Set() };
       this.state = state;
       this.beats = opts.beats || [];
       this.before = opts.before || null;
@@ -203,7 +227,7 @@
       this.svg.classList.toggle('reduced', !!this.reduced);
       this.placed = placed;
       this.prevState = prev;
-      if (visible.size) this.moveCamera(this.fitCamera(state, placed), !prev);
+      if (visible.size) this.moveCamera(this.fitCamera(state, placed), !prev || back);
       const was = prev ? prev.visible : new Set();
       const hotLinks = new Set();
       for (const f of state.flows) if (f.from && f.to) { hotLinks.add(f.from + '>' + f.to); hotLinks.add(f.to + '>' + f.from); }
@@ -280,6 +304,29 @@
       this.applyHold(false);
       this.svg.setAttribute('data-beats-landed', this.landed);
       this.render(this.reduced ? null : 0);
+    }
+
+    /*
+     * A scene step: a code editor and console, a timeline or a screen (shapes.js drawScene) in place
+     * of the diagram, the camera on it. It fades in (opts.transition 'fade', the default, and a
+     * zoom, which only a film draws) or is there at once ('cut'). A code console shows what
+     * code-runs.js holds for this code; without it, a line saying to run scripts/code_runs.py (the
+     * build check fails the same way).
+     */
+    showScene(state, prev, opts) {
+      for (const g of [this.gFloor, this.gLinks, this.gNodes, this.gNotes, this.gPills, this.gPackets]) g.innerHTML = '';
+      this.nodeEls = new Map(); this.padEls = new Map(); this.linkEls = []; this.noteEls = []; this.pillEls = []; this.flows = [];
+      this.state = state; this.prevState = prev; this.placed = { notes: [], pills: [] };
+      this.beats = []; this.landed = 0; this.hold = NS.beatHold([], 0);
+      const scene = opts.scene, rows = scene.kind === 'code' ? NS.codeRows(scene) : null;
+      // a run of code steps of one file shares one place (shapes.js codeRun)
+      const drawn = NS.drawScene(this.gCode, scene, rows, opts.run);
+      const enter = !!prev && opts.transition !== 'cut' && !this.reduced;
+      this.svg.classList.toggle('static', !enter);
+      if (enter) drawn.g.classList.add('enter');
+      const b = drawn.geo.box;   // framed with a margin of 40 px of the film frame
+      this.sceneBox = { x: b.x - 40, y: b.y - 40, w: b.w + 80, h: b.h + 80 };
+      this.moveCamera(this.fitBox(this.sceneBox), true);
     }
 
     // The picture the nodes show now: the step's state, less the status and counts a beat still holds.

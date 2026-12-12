@@ -26,7 +26,8 @@ import re
 import sys
 from pathlib import Path
 
-TEMPLATE = Path(__file__).resolve().parent.parent / "template"
+SKILL = Path(__file__).resolve().parent.parent
+TEMPLATE = SKILL / "template"
 
 # base shape name in components.json -> id of its drawing in PlayerDefs and of its glyph slot class
 SYMBOL = {
@@ -60,6 +61,119 @@ SILHOUETTE = {
     "tray": [[64, 48], [100, 60], [128, 82], [128, 92], [64, 124], [0, 92], [0, 82]],
     "area": [[64, 54], [140, 92], [64, 130], [-12, 92]],
 }
+
+"""
+The flat view (a lesson with view: 'flat'): every base shape drawn front-on, its only depth an
+8 px side band under each solid part (plan/15, reference sheet section B). The drawings are made
+here, beside the isometric outlines above, in film pixels at the size where a part's name is 28 px,
+with the part's centre at (0, 0). They use the kit's own classes (pl-t face, pl-r side band, pl-s
+and pl-e outlines, pl-p screen), so fills, the outside variant and the states (ghost greys, the
+grey failed part) come from player.css unchanged. Each base: its drawing, its glyph (centre x, y
+and size; the glyph is the kit's own 24 unit glyph) and its box (x0, y0, x1, y1, side band
+included, read off the drawing). The engine scales a drawing by FLAT_SCALE (its 13 unit film font
+over 28 px), and the audit, pads, badges and name tags all come from the box.
+"""
+FLAT_DEPTH = 8
+FLAT_SCALE = 13 / 28
+FLAT_LINE = 0.7      # flat lines are this much of the isometric width: as thick as a part's outline
+
+
+def _rr(x: float, y: float, w: float, h: float, r: float) -> str:
+    return (f"M{x + r:g},{y:g}H{x + w - r:g}A{r:g},{r:g} 0 0 1 {x + w:g},{y + r:g}V{y + h - r:g}"
+            f"A{r:g},{r:g} 0 0 1 {x + w - r:g},{y + h:g}H{x + r:g}A{r:g},{r:g} 0 0 1 {x:g},{y + h - r:g}"
+            f"V{y + r:g}A{r:g},{r:g} 0 0 1 {x + r:g},{y:g}Z")
+
+
+def _solid(d: str, band: bool = True) -> str:
+    """A face with an ink outline, and under it the side band: the same outline FLAT_DEPTH lower."""
+    side = f'<path class="pl-r pl-s" transform="translate(0 {FLAT_DEPTH})" d="{d}"></path>' if band else ""
+    return side + f'<path class="pl-t pl-s" d="{d}"></path>'
+
+
+def _line(d: str, extra: str = "") -> str:
+    return f'<path class="pl-e{extra}" d="{d}"></path>'
+
+
+_CYL = "M-66,-55V55A66,20 0 0 0 66,55V-55A66,20 0 0 0 -66,-55Z"
+_PAGE = lambda dx, dy: f"M{-60 + dx},{-78 + dy}H{28 + dx}L{60 + dx},{-46 + dy}V{78 + dy}H{-60 + dx}Z"
+_NUM = 'style="font:700 22px \'Instrument Sans\',sans-serif;fill:var(--pl-ol);stroke:none" text-anchor="middle"'
+FLAT = {
+    "block": (_solid(_rr(-95, -52, 190, 104, 14)), (0, 0, 46), (-95, -52, 95, 60)),
+    "tall": (_solid(_rr(-58, -85, 116, 170, 12)) + _line("M-58,12H58M-58,46H58"), (0, -38, 44), (-58, -85, 58, 93)),
+    "cyl": (_solid(_CYL) + '<ellipse class="pl-t pl-s" cx="0" cy="-55" rx="66" ry="20"></ellipse>', (0, 14, 44), (-66, -75, 66, 83)),
+    "lane": (_solid(_rr(-108, -34, 216, 68, 12)) + _line("M-58,-34V34")
+             + "".join(f'<path class="pl-e pl-deco" d="{_rr(-42 + i * 36, -14, 26, 28, 5)}"></path>' for i in range(4)),
+             (-84, 0, 34), (-108, -34, 108, 42)),
+    "gate": (_solid(_rr(-92, 34, 184, 26, 8)) + _solid("M-66,34V-6A66,66 0 0 1 66,-6V34H42V-4A42,42 0 0 0 -42,-4V34Z", False),
+             (0, 10, 36), (-92, -72, 92, 68)),
+    "device": (_solid(_rr(-66, -84, 132, 168, 16)) + f'<path class="pl-p pl-e" d="{_rr(-52, -70, 104, 122, 6)}"></path>'
+               + '<circle cx="0" cy="68" r="5" style="fill:var(--pl-ol)"></circle>', (0, -10, 46), (-66, -84, 66, 92)),
+    # the person carries its glyph in a small round badge, as the kit's person does
+    "person": (_solid("M-54,66V30A54,46 0 0 1 54,30V66Z") + '<circle class="pl-t pl-s" cx="0" cy="-36" r="30"></circle>'
+               + '<circle class="pl-t pl-e" cx="58" cy="-50" r="26"></circle>', (58, -50, 30), (-54, -76, 84, 74)),
+    "cloud": ('<path class="pl-t pl-s" style="stroke-dasharray:16 6 3 6" d="M-70,40A36,36 0 0 1 -74,-26A46,46 0 0 1 -6,-58'
+              'A42,42 0 0 1 66,-30A36,36 0 0 1 72,40Z"></path>', (0, 4, 46), (-94, -71, 97, 40)),
+    "doc": (_solid(_PAGE(10, -10), False) + _solid(_PAGE(0, 0)) + _line("M28,-78V-46H60", " pl-fold"),
+            (0, 8, 44), (-60, -88, 70, 86)),
+    "box": (_solid(_rr(-80, -36, 160, 96, 8)) + "".join(_line(f"M{-80 + i * 32},-36V60", " pl-rib") for i in range(1, 5))
+            + _solid(_rr(-92, -62, 184, 28, 6)), (0, 12, 44), (-92, -62, 92, 68)),
+    "pipe": ('<path class="pl-e" style="stroke-width:6" d="M-104,16H104"></path>'
+             + "".join(_solid(_rr(x - 28, -20, 56, 34, 8)) for x in (-70, 0, 70))
+             + f'<text x="0" y="6" {_NUM}>2</text><text x="70" y="6" {_NUM}>3</text>', (-70, -3, 24), (-107, -20, 107, 22)),
+    "tray": ('<g class="pl-deco">' + "".join(_solid(_rr(x, -40, 30, 30, 5), False) for x in (-46, -10, 26)) + "</g>"
+             + _solid("M-100,-6H100L86,42H-86Z"), (66, 18, 26), (-100, -54, 100, 50)),
+    "cube": (_solid(_rr(-48, -48, 96, 96, 10)), (0, 0, 50), (-48, -48, 48, 56)),
+    # a region: in the flat view it is sized round the parts it holds (layout.js); this is its key drawing
+    "area": (f'<path class="pf-region" d="{_rr(-100, -56, 200, 128, 16)}"></path>', (-80, -72, 24), (-100, -56, 100, 72)),
+}
+# where the ok badge sits: off the upper right corner of the box, as on the sheet; the person's
+# upper right holds its glyph badge, so its tick goes to the upper left of the head
+FLAT_BADGE_R = 17
+FLAT_BADGE = {"person": (-48, -62)}
+# count slots in the flat view: up to 8, a row of four, then a second row (lane: inside the lane,
+# right of its glyph; tray: standing on the tray). Each: slot box (w, h) and the slot centres.
+FLAT_SLOTS = {
+    "lane": ((26, 13), [(-29 + 36 * c, y) for y in (-8.5, 8.5) for c in range(4)]),
+    "tray": ((20, 20), [(-39 + 24 * c, y) for y in (-20, -44) for c in range(4)]),
+}
+
+
+def flat_kit() -> tuple[str, dict, str]:
+    """The flat drawings (svg for the defs), their data for kit.js and their css (glyph places)."""
+    defs, bases, css = [], {}, []
+    for sym, (art, (gx, gy, gs), (x0, y0, x1, y1)) in FLAT.items():
+        defs.append(f'<g id="pf-{sym}">{art}</g>')
+        pad = (x0 - 16, y0 - 12, x1 - x0 + 32, y1 - y0 + 24)
+        defs.append(f'<g id="pf-pad-{sym}"><path class="pl-pad" d="{_rr(*pad, 16)}"></path></g>')
+        base = {
+            "sil": [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], "top": -y0, "half": [max(-x0, x1), max(-y0, y1)],
+            "pad": [[pad[0], pad[1]], [pad[0] + pad[2], pad[1]], [pad[0] + pad[2], pad[1] + pad[3]], [pad[0], pad[1] + pad[3]]],
+            "badge": list(FLAT_BADGE.get(sym, (x1 - 9, y0 - 6))),
+        }
+        if sym in FLAT_SLOTS:
+            (w, h), at = FLAT_SLOTS[sym]
+            defs.append(f'<g id="pf-{sym}-item" class="pl-item"><path class="pl-t pl-s" d="{_rr(-w / 2, -h / 2, w, h, 4)}"></path></g>')
+            defs.append(f'<g id="pf-{sym}-slots">' + "".join(
+                f'<g class="pl-sl" style="--i: {i + 1}" transform="translate({x:g} {y:g})"><path class="pl-slot-e" d="{_rr(-w / 2, -h / 2, w, h, 4)}"></path>'
+                f'<use class="pl-it" href="#pf-{sym}-item"></use></g>' for i, (x, y) in enumerate(at)) + "</g>")
+            base["slots"] = f"pf-{sym}-slots"
+        bases[sym] = base
+        css.append(f".pf-s-{sym}{{transform:translate({gx - gs / 2:g}px,{gy - gs / 2:g}px) scale({gs / 24:.4f})}}")
+    # the failure: a red disc with a white cross where the glyph was (same slot as the glyph)
+    defs.append('<g id="pf-xmark" class="pf-x"><circle cx="12" cy="12" r="12"></circle><path d="M7.2 7.2L16.8 16.8M16.8 7.2L7.2 16.8"></path></g>')
+    defs.append(f'<g id="pf-badge" class="pl-ok-badge"><circle cx="0" cy="0" r="{FLAT_BADGE_R}"></circle><path d="M-8 0l5 6l11 -12"></path></g>')
+    css += [
+        "/* the flat view (import_kit.py FLAT): outlines 3 px at film size; the cross where the glyph was */",
+        ".pf{--ow:3}",
+        ".pl-e.pl-rib{opacity:.45}",
+        ".pf-x{opacity:var(--pl-x-on,0)}",
+        ".pf-x circle{fill:var(--fail)}",
+        ".pf-x path{fill:none;stroke:var(--on-signal);stroke-width:1.9;stroke-linecap:round}",
+        ".pf-region{fill:var(--pl-ol);fill-opacity:.03;stroke:var(--pl-ol);stroke-width:2.5;stroke-dasharray:10 7;stroke-linejoin:round}",
+    ]
+    data = {"scale": FLAT_SCALE, "depth": FLAT_DEPTH, "ground": [0, 0], "badge": {"r": FLAT_BADGE_R}, "bases": bases}
+    return "\n".join(defs), data, "\n".join(css) + "\n"
+
 
 # kit connection pattern -> how the engine draws the line (dash pattern in px, width, and the marks
 # drawn along it). Values follow player.css section 4 (.ln-*), where the kit draws its lines.
@@ -171,8 +285,92 @@ K .cube-line { stroke: var(--blk-line); stroke-width: 1.4px; }
 K .is-active .cube-top { fill: var(--yellow); }
 K .is-active .cube-left { fill: var(--yellow-edge); }
 """
-ROOT = 'html[data-art="kit"]'
+# The engine's parts in the flat view, as the reference sheet draws them (plan/15, section H): a
+# part's name is plain bold text under it, with no tag; a plain note is a white box with an ink
+# line, its first line bold; a region's name sits in a white tab on its corner.
+FLAT_ENGINE_CSS = """
+/* ---------- the engine's parts in the flat view (from import_kit.py FLAT_ENGINE_CSS) ---------- */
+F .label:not(.tab) .tag-box { fill: none; stroke: none; }
+F .is-active .label:not(.tab) > text { fill: var(--ink); }
+F .node.is-dim { opacity: 1; }   /* a dim part is its ghost greys, not faded on top (sheet section C) */
+F .is-dim .label > text { fill: var(--ghost-ink); }
+F .tab .tag-box { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+F .note.tone-plain { --n: var(--panel); --nl: var(--ink); --lead: var(--ink); --nt: var(--ink); }
+F .note.tone-plain .tag-box { stroke-width: 1; }
+F .note.tone-plain text ~ text { font-weight: 400; fill: var(--body); }
+F .note text { word-spacing: 0.12em; }   /* layout.js NOTE_SPACE: "0 1 2" and "x % 2" keep their spaces */
+"""
+# A code scene (shapes.js drawCode; plan/15 reference sheet section E): the editor and console on the
+# kit's code tokens. Keywords and decorators bold in the code ink, never the kit's yellow --code-kw,
+# so yellow keeps one meaning: the marked line. Strings green, the one token films add
+# (--code-str). The title bar and its dots are the code ink mixed into the code ground. Sizes are
+# the drawing's own (frame px), so the film and the page show the same picture.
+CODE_CSS = """
+/* ---------- a code scene (from import_kit.py CODE_CSS) ---------- */
+html:root[data-art="kit"] { --code-str:#9fd38a; }
+C .code-scene text { font-family: "JetBrains Mono", monospace; font-weight: 400; white-space: pre; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+C .cs-side { fill: var(--blk-light-side); }
+C .cs-box { fill: var(--code-bg); }
+C .cs-bar { fill: color-mix(in srgb, var(--code-ink) 6%, var(--code-bg)); }
+C .cs-dot { fill: color-mix(in srgb, var(--code-ink) 24%, var(--code-bg)); }
+C .cs-file, C .cs-num, C .cs-label, C .cs-out, C .cs-com { fill: var(--code-dim); }
+C .cs-code, C .cs-in, C .cs-val { fill: var(--code-ink); }
+C .cs-kw, C .cs-deco, C .code-scene .cs-in { font-weight: 700; }
+C .cs-str { fill: var(--code-str); }
+C .cs-band { fill: var(--code-on); }
+C .cs-markbar { fill: var(--yellow); }
+"""
+# A timeline or screen scene (shapes.js drawTimeline, drawScreen; reference sheet sections F and G),
+# on the kit's tokens only: ink, greys, the ghost greys for a replay, green for done, red for a stop
+# or a failure, and yellow only for "now" (a running bar's pad, the newest history row, the button
+# and the active row). Sizes are the drawing's own (frame px), as for code.
+SCENE_CSS = """
+/* ---------- timeline and screen scenes (from import_kit.py SCENE_CSS) ---------- */
+C .timeline-scene text, C .screen-scene text { font-family: "Instrument Sans", sans-serif; font-weight: 700; fill: var(--ink); }
+C .tl-time, C .tl-row-num, C .tl-row-text, C .sc-address-text { font-family: "JetBrains Mono", monospace !important; font-weight: 400 !important; white-space: pre; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+C .tl-time, C .tl-row-num, C .tl-row-of, C .sc-address-text { fill: var(--muted) !important; }
+C .tl-row-of { font-weight: 400 !important; }
+C .tl-row.is-new .tl-row-text { font-weight: 700 !important; }
+C .tl-axis-line { stroke: var(--ink); stroke-width: 2; fill: none; }
+C .tl-lane-box { fill: var(--panel); stroke: var(--line-2); stroke-width: 2; }
+C .sc-side, C .tl-log-side { fill: var(--blk-white-side); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+C .tl-bar-face { fill: var(--panel); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+C .tl-pad { fill: var(--pad); stroke: var(--pad-line); stroke-width: 2; }
+C .tl-ghost { fill: var(--ghost-top); stroke: var(--ghost-line); stroke-width: 2.5; stroke-dasharray: 8 6; }
+C .timeline-scene .tl-ghost-label { fill: var(--muted); }   /* the ghost ink is too faint to read at 28 px (3:1); a replay is still read */
+C .sc-ok circle { fill: var(--ok); }
+C .sc-ok path, C .sc-fail path { fill: none; stroke: var(--on-signal); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+C .sc-fail circle { fill: var(--fail); }
+C .screen-scene .sc-ok path, C .screen-scene .sc-fail path { stroke-width: 6; }
+C .tl-stopped { fill: var(--ghost-top); opacity: .7; }
+C .tl-cut { fill: none; stroke: var(--fail); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+C .timeline-scene .tl-stop-label { fill: var(--fail); }
+C .tl-history-line { stroke: var(--ink); stroke-width: 3; fill: none; }
+C .tl-dot, C .tl-note-head { fill: var(--ink); }
+C .tl-note-line { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 6; fill: none; }
+C .tl-log-box { fill: var(--panel); stroke: var(--ink); stroke-width: 3; }
+C .tl-log-glyph { --pl-glyph: var(--ink); --gw: 2.1; --pl-gl-on: 1; }
+C .tl-mark-band { fill: var(--yellow-tint); }
+C .tl-mark-bar { fill: var(--yellow); }
+C .sc-frame { fill: var(--panel); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+C .screen-scene .sc-side { stroke-width: 3; }
+C .sc-notch { fill: var(--ink); }
+C .sc-bar { fill: var(--blk-light-top); stroke: var(--ink); stroke-width: 3; }
+C .sc-dot { fill: var(--line-2); }
+C .sc-address { fill: var(--panel); stroke: var(--line-2); stroke-width: 2; }
+C .sc-row { fill: var(--line); }
+C .sc-row.is-active { fill: var(--yellow-edge); }
+C .sc-row-box { fill: var(--canvas); stroke: var(--line-2); stroke-width: 2; }
+C .sc-row-box.is-active { fill: var(--yellow-tint); stroke: var(--ink); }
+C .sc-button { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.5; }
+C .sc-tap-ring { fill: none; stroke: var(--ink); stroke-width: 3; }
+C .sc-tap-outer { opacity: .45; }
+C .sc-tap-dot { fill: var(--ink); }
+C .sc-spinner { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+"""
+ROOT ='html[data-art="kit"]'
 STRONG = 'html:root[data-art="kit"]'
+FLAT_ROOT = 'html:root[data-art="kit"][data-view="flat"]'
 
 FONTS = [
     ("Instrument Sans", 400, "InstrumentSans-Regular.ttf"),
@@ -281,11 +479,18 @@ def line_css() -> str:
             t = spec["ticks"]
             out.append(f"{STRONG} .link-{cid} .link-tick {{ fill: none; stroke: var(--lc); stroke-width: {t['width']}px; "
                        f"stroke-dasharray: {t['dash']}; stroke-linecap: butt; }}")
+    # the flat view: lines as thick as a part's outline (FLAT_LINE of the isometric width)
+    for cid, spec in LINES.items():
+        w = round(spec["width"] * FLAT_LINE, 2)
+        out.append(f"{FLAT_ROOT} .link-{cid} .link-line {{ stroke-width: {w:g}px; }}")
+        out.append(f"{FLAT_ROOT} .link-{cid}.hot .link-line, {FLAT_ROOT} .link-{cid}.fail .link-line {{ stroke-width: {round(w + HOT_EXTRA * FLAT_LINE, 2):g}px; }}")
+    out.append(f"{FLAT_ROOT} .link .link-channel {{ stroke-width: {round(2.6 * FLAT_LINE, 2):g}px; }}")
     return "\n".join(out) + "\n"
 
 
 def engine_css() -> str:
-    return ENGINE_CSS.replace("K .", STRONG + " .")
+    return (ENGINE_CSS.replace("K .", STRONG + " .") + FLAT_ENGINE_CSS.replace("F .", FLAT_ROOT + " .")
+            + CODE_CSS.replace("C .", STRONG + " .") + SCENE_CSS.replace("C .", STRONG + " ."))
 
 
 LINES: dict = {}
@@ -355,6 +560,7 @@ def main() -> None:
     if len(pad_pts) < 6 or len(pad_pts) % 2:
         fail("the drawings have no #pl-padd polygon")
     digest = hashlib.sha256((kit / "components.json").read_bytes() + defs.encode()).hexdigest()[:12]
+    flat_defs, flat_data, flat_css = flat_kit()
     data = {
         "source": kit.name, "digest": digest,
         "unit": 32,                     # one grid cell in the kit drawing is (32, 16) units
@@ -364,7 +570,9 @@ def main() -> None:
         "badge": BADGE,                 # the ok badge: where the drawings put it, and how close it keeps to a part
         "bases": {s: {"sil": SILHOUETTE[s], "top": 92 - min(y for _, y in SILHOUETTE[s]),
                       **({"slots": f"pl-{s}-slots"} if f"{s}-slots" in symbol_ids else {})} for s in SYMBOL.values()},
-        "components": components, "connections": connections, "packets": packets, "defs": defs,
+        "components": components, "connections": connections, "packets": packets,
+        "flat": flat_data,              # the flat view's drawings: box, pad, badge and slots of each base (FLAT)
+        "defs": defs + "\n" + flat_defs,
     }
     banner = f"GENERATED by scripts/import_kit.py from {kit.name} (digest {digest}). Do not edit; run the script again."
     (TEMPLATE / "engine" / "kit.js").write_text(
@@ -375,11 +583,19 @@ def main() -> None:
     licence = re.sub(r"\s*\(?https?://\S+\)?", "", (kit / "fonts" / "InstrumentSans-OFL.txt").read_text(encoding="utf-8").splitlines()[0]).strip()
     (TEMPLATE / "kit.css").write_text(
         f"/* {banner}\n   Fonts: Instrument Sans and JetBrains Mono, SIL Open Font License 1.1. {licence} */\n"
-        + font_faces(kit) + read_css(kit) + engine_css() + line_css(),   # line styles last: a ghost line keeps its own colour
+        + font_faces(kit) + read_css(kit) + flat_css + engine_css() + line_css(),   # line styles last: a ghost line keeps its own colour
         encoding="utf-8", newline="\n")
+    # the parts a lesson can name, with the kit's one-line use, for scripts/kit_parts.py: a skill user may
+    # not have the kit itself, and the drawings in kit.js carry no words
+    parts = [{"id": e["id"], "name": e["name"], "base": e["base"], "use": e.get("summary", ""),
+              "outside": components[e["id"]]["outside"],
+              "words": sorted(set(e.get("represents", []) + e.get("aliases", []) + e.get("suits", [])))}
+             for e in entries if e["type"] == "component" and e["id"] in components]
+    (SKILL / "scripts" / "kit_parts.json").write_text(
+        json.dumps({"generated": banner, "parts": parts}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     counting = sorted(i for i, c in components.items() if "count" in c)
     print(f"kit {kit.name} ({digest}): {len(components)} components ({len(counting)} can count), {len(connections)} connections, "
-          f"{len(packets)} packets, {len(glyph_ids)} glyphs -> engine/kit.js, kit.css")
+          f"{len(packets)} packets, {len(glyph_ids)} glyphs -> engine/kit.js, kit.css, scripts/kit_parts.json")
 
 
 if __name__ == "__main__":

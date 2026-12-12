@@ -46,10 +46,15 @@ For a large or ambiguous topic, show the user the outline and confirm before bui
 python <skill>/scripts/new_lesson.py <lessons-dir>/<lesson-name>
 # or start from the worked example:
 python <skill>/scripts/new_lesson.py <lessons-dir>/<lesson-name> --example order-flow
+# a film starts from a flat example (kit look, flat view):
+python <skill>/scripts/new_lesson.py <lessons-dir>/<lesson-name> --example journey-flat     # for leaders: screens, a zoom
+python <skill>/scripts/new_lesson.py <lessons-dir>/<lesson-name> --example decorator-flat   # for engineers: real code
 ```
 
 Put lessons wherever the user keeps docs (a `docs/lessons/` folder in their repo is a good default).
-The folder gets `index.html`, `styles.css`, `engine/` and a starter `lesson.js`.
+The folder gets `index.html`, `styles.css`, `engine/` and a starter `lesson.js` (the classic look;
+an example also brings its `code-runs.js` and `grounding.md`). Each flat example has its film's
+narration and beats in `video/examples/<name>`: `new_video.py <lesson> <video> --example <name>`.
 
 ### 4. Write `lesson.js` (read `references/lesson-format.md`)
 
@@ -58,12 +63,16 @@ notes, metrics, and the checklist of common mistakes. Three complete lessons to 
 `examples/order-flow/lesson.js` (a backend request path with queues, retries and failures),
 `examples/github-actions/lesson.js` (a beginner CI/CD pipeline with fan-out and a person approving) and
 `examples/big-o/lesson.js` (an algorithm lesson: trays of cubes, a code panel, a facts table, the coral look).
+Two films in the kit look and flat view: `examples/journey-flat/lesson.js` (a user journey: phone
+screens at both ends, a zoom, an agent flow between) and `examples/decorator-flat/lesson.js` (real
+Python with its real output, and `grounding.md`). `scripts/kit_parts.py [words]` lists the kit parts.
 
 ### 5. Check, then look at every step
 
 **Work through `references/verification.md`, every gate, before calling a lesson done.** In short:
 
 ```bash
+python <skill>/scripts/code_runs.py <lesson-dir>              # code steps only: runs the code, writes code-runs.js
 python <skill>/scripts/build.py <lesson-dir> --check-only      # must end "lesson OK ... no overlaps"
 python <skill>/scripts/snapshot.py <lesson-dir>                # <lesson-dir>/snapshots/step-NN.png, 1440x900
 python <skill>/scripts/snapshot.py <lesson-dir> --dark
@@ -120,15 +129,24 @@ say so. See "Beats" in `references/lesson-format.md`.
 A finished lesson can become an MP4 with a voice-over: same diagram, same engine, every change
 landing on the words that describe it. Read `references/video.md` and follow it:
 
+Every command below names its folders in full, so it runs from any folder (`<skill>` is this
+skill's folder, `<lesson-dir>` the lesson, `<video-dir>` the video):
+
 ```bash
-python <skill>/scripts/new_video.py <lesson-dir> <video-dir>     # scaffold (add --example github-actions to study one)
-# write narration.json (one scene per step, phrases are cue points) and assets/beats.js
-python scripts/make_voice.py                                     # local voice, nothing leaves the machine
-node scripts/build.mjs                                           # same overlap audit; must end "no overlaps"
+python <skill>/scripts/new_video.py <lesson-dir> <video-dir>     # scaffold (add --example decorator-flat to start from one)
+# write <video-dir>/narration.json (one scene per step, phrases are cue points) and <video-dir>/assets/beats.js
+python <video-dir>/scripts/make_voice.py                         # local voice, nothing leaves the machine
+node <video-dir>/scripts/build.mjs                               # same overlap audit; must end "no overlaps"
+python <skill>/scripts/grounding_check.py <lesson-dir> --docs <docs-folder>   # must end "grounding check PASS"
+node <video-dir>/scripts/hf.mjs check --json > <video-dir>/check.json        # 0 errors, 0 warnings
 ```
 
-then check, snapshot every scene, render and measure the sound as `video.md` describes. The voice
-is generated on the machine (Kokoro by default, any local TTS command, or a person's recordings).
+The grounding check reads `<lesson-dir>/grounding.md` (what each spoken line rests on; `video.md`,
+"Grounding the spoken words") and `<video-dir>/narration.json`; leave out `--docs` when no row cites
+a documentation page. Once per machine, `node <video-dir>/scripts/hf.mjs pin` keeps the HyperFrames
+CLI (`doctor.py` says when it is needed). Then snapshot every scene, render and measure the sound as
+`video.md` describes. The voice is generated on the machine (Kokoro by default, any local TTS
+command, or a person's recordings).
 
 ## Rules of thumb
 
